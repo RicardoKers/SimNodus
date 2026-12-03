@@ -277,6 +277,14 @@
             <translation>Histórico guardado: as últimas 200 000 amostras de cada canal (cerca de %1 com o passo de tempo atual).</translation>
         </message>
         <message>
+            <source>Older parts are drawn from the lowest and highest value of every %1, back to %2; measurements use only the full samples.</source>
+            <translation>As partes mais antigas são desenhadas com o menor e o maior valor de cada %1, até %2 atrás; as medições usam só as amostras completas.</translation>
+        </message>
+        <message>
+            <source>measurements use the full-resolution samples, from %1</source>
+            <translation>as medições usam as amostras em resolução completa, a partir de %1</translation>
+        </message>
+        <message>
             <source>Signals shown as lanes; microcontroller pins appear by themselves when they change</source>
             <translation>Sinais mostrados em faixas; os pinos do microcontrolador aparecem sozinhos quando mudam</translation>
         </message>
@@ -3184,8 +3192,8 @@ Permitir para este projeto neste computador? Sem isso, a rede das placas fica de
             <translation>1 ms (circuitos lentos)</translation>
         </message>
         <message>
-            <source>The longest step the circuit takes. A shorter one shows faster signals (PWM edges, switching converters, serial bits) and costs time in proportion: 1 µs runs about ten times slower than 10 µs, and the Signal Analyzer's history of 200 000 samples then covers 0.2 s.</source>
-            <translation>O maior passo que o circuito dá. Um passo menor mostra sinais mais rápidos (bordas de PWM, conversores chaveados, bits seriais) e custa tempo na mesma proporção: 1 µs roda cerca de dez vezes mais devagar que 10 µs, e o histórico de 200 000 amostras do Analisador de Sinais passa a cobrir 0,2 s.</translation>
+            <source>The longest step the circuit takes. A shorter one shows faster signals (PWM edges, switching converters, serial bits) and costs time in proportion: 1 µs runs about ten times slower than 10 µs, and the Signal Analyzer then keeps the last 0.2 s at full resolution (older parts as the lowest and highest value of every 250 µs).</source>
+            <translation>O maior passo que o circuito dá. Um passo menor mostra sinais mais rápidos (bordas de PWM, conversores chaveados, bits seriais) e custa tempo na mesma proporção: 1 µs roda cerca de dez vezes mais devagar que 10 µs, e o Analisador de Sinais passa a guardar os últimos 0,2 s em resolução completa (as partes mais antigas, como o menor e o maior valor de cada 250 µs).</translation>
         </message>
         <message>
             <source>Maximum time step</source>

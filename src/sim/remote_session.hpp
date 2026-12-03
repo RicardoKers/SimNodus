@@ -64,6 +64,7 @@ public:
 
     std::vector<Sample> samples(const std::string& vector) const override;
     std::vector<Sample> samples_since(const std::string& vector, double from, double bucket = 0.0) const override;
+    std::vector<Sample> plot_samples_since(const std::string& vector, double from, double bucket) const override;
     std::vector<std::pair<double, bool>> transitions_since(const std::string& vector, double from, double threshold,
         bool& initial) const override;
     std::optional<double> latest(const std::string& vector) const override;

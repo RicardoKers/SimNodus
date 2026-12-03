@@ -12,6 +12,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 using namespace simnodus::sim;
 
@@ -236,6 +237,89 @@ TEST_CASE("thinning keeps peaks, edges and the time order")
     const auto edges = ring.transitions(0.0, 2.5, initial);
     CHECK(!initial);
     CHECK(edges.size() == 199 + 2); // 199 square-wave edges; the spike rises from 0 V and falls back
+}
+
+TEST_CASE("sample ring keeps the lowest and highest dropped sample of each bucket, in order (AN-09)")
+{
+    SampleRing ring(1);
+    ring.keep_envelope(1.0, 100.0);
+    const std::pair<double, double> pushes[] = {{0.1, 3.0}, {0.2, 7.0}, {0.3, 1.0}, {0.4, 4.0}, {1.5, 2.0}, {1.6, 2.0}};
+    for (const auto& [t, v] : pushes) {
+        ring.push(t, v);
+    }
+    // Bucket 0 closed with its highest (0.2 s) before its lowest (0.3 s); bucket 1 is open.
+    const auto all = ring.envelope_since(0.0);
+    REQUIRE(all.size() == 4);
+    CHECK(all[0].time == 0.2);
+    CHECK(all[0].value == 7.0);
+    CHECK(all[1].time == 0.3);
+    CHECK(all[1].value == 1.0);
+    CHECK(all[2].time == 1.5);
+    CHECK(all[3].time == 1.6);
+    CHECK(ring.envelope_since(0.25).size() == 4); // plus the one just before
+    const auto late = ring.envelope_since(1.55);
+    REQUIRE(late.size() == 2);
+    CHECK(late[0].time == 1.5);
+    REQUIRE(ring.envelope_since(2.0).size() == 1); // the full-resolution part, as since()
+    // Every other reader sees the full-resolution sample alone.
+    CHECK(ring.since(0.0).size() == 1);
+    CHECK(ring.snapshot().size() == 1);
+    ring.clear();
+    CHECK(ring.envelope_since(0.0).empty());
+}
+
+TEST_CASE("sample ring's envelope fills the plot back to its span at a short step (AN-09)")
+{
+    // 1 s at 5 us: a 50 Hz square wave and one spike, into 1000 full samples (5 ms).
+    auto value = [](int i) { return i == 121100 ? 9.0 : (i / 2000) % 2 ? 5.0 : 0.0; };
+    SampleRing ring(1000);
+    SampleRing plain(1000);
+    ring.keep_envelope(1e-3, 0.5);
+    for (int i = 0; i < 200000; ++i) {
+        ring.push(i * 5e-6, value(i));
+        plain.push(i * 5e-6, value(i));
+    }
+    const double newest = 199999 * 5e-6;
+    CHECK(ring.since(0.0).front().time == plain.since(0.0).front().time);
+    CHECK(ring.snapshot().size() == 1000);
+    const auto env = ring.envelope_since(0.0);
+    CHECK(env.front().time >= newest - 0.5 - 2e-3);
+    CHECK(env.front().time <= newest - 0.5 + 2e-3);
+    CHECK(env.size() <= 2 * 501 + 4 + 1000);
+    bool spike = false;
+    for (std::size_t i = 1; i < env.size(); ++i) {
+        CHECK(env[i].time >= env[i - 1].time);
+        spike = spike || env[i].value == 9.0;
+    }
+    CHECK(spike);
+    // The square wave's edges keep their sample's time: one edge per bucket.
+    int edges = 0;
+    int spike_edges = 0;
+    for (std::size_t i = 1; i < env.size(); ++i) {
+        const double t = env[i].time;
+        if (t < 0.515 || t > 0.985 || (env[i].value > 2.5) == (env[i - 1].value > 2.5)) {
+            continue;
+        }
+        if (t >= 0.605 && t <= 0.607) {
+            ++spike_edges;
+            continue;
+        }
+        ++edges;
+        CHECK(std::abs(t / 0.01 - std::round(t / 0.01)) < 1e-6);
+    }
+    CHECK(edges == 47); // 0.52 s to 0.98 s
+    CHECK(spike_edges == 2);
+    // The plot's thinning applies to the envelope as well.
+    CHECK(ring.envelope_since(0.0, 0.01).size() <= 4 * 51 + 4 * 2);
+    // A ring nobody plots has no envelope.
+    CHECK(plain.envelope_since(0.0).size() == plain.since(0.0).size());
+    // A step longer than the span needs none: nothing older is kept.
+    SampleRing slow(100);
+    slow.keep_envelope(1e-3, 0.05);
+    for (int i = 0; i < 1000; ++i) {
+        slow.push(i * 1e-3, i);
+    }
+    CHECK(slow.envelope_since(0.0).size() == slow.since(0.0).size());
 }
 
 TEST_CASE("chart record keeps the whole run in its buckets")

@@ -1,4 +1,4 @@
-<!-- source: USER_GUIDE.md sha256 841ab6006141d26911a5949331bfffca4613c829883d4055d7e86d3689059449 -->
+<!-- source: USER_GUIDE.md sha256 f7ceae18035a967a6db9edc62616ac666bcb4e85dd7135602a173a55c772c5e7 -->
 # Guia do usuário do SimNodus
 
 O SimNodus é um simulador para sala de aula: você desenha um circuito, aperta
@@ -470,7 +470,7 @@ começam com capacitores descarregados e indutores sem corrente.
 
 | Modo | Uso | Configurações |
 |---|---|---|
-| **Interativo** (padrão) | Execução contínua com a qual você pode interagir | Passo de tempo máximo: 100 µs (padrão), 10 µs (sinais rápidos, mais CPU), 1 µs (máximo detalhe: cerca de dez vezes mais lento que 10 µs, e o histórico do analisador passa a cobrir 0,2 s) ou 1 ms (circuitos lentos). Duração do segmento de 0,5 a 2 s (o motor recomeça a cada segmento para limitar a memória). *Bordas exatas do microcontrolador* (veja abaixo) |
+| **Interativo** (padrão) | Execução contínua com a qual você pode interagir | Passo de tempo máximo: 100 µs (padrão), 10 µs (sinais rápidos, mais CPU), 1 µs (máximo detalhe: cerca de dez vezes mais lento que 10 µs; o analisador passa a guardar os últimos 0,2 s em resolução completa e as partes mais antigas como o menor e o maior valor de cada 250 µs) ou 1 ms (circuitos lentos). Duração do segmento de 0,5 a 2 s (o motor recomeça a cada segmento para limitar a memória). *Bordas exatas do microcontrolador* (veja abaixo) |
 | **Transitório** | Um intervalo de tempo fixo, calculado por completo e depois aberto no analisador | Tempo final e passo de tempo máximo |
 
 As bordas de chaves e geradores são resolvidas no passo de tempo. Com um
@@ -574,6 +574,14 @@ movimentação.
   interativa pausada, ou com a exibição parada, o mesmo vale para o histórico
   retido, no osciloscópio e nas faixas do Lógico: amplie uma transição para
   ver o seu detalhe. Executar de novo volta à exibição ao vivo.
+- **Histórico guardado**: a linha abaixo das opções de disparo diz quanto
+  cada canal guarda: as suas últimas 200 000 amostras em resolução completa
+  (20 s com o passo padrão de 100 µs, 0,2 s com 1 µs). Com um passo curto, o
+  gráfico desenha a parte mais antiga, até 25 s atrás, com o menor e o maior
+  valor de cada 250 µs, como o modo de detecção de pico de um osciloscópio:
+  a tela fica cheia e picos curtos continuam visíveis, mas ampliar essa parte
+  não mostra mais detalhes. As medições, as faixas do Lógico, os canais com
+  referência e o **Exportar CSV** usam só as amostras em resolução completa.
 - **Exportar CSV** grava os canais visíveis (a primeira linha diz como os
   dados foram calculados); **Exportar PNG** salva o gráfico.
 

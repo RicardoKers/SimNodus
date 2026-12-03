@@ -651,7 +651,11 @@ std::vector<sim::Sample> RunController::samples(const Channel& channel, double f
         return {};
     }
     const bool differential = !channel.reference.empty() && channel.reference != "0";
-    auto values = session_->samples_since(channel.vector, from, differential ? 0.0 : bucket);
+    // A difference pairs the two vectors' samples one by one, which only the
+    // full-resolution samples allow.
+    auto values = differential ? session_->samples_since(channel.vector, from)
+        : bucket > 0.0         ? session_->plot_samples_since(channel.vector, from, bucket)
+                               : session_->samples_since(channel.vector, from);
     if (differential) {
         const auto reference = session_->samples_since(channel.reference, from);
         // Both vectors come from the same accepted time points.
