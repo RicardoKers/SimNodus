@@ -204,5 +204,37 @@
     "R_{ref}_ij {node:J} 0 1G",
     "R_{ref}_iclk {node:CLK} 0 1G",
     "R_{ref}_ik {node:K} 0 1G"
-  ]
+  ],
+  "events": {
+    "kind": "jk_flipflop",
+    "pins": [
+      "J",
+      "CLK",
+      "K",
+      "Q",
+      "QN"
+    ],
+    "outputs": [
+      "Q",
+      "QN"
+    ],
+    "supply_parameter": "VDD",
+    "threshold": 0.5,
+    "inputs": {
+      "CLK": [
+        0.4,
+        0.6
+      ]
+    },
+    "delay": 7.6e-09,
+    "spice": [
+      "B_{ref}_oq zq_{ref} 0 V={VDD}*V({ext:q_s})",
+      "R_{ref}_oq zq_{ref} {node:Q} 50",
+      "B_{ref}_oqn zqn_{ref} 0 V={VDD}*V({ext:qn_s})",
+      "R_{ref}_oqn zqn_{ref} {node:QN} 50",
+      "R_{ref}_ij {node:J} 0 1G",
+      "R_{ref}_iclk {node:CLK} 0 1G",
+      "R_{ref}_ik {node:K} 0 1G"
+    ]
+  }
 }

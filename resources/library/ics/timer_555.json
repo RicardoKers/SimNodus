@@ -319,5 +319,50 @@
     "R_{ref}_t {node:TRIG} {node:GND} 1G",
     "R_{ref}_h {node:THR} {node:GND} 1G",
     "R_{ref}_x {node:DIS} {node:GND} 1G"
-  ]
+  ],
+  "events": {
+    "kind": "timer_555",
+    "pins": [
+      "TRIG",
+      "THR",
+      "RESET",
+      "VCC",
+      "OUT"
+    ],
+    "outputs": [
+      "OUT"
+    ],
+    "supply_pin": "VCC",
+    "ground_pin": "GND",
+    "inputs": {
+      "TRIG": {
+        "ratio": 0.5,
+        "of": "CTRL"
+      },
+      "THR": {
+        "ratio": 1,
+        "of": "CTRL"
+      },
+      "RESET": {
+        "volts": 0.7
+      },
+      "VCC": {
+        "volts": 3
+      }
+    },
+    "delay": 3e-09,
+    "spice": [
+      "R_{ref}_1 {node:VCC} {node:CTRL} 5k",
+      "R_{ref}_2 {node:CTRL} lo_{ref} 5k",
+      "R_{ref}_3 lo_{ref} {node:GND} 5k",
+      "B_{ref}_o o_{ref} {node:GND} V=V({ext:out_s})*max(V({node:VCC},{node:GND})-{Vdrop},0)",
+      "R_{ref}_o o_{ref} {node:OUT} 10",
+      "B_{ref}_d {node:DIS} {node:GND} I=V({node:DIS},{node:GND})*(1-V({ext:out_s}))/10",
+      "R_{ref}_r {node:VCC} {node:RESET} 100k",
+      "R_{ref}_q {node:VCC} {node:GND} 2k",
+      "R_{ref}_t {node:TRIG} {node:GND} 1G",
+      "R_{ref}_h {node:THR} {node:GND} 1G",
+      "R_{ref}_x {node:DIS} {node:GND} 1G"
+    ]
+  }
 }

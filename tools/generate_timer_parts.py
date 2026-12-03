@@ -109,6 +109,45 @@ def timer_555():
              "min": "0", "max": "3"},
         ],
         "spice": spice,
+        "events": event_model(),
+    }
+
+
+def event_model():
+    """The 555 on SimNodus's event engine (experiment E-14, SN-321).
+
+    The flip-flop runs in C++ (src/devices/logic.cpp): TRIG and THR are watches
+    against half of CTRL and CTRL itself, RESET at 0.7 V and the supply at 3 V,
+    as the SPICE model's comparators; OUT and DIS switch together about 3 ns
+    after a comparator (the master's 1 ns time constant reaching 0.9, then the
+    slave's half way).
+    """
+    return {
+        "kind": "timer_555",
+        "pins": ["TRIG", "THR", "RESET", "VCC", "OUT"],
+        "outputs": ["OUT"],
+        "supply_pin": "VCC",
+        "ground_pin": "GND",
+        "inputs": {
+            "TRIG": {"ratio": 0.5, "of": "CTRL"},
+            "THR": {"ratio": 1, "of": "CTRL"},
+            "RESET": {"volts": 0.7},
+            "VCC": {"volts": 3},
+        },
+        "delay": 3e-9,
+        "spice": [
+            "R_{ref}_1 {node:VCC} {node:CTRL} 5k",
+            "R_{ref}_2 {node:CTRL} lo_{ref} 5k",
+            "R_{ref}_3 lo_{ref} {node:GND} 5k",
+            "B_{ref}_o o_{ref} {node:GND} V=V({ext:out_s})*max(V({node:VCC},{node:GND})-{Vdrop},0)",
+            "R_{ref}_o o_{ref} {node:OUT} 10",
+            "B_{ref}_d {node:DIS} {node:GND} I=V({node:DIS},{node:GND})*(1-V({ext:out_s}))/10",
+            "R_{ref}_r {node:VCC} {node:RESET} 100k",
+            "R_{ref}_q {node:VCC} {node:GND} 2k",
+            "R_{ref}_t {node:TRIG} {node:GND} 1G",
+            "R_{ref}_h {node:THR} {node:GND} 1G",
+            "R_{ref}_x {node:DIS} {node:GND} 1G",
+        ],
     }
 
 

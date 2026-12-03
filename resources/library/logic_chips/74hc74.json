@@ -595,5 +595,61 @@
     "R_{ref}_i2d {node:2D} {node:GND} 1G",
     "R_{ref}_i2clrn {node:2CLRN} {node:GND} 1G",
     "R_{ref}_q {node:VCC} {node:GND} 10Meg"
-  ]
+  ],
+  "events": {
+    "kind": "dual_d_flipflop",
+    "pins": [
+      "1CLRN",
+      "1D",
+      "1CLK",
+      "1PREN",
+      "1Q",
+      "1QN",
+      "2QN",
+      "2Q",
+      "2PREN",
+      "2CLK",
+      "2D",
+      "2CLRN"
+    ],
+    "outputs": [
+      "1Q",
+      "1QN",
+      "2Q",
+      "2QN"
+    ],
+    "supply_pin": "VCC",
+    "ground_pin": "GND",
+    "threshold": 0.5,
+    "inputs": {
+      "1CLK": [
+        0.4,
+        0.6
+      ],
+      "2CLK": [
+        0.4,
+        0.6
+      ]
+    },
+    "delay": 7.6e-09,
+    "spice": [
+      "B_{ref}_u1q {node:VCC} {node:1Q} I=V({ext:1q_s})*V({node:VCC},{node:1Q})/50",
+      "B_{ref}_l1q {node:1Q} {node:GND} I=(1-V({ext:1q_s}))*V({node:1Q},{node:GND})/50",
+      "B_{ref}_u1qn {node:VCC} {node:1QN} I=V({ext:1qn_s})*V({node:VCC},{node:1QN})/50",
+      "B_{ref}_l1qn {node:1QN} {node:GND} I=(1-V({ext:1qn_s}))*V({node:1QN},{node:GND})/50",
+      "B_{ref}_u2q {node:VCC} {node:2Q} I=V({ext:2q_s})*V({node:VCC},{node:2Q})/50",
+      "B_{ref}_l2q {node:2Q} {node:GND} I=(1-V({ext:2q_s}))*V({node:2Q},{node:GND})/50",
+      "B_{ref}_u2qn {node:VCC} {node:2QN} I=V({ext:2qn_s})*V({node:VCC},{node:2QN})/50",
+      "B_{ref}_l2qn {node:2QN} {node:GND} I=(1-V({ext:2qn_s}))*V({node:2QN},{node:GND})/50",
+      "R_{ref}_i1clrn {node:1CLRN} {node:GND} 1G",
+      "R_{ref}_i1d {node:1D} {node:GND} 1G",
+      "R_{ref}_i1clk {node:1CLK} {node:GND} 1G",
+      "R_{ref}_i1pren {node:1PREN} {node:GND} 1G",
+      "R_{ref}_i2pren {node:2PREN} {node:GND} 1G",
+      "R_{ref}_i2clk {node:2CLK} {node:GND} 1G",
+      "R_{ref}_i2d {node:2D} {node:GND} 1G",
+      "R_{ref}_i2clrn {node:2CLRN} {node:GND} 1G",
+      "R_{ref}_q {node:VCC} {node:GND} 10Meg"
+    ]
+  }
 }

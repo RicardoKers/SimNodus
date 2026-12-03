@@ -1,0 +1,694 @@
+{
+  "buses": [],
+  "components": [
+    {
+      "at": [
+        -24,
+        14
+      ],
+      "designator": "V1",
+      "id": 1,
+      "mirrored": false,
+      "parameters": {
+        "V": "5"
+      },
+      "rotation": 0,
+      "type": "vdc"
+    },
+    {
+      "at": [
+        0,
+        0
+      ],
+      "designator": "U1",
+      "id": 2,
+      "mirrored": false,
+      "parameters": {
+        "Vdrop": "1.7"
+      },
+      "rotation": 0,
+      "type": "timer_555"
+    },
+    {
+      "at": [
+        -12,
+        -10
+      ],
+      "designator": "R1",
+      "id": 3,
+      "mirrored": false,
+      "parameters": {
+        "R": "1k"
+      },
+      "rotation": 0,
+      "type": "resistor"
+    },
+    {
+      "at": [
+        -12,
+        -1
+      ],
+      "designator": "R2",
+      "id": 4,
+      "mirrored": false,
+      "parameters": {
+        "R": "10k"
+      },
+      "rotation": 0,
+      "type": "resistor"
+    },
+    {
+      "at": [
+        -12,
+        8
+      ],
+      "designator": "C1",
+      "id": 5,
+      "mirrored": false,
+      "parameters": {
+        "C": "10u",
+        "V0": "0"
+      },
+      "rotation": 0,
+      "type": "capacitor"
+    },
+    {
+      "at": [
+        2,
+        16
+      ],
+      "designator": "V2",
+      "id": 6,
+      "mirrored": false,
+      "parameters": {
+        "Vmax": "4",
+        "Vmin": "2",
+        "position": "50"
+      },
+      "rotation": 0,
+      "type": "vadj"
+    },
+    {
+      "at": [
+        12,
+        4
+      ],
+      "designator": "R3",
+      "id": 7,
+      "mirrored": false,
+      "parameters": {
+        "R": "330"
+      },
+      "rotation": 0,
+      "type": "resistor"
+    },
+    {
+      "at": [
+        12,
+        12
+      ],
+      "designator": "D1",
+      "id": 8,
+      "mirrored": false,
+      "parameters": {
+        "color": "red"
+      },
+      "rotation": 0,
+      "type": "led"
+    },
+    {
+      "at": [
+        40,
+        0
+      ],
+      "designator": "U2",
+      "id": 9,
+      "mirrored": false,
+      "parameters": {
+        "Vdrop": "1.7"
+      },
+      "rotation": 0,
+      "type": "timer_555"
+    },
+    {
+      "at": [
+        28,
+        -10
+      ],
+      "designator": "R4",
+      "id": 10,
+      "mirrored": false,
+      "parameters": {
+        "R": "10k"
+      },
+      "rotation": 0,
+      "type": "resistor"
+    },
+    {
+      "at": [
+        28,
+        2
+      ],
+      "designator": "SW1",
+      "id": 11,
+      "mirrored": false,
+      "parameters": {
+        "bounce": "no",
+        "key": "Space"
+      },
+      "rotation": 90,
+      "type": "button_no"
+    },
+    {
+      "at": [
+        33,
+        -10
+      ],
+      "designator": "R5",
+      "id": 12,
+      "mirrored": false,
+      "parameters": {
+        "R": "100k"
+      },
+      "rotation": 0,
+      "type": "resistor"
+    },
+    {
+      "at": [
+        33,
+        12
+      ],
+      "designator": "C2",
+      "id": 13,
+      "mirrored": false,
+      "parameters": {
+        "C": "1u",
+        "V0": "0"
+      },
+      "rotation": 0,
+      "type": "capacitor"
+    },
+    {
+      "at": [
+        42,
+        12
+      ],
+      "designator": "C3",
+      "id": 14,
+      "mirrored": false,
+      "parameters": {
+        "C": "10n",
+        "V0": "0"
+      },
+      "rotation": 0,
+      "type": "capacitor"
+    },
+    {
+      "at": [
+        50,
+        4
+      ],
+      "designator": "R6",
+      "id": 15,
+      "mirrored": false,
+      "parameters": {
+        "R": "330"
+      },
+      "rotation": 0,
+      "type": "resistor"
+    },
+    {
+      "at": [
+        50,
+        12
+      ],
+      "designator": "D2",
+      "id": 16,
+      "mirrored": false,
+      "parameters": {
+        "color": "green"
+      },
+      "rotation": 0,
+      "type": "led"
+    }
+  ],
+  "format": "simnodus-project",
+  "labels": [
+    {
+      "at": [
+        -24,
+        11
+      ],
+      "id": 24,
+      "name": "5V"
+    },
+    {
+      "at": [
+        -2,
+        -7
+      ],
+      "id": 25,
+      "name": "5V"
+    },
+    {
+      "at": [
+        2,
+        -7
+      ],
+      "id": 26,
+      "name": "5V"
+    },
+    {
+      "at": [
+        -12,
+        -13
+      ],
+      "id": 27,
+      "name": "5V"
+    },
+    {
+      "at": [
+        38,
+        -7
+      ],
+      "id": 28,
+      "name": "5V"
+    },
+    {
+      "at": [
+        42,
+        -7
+      ],
+      "id": 29,
+      "name": "5V"
+    },
+    {
+      "at": [
+        28,
+        -13
+      ],
+      "id": 30,
+      "name": "5V"
+    },
+    {
+      "at": [
+        33,
+        -13
+      ],
+      "id": 31,
+      "name": "5V"
+    },
+    {
+      "at": [
+        -24,
+        17
+      ],
+      "id": 32,
+      "name": "GND"
+    },
+    {
+      "at": [
+        -2,
+        7
+      ],
+      "id": 33,
+      "name": "GND"
+    },
+    {
+      "at": [
+        -12,
+        11
+      ],
+      "id": 34,
+      "name": "GND"
+    },
+    {
+      "at": [
+        2,
+        19
+      ],
+      "id": 35,
+      "name": "GND"
+    },
+    {
+      "at": [
+        12,
+        15
+      ],
+      "id": 36,
+      "name": "GND"
+    },
+    {
+      "at": [
+        38,
+        7
+      ],
+      "id": 37,
+      "name": "GND"
+    },
+    {
+      "at": [
+        28,
+        5
+      ],
+      "id": 38,
+      "name": "GND"
+    },
+    {
+      "at": [
+        33,
+        15
+      ],
+      "id": 39,
+      "name": "GND"
+    },
+    {
+      "at": [
+        42,
+        15
+      ],
+      "id": 40,
+      "name": "GND"
+    },
+    {
+      "at": [
+        50,
+        15
+      ],
+      "id": 41,
+      "name": "GND"
+    },
+    {
+      "at": [
+        -12,
+        -4
+      ],
+      "id": 42,
+      "name": "DIS1"
+    },
+    {
+      "at": [
+        -6,
+        2
+      ],
+      "id": 43,
+      "name": "DIS1"
+    },
+    {
+      "at": [
+        -12,
+        5
+      ],
+      "id": 44,
+      "name": "CAP1"
+    },
+    {
+      "at": [
+        -6,
+        0
+      ],
+      "id": 45,
+      "name": "CAP1"
+    },
+    {
+      "at": [
+        -6,
+        -2
+      ],
+      "id": 46,
+      "name": "CAP1"
+    },
+    {
+      "at": [
+        2,
+        13
+      ],
+      "id": 47,
+      "name": "CV"
+    },
+    {
+      "at": [
+        2,
+        7
+      ],
+      "id": 48,
+      "name": "CV"
+    },
+    {
+      "at": [
+        6,
+        0
+      ],
+      "id": 49,
+      "name": "OUT1"
+    },
+    {
+      "at": [
+        12,
+        1
+      ],
+      "id": 50,
+      "name": "OUT1"
+    },
+    {
+      "at": [
+        28,
+        -7
+      ],
+      "id": 51,
+      "name": "TRIG2"
+    },
+    {
+      "at": [
+        34,
+        -2
+      ],
+      "id": 52,
+      "name": "TRIG2"
+    },
+    {
+      "at": [
+        33,
+        -7
+      ],
+      "id": 53,
+      "name": "CAP2"
+    },
+    {
+      "at": [
+        34,
+        0
+      ],
+      "id": 54,
+      "name": "CAP2"
+    },
+    {
+      "at": [
+        33,
+        9
+      ],
+      "id": 55,
+      "name": "CAP2"
+    },
+    {
+      "at": [
+        46,
+        0
+      ],
+      "id": 56,
+      "name": "OUT2"
+    },
+    {
+      "at": [
+        50,
+        1
+      ],
+      "id": 57,
+      "name": "OUT2"
+    }
+  ],
+  "next_id": 64,
+  "notes": [
+    {
+      "at": [
+        -24,
+        -26
+      ],
+      "id": 63,
+      "text": "U1 is an astable 555 (1 kΩ, 10 kΩ, 10 µF) whose CTRL pin is driven by V2 (2-4 V): its capacitor swings\nbetween CTRL/2 and CTRL, so dragging V2 changes the frequency (about 7.6 Hz at 3 V). U2 is a one-shot:\npress SW1 (or Space) and OUT2 stays high 1.1 x 100 kΩ x 1 µF = 110 ms. Compare both engines: period,\nduty and pulse within 0.1 % (the event engine watches TRIG and THR against CTRL, as the SPICE model's\ncomparators)."
+    }
+  ],
+  "probes": [
+    {
+      "color": "#1f77b4",
+      "id": 58,
+      "kind": "voltage",
+      "target": {
+        "at": [
+          -6,
+          -2
+        ],
+        "item": 2,
+        "pin": "TRIG"
+      }
+    },
+    {
+      "color": "#d62728",
+      "id": 59,
+      "kind": "voltage",
+      "target": {
+        "at": [
+          6,
+          0
+        ],
+        "item": 2,
+        "pin": "OUT"
+      }
+    },
+    {
+      "color": "#2ca02c",
+      "id": 60,
+      "kind": "voltage",
+      "target": {
+        "at": [
+          2,
+          7
+        ],
+        "item": 2,
+        "pin": "CTRL"
+      }
+    },
+    {
+      "color": "#9467bd",
+      "id": 61,
+      "kind": "voltage",
+      "target": {
+        "at": [
+          34,
+          0
+        ],
+        "item": 9,
+        "pin": "THR"
+      }
+    },
+    {
+      "color": "#ff7f0e",
+      "id": 62,
+      "kind": "voltage",
+      "target": {
+        "at": [
+          46,
+          0
+        ],
+        "item": 9,
+        "pin": "OUT"
+      }
+    }
+  ],
+  "settings": {
+    "cortex_m3_timing": true,
+    "exact_edges": false,
+    "max_step": 9.999999999999999e-05,
+    "mcu_quantum": 0.001,
+    "mode": "interactive",
+    "segment": 1.0,
+    "speed": 1.0,
+    "transient_max_step": 1e-06,
+    "transient_stop": 0.01
+  },
+  "splitters": [],
+  "version": 1,
+  "wires": [
+    {
+      "id": 17,
+      "points": [
+        [
+          -12,
+          -7
+        ],
+        [
+          -12,
+          -4
+        ]
+      ]
+    },
+    {
+      "id": 18,
+      "points": [
+        [
+          -12,
+          2
+        ],
+        [
+          -12,
+          5
+        ]
+      ]
+    },
+    {
+      "id": 19,
+      "points": [
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          9
+        ]
+      ]
+    },
+    {
+      "id": 20,
+      "points": [
+        [
+          28,
+          -7
+        ],
+        [
+          28,
+          -1
+        ]
+      ]
+    },
+    {
+      "id": 21,
+      "points": [
+        [
+          34,
+          0
+        ],
+        [
+          34,
+          2
+        ]
+      ]
+    },
+    {
+      "id": 22,
+      "points": [
+        [
+          42,
+          7
+        ],
+        [
+          42,
+          9
+        ]
+      ]
+    },
+    {
+      "id": 23,
+      "points": [
+        [
+          50,
+          7
+        ],
+        [
+          50,
+          9
+        ]
+      ]
+    }
+  ]
+}

@@ -611,5 +611,55 @@
     "R_{ref}_i4i0 {node:4I0} {node:GND} 1G",
     "R_{ref}_ien {node:EN} {node:GND} 1G",
     "R_{ref}_q {node:VCC} {node:GND} 10Meg"
-  ]
+  ],
+  "events": {
+    "kind": "mux_2to1",
+    "pins": [
+      "S",
+      "1I0",
+      "1I1",
+      "1Y",
+      "2I0",
+      "2I1",
+      "2Y",
+      "3Y",
+      "3I1",
+      "3I0",
+      "4Y",
+      "4I1",
+      "4I0",
+      "EN"
+    ],
+    "outputs": [
+      "1Y",
+      "2Y",
+      "3Y",
+      "4Y"
+    ],
+    "supply_pin": "VCC",
+    "ground_pin": "GND",
+    "threshold": 0.5,
+    "delay": 6.93e-09,
+    "spice": [
+      "B_{ref}_u1y {node:VCC} {node:1Y} I=V({ext:1y_s})*V({node:VCC},{node:1Y})/50",
+      "B_{ref}_l1y {node:1Y} {node:GND} I=(1-V({ext:1y_s}))*V({node:1Y},{node:GND})/50",
+      "B_{ref}_u2y {node:VCC} {node:2Y} I=V({ext:2y_s})*V({node:VCC},{node:2Y})/50",
+      "B_{ref}_l2y {node:2Y} {node:GND} I=(1-V({ext:2y_s}))*V({node:2Y},{node:GND})/50",
+      "B_{ref}_u3y {node:VCC} {node:3Y} I=V({ext:3y_s})*V({node:VCC},{node:3Y})/50",
+      "B_{ref}_l3y {node:3Y} {node:GND} I=(1-V({ext:3y_s}))*V({node:3Y},{node:GND})/50",
+      "B_{ref}_u4y {node:VCC} {node:4Y} I=V({ext:4y_s})*V({node:VCC},{node:4Y})/50",
+      "B_{ref}_l4y {node:4Y} {node:GND} I=(1-V({ext:4y_s}))*V({node:4Y},{node:GND})/50",
+      "R_{ref}_is {node:S} {node:GND} 1G",
+      "R_{ref}_i1i0 {node:1I0} {node:GND} 1G",
+      "R_{ref}_i1i1 {node:1I1} {node:GND} 1G",
+      "R_{ref}_i2i0 {node:2I0} {node:GND} 1G",
+      "R_{ref}_i2i1 {node:2I1} {node:GND} 1G",
+      "R_{ref}_i3i1 {node:3I1} {node:GND} 1G",
+      "R_{ref}_i3i0 {node:3I0} {node:GND} 1G",
+      "R_{ref}_i4i1 {node:4I1} {node:GND} 1G",
+      "R_{ref}_i4i0 {node:4I0} {node:GND} 1G",
+      "R_{ref}_ien {node:EN} {node:GND} 1G",
+      "R_{ref}_q {node:VCC} {node:GND} 10Meg"
+    ]
+  }
 }

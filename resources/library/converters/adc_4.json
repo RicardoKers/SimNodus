@@ -214,5 +214,42 @@
     "R_{ref}_o3 z3_{ref} {node:D3} 50",
     "R_{ref}_in {node:VIN} 0 1G",
     "R_{ref}_ref {node:VREF} 0 1G"
-  ]
+  ],
+  "events": {
+    "kind": "adc",
+    "pins": [
+      "VIN",
+      "D0",
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "outputs": [
+      "D0",
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "supply_parameter": "VDD",
+    "inputs": {
+      "VIN": {
+        "ratio": 1,
+        "of": "VREF",
+        "steps": 16
+      }
+    },
+    "delay": 6.93e-09,
+    "spice": [
+      "B_{ref}_o0 z0_{ref} 0 V={VDD}*V({ext:d0_s})",
+      "R_{ref}_o0 z0_{ref} {node:D0} 50",
+      "B_{ref}_o1 z1_{ref} 0 V={VDD}*V({ext:d1_s})",
+      "R_{ref}_o1 z1_{ref} {node:D1} 50",
+      "B_{ref}_o2 z2_{ref} 0 V={VDD}*V({ext:d2_s})",
+      "R_{ref}_o2 z2_{ref} {node:D2} 50",
+      "B_{ref}_o3 z3_{ref} 0 V={VDD}*V({ext:d3_s})",
+      "R_{ref}_o3 z3_{ref} {node:D3} 50",
+      "R_{ref}_in {node:VIN} 0 1G",
+      "R_{ref}_ref {node:VREF} 0 1G"
+    ]
+  }
 }

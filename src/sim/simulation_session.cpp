@@ -103,8 +103,13 @@ bool SimulationSession::start(RunRequest request, std::string& error)
     // engine itself is chosen at the end, once the vectors are known.
     settings_.exact_edges = uses_exact_edges(settings_, request_.analog_engine);
     const bool interactive = settings_.mode == model::SimulationMode::Interactive;
+    logic_.clear();
+    logic_inputs_.clear();
+    logic_sources_.clear();
+    logic_labels_.clear();
+    event_models_ = use_event_models(interactive);
     netlist_ = netlist::generate_netlist(
-        request_.schematic, *request_.library, {interactive, 0.0, request_.current_probes});
+        request_.schematic, *request_.library, {interactive, 0.0, request_.current_probes, event_models_});
     diagnostics_ = netlist_.diagnostics;
     if (!netlist_.ok()) {
         error = "The circuit has errors; see the Messages panel.";
@@ -341,6 +346,9 @@ bool SimulationSession::start(RunRequest request, std::string& error)
             edge_feeds_.push_back(std::move(feed));
         }
     }
+    if (event_models_ && !prepare_logic(error)) {
+        return false;
+    }
 
     // Vectors: requested ones plus the state carried across segments.
     std::set<std::string> seen;
@@ -412,6 +420,12 @@ bool SimulationSession::start(RunRequest request, std::string& error)
     resegment_requested_ = false;
     pause_at_ = -1.0;
     choose_events_engine(interactive);
+    if (event_models_ && !events_circuit_) {
+        // use_event_models found the circuit supported; only an inconsistency gets here.
+        error = "SimNodus events could not run the logic parts' event models; turn Simulate > Event-Driven Analog "
+                "Engine off to run the circuit on ngspice.";
+        return false;
+    }
     if (events_circuit_) {
         worker_ = std::thread([this, interactive] { interactive ? run_events_interactive() : run_events_transient(); });
         return true;
@@ -679,7 +693,8 @@ std::vector<std::string> SimulationSession::segment_deck(double t0, double lengt
         std::lock_guard lock(mutex_);
         schematic = request_.schematic;
     }
-    const auto n = netlist::generate_netlist(schematic, *request_.library, {interactive, t0, request_.current_probes});
+    const auto n = netlist::generate_netlist(
+        schematic, *request_.library, {interactive, t0, request_.current_probes, event_models_});
     std::vector<std::string> lines;
     for (const auto& line : n.lines) {
         std::string out = line;

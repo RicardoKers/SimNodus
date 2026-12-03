@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-12-03 (freeze moved to 2027-01-29 and experiment E-14 approved by the owner; SN-319: Simulate > Event-Driven Analog Engine; SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
+Updated: 2026-12-03 (E-14 phase 1 built: logic parts as events, examples 76-79; freeze moved to 2027-01-29 and experiment E-14 approved by the owner; SN-319: Simulate > Event-Driven Analog Engine; SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
 steps. Replace it, do not append. History of the first development line
 (2026-08-31 → 2026-10-06) is in
 [archive/2026-10-legacy/CURRENT.md](../archive/2026-10-legacy/CURRENT.md);
@@ -21,6 +21,20 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
   `tools/compare_engines.py` against ngspice (the owner's addition). A
   phase is merged at the owner's word once its gate is met; ngspice stays
   the default.
+  - Phase 0 (SN-320): `sim.run`/`sim.start` choose the engine,
+    `tools/compare_engines.py` and its reports; first part in `main` (pull
+    request #356), the second in pull request #357.
+  - Phase 1 (SN-321), branch `experiment/e14-phase1`: 39 logic parts with
+    an event model (`events` in the part's file, run by
+    `src/devices/logic.cpp`): inputs are watches at the SPICE model's
+    thresholds, outputs step after its delay. Examples 17, 21, 23, 31, 32,
+    34, 37, 72 and 75 now run on the engine, with the new comparison
+    examples 76-79 (67 of 79 on the engine). G14a.1, .3 and .5 met
+    ([results](../experiments/E-14-results.md#phase-1-sn-321)); G14a.2 with
+    an LED load reads 1.8 mV, all of it the LED's PWL fit: the owner
+    decides how to read it. Found on the way: the 4511's latch leaked in
+    its SPICE model (fixed); SN-325, an ngspice segment restart adds a
+    clock edge to a 74HC14 oscillator (example 37 on ngspice).
 - **SN-319 (owner's request of 2026-12-03)**: Simulate > Event-Driven
   Analog Engine (Experimental) turns the E-13 engine on and off without the
   environment variable: an application setting, never the project's; the
@@ -309,17 +323,12 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
 
 ## Next steps
 
-**First: E-14 phase 1 (SN-321)**: logic gates and chips, the 555 and the
-digital parts as event elements (gate G14a), with comparison examples.
-Phase 0 (SN-320) is done ([results](../experiments/E-14-results.md)):
-`sim.run`/`sim.start` choose the engine; `tools/compare_engines.py` (53 of
-75 on the event engine, 44 skipped, 42 within 1 % at the 95th percentile and
-46 in the mean; the rest is the PWL fit, or ngspice drawing fast exact edges
-as ramps, examples
-68, 38, 40; example 28 is slower on the event engine because each change of
-a pin's drive builds a topology of the whole circuit); the 21 fallback
-examples assigned; phase 1's form decided (device kinds on the chips-only
-runner, a second netlist per logic part).
+**First: E-14 phase 1 (SN-321)** waits for the owner: the reading of
+G14a.2 with an LED load, then the merge at his word (after pull request
+#357, phase 0's second part). Then phase 2 (SN-322, by 2027-01-12):
+bipolar and LEVEL 1 MOS transistors as PWL, flattened vendor subcircuits,
+example 28's topologies split at fixed nodes, with comparison examples
+(gate G14b). SN-325 (the ngspice segment restart) is in the backlog.
 
 0. **AVR track** (experiment E-10, [plan](../experiments/E-10-plan.md),
    [results](../experiments/E-10-results.md); tasks SN-255..SN-263 in the

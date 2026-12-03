@@ -398,5 +398,46 @@
     "R_{ref}_i9 {node:D9} 0 1G",
     "R_{ref}_i10 {node:D10} 0 1G",
     "R_{ref}_i11 {node:D11} 0 1G"
-  ]
+  ],
+  "events": {
+    "kind": "dac",
+    "pins": [
+      "D0",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8",
+      "D9",
+      "D10",
+      "D11",
+      "OUT"
+    ],
+    "outputs": [
+      "OUT"
+    ],
+    "supply_parameter": "VDD",
+    "threshold": 0.5,
+    "delay": 0,
+    "spice": [
+      "B_{ref} o_{ref} 0 V=V({node:VREF})*V({ext:out_s})",
+      "R_{ref}_o o_{ref} {node:OUT} 10",
+      "R_{ref}_ref {node:VREF} 0 1G",
+      "R_{ref}_i0 {node:D0} 0 1G",
+      "R_{ref}_i1 {node:D1} 0 1G",
+      "R_{ref}_i2 {node:D2} 0 1G",
+      "R_{ref}_i3 {node:D3} 0 1G",
+      "R_{ref}_i4 {node:D4} 0 1G",
+      "R_{ref}_i5 {node:D5} 0 1G",
+      "R_{ref}_i6 {node:D6} 0 1G",
+      "R_{ref}_i7 {node:D7} 0 1G",
+      "R_{ref}_i8 {node:D8} 0 1G",
+      "R_{ref}_i9 {node:D9} 0 1G",
+      "R_{ref}_i10 {node:D10} 0 1G",
+      "R_{ref}_i11 {node:D11} 0 1G"
+    ]
+  }
 }

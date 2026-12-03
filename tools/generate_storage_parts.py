@@ -117,6 +117,30 @@ def symbol(title, left, right, clock=None, optional=()):
     return {"graphics": graphics, "pins": pins}, top
 
 
+# --- event models (experiment E-14, SN-321) ---------------------------------------
+# On SimNodus's event engine the logic runs in C++ (src/devices/logic.cpp,
+# kind = the part's type): inputs switch at VDD/2, the clock at 0.6 VDD
+# rising and 0.4 VDD falling (the master-slave pair's two thresholds); each
+# output steps one delay after its cause, from the same 50 ohm to 0 or VDD.
+# The delay: the stored bit's 1 ns time constant crosses half way at
+# 0.69 ns, then the output's RC (1k, 10p) at RC ln 2 = 6.93 ns.
+DELAY = 7.6e-9
+
+
+def event_model(type_, left, right, clock=None):
+    spice = []
+    for p in right:
+        tag = p.lower()
+        spice += [f"B_{{ref}}_o{tag} z{tag}_{{ref}} 0 V={{VDD}}*V({{ext:{tag}_s}})",
+                  f"R_{{ref}}_o{tag} z{tag}_{{ref}} {pin_node(p)} 50"]
+    model = {"kind": type_, "pins": left + right, "outputs": right, "supply_parameter": "VDD", "threshold": 0.5}
+    if clock:
+        model["inputs"] = {clock: [0.4, 0.6]}
+    model["delay"] = DELAY
+    model["spice"] = spice + inputs(left)
+    return model
+
+
 def part(type_, name, description, left, right, spice, clock=None, optional=(), title=""):
     sym, top = symbol(title, left, right, clock, optional)
     return {
@@ -133,6 +157,7 @@ def part(type_, name, description, left, right, spice, clock=None, optional=(), 
         "value_parameter": "VDD",
         "parameters": [VDD_PARAMETER],
         "spice": spice + inputs(left),
+        "events": event_model(type_, left, right, clock),
     }
 
 

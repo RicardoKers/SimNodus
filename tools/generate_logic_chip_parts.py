@@ -18,6 +18,7 @@ supply: VCC and GND must be wired, as on a breadboard.
 Run from the repository root: python tools/generate_logic_chip_parts.py
 """
 import json
+import math
 import os
 
 from spice_levels import share_levels
@@ -99,7 +100,7 @@ def supply_current():
     return ["R_{ref}_q {node:VCC} {node:GND} 10Meg"]
 
 
-def part(type_, name, description, symbol, top, spice, device=None):
+def part(type_, name, description, symbol, top, spice, device=None, events=None):
     result = {
         "type": type_,
         "name": name,
@@ -113,7 +114,50 @@ def part(type_, name, description, symbol, top, spice, device=None):
     if device:
         result["device"] = device
     result["spice"] = spice
+    if events:
+        result["events"] = events
     return result
+
+
+# --- event models (experiment E-14, SN-321) ---------------------------------------
+# On SimNodus's event engine the logic runs in C++ (src/devices/logic.cpp):
+# each input is a watch at its threshold, each output steps one delay after
+# the input that changed it, through the same pair of 50 ohm switches to VCC
+# and GND as the SPICE model's, set by its state {ext:<pin>_s} (and released
+# while {ext:<pin>_e} is 0).
+
+DELAY = 6.93e-9  # the SPICE drivers' RC (1k, 10p) crosses 50 % at RC ln 2 after a step
+
+
+def event_driver(pin, enable=False):
+    n = pin.lower()
+    gate = f"V({{ext:{n}_e}})*" if enable else ""
+    return [
+        f"B_{{ref}}_u{n} {{node:VCC}} {{node:{pin}}} I={gate}V({{ext:{n}_s}})*V({{node:VCC}},{{node:{pin}}})/{RON}",
+        f"B_{{ref}}_l{n} {{node:{pin}}} {{node:GND}} I={gate}(1-V({{ext:{n}_s}}))*V({{node:{pin}}},{{node:GND}})/{RON}",
+    ]
+
+
+def event_model(kind, pins, outputs, input_pins, threshold=0.5, delay=DELAY, enables=(), per_input=None,
+                bidirectional=()):
+    spice = []
+    for p in outputs:
+        spice += event_driver(p, p in enables)
+    spice += inputs(input_pins) + supply_current()
+    model = {"kind": kind, "pins": pins, "outputs": outputs, "supply_pin": "VCC", "ground_pin": "GND",
+             "threshold": threshold}
+    if per_input:
+        model["inputs"] = per_input
+    if bidirectional:
+        model["bidirectional"] = list(bidirectional)
+    model["delay"] = delay
+    model["spice"] = spice
+    return model
+
+
+# The flip-flop's stored bit crosses half way 0.69 ns after its cause (a 1 ns
+# time constant), then the output's RC.
+STORED_DELAY = 7.6e-9
 
 
 # --- gates -------------------------------------------------------------------
@@ -138,8 +182,10 @@ def quad_gate(number, function, title, pins):
         spice += driver(str(g), FUNCTIONS[function](a, b), f"{g}Y")
     spice += inputs([p for p in pins if p.endswith(("A", "B"))]) + supply_current()
     symbol, top = dip_symbol(f"74HC{number}", pins)
+    units = [f"{g}{p}" for g in range(1, 5) for p in "ABY"]
+    events = event_model(function, units, [f"{g}Y" for g in range(1, 5)], [p for p in pins if p.endswith(("A", "B"))])
     return part(f"74hc{number}", f"74HC{number} {title}", f"Four 2-input {function.upper()} gates (DIP-14); wire VCC "
-                f"(2 to 6 V) and GND", symbol, top, share_levels(spice))
+                f"(2 to 6 V) and GND", symbol, top, share_levels(spice), events=events)
 
 
 def hex_inverter():
@@ -148,8 +194,39 @@ def hex_inverter():
         spice += driver(str(g), low(f"{g}A"), f"{g}Y")
     spice += inputs([f"{g}A" for g in range(1, 7)]) + supply_current()
     symbol, top = dip_symbol("74HC04", HEX_INVERTER)
+    events = event_model("not", [f"{g}{p}" for g in range(1, 7) for p in "AY"], [f"{g}Y" for g in range(1, 7)],
+                         [f"{g}A" for g in range(1, 7)])
     return part("74hc04", "74HC04 hex inverter", "Six inverters (DIP-14); wire VCC (2 to 6 V) and GND", symbol, top,
-                share_levels(spice))
+                share_levels(spice), events=events)
+
+
+def schmitt_switch_points(low=0.31, span=0.22, gain=100.0):
+    """Where the Schmitt model below really switches, as a ratio of VCC plus volts.
+
+    Its state feeds its own threshold back (span x VCC per unit of state), so it
+    snaps over before the input reaches (low + span) VCC: at the voltage where
+    the loop gain 0.5 x gain x span x VCC x sech^2 reaches 1 (2.618 V instead
+    of 2.65 V at 5 V). That point is a straight line in VCC within 0.6 mV from
+    2 to 6 V (the 74HC14's range); falling mirrors it about the middle.
+    """
+    def rise_at(vcc):
+        k = gain * span * vcc
+        a = -math.acosh(math.sqrt(0.5 * k))
+        state = 0.5 * (1 + math.tanh(a))
+        return (low + span) * vcc + (a - k * state) / gain
+
+    supplies = [2 + 0.25 * i for i in range(17)]
+    points = [(v, rise_at(v)) for v in supplies]
+    n = len(points)
+    sx = sum(v for v, _ in points)
+    sy = sum(r for _, r in points)
+    sxx = sum(v * v for v, _ in points)
+    sxy = sum(v * r for v, r in points)
+    ratio = (n * sxy - sx * sy) / (n * sxx - sx * sx)
+    offset = (sy - ratio * sx) / n
+    # Falling: low x VCC + ((low + span) VCC - rise).
+    return {"ratio": [round(2 * low + span - ratio, 6), round(ratio, 6)],
+            "offset": [round(-offset, 6), round(offset, 6)]}
 
 
 def hex_schmitt():
@@ -166,9 +243,13 @@ def hex_schmitt():
         spice += driver(str(g), f"(1-V({state}))", f"{g}Y")
     spice += inputs([f"{g}A" for g in range(1, 7)]) + supply_current()
     symbol, top = dip_symbol("74HC14", HEX_INVERTER)
+    # The Schmitt state's own 1 ns lag before the driver's RC: 50 % about 8 ns after a step.
+    events = event_model("not", [f"{g}{p}" for g in range(1, 7) for p in "AY"], [f"{g}Y" for g in range(1, 7)],
+                         [f"{g}A" for g in range(1, 7)], threshold=schmitt_switch_points(), delay=8e-9)
     return part("74hc14", "74HC14 hex Schmitt inverter",
                 "Six inverters with Schmitt-trigger inputs (DIP-14): about 0.53 VCC to switch on rising, 0.31 VCC "
-                "on falling; one with a resistor and a capacitor makes an RC oscillator", symbol, top, spice)
+                "on falling; one with a resistor and a capacitor makes an RC oscillator", symbol, top, spice,
+                events=events)
 
 
 # --- decoder, multiplexer, transceiver ---------------------------------------------
@@ -184,9 +265,12 @@ def decoder_138():
     spice += inputs(["A0", "A1", "A2", "E1N", "E2N", "E3"]) + supply_current()
     bars = {"E1N", "E2N"} | {f"Y{n}N" for n in range(8)}
     symbol, top = dip_symbol("74HC138", pins, bars)
+    signals = [p for p in pins if p not in ("VCC", "GND")]
+    outputs = [f"Y{n}N" for n in range(8)]
+    events = event_model("decoder_3to8", signals, outputs, ["A0", "A1", "A2", "E1N", "E2N", "E3"])
     return part("74hc138", "74HC138 3-to-8 decoder",
                 "3-to-8 line decoder (DIP-16): with E1 and E2 low and E3 high, the output numbered by A2 A1 A0 goes "
-                "low; the others stay high", symbol, top, share_levels(spice))
+                "low; the others stay high", symbol, top, share_levels(spice), events=events)
 
 
 def mux_157():
@@ -197,9 +281,12 @@ def mux_157():
         spice += driver(str(g), value, f"{g}Y")
     spice += inputs([p for p in pins if "I" in p or p in ("S", "EN")]) + supply_current()
     symbol, top = dip_symbol("74HC157", pins, {"EN"})
+    signals = [p for p in pins if p not in ("VCC", "GND")]
+    outputs = [f"{g}Y" for g in range(1, 5)]
+    events = event_model("mux_2to1", signals, outputs, [p for p in signals if p not in outputs])
     return part("74hc157", "74HC157 quad 2-to-1 multiplexer",
                 "Four 2-input multiplexers (DIP-16): with E low each Y follows I0 while S is low and I1 while S is "
-                "high; E high makes every Y low", symbol, top, share_levels(spice))
+                "high; E high makes every Y low", symbol, top, share_levels(spice), events=events)
 
 
 def transceiver_245():
@@ -212,9 +299,12 @@ def transceiver_245():
         spice += driver(f"a{i}", level(f"B{i}"), f"A{i}", b_to_a)
     spice += inputs([p for p in pins if p not in ("VCC", "GND")]) + supply_current()
     symbol, top = dip_symbol("74HC245", pins, {"OEN"})
+    signals = [p for p in pins if p not in ("VCC", "GND")]
+    bus = [f"A{i}" for i in range(1, 9)] + [f"B{i}" for i in range(1, 9)]
+    events = event_model("bus_transceiver", signals, bus, signals, enables=bus, bidirectional=bus)
     return part("74hc245", "74HC245 octal bus transceiver",
                 "Eight bidirectional buffers (DIP-20): with OE low, DIR high drives B from A and DIR low drives A from "
-                "B; OE high leaves both sides in high impedance", symbol, top, share_levels(spice))
+                "B; OE high leaves both sides in high impedance", symbol, top, share_levels(spice), events=events)
 
 
 # --- dual D flip-flop ------------------------------------------------------------------
@@ -241,9 +331,15 @@ def flipflop_74():
         spice += driver(f"q{f}", q, f"{f}Q") + driver(f"qn{f}", f"(1-{q})", f"{f}QN")
     spice += inputs(["1CLRN", "1D", "1CLK", "1PREN", "2PREN", "2CLK", "2D", "2CLRN"]) + supply_current()
     symbol, top = dip_symbol("74HC74", pins, {"1CLRN", "1PREN", "1QN", "2QN", "2PREN", "2CLRN"})
+    signals = [p for p in pins if p not in ("VCC", "GND")]
+    outputs = ["1Q", "1QN", "2Q", "2QN"]
+    # The clock's two thresholds, as the master and slave switch at 0.4 and 0.6 VCC.
+    events = event_model("dual_d_flipflop", signals, outputs, [p for p in signals if p not in outputs],
+                         delay=STORED_DELAY, per_input={"1CLK": [0.4, 0.6], "2CLK": [0.4, 0.6]})
     return part("74hc74", "74HC74 dual D flip-flop",
                 "Two D flip-flops (DIP-14): Q takes D at the rising edge of CLK; PRE low sets Q, CLR low clears it, "
-                "at once; tie unused PRE and CLR to VCC; both start with Q low", symbol, top, share_levels(spice))
+                "at once; tie unused PRE and CLR to VCC; both start with Q low", symbol, top, share_levels(spice),
+                events=events)
 
 
 # --- counters and shift registers (devices) -----------------------------------------------

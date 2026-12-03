@@ -1,4 +1,4 @@
-<!-- source: USER_GUIDE.md sha256 47af6d6efa981bce6baf888c620bf0e5926305f7b5d5c0bb6e5d0e638179fbbf -->
+<!-- source: USER_GUIDE.md sha256 625342278ac15b726c9fd0a92810305e150defe6b67f07c3ad3f27d1b7051e1b -->
 # Guia do usuário do SimNodus
 
 O SimNodus é um simulador para sala de aula: você desenha um circuito, aperta
@@ -490,6 +490,17 @@ nenhuma simulação está rodando.
   diodos e LEDs, com ou sem uma placa de microcontrolador, nos dois modos.
   Um circuito com peças que ele ainda não resolve (transistores e a maioria
   dos circuitos integrados) roda no ngspice como antes.
+- Nas execuções interativas, as peças lógicas rodam nele como elementos
+  digitais: as portas, os chips lógicos, os flip-flops, latches, contadores
+  e o registrador de deslocamento, os decodificadores de 7 segmentos, o 555,
+  os conversores A/D e D/A e a saída digital. Cada entrada muda exatamente
+  quando a tensão cruza o limiar da peça, e cada saída muda em degrau depois
+  do atraso da peça (cerca de 7 ns; 3 ns no 555, nenhum no conversor D/A e
+  na saída digital), pela mesma resistência de saída do ngspice, em vez de
+  subir em rampa nesses poucos nanossegundos; um pulso mais curto que o
+  atraso não passa. Mensagens lista essas peças: *Digital elements
+  (outputs step after their delay): U1 (74HC00 quad NAND gate, 7 ns),
+  ...*. Um circuito com um bloco mantém os modelos do ngspice das peças.
 - O painel Mensagens informa o motor de cada execução: *Analog engine:
   SimNodus events (experimental)* com o que ele aproxima, ou *Analog
   engine: ngspice* com as peças que o motor por eventos não consegue
@@ -743,8 +754,12 @@ diferenças em relação a uma placa real estão em
   power-down acordado pelo watchdog e por uma mudança de pino;
   experimental) o Arduino UNO (58, serial e gravação; experimental) e o ATmega32 (59,
   JTAG, INT2 e o ADC diferencial; experimental), entradas digitais e teclas
-  (72), optoacopladores (74) e a RAM 16x4 com entradas e saídas digitais
-  (75).
+  (72), optoacopladores (74), a RAM 16x4 com entradas e saídas digitais
+  (75) e quatro circuitos que comparam os motores analógicos na lógica:
+  uma cadeia de portas com uma borda rápida (76), um flip-flop e um
+  contador acionados por um botão (77), dois temporizadores 555, um com a
+  tensão de controle e outro monoestável (78), e um transceptor de
+  barramento 74HC245 (79).
 - As **aulas** 1-3 (exemplos 10, 11 e 16) vêm com notas em
   `examples/lessons/`: objetivos, passos e as observações esperadas. Os
   fontes dos seus firmwares estão em `examples/firmware/`.

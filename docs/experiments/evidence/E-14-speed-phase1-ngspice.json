@@ -1,0 +1,917 @@
+{
+ "engine": "ngspice",
+ "seconds": 2.0,
+ "results": [
+  {
+   "example": "17_Logic_gates_half_adder",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.2846540999598801,
+     "ratio": 7.026074805463492,
+     "reported": 16.874376271206188,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.2840370999183506,
+     "ratio": 7.041337207621544,
+     "reported": 17.12038502729348,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.28177030000369996,
+     "ratio": 7.0979837121717155,
+     "reported": 17.280085995699576,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 7.041337207621544,
+   "spread": 0.0719089067082237
+  },
+  {
+   "example": "17_Logic_gates_half_adder",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.28370990010444075,
+     "ratio": 7.049457911985974,
+     "reported": 16.974761766675726,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.28414050000719726,
+     "ratio": 7.038774831287128,
+     "reported": 16.98171033514493,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.2843676999909803,
+     "ratio": 7.033151092980802,
+     "reported": 17.016218302612376,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 7.038774831287128,
+   "spread": 0.01630681900517228
+  },
+  {
+   "example": "21_Counter_with_push_button",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5069640000583604,
+     "ratio": 3.945055269742556,
+     "reported": 5.921242947945208,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5135984000517055,
+     "ratio": 3.894095074670509,
+     "reported": 5.8369890995231595,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5070948000065982,
+     "ratio": 3.944037682843477,
+     "reported": 5.944288304789706,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.944037682843477,
+   "spread": 0.050960195072046854
+  },
+  {
+   "example": "21_Counter_with_push_button",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5041986999567598,
+     "ratio": 3.9666921001016475,
+     "reported": 5.983702339892866,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5090484999818727,
+     "ratio": 3.928900684455843,
+     "reported": 5.874959132124408,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5147093998966739,
+     "ratio": 3.8856896734380477,
+     "reported": 5.796764080621493,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.928900684455843,
+   "spread": 0.0810024266635998
+  },
+  {
+   "example": "23_Seven_segment_counter",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 1.9616557999979705,
+     "ratio": 1.0195468593430455,
+     "reported": 1.1238877204370734,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 1.9558254999574274,
+     "ratio": 1.0225861203075295,
+     "reported": 1.1274536683866851,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 1.9431587000144646,
+     "ratio": 1.029252016309894,
+     "reported": 1.1347596911678934,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.0225861203075295,
+   "spread": 0.009705156966848483
+  },
+  {
+   "example": "23_Seven_segment_counter",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 1.9639464999781922,
+     "ratio": 1.0183576843983317,
+     "reported": 1.1211979945818582,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 1.9721830999478698,
+     "ratio": 1.014104628547352,
+     "reported": 1.1169265803947586,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 1.9505535999778658,
+     "ratio": 1.0253499365629815,
+     "reported": 1.1307298915784716,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.0183576843983317,
+   "spread": 0.011245308015629396
+  },
+  {
+   "example": "31_AD_and_DA_converters",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8770892000757158,
+     "ratio": 2.280270923216644,
+     "reported": 2.8440177496611665,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8827448000665754,
+     "ratio": 2.2656616044061235,
+     "reported": 2.8198343239993857,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8792942999862134,
+     "ratio": 2.274552445104396,
+     "reported": 2.8413585996387773,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.274552445104396,
+   "spread": 0.0146093188105203
+  },
+  {
+   "example": "31_AD_and_DA_converters",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.876859899959527,
+     "ratio": 2.2808672173197952,
+     "reported": 2.845318956270292,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.880280299927108,
+     "ratio": 2.272004724137995,
+     "reported": 2.8265389471448477,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8766714000375941,
+     "ratio": 2.2813576442829486,
+     "reported": 2.8415146656379213,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.2808672173197952,
+   "spread": 0.009352920144953814
+  },
+  {
+   "example": "32_ROM_lookup_seven_segment",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.6888910999987274,
+     "ratio": 2.903216502584653,
+     "reported": 3.9909652011684686,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.7025528000667691,
+     "ratio": 2.846761139959764,
+     "reported": 3.893542967644062,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.698748099966906,
+     "ratio": 2.862261822385955,
+     "reported": 3.9013855873655054,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.862261822385955,
+   "spread": 0.05645536262488893
+  },
+  {
+   "example": "32_ROM_lookup_seven_segment",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.6932543000439182,
+     "ratio": 2.884944254760913,
+     "reported": 3.961092528874292,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.6888342999154702,
+     "ratio": 2.903455896788863,
+     "reported": 3.97296279938422,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.700891499989666,
+     "ratio": 2.853508724288264,
+     "reported": 3.8897076120450134,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.884944254760913,
+   "spread": 0.04994717250059866
+  },
+  {
+   "example": "34_Timer_555_astable_and_monostable",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.5848895999370143,
+     "ratio": 1.2619181803448536,
+     "reported": 1.4149618281757996,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.5693567000562325,
+     "ratio": 1.2744081698751706,
+     "reported": 1.4295839476268488,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.5634242000523955,
+     "ratio": 1.2792439824923867,
+     "reported": 1.4367690329950582,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.2744081698751706,
+   "spread": 0.017325802147533098
+  },
+  {
+   "example": "34_Timer_555_astable_and_monostable",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.5666492000455037,
+     "ratio": 1.2766106157919141,
+     "reported": 1.4337281773591892,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.57354590005707,
+     "ratio": 1.2710153545107665,
+     "reported": 1.4260193632289728,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.5660994000500068,
+     "ratio": 1.2770587869046743,
+     "reported": 1.4352206414736757,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.2766106157919141,
+   "spread": 0.0060434323939078105
+  },
+  {
+   "example": "37_Logic_chips_74HC14_CD4017_chaser",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8839773000217974,
+     "ratio": 2.262502668281961,
+     "reported": 2.840003413011105,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8858374000992626,
+     "ratio": 2.2577518174056435,
+     "reported": 2.8517559787329843,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.881264099967666,
+     "ratio": 2.269468369440422,
+     "reported": 2.8448968861180015,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.262502668281961,
+   "spread": 0.011716552034778616
+  },
+  {
+   "example": "37_Logic_chips_74HC14_CD4017_chaser",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8968426000792533,
+     "ratio": 2.2300468329930596,
+     "reported": 2.807935893016201,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.9042285999748856,
+     "ratio": 2.2118311675339055,
+     "reported": 2.7810287240767164,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8868155999807641,
+     "ratio": 2.255261409523448,
+     "reported": 2.8458109174438873,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.2300468329930596,
+   "spread": 0.043430241989542484
+  },
+  {
+   "example": "72_Digital_inputs_and_keys",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.2815813000779599,
+     "ratio": 7.102747943298332,
+     "reported": 16.989794693960203,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.28253890003543347,
+     "ratio": 7.078674829374568,
+     "reported": 16.83850188883697,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.2852515000849962,
+     "ratio": 7.01136014851477,
+     "reported": 16.68383218324315,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 7.078674829374568,
+   "spread": 0.09138779478356174
+  },
+  {
+   "example": "72_Digital_inputs_and_keys",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.28110640007071197,
+     "ratio": 7.114747296742096,
+     "reported": 16.99133831182017,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.2840624999953434,
+     "ratio": 7.0407075908744945,
+     "reported": 16.889885937185365,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.28301820007618517,
+     "ratio": 7.066686875478762,
+     "reported": 16.827385053189467,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 7.066686875478762,
+   "spread": 0.07403970586760167
+  },
+  {
+   "example": "75_RAM_16x4_with_digital_inputs_and_outputs",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3632325000362471,
+     "ratio": 5.506117981734618,
+     "reported": 10.362139440382379,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3652051999233663,
+     "ratio": 5.476376022082038,
+     "reported": 10.2181156154752,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3620239000301808,
+     "ratio": 5.524499901341503,
+     "reported": 10.475387028584109,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 5.506117981734618,
+   "spread": 0.048123879259465596
+  },
+  {
+   "example": "75_RAM_16x4_with_digital_inputs_and_outputs",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.34932289994321764,
+     "ratio": 5.72536469932289,
+     "reported": 11.184111326568775,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.36248010001145303,
+     "ratio": 5.517547032062747,
+     "reported": 10.32014399280005,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3445359000470489,
+     "ratio": 5.8049132172493065,
+     "reported": 11.40614292152046,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 5.72536469932289,
+   "spread": 0.2873661851865599
+  },
+  {
+   "example": "76_Gate_chain_with_a_fast_edge",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 85.3316697999835,
+     "ratio": 0.023437956911987988,
+     "reported": 0.021762693175040728,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 85.53799149999395,
+     "ratio": 0.023381423446213856,
+     "reported": 0.0235411022360065,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 85.57741320005152,
+     "ratio": 0.02337065266654725,
+     "reported": 0.023587208662911068,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.023381423446213856,
+   "spread": 6.730424544073785e-05
+  },
+  {
+   "example": "76_Gate_chain_with_a_fast_edge",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 85.76937350002117,
+     "ratio": 0.023318346845561444,
+     "reported": 0.023728894494309892,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 84.57177489995956,
+     "ratio": 0.0236485518054435,
+     "reported": 0.023432520820080575,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 84.72520320001058,
+     "ratio": 0.02360572680219609,
+     "reported": 0.023633765626390617,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.02360572680219609,
+   "spread": 0.0003302049598820564
+  },
+  {
+   "example": "77_Flip-flop_and_counter_with_a_button",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.602333499933593,
+     "ratio": 3.3204213284177277,
+     "reported": 4.656987098963731,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6069251999724656,
+     "ratio": 3.2953006401624685,
+     "reported": 4.600289840292709,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6126331000123173,
+     "ratio": 3.2645983378302432,
+     "reported": 4.535240319157236,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.2953006401624685,
+   "spread": 0.05582299058748452
+  },
+  {
+   "example": "77_Flip-flop_and_counter_with_a_button",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5982275999849662,
+     "ratio": 3.3432108449196614,
+     "reported": 4.6666081808200435,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6151968999765813,
+     "ratio": 3.2509932999924644,
+     "reported": 4.547285879706103,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6131134999450296,
+     "ratio": 3.2620403892253487,
+     "reported": 4.5228726119009846,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.2620403892253487,
+   "spread": 0.09221754492719691
+  },
+  {
+   "example": "78_Timer_555_control_voltage_and_one_shot",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.655881499988027,
+     "ratio": 1.2078165013706967,
+     "reported": 1.3457782352059007,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.656194100040011,
+     "ratio": 1.2075885308078824,
+     "reported": 1.3463818952963647,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.6231813000049442,
+     "ratio": 1.2321488671622254,
+     "reported": 1.3776668125448324,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.2078165013706967,
+   "spread": 0.02456033635434296
+  },
+  {
+   "example": "78_Timer_555_control_voltage_and_one_shot",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.6207405999302864,
+     "ratio": 1.2340043805196383,
+     "reported": 1.379574145269445,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.6278080999618396,
+     "ratio": 1.2286466691294176,
+     "reported": 1.3738559540760817,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.6386149999452755,
+     "ratio": 1.220543568847346,
+     "reported": 1.3617917794230296,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.2286466691294176,
+   "spread": 0.013460811672292294
+  },
+  {
+   "example": "79_Bus_transceiver_74HC245",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.7391254999674857,
+     "ratio": 1.150003838157391,
+     "reported": 1.2854946404170657,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.7309724000515416,
+     "ratio": 1.1554205023375577,
+     "reported": 1.29185172019501,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.762967300019227,
+     "ratio": 1.134451557880959,
+     "reported": 1.2635435268935864,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.150003838157391,
+   "spread": 0.02096894445659858
+  },
+  {
+   "example": "79_Bus_transceiver_74HC245",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.7337178000016138,
+     "ratio": 1.1535908554426437,
+     "reported": 1.2887856572779963,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.7332602000096813,
+     "ratio": 1.153895416273234,
+     "reported": 1.2894981435854451,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.744234099984169,
+     "ratio": 1.1466356494338419,
+     "reported": 1.2818598837117638,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.1535908554426437,
+   "spread": 0.007259766839392112
+  }
+ ],
+ "note": "E-14 phase 1 (SN-321): tests/experiments/analog-engine/baseline.py --build-dir build/release, Release build, speed 0, 2 s, 3 runs"
+}

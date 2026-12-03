@@ -407,5 +407,55 @@
     "R_{ref}_iC {node:C} {node:GND} 1G",
     "R_{ref}_iD {node:D} {node:GND} 1G",
     "R_{ref}_q {node:VCC} {node:GND} 100k"
-  ]
+  ],
+  "events": {
+    "kind": "decoder_hex_cc",
+    "pins": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "outputs": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "supply_pin": "VCC",
+    "ground_pin": "GND",
+    "threshold": 0.5,
+    "delay": 6.93e-09,
+    "spice": [
+      "B_{ref}_ua {node:VCC} {node:a} I=V({ext:a_s})*V({node:VCC},{node:a})/50",
+      "B_{ref}_wa {node:a} {node:GND} I=(1-V({ext:a_s}))*V({node:a},{node:GND})/50",
+      "B_{ref}_ub {node:VCC} {node:b} I=V({ext:b_s})*V({node:VCC},{node:b})/50",
+      "B_{ref}_wb {node:b} {node:GND} I=(1-V({ext:b_s}))*V({node:b},{node:GND})/50",
+      "B_{ref}_uc {node:VCC} {node:c} I=V({ext:c_s})*V({node:VCC},{node:c})/50",
+      "B_{ref}_wc {node:c} {node:GND} I=(1-V({ext:c_s}))*V({node:c},{node:GND})/50",
+      "B_{ref}_ud {node:VCC} {node:d} I=V({ext:d_s})*V({node:VCC},{node:d})/50",
+      "B_{ref}_wd {node:d} {node:GND} I=(1-V({ext:d_s}))*V({node:d},{node:GND})/50",
+      "B_{ref}_ue {node:VCC} {node:e} I=V({ext:e_s})*V({node:VCC},{node:e})/50",
+      "B_{ref}_we {node:e} {node:GND} I=(1-V({ext:e_s}))*V({node:e},{node:GND})/50",
+      "B_{ref}_uf {node:VCC} {node:f} I=V({ext:f_s})*V({node:VCC},{node:f})/50",
+      "B_{ref}_wf {node:f} {node:GND} I=(1-V({ext:f_s}))*V({node:f},{node:GND})/50",
+      "B_{ref}_ug {node:VCC} {node:g} I=V({ext:g_s})*V({node:VCC},{node:g})/50",
+      "B_{ref}_wg {node:g} {node:GND} I=(1-V({ext:g_s}))*V({node:g},{node:GND})/50",
+      "R_{ref}_iA {node:A} {node:GND} 1G",
+      "R_{ref}_iB {node:B} {node:GND} 1G",
+      "R_{ref}_iC {node:C} {node:GND} 1G",
+      "R_{ref}_iD {node:D} {node:GND} 1G",
+      "R_{ref}_q {node:VCC} {node:GND} 100k"
+    ]
+  }
 }

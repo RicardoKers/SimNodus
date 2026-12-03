@@ -105,6 +105,8 @@ public:
     // to check: it knows when it changes an input.
     int add_watch(std::vector<std::pair<int, double>> terms, double c, int direction);
     void set_watch(int id, double c, int direction, bool enabled);
+    // The same with new terms (a threshold that is another fraction of a reference).
+    void set_watch(int id, std::vector<std::pair<int, double>> terms, double c, int direction, bool enabled);
 
     struct Stop {
         enum class Kind { reached, watch, error };

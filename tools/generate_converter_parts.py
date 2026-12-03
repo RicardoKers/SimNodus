@@ -61,6 +61,17 @@ def adc(bits):
             f"R_{{ref}}_o{k} z{k}_{{ref}} {{node:D{k}}} 50",
         ]
     spice += ["R_{ref}_in {node:VIN} 0 1G", "R_{ref}_ref {node:VREF} 0 1G"]
+    # Event model (experiment E-14, SN-321): VIN read as a code, a step of VREF
+    # each (an event at each step); each bit steps after the output's RC.
+    events_spice = []
+    for k in range(bits):
+        events_spice += [f"B_{{ref}}_o{k} z{k}_{{ref}} 0 V={{VDD}}*V({{ext:d{k}_s}})",
+                         f"R_{{ref}}_o{k} z{k}_{{ref}} {{node:D{k}}} 50"]
+    events_spice += ["R_{ref}_in {node:VIN} 0 1G", "R_{ref}_ref {node:VREF} 0 1G"]
+    data = [f"D{k}" for k in range(bits)]
+    events = {"kind": "adc", "pins": ["VIN"] + data, "outputs": data, "supply_parameter": "VDD",
+              "inputs": {"VIN": {"ratio": 1, "of": "VREF", "steps": full}}, "delay": 6.93e-9,
+              "spice": events_spice}
     return {
         "type": f"adc_{bits}",
         "name": f"A/D converter {bits}-bit",
@@ -74,6 +85,7 @@ def adc(bits):
         "value_parameter": "VDD",
         "parameters": [VDD],
         "spice": spice,
+        "events": events,
     }
 
 
@@ -94,6 +106,14 @@ def dac(bits):
         "R_{ref}_o o_{ref} {node:OUT} 10",
         "R_{ref}_ref {node:VREF} 0 1G",
     ] + [f"R_{{ref}}_i{k} {{node:D{k}}} 0 1G" for k in range(bits)]
+    # Event model (experiment E-14, SN-321): the code from the data pins' levels,
+    # OUT's state the fraction code / 2^N of VREF, at once (the SPICE model has
+    # no delay).
+    data = [f"D{k}" for k in range(bits)]
+    events = {"kind": "dac", "pins": data + ["OUT"], "outputs": ["OUT"], "supply_parameter": "VDD",
+              "threshold": 0.5, "delay": 0,
+              "spice": ["B_{ref} o_{ref} 0 V=V({node:VREF})*V({ext:out_s})", "R_{ref}_o o_{ref} {node:OUT} 10",
+                        "R_{ref}_ref {node:VREF} 0 1G"] + [f"R_{{ref}}_i{k} {{node:D{k}}} 0 1G" for k in range(bits)]}
     return {
         "type": f"dac_{bits}",
         "name": f"D/A converter {bits}-bit",
@@ -106,6 +126,7 @@ def dac(bits):
         "value_parameter": "VDD",
         "parameters": [VDD],
         "spice": spice,
+        "events": events,
     }
 
 

@@ -43,6 +43,7 @@ clockwise in 90° steps.
 | `device` | — | Digital chip run in C++ ([ADR 0102](../decisions/0102-digital-devices-hybrid-coupling.md), [ADR 0103](../decisions/0103-chips-without-a-board.md)): `kind` (`74hc595`, `24c02`, `rom`, ...), `supply_pin`, `ground_pin`, `output_resistance`, `driven_pins`, `input_high_ratio` (the lowest high input as a fraction of the supply when the datasheet gives one, 0.7 for CMOS inputs; a board whose outputs give less gets a warning when the run starts); memories add `memory_size` (bytes) or `memory_size_parameter` (a parameter with choices such as `2K`), `memory_fill` (the value of unwritten bytes, default 255) and `contents_parameter` (the file parameter with the starting contents). `supply_parameter` takes the level from a parameter (`"3.3 V"`) instead of a pin; with it and no pin named `ground_pin`, the levels are against the circuit's ground (SN-308: the RAM 16x4, whose template drives against node `0`) |
 | `screen` | — | A display area of the symbol: `{"rect": [x, y, w, h]}` with the `rows` and `columns` parameters (character LCD), `"pixels": true` (OLED, servo, LED strip) or `"listing": true` (SN-308): the chip's text lines in the theme's ink, the first character of each a mark (`>` drawn on a blue band, `*` on a red one); while nothing runs, the text of a chip made from the part's parameters |
 | `hidden_ground` | — | `true` when every element of the template refers to node `0` inside the part (logic gates, the digital input and output, the RAM 16x4): a circuit of such parts alone needs no ground symbol (SN-306) |
+| `events` | — | Event model for SimNodus's event engine (experiment E-14, SN-321; below) |
 
 Parameter values are text in [engineering notation](../../src/model/engineering.hpp)
 (`4k7`, `100n`, `1meg`; upper-case `M` is mega). A parameter with `choices`
@@ -115,6 +116,30 @@ The template drives each GPIO pin with a behavioral current source
 `I = V({ext:pa0_i}) - V({ext:pa0_g}) * (V(pin) - V(G))`; the simulation sets the
 two external sources from the firmware's pin state. A 100 MΩ leakage keeps
 every pin's DC path.
+
+## Event models
+
+`events` gives a logic part a second model for SimNodus's event engine
+(experiment E-14, phase 1). The part's logic runs in C++
+([`src/devices/logic.cpp`](../../src/devices/logic.cpp)) in step with the
+circuit: each input is a watch of the engine at the SPICE model's
+threshold, so a crossing is an event at its exact time; each output changes
+`delay` seconds later, as an inertial delay (a shorter pulse does not pass),
+and drives the circuit through the event model's own template lines. The
+session uses those lines instead of `spice` only for an interactive run on
+the event engine, when the whole circuit then compiles for it and has no
+block; otherwise the SPICE model runs on ngspice. Each kind follows its
+part's SPICE model, where it differs from a datasheet.
+
+| Field | Meaning |
+|---|---|
+| `kind` | The logic: `and`, `or`, `nand`, `nor`, `xor`, `xnor`, `not`, `buffer` (units of inputs and their output, `A B Y A B Y ...`), `d_latch`, `sr_latch`, `d_flipflop`, `jk_flipflop`, `t_flipflop`, `counter4`, `counter10`, `shift4`, `dual_d_flipflop`, `decoder_3to8`, `mux_2to1`, `bus_transceiver`, `decoder_4511`, `decoder_7447`, `decoder_hex_cc`, `decoder_hex_ca`, `timer_555`, `adc`, `dac` (pins found by name) |
+| `pins`, `outputs` | The signal pins the kind uses, and which it drives; an output may be a name that is no pin (the digital output's light `lit`, the 7447's `rbo`) |
+| `bidirectional` | Outputs that are read as well (the 74HC245's bus pins) |
+| `supply_pin` or `supply_parameter`, `ground_pin` | The supply the thresholds are fractions of: a pin, or a parameter in volts (the hidden supply of the gates); no `ground_pin`: the circuit's ground |
+| `threshold`, `inputs` | Every input's threshold, and per input pin: a fraction of the supply, `[fall, rise]` (a Schmitt trigger, a clock's two levels), `{"ratio": r, "of": "CTRL"}` (a fraction of another pin's voltage, the 555's comparators), `{"volts": 0.7}` (fixed, TTL inputs and the 555's reset), `{"ratio": [fall, rise], "offset": [fall, rise]}` (a fraction of the supply plus volts: switch points that are not proportional to the supply, such as the 74HC14's, fitted to its SPICE model from 2 to 6 V by `tools/generate_logic_chip_parts.py`), or `{"ratio": 1, "of": "VREF", "steps": 256}` (a code, an A/D converter's input; a voltage within rounding of a code's boundary reads the code above it) |
+| `delay` | Seconds from an input's crossing to the output's change: the SPICE model's own delay (6.93 ns for its 1 kΩ, 10 pF output RC) |
+| `spice` | Template lines for the event engine. They read output `Y`'s state as `{ext:y_s}` (0 low, 1 high, a fraction for an analog level such as a D/A converter's) and its enable as `{ext:y_e}` (0 released, 1 driving or, for an open collector, sinking) |
 
 ## Graphics
 

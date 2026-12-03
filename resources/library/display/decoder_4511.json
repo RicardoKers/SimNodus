@@ -433,7 +433,7 @@
     9
   ],
   "spice": [
-    "B_{ref}_lv0 lv0_{ref} 0 V=0.5*(1+tanh(20*(V({node:LE},{node:VSS})/max(V({node:VDD},{node:VSS}),0.5)-0.5)))",
+    "B_{ref}_lv0 lv0_{ref} 0 V=0.5*(1+tanh(40*(V({node:LE},{node:VSS})/max(V({node:VDD},{node:VSS}),0.5)-0.5)))",
     "B_{ref}_lv1 lv1_{ref} 0 V=0.5*(1+tanh(20*(V({node:LT},{node:VSS})/max(V({node:VDD},{node:VSS}),0.5)-0.5)))",
     "B_{ref}_lv2 lv2_{ref} 0 V=0.5*(1+tanh(20*(V({node:BI},{node:VSS})/max(V({node:VDD},{node:VSS}),0.5)-0.5)))",
     "B_{ref}_l0 0 l0_{ref} I=1m*(1-V(lv0_{ref}))*(0.5*(1+tanh(20*(V({node:A},{node:VSS})/max(V({node:VDD},{node:VSS}),0.5)-0.5)))-V(l0_{ref}))",
@@ -497,5 +497,61 @@
     "R_{ref}_iBI {node:BI} {node:VSS} 1G",
     "R_{ref}_iLE {node:LE} {node:VSS} 1G",
     "R_{ref}_q {node:VDD} {node:VSS} 100k"
-  ]
+  ],
+  "events": {
+    "kind": "decoder_4511",
+    "pins": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "LT",
+      "BI",
+      "LE",
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "outputs": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "supply_pin": "VDD",
+    "ground_pin": "VSS",
+    "threshold": 0.5,
+    "delay": 7.6e-09,
+    "spice": [
+      "B_{ref}_ua {node:VDD} {node:a} I=V({ext:a_s})*V({node:VDD},{node:a})/50",
+      "B_{ref}_wa {node:a} {node:VSS} I=(1-V({ext:a_s}))*V({node:a},{node:VSS})/50",
+      "B_{ref}_ub {node:VDD} {node:b} I=V({ext:b_s})*V({node:VDD},{node:b})/50",
+      "B_{ref}_wb {node:b} {node:VSS} I=(1-V({ext:b_s}))*V({node:b},{node:VSS})/50",
+      "B_{ref}_uc {node:VDD} {node:c} I=V({ext:c_s})*V({node:VDD},{node:c})/50",
+      "B_{ref}_wc {node:c} {node:VSS} I=(1-V({ext:c_s}))*V({node:c},{node:VSS})/50",
+      "B_{ref}_ud {node:VDD} {node:d} I=V({ext:d_s})*V({node:VDD},{node:d})/50",
+      "B_{ref}_wd {node:d} {node:VSS} I=(1-V({ext:d_s}))*V({node:d},{node:VSS})/50",
+      "B_{ref}_ue {node:VDD} {node:e} I=V({ext:e_s})*V({node:VDD},{node:e})/50",
+      "B_{ref}_we {node:e} {node:VSS} I=(1-V({ext:e_s}))*V({node:e},{node:VSS})/50",
+      "B_{ref}_uf {node:VDD} {node:f} I=V({ext:f_s})*V({node:VDD},{node:f})/50",
+      "B_{ref}_wf {node:f} {node:VSS} I=(1-V({ext:f_s}))*V({node:f},{node:VSS})/50",
+      "B_{ref}_ug {node:VDD} {node:g} I=V({ext:g_s})*V({node:VDD},{node:g})/50",
+      "B_{ref}_wg {node:g} {node:VSS} I=(1-V({ext:g_s}))*V({node:g},{node:VSS})/50",
+      "R_{ref}_iA {node:A} {node:VSS} 1G",
+      "R_{ref}_iB {node:B} {node:VSS} 1G",
+      "R_{ref}_iC {node:C} {node:VSS} 1G",
+      "R_{ref}_iD {node:D} {node:VSS} 1G",
+      "R_{ref}_iLT {node:LT} {node:VSS} 1G",
+      "R_{ref}_iBI {node:BI} {node:VSS} 1G",
+      "R_{ref}_iLE {node:LE} {node:VSS} 1G",
+      "R_{ref}_q {node:VDD} {node:VSS} 100k"
+    ]
+  }
 }

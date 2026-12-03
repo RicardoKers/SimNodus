@@ -735,7 +735,8 @@ Netlist generate_circuit(const model::Schematic& schematic, const library::Compo
             out.elements.push_back(e);
         }
         static const std::vector<std::string> no_template;
-        for (const auto& line_template : subcircuit_name.empty() ? d->spice : no_template) {
+        const auto& template_lines = options.event_models && d->events ? d->events->spice : d->spice;
+        for (const auto& line_template : subcircuit_name.empty() ? template_lines : no_template) {
             std::string error;
             const auto tokens = library::tokenize_template(line_template, error);
             // The driver of a board or chip pin connected to nothing is left out:

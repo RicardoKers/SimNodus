@@ -452,6 +452,17 @@ simulation runs.
   switches, diodes and LEDs, with or without a microcontroller board, in
   both modes. A circuit with parts it cannot solve yet (transistors and most
   integrated circuits) runs on ngspice as before.
+- In interactive runs, the logic parts run on it as digital elements: the
+  gates, the logic chips, the flip-flops, latches, counters and shift
+  register, the 7-segment decoders, the 555, the A/D and D/A converters and
+  the digital output. Each input switches exactly when its voltage crosses
+  the part's threshold, and each output steps after the part's delay (about
+  7 ns; 3 ns for the 555, none for the D/A converter and the digital
+  output), from the same output resistance as on ngspice, instead of
+  ramping over those few nanoseconds; a pulse shorter than the delay does
+  not pass. Messages lists them: *Digital elements (outputs step after
+  their delay): U1 (74HC00 quad NAND gate, 7 ns), ...*. A circuit with a
+  block keeps the parts' ngspice models.
 - The Messages panel names the engine of each run: *Analog engine: SimNodus
   events (experimental)* with what it approximates, or *Analog engine:
   ngspice* with the parts the event engine cannot run. While it runs, the
@@ -682,7 +693,11 @@ from a real board are in [MICROCONTROLLER.md](MICROCONTROLLER.md).
   by the watchdog and a pin change; experimental), the Arduino UNO (58,
   serial and uploads; experimental) and the ATmega32 (59, JTAG, INT2 and the
   differential ADC; experimental), digital inputs and keys (72),
-  optocouplers (74) and the RAM 16x4 with digital inputs and outputs (75).
+  optocouplers (74), the RAM 16x4 with digital inputs and outputs (75), and
+  four circuits that compare the analog engines on logic: a gate chain
+  driven by a fast edge (76), a flip-flop and a counter stepped by a button
+  (77), two 555 timers, one with its control voltage and one a one-shot
+  (78), and a 74HC245 bus transceiver (79).
 - **Lessons** 1-3 (examples 10, 11 and 16) come with notes in
   `examples/lessons/`: goals, steps and the expected observations.
   Their firmware sources are in `examples/firmware/`.
