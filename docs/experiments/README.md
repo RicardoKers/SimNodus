@@ -150,6 +150,21 @@ G12c (the peripherals students use), recorded 2026-11-11 before any code:
 [E-12-plan.md](E-12-plan.md). Approved by the owner on 2026-11-11. Report:
 [E-12-results.md](E-12-results.md) (G12a met on the host, 2026-11-11).
 
+## E-13: own analog engine — SN-311..SN-315
+
+Question: can SimNodus simulate the piecewise-linear circuits of its
+examples with exact solutions between events (the matrix exponential of each
+linear topology, events located on the exact trajectory, the firmware's edges
+applied at their exact times), fast enough that exact edges stop costing
+speed, with a measured and labeled error against ngspice; and does a Newton
+iteration over the whole trajectory, solved by a parallel scan on the CPU or
+a GPU (OpenCL), beat the best sequential CPU solver anywhere SimNodus would
+use it? Plan and the predeclared gates G13a (event engine core), G13b (the
+engine in the session with the emulator) and G13c (trajectory Newton and the
+GPU), recorded 2026-12-02 before any engine code: [E-13-plan.md](E-13-plan.md).
+Approved by the owner on 2026-12-02; isolated on a branch, no merge.
+Report: [E-13-results.md](E-13-results.md).
+
 ## E-06: Classroom rehearsal — SN-028
 
 On a representative Windows PC, reproduce installation without development-machine paths. Open each lesson, build/load firmware, run and debug, save/reopen, and recover from an intentional error. Test offline operation when required. Record setup duration, memory, responsiveness, missing assets, and instructor observations.
