@@ -29,12 +29,13 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
     `src/devices/logic.cpp`): inputs are watches at the SPICE model's
     thresholds, outputs step after its delay. Examples 17, 21, 23, 31, 32,
     34, 37, 72 and 75 now run on the engine, with the new comparison
-    examples 76-79 (67 of 79 on the engine). G14a.1, .3 and .5 met
+    examples 76-79 (67 of 79 on the engine). G14a met
     ([results](../experiments/E-14-results.md#phase-1-sn-321)); G14a.2 with
-    an LED load reads 1.8 mV, all of it the LED's PWL fit: the owner
-    decides how to read it. Found on the way: the 4511's latch leaked in
-    its SPICE model (fixed); SN-325, an ngspice segment restart adds a
-    clock edge to a 74HC14 oscillator (example 37 on ngspice).
+    an LED load reads 1.8 mV, all of it the LED's PWL fit, and the owner
+    accepted it on 2026-12-03 as met (the output's own law within 1 mV).
+    Found on the way: the 4511's latch leaked in its SPICE model (fixed);
+    SN-325, an ngspice segment restart adds a clock edge to a 74HC14
+    oscillator (example 37 on ngspice).
 - **SN-319 (owner's request of 2026-12-03)**: Simulate > Event-Driven
   Analog Engine (Experimental) turns the E-13 engine on and off without the
   environment variable: an application setting, never the project's; the
@@ -323,9 +324,9 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
 
 ## Next steps
 
-**First: E-14 phase 1 (SN-321)** waits for the owner: the reading of
-G14a.2 with an LED load, then the merge at his word (after pull request
-#357, phase 0's second part). Then phase 2 (SN-322, by 2027-01-12):
+**First: E-14 phase 1 (SN-321)**: G14a met (G14a.2 by the owner's
+reading); its pull request is merged at his word, after pull request #357
+(phase 0's second part). Then phase 2 (SN-322, by 2027-01-12):
 bipolar and LEVEL 1 MOS transistors as PWL, flattened vendor subcircuits,
 example 28's topologies split at fixed nodes, with comparison examples
 (gate G14b). SN-325 (the ngspice segment restart) is in the backlog.

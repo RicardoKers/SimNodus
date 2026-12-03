@@ -15,9 +15,9 @@ Updated 2026-12-03. Branch `experiment/e14-phase1` (phase 0: pull requests
   and of its ngspice references decided.
 - Built: phase 1 (SN-321), 39 logic parts as events and the comparison
   examples 76-79; 67 of the 79 examples run on the event engine. Gate G14a:
-  .1, .3, .4 and .5 met; .2 met with 10 kΩ and no load, and with an LED
-  load the output differs by 1.8 mV, all of it the LED's PWL fit (E-13):
-  the owner decides how to read it.
+  met. G14a.2 by the owner's reading of 2026-12-03: with an LED load the
+  output differs by 1.8 mV, all of it the LED's PWL fit (E-13), and the
+  output's own law agrees within 1 mV.
 - Found in phase 1: the 4511's SPICE latch leaked (fixed); SN-325, an
   ngspice segment restart adds a clock edge to a 74HC14 oscillator.
 - Findings for the owner: ngspice draws and measures a fast exact edge as a
@@ -25,8 +25,8 @@ Updated 2026-12-03. Branch `experiment/e14-phase1` (phase 0: pull requests
   the firmware's 68.8 %; examples 38 and 40, a 30 µs ramp on a 1-Wire
   line); example 28 is slower on the event engine because every change of
   a pin's drive builds a topology of the whole circuit.
-- Next: the owner's reading of G14a.2 with an LED load and phase 1's
-  merge at his word; then phase 2 (SN-322), transistors as PWL (gate G14b).
+- Next: phase 1's merge at the owner's word, after phase 0's second part;
+  then phase 2 (SN-322), transistors as PWL (gate G14b).
 
 ## Environment
 
@@ -268,18 +268,20 @@ the ngspice SimNodus ships; `tools/compare_engines.py` runs the examples.
 | ID | Measured | Met |
 |---|---|---|
 | G14a.1 | Every one of the 39 parts compared with its SPICE model on ngspice, at the middle of each input combination or clock window: 0 different levels (gates over 11, 10, 01, 00 with three loads; storage over 16-31 clock windows; the 74HC74, 138, 157 and 245; the decoders; the 555; the converters inside, below and above their range and on code boundaries; the digital output; a CD4017 on the chips-only runner). A library test fails when a part gains an event model that no test compares | yes |
-| G14a.2 | Gate outputs with 10 kΩ or no load: 1.8 × 10⁻¹² mV; chips and decoders within 5.2 × 10⁻⁵ mV (the 4511's segments). With 330 Ω and an LED: 1.8 mV, all of it the LED's PWL fit (E-13 G13a.4: its current differs, and so the drop across the output's 50 Ω); once that current difference is accounted for, the outputs' own law agrees to 1.8 × 10⁻⁹ µV | see below |
+| G14a.2 | Gate outputs with 10 kΩ or no load: 1.8 × 10⁻¹² mV; chips and decoders within 5.2 × 10⁻⁵ mV (the 4511's segments). With 330 Ω and an LED: 1.8 mV, all of it the LED's PWL fit (E-13 G13a.4: its current differs, and so the drop across the output's 50 Ω); once that current difference is accounted for, the outputs' own law agrees to 1.8 × 10⁻⁹ µV | yes, by the owner's reading (below) |
 | G14a.3 | A gate's 50 % crossing 7.50 ns after its input's, ngspice 6.87-6.90 ns; four in a chain 28.50 ns, ngspice 28.34-29.47 ns. Clock to output 8.5 ns, ngspice 7.75 ns. 555 astable: period 147.16 µs against 147.03 µs (0.09 %), duty 51.82 % against 51.81 %; monostable 109.77 µs against 109.69 µs (0.07 %). A 74HC14 RC oscillator: 869.35 µs against 868.81 µs (0.06 %) at 5 V, 846.85 µs against 845.49 µs (0.16 %) at 3.3 V | yes |
 | G14a.4 | Examples 17, 21, 23, 31, 32, 34, 37, 72, 75 and the new 76-79 run on the engine with the same LED states, digits and counts as on ngspice over their scripts (table below); `tools/examples_pass.py` with the option on: no new failure on either engine against phase 0's runs (every example opens, checks and runs 3 s; the only messages are those phase 0's runs had and the engine's own note), and 76-79 pass clean on both; 67 run on the event engine | yes |
 | G14a.5 | Speed 0, 2 s, median of 3 (table below): the event engine runs 5.8 (75) to 88 (76) times as fast as the faster ngspice configuration | yes |
 
-**G14a.2 with the LED, for the owner.** Read literally, the criterion
+**G14a.2 with the LED, the owner's reading.** Read literally, the criterion
 compares the output's voltage with an LED as its load, and that differs by
 1.8 mV. The difference is not the logic model's: the LED's PWL fit
 (E-13) draws a slightly different current, and the output's 50 Ω turns it
 into that voltage; the same output with the same current agrees to
 1.8 × 10⁻⁹ µV. The tests check the outputs' own law within 1 mV and report the
-raw difference. The criterion is not changed without the owner's word.
+raw difference. The owner accepted this reading on 2026-12-03: with an LED
+load, G14a.2 checks the output's own law within 1 mV, and the LED's share is
+the PWL fit E-13 measured (G13a.4). The criterion's text is unchanged.
 
 ### The phase's examples on both engines
 
