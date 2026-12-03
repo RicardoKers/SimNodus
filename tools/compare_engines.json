@@ -1,6 +1,23 @@
 {
-  "comment": "Scripted runs for tools/compare_engines.py (E-14). Per example number: optional seconds, signals and events (as sim.run takes them). Examples not listed run with their inputs at rest.",
+  "comment": "Scripted runs for tools/compare_engines.py (E-14). Per example number: optional seconds, signals and events (as sim.run takes them), or skip with the reason. Examples not listed run with their inputs at rest.",
   "examples": {
-    "01": {"seconds": 0.5, "events": [{"at": "0.1", "component": "SW1", "value": "1"}, {"at": "0.3", "component": "SW1", "value": "0"}]}
+    "01": {
+      "seconds": 0.5,
+      "events": [
+        {
+          "at": "0.1",
+          "component": "SW1",
+          "value": "1"
+        },
+        {
+          "at": "0.3",
+          "component": "SW1",
+          "value": "0"
+        }
+      ]
+    },
+    "44": {
+      "skip": "depends on the computer's serial port, not only on the engine"
+    }
   }
 }

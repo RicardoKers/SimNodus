@@ -309,14 +309,17 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
 
 ## Next steps
 
-**First: E-14 phase 0 (SN-320)**, under way
-([results](../experiments/E-14-results.md)): `sim.run`/`sim.start` choose
-the engine and report it; `tools/compare_engines.py` and its first report
-(54 of 75 on the event engine, 42 within 1 % at the 95th percentile;
-ngspice draws fast exact edges as ramps, example 68); the 21 fallback
-examples assigned to the phases. Left: the ngspice references for the gate
-tests and the open points of the report (24, 25, 26, 28, 44, 69). Then
-phase 1 (SN-321).
+**First: E-14 phase 1 (SN-321)**: logic gates and chips, the 555 and the
+digital parts as event elements (gate G14a), with comparison examples.
+Phase 0 (SN-320) is done ([results](../experiments/E-14-results.md)):
+`sim.run`/`sim.start` choose the engine; `tools/compare_engines.py` (53 of
+75 on the event engine, 44 skipped, 42 within 1 % at the 95th percentile and
+46 in the mean; the rest is the PWL fit, or ngspice drawing fast exact edges
+as ramps, examples
+68, 38, 40; example 28 is slower on the event engine because each change of
+a pin's drive builds a topology of the whole circuit); the 21 fallback
+examples assigned; phase 1's form decided (device kinds on the chips-only
+runner, a second netlist per logic part).
 
 0. **AVR track** (experiment E-10, [plan](../experiments/E-10-plan.md),
    [results](../experiments/E-10-results.md); tasks SN-255..SN-263 in the

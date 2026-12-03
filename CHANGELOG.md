@@ -7,7 +7,7 @@ All entries describe actual repository changes, not promised simulator capabilit
 ### Added (2026-12-03, SN-320: experiment E-14, phase 0)
 
 - **External control chooses the analog engine**: `sim.run` and `sim.start` take `"engine": "ngspice"` or `"events"` (experimental), and the reply's `status.engine` says which engine ran; a circuit the event engine cannot solve runs on ngspice, with the reason in `messages`. Without the argument a run takes the window's Simulate > Event-Driven Analog Engine choice, or `SIMNODUS_ANALOG_ENGINE` without a window. AI agents reach it through the MCP server's `sim_run` and `sim_start`.
-- **`tools/compare_engines.py`** runs the examples on both engines with the same inputs and reports, per probe, the differences of the points, the mean, the duty cycle and the frequency, and the wall time of each engine ([first report](docs/experiments/E-14-results.md): 54 of the 75 examples on the event engine, 42 of them within 1 % of ngspice at the 95th percentile).
+- **`tools/compare_engines.py`** runs the examples on both engines with the same inputs and reports, per probe, the differences of the points, the mean, the duty cycle and the frequency, and the wall time of each engine ([reports](docs/experiments/E-14-results.md): 53 of the 75 examples on the event engine, 42 of them within 1 % of ngspice at the 95th percentile and 46 in the mean; the rest is the diodes' piecewise-linear fit, or ngspice drawing a fast exact edge as a ramp to its next time point). An example its script marks `skip` (44, which depends on the computer's serial port) is listed with the reason.
 
 ### Added (2026-12-03, SN-319: owner's request)
 

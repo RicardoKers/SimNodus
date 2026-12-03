@@ -5,17 +5,21 @@ work; a gate is marked met only with its numbers here.
 
 ## Status
 
-Updated 2026-12-03. Branch `experiment/e14-phase0`.
+Updated 2026-12-03. Branch `experiment/e14-phase0b` (the first part of
+phase 0 is in `main`, pull request #356).
 
-- Done: phase 0 (SN-320): `tools/compare_engines.py` and its first report
-  on the 75 examples; `sim.run` and `sim.start` take `"engine"` and report
-  `status.engine`; the 21 fallback examples assigned to phases.
+- Done: phase 0 (SN-320): `tools/compare_engines.py` and its reports on the
+  75 examples; `sim.run` and `sim.start` take `"engine"` and report
+  `status.engine`; the 21 fallback examples assigned to phases; the open
+  points of the first report explained; the form of phase 1's logic model
+  and of its ngspice references decided.
 - Findings for the owner: ngspice draws and measures a fast exact edge as a
-  ramp up to the next time point (example 68, a 20 kHz PWM: 59.6 % against
-  the firmware's 68.8 %); example 28 is slower on the event engine.
+  ramp up to its next time point (example 68, a 20 kHz PWM: 59.6 % against
+  the firmware's 68.8 %; examples 38 and 40, a 30 µs ramp on a 1-Wire
+  line); example 28 is slower on the event engine because every change of
+  a pin's drive builds a topology of the whole circuit.
 - Next: phase 1 (SN-321), logic and timers as events (gate G14a), with its
-  comparison examples; the open points of the first report (24, 25, 26,
-  28, 44, 69).
+  comparison examples.
 
 ## Environment
 
@@ -55,7 +59,7 @@ therefore uses the RMS, mean, duty and frequency differences.
 ### First report on the 75 examples
 
 `python tools/compare_engines.py --build-dir build/dev`, 1 s of each
-interactive example, inputs at rest except example 01's button, on this branch ([evidence](evidence/E-14-compare-75.json),
+interactive example, inputs at rest except example 01's button, pull request #356 ([evidence](evidence/E-14-compare-75.json),
 [table](evidence/E-14-compare-75.md)):
 
 - **54 examples ran on the event engine, 21 fell back** to ngspice with the
@@ -80,17 +84,72 @@ interactive example, inputs at rest except example 01's button, on this branch (
     percentiles of the fast PWMs (14, 16, 52, 56, 59). The circuit's
     solution agrees; ngspice's drawing of fast edges does not.
   - 44 talks to the computer's serial port: its runs depend on the
-    computer, not only on the engine; to be scripted for a fair comparison.
+    computer, not only on the engine.
   - 25, 26, 69: a mean difference of a few % on a line that is almost always
     at one level (a serial or select line), or a frequency read on a burst
-    (26: 22 %); to be looked at with the edge times in phase 1.
-  - 24 (RTC and watchdog): 2.4 % in the mean, steady; to be looked at in
-    phase 1.
+    (26: 22 %).
+  - 24 (RTC and watchdog): 2.4 % in the mean, steady.
 - **Speed** (indicative, a RelWithDebInfo build): the 54 took 29.6 s of wall
   time on ngspice and 17.5 s on the event engine for 54 s of simulated time
   in all (startup included). One example was slower on the event engine:
-  28 (the HD44780 LCD through an I2C backpack), 1.31 s against 0.48 s; to be
-  profiled in phase 1.
+  28 (the HD44780 LCD through an I2C backpack), 1.31 s against 0.48 s.
+
+### The open points, examined
+
+- **28 is slower on the event engine** because of topologies. A temporary
+  count of the engine's statistics over 1 s: 416 topologies built for a
+  circuit of 137 unknowns (and 331 found again), against 6 for example 13
+  (56 unknowns). The PCF8574's quasi-bidirectional pins and the I2C lines
+  change between strong and weak drive, so their conductance changes, and
+  every combination is a new topology of the whole circuit. Most of the
+  circuit is pins and their loads, joined only through the supply and
+  ground. To study in phase 1, where tri-state and open-drain logic outputs
+  do the same: split the circuit into the parts joined only through fixed
+  nodes, each with its own topologies, so a pin's change rebuilds only its
+  own part.
+- **38 and 40 (I2C and 1-Wire lines)**: the same recording effect as 68. At
+  a rising edge of 40's PB5, ngspice records 0.028 V at the edge and its next
+  point 30 µs later at 3.287 V, so the scope and the duty see a 30 µs ramp;
+  the event engine records 0.028 V and 3.3 V at the edge's instant.
+- **25, 26, 69**: clock lines in short bursts, at rest at every one of the
+  2000 points; the full scale then fell to its 1 mV floor and turned 0.1 mV
+  into 13 %. The tool now takes the full scale from all the samples (their
+  minimum and maximum), not only from the points. A frequency read on an
+  irregular burst (26's LOAD) is not a meaningful comparison.
+- **24**: the LED's current at 3.4 mA differs by 2.4 %, the PWL fit's error
+  at that current (G13a.4 reports it per current range).
+- **44** is marked "skip" in `tools/compare_engines.json`: it depends on the
+  computer's serial port.
+
+### Second report on the 75 examples
+
+The same run with the full scale taken from all the samples and 44 skipped
+([evidence](evidence/E-14-compare-75b.json),
+[table](evidence/E-14-compare-75b.md)):
+
+- **53 examples ran on the event engine, 21 fell back** (the same list), 44
+  skipped.
+- **Agreement.** On 42 of the 53 the worst 95th percentile is at most 1 %
+  of full scale, on 46 the worst mean difference is, and on 41 both are.
+  25, 26 and 69 now read 0.13 %, 0.00 % and 0.00 % at the 95th percentile
+  (their means 0.04 %, 0.002 % and 0.03 %).
+- **The rest, by cause.**
+  - The PWL fit of diodes and LEDs (G13a.4): 19 1.6 %; the blinking LEDs
+    of 07, 10 and 45 2.1 % at the 95th percentile, about 1.1 % in the
+    mean; 24 2.4 %; 60 3.8 % and 1.1 %, an LED at 37 µA, in the range where
+    E-13 measured the fit's largest relative error.
+  - ngspice's drawing of fast exact edges: the 95th percentiles of the
+    PWMs 13, 14, 16, 52 and 68 (36 % to 85 %, points that fall inside an
+    edge on ngspice), 68's duty (21 points) and 40's 1-Wire line (1.05 % in
+    the mean, 2.1 points of duty).
+  - 26's frequency of LOAD (22 %), read on an irregular burst.
+- **Speed** (indicative, RelWithDebInfo): 27.2 s on ngspice and 15.7 s on
+  the event engine for the 53; 28 still the one slower on events (1.31 s
+  against 0.49 s).
+
+No difference left in the report is the event engine solving a circuit
+differently from ngspice beyond the PWL fit E-13 measured; phase 1 starts
+from this baseline.
 
 ### Inventory: the 21 fallback examples by phase
 
@@ -145,3 +204,25 @@ become event elements of the session in the devices' pattern, with a runner
 of their own when no board is present, their inputs as watches, and an
 optional event model in the part's library file; the SPICE models stay for
 ngspice.
+
+### Phase 1's design, from what phase 0 found
+
+- **Chips without a board already have a runner.** Since SN-212, the chips
+  on no board pin run as groups of their own with an idle core that keeps
+  their time (`chips_only` in `simulation_session.cpp`), and their input
+  pins are watches of the event engine (SN-205, SN-224). The logic parts
+  join that path as device kinds (`src/devices/`), with no new runner.
+- **One part, two netlists.** A logic part keeps its SPICE model for ngspice
+  and gains an event model in its library file: the device kind, the
+  threshold, the output resistance and the propagation delay, and the
+  pin-driver lines the event engine supports. The session builds the event
+  model's netlist only when the event engine is asked for; if the circuit
+  then still has an element the engine cannot run, it builds the SPICE
+  models' netlist for ngspice, as a fallback does today.
+- **The 555's thresholds** (one and two thirds of its supply) are watches
+  against a fraction of the supply's voltage, which is affine in the
+  unknowns, so their crossings are exact like the boards' Schmitt inputs.
+- **References.** The gate tests compute their ngspice references
+  themselves, with the ngspice SimNodus ships (as `analog-ngspice` does in
+  E-13), so a reference cannot drift from the models it checks; the numbers
+  each test measures are recorded here.
