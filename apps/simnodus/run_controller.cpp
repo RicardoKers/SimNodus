@@ -206,7 +206,9 @@ bool RunController::start(QString& error, const sim::RunRequest* base)
     }
     request.schematic = snapshot_;
     request.library = &library;
-    request.analog_engine = analog_engine();
+    // External control may name the engine (SN-320); otherwise the menu's.
+    request.analog_engine = base && base->analog_engine != sim::AnalogEngine::FromEnvironment ? base->analog_engine
+                                                                                              : analog_engine();
     // Every net for tooltips and wire colors, plus meter and LED currents.
     const auto connectivity = netlist::build_connectivity(snapshot_, library);
     for (const auto& net : connectivity.nets) {

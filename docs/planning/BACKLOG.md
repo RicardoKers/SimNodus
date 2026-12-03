@@ -320,7 +320,7 @@ default; a phase is merged at the owner's word once its gate is met.
 
 | ID | Task | Status |
 |---|---|---|
-| SN-320 | E-14 phase 0: the 21 fallback examples assigned to phases, the logic event model's form, ngspice references, `tools/compare_engines.py` and its first report on the 75 examples | planned (12-04 → 12-08) |
+| SN-320 | E-14 phase 0: the 21 fallback examples assigned to phases, the logic event model's form, ngspice references, `tools/compare_engines.py` and its first report on the 75 examples | in progress: `sim.run`/`sim.start` take `"engine"` and report `status.engine`; `tools/compare_engines.py` and its first report (54 on the engine, 21 fallbacks; 42 within 1 % at the 95th percentile; ngspice draws fast exact edges as ramps, example 68); the 21 assigned (63 expected after phase 1, 68 after phase 2); open: ngspice references for the gate tests |
 | SN-321 | E-14 phase 1: logic gates and chips, the 555 and the digital parts as digital elements (threshold watches, push-pull outputs, inertial delay), with comparison examples (gate G14a) | planned (→ 12-19) |
 | SN-322 | E-14 phase 2: bipolar and LEVEL 1 MOS transistors as PWL, flattened vendor subcircuits, with comparison examples (gate G14b) | planned (12-21 → 2027-01-12) |
 | SN-323 | E-14 phase 3, research: products and smooth functions of unknowns (slow states as inputs, PWL of the functions), with comparison examples; stopping criterion on 2027-01-15 (gate G14c) | planned (2027-01-04 → 01-22) |

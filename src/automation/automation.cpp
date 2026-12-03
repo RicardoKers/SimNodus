@@ -883,6 +883,9 @@ json status_json(const sim::RunStatus& s)
     if (!s.engine_output.empty()) {
         out["engine_output"] = s.engine_output;
     }
+    if (s.state != sim::RunState::Idle) { // the analog engine that ran (SN-320)
+        out["engine"] = s.events_engine ? "events" : "ngspice";
+    }
     return out;
 }
 
@@ -958,6 +961,17 @@ void start_run(Context& cx, const json& args)
     sim::RunRequest request;
     request.schematic = schematic;
     request.library = &cx.library();
+    // The analog engine (SN-320): by default the window's choice, or
+    // SIMNODUS_ANALOG_ENGINE without a window.
+    if (const auto engine = optional_text(args, "engine")) {
+        if (iequals(*engine, "events")) {
+            request.analog_engine = sim::AnalogEngine::Events;
+        } else if (iequals(*engine, "ngspice")) {
+            request.analog_engine = sim::AnalogEngine::Ngspice;
+        } else {
+            fail("invalid-argument", "Argument \"engine\" is \"ngspice\" or \"events\" (experimental).");
+        }
+    }
     const auto connectivity = netlist::build_connectivity(schematic, cx.library());
     for (const auto& net : connectivity.nets) {
         if (!net.ground) {
@@ -2264,10 +2278,10 @@ const Command commands[] = {
     {"edit.undo", "Undoes the last change.", "{}", cmd_undo},
     {"edit.redo", "Redoes the last undone change.", "{}", cmd_redo},
     {"sim.run", "Runs and measures: a transient analysis, or an interactive run for a duration with timed control changes.",
-        R"j({"mode": "interactive or transient (default: the project's)", "duration": "20m", "signals": ["V(OUT)", "V(R1.2,R1.1)", "I(R1.1)"], "events": [{"at": "5m", "component": "SW1", "value": "1", "control": "optional: a further control's name"}], "points": "50", "csv": "out.csv", "keep": "false", "timeout": "300", "allow_network": "false (true: the project's Wi-Fi gateway may use this computer's network)"})j",
+        R"j({"mode": "interactive or transient (default: the project's)", "duration": "20m", "signals": ["V(OUT)", "V(R1.2,R1.1)", "I(R1.1)"], "events": [{"at": "5m", "component": "SW1", "value": "1", "control": "optional: a further control's name"}], "points": "50", "csv": "out.csv", "keep": "false", "timeout": "300", "allow_network": "false (true: the project's Wi-Fi gateway may use this computer's network)", "engine": "ngspice or events (experimental; default: the window's choice, or SIMNODUS_ANALOG_ENGINE)"})j",
         cmd_sim_run},
     {"sim.start", "Starts a run and keeps it for sim.advance, sim.control and sim.read.",
-        R"j({"mode": "interactive or transient", "duration": "transient stop time", "signals": ["V(OUT)"], "speed": "0 (maximum)", "history": "100000 samples per net", "allow_network": "false (true: the project's Wi-Fi gateway may use this computer's network)"})j",
+        R"j({"mode": "interactive or transient", "duration": "transient stop time", "signals": ["V(OUT)"], "speed": "0 (maximum)", "history": "100000 samples per net", "allow_network": "false (true: the project's Wi-Fi gateway may use this computer's network)", "engine": "ngspice or events (experimental; default: the window's choice, or SIMNODUS_ANALOG_ENGINE)"})j",
         cmd_sim_start},
     {"sim.advance", "Lets an interactive run reach a time, then pauses it; waits for a transient analysis.",
         R"j({"to": "10m", "by": "1m instead of to", "timeout": "300"})j", cmd_sim_advance},

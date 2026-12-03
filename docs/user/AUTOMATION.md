@@ -139,6 +139,12 @@ SimNodus to see the circuit.
 - `sim.advance` and timed `events` stop the run at the first accepted time
   point at or after the asked time. With the default 100 µs step a button
   pressed "at 10 ms" acts at 10.0–10.1 ms; the reply says when (`applied_at`).
+- `"engine": "events"` in `sim.run` or `sim.start` solves the circuit on
+  SimNodus's event-driven analog engine (experimental; see the user guide),
+  `"ngspice"` on ngspice. Without it, the run takes the window's Simulate >
+  Event-Driven Analog Engine choice, or `SIMNODUS_ANALOG_ENGINE` without a
+  window. The reply's `status.engine` says which engine ran: a circuit the
+  event engine cannot solve runs on ngspice, and `messages` says why.
 - Interactive runs are approximate in the same way as in the window:
   segments, the maximum step, step-averaged microcontroller edges unless
   *exact edges* is on. Transient runs are one deterministic analysis and do

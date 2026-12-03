@@ -309,10 +309,14 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
 
 ## Next steps
 
-**First: E-14 phase 0 (SN-320, 12-04 → 12-08)**: assign the 21 fallback
-examples to the phases, choose the logic event model's form, the ngspice
-references, and `tools/compare_engines.py` with its first report on the 75
-examples. Then phase 1 (SN-321).
+**First: E-14 phase 0 (SN-320)**, under way
+([results](../experiments/E-14-results.md)): `sim.run`/`sim.start` choose
+the engine and report it; `tools/compare_engines.py` and its first report
+(54 of 75 on the event engine, 42 within 1 % at the 95th percentile;
+ngspice draws fast exact edges as ramps, example 68); the 21 fallback
+examples assigned to the phases. Left: the ngspice references for the gate
+tests and the open points of the report (24, 25, 26, 28, 44, 69). Then
+phase 1 (SN-321).
 
 0. **AVR track** (experiment E-10, [plan](../experiments/E-10-plan.md),
    [results](../experiments/E-10-results.md); tasks SN-255..SN-263 in the
