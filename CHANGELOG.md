@@ -4,6 +4,11 @@ All entries describe actual repository changes, not promised simulator capabilit
 
 ## Unreleased
 
+### Added (2026-12-03, SN-320: experiment E-14, phase 0)
+
+- **External control chooses the analog engine**: `sim.run` and `sim.start` take `"engine": "ngspice"` or `"events"` (experimental), and the reply's `status.engine` says which engine ran; a circuit the event engine cannot solve runs on ngspice, with the reason in `messages`. Without the argument a run takes the window's Simulate > Event-Driven Analog Engine choice, or `SIMNODUS_ANALOG_ENGINE` without a window. AI agents reach it through the MCP server's `sim_run` and `sim_start`.
+- **`tools/compare_engines.py`** runs the examples on both engines with the same inputs and reports, per probe, the differences of the points, the mean, the duty cycle and the frequency, and the wall time of each engine ([first report](docs/experiments/E-14-results.md): 54 of the 75 examples on the event engine, 42 of them within 1 % of ngspice at the 95th percentile).
+
 ### Added (2026-12-03, SN-319: owner's request)
 
 - **Simulate > Event-Driven Analog Engine (Experimental)** turns SimNodus's own analog engine (E-13) on and off without the environment variable. It is a setting of the application on this computer, not of the project, and changes only while nothing runs. The next run, interactive or transient, solves circuits of resistors, capacitors, inductors, sources, switches, diodes and LEDs on it; other circuits run on ngspice, and the Messages panel says which engine ran and why. While it runs, the status bar shows *Interactive, event engine, experimental* and its tooltip what the engine approximates; the simulation settings show *Exact microcontroller edges* on and locked, and the project keeps its own value for ngspice. `SIMNODUS_ANALOG_ENGINE=events` still chooses for the command line and scripts, and then checks and locks the menu item. The choice reaches the engine process in the run request (engine protocol 16), not through its environment. User guide: *Event-driven analog engine (experimental)*.

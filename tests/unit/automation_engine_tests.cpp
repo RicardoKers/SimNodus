@@ -90,6 +90,23 @@ TEST_CASE("automation: a transient run measures the RC filter")
     CHECK(std::abs(across["max"].get<double>() - 1000.0 * current["max"].get<double>()) < 0.05);
 }
 
+TEST_CASE("automation: a run names its analog engine and may choose it (SN-320)")
+{
+    Fixture f;
+    f.rc();
+    for (const char* engine : {"events", "ngspice"}) {
+        const auto result = f.ok("sim.run", {{"mode", "interactive"}, {"duration", "30m"}, {"signals", {"V(OUT)"}},
+            {"engine", engine}});
+        REQUIRE(result.is_object());
+        CHECK(result["status"]["engine"] == engine);
+        // 100 Hz into tau = 1 ms: the same mean on both engines.
+        CHECK(std::abs(signal(result, "V(OUT)")["mean"].get<double>() - 2.5) < 0.15);
+    }
+    const auto reply = f.automation.execute({{"command", "sim.run"}, {"args", {{"duration", "10m"}, {"engine", "gpu"}}}});
+    CHECK(!reply.value("ok", true));
+    CHECK(reply["error"]["code"] == "invalid-argument");
+}
+
 TEST_CASE("automation: the decade counter of example 23 counts across interactive segments")
 {
     // The counter's state is in capacitors that every 1 s segment carries over;
