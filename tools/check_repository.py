@@ -183,6 +183,9 @@ def main() -> int:
         # Eigen 3.4.0 (E-13, SN-312), the modules used, kept as upstream ships them.
         if relative.startswith("third_party/eigen/"):
             continue
+        # The Khronos OpenCL headers (E-13, SN-314), for the bench only.
+        if relative.startswith("third_party/opencl-headers/"):
+            continue
         if content and not content.endswith("\n"):
             if HISTORICAL_NO_FINAL_NEWLINE.get(relative) != hashlib.sha256(raw).hexdigest():
                 errors.append(f"{relative}: missing final newline")

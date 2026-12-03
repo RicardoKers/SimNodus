@@ -33,6 +33,7 @@ third-party file or distribution permission is introduced by SN-017 extraction.
 | Qt | Local shared 6.11.1 MSVC x64 kit | Core/Gui/Widgets selected for the bounded [SN-022 experiment](../experiments/SN-022-qt-boundary.md); [module/license inventory](../development/QT_INVENTORY.md); production integration and distribution pending |
 | nlohmann/json | 3.11.3 single header, vendored in `third_party/nlohmann` | Project and library files; MIT; header-only, compiled into SimNodus |
 | Eigen | 3.4.0, header-only, the dense modules vendored in `third_party/eigen` (archive SHA-256 `8586084f71f9bde545ee7fa6d00288b264a2b7ac3607b974e54d13e7162c1c72`) | Experiment E-13 (SN-312): the analog engine's matrices, eigenvalues and decompositions; MPL-2.0 (file-level copyleft: the Eigen files stay as published, our files stay MIT); `EIGEN_MPL2_ONLY` defined so no LGPL part can be included |
+| Khronos OpenCL headers | v2024.10.24 (`CL/cl.h`, `cl_platform.h`, `cl_version.h`) vendored in `third_party/opencl-headers` (archive `OpenCL-Headers-2024.10.24.tar.gz` of tag `v2024.10.24`, SHA-256 `159f2a550592bae49859fee83d372acd152328fdf95c0dcd8b9409f8fad5db93`) | Experiment E-13 (SN-314): the trajectory bench's GPU part, behind `SIMNODUS_BUILD_ANALOG_BENCH` (off by default); Apache-2.0; nothing is linked: the bench loads `OpenCL.dll` or `libOpenCL.so` at run time and the driver compiles the kernels. Not part of the application or its packages |
 | WASM / Verilator | Deferred | No runtime selected or downloaded |
 
 ## Origins and integrity
