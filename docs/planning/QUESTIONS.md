@@ -17,7 +17,7 @@ Revision 2 — 2026-10-14. Earlier record: [archive](../archive/2026-10-legacy/Q
 
 | ID | Question | Needed by | Working assumption |
 |---|---|---|---|
-| Q-101 | Exact date of the first classes using SimNodus | Phase 1 review | February 2027 classroom; tool used now for preparation |
+| Q-101 | Exact date of the first classes using SimNodus | Phase 1 review | Owner, 2026-12-03: classes from mid-February 2027 with theory first; simulations from March 2027 (freeze moved to 2027-01-29) |
 | Q-102 | GitHub publishing: grant write access to the working session, or push delivered bundles yourself? | Phase 0 | Bundles delivered until access exists |
 | Q-103 | Lab PCs: Windows version, RAM/CPU, admin rights, antivirus restrictions | Phase 4 | Windows 10/11 x64, 8 GB RAM, no admin rights |
 | Q-104 | STM32CubeIDE version used by students | Phase 2 | Version from E-05 (2.2.0 reported) |
