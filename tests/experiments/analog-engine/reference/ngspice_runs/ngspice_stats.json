@@ -1,0 +1,38 @@
+{
+ "rect": {
+  "transient_time_s": null,
+  "timepoints": 20008,
+  "accepted": 20008,
+  "rejected": 0,
+  "iterations": 40014,
+  "load_time": null,
+  "lu_time": null
+ },
+ "buck": {
+  "transient_time_s": null,
+  "timepoints": 104610,
+  "accepted": 104331,
+  "rejected": 279,
+  "iterations": 214218,
+  "load_time": null,
+  "lu_time": null
+ },
+ "buck_gear": {
+  "transient_time_s": null,
+  "timepoints": 105017,
+  "accepted": 104598,
+  "rejected": 419,
+  "iterations": 214291,
+  "load_time": null,
+  "lu_time": null
+ },
+ "ring": {
+  "transient_time_s": null,
+  "timepoints": 2512,
+  "accepted": 2512,
+  "rejected": 0,
+  "iterations": 5065,
+  "load_time": null,
+  "lu_time": null
+ }
+}

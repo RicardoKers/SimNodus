@@ -1,0 +1,28 @@
+* CMOS ring oscillator 5 stages, level 1
+VDD vdd 0 1.8
+.model NM NMOS(LEVEL=1 KP=200u VTO=0.45 LAMBDA=0.05)
+.model PM PMOS(LEVEL=1 KP=200u VTO=-0.45 LAMBDA=0.05)
+MN0 n1 n0 0 0 NM W=1u L=1u
+MP0 n1 n0 vdd vdd PM W=1u L=1u
+C0 n1 0 20f
+MN1 n2 n1 0 0 NM W=1u L=1u
+MP1 n2 n1 vdd vdd PM W=1u L=1u
+C1 n2 0 20f
+MN2 n3 n2 0 0 NM W=1u L=1u
+MP2 n3 n2 vdd vdd PM W=1u L=1u
+C2 n3 0 20f
+MN3 n4 n3 0 0 NM W=1u L=1u
+MP3 n4 n3 vdd vdd PM W=1u L=1u
+C3 n4 0 20f
+MN4 n0 n4 0 0 NM W=1u L=1u
+MP4 n0 n4 vdd vdd PM W=1u L=1u
+C4 n0 0 20f
+.ic v(n0)=1.8 v(n1)=0 v(n2)=1.8 v(n3)=0 v(n4)=1.8
+.options method=trap
+.tran 2p 5n 0 2p UIC
+.control
+run
+rusage all
+wrdata ring_out.txt v(n0)
+.endc
+.end

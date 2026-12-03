@@ -1,0 +1,30 @@
+{
+ "sync_ns48": {
+  "intervals": 200000,
+  "natural_events": 0,
+  "wall_s": 0.02499150199992073,
+  "rt_factor": 40.01360142352276,
+  "us_per_interval": 0.12495750999960363
+ },
+ "sync_ns12": {
+  "intervals": 200000,
+  "natural_events": 0,
+  "wall_s": 0.026073895000081393,
+  "rt_factor": 38.35253612844872,
+  "us_per_interval": 0.13036947500040696
+ },
+ "diode_ns48": {
+  "intervals": 200000,
+  "natural_events": 26,
+  "wall_s": 1.3009004140003526,
+  "rt_factor": 0.7686983486498675,
+  "us_per_interval": 6.504502070001763
+ },
+ "diode_ns12": {
+  "intervals": 200000,
+  "natural_events": 26,
+  "wall_s": 0.31791098800022155,
+  "rt_factor": 3.1455345607598284,
+  "us_per_interval": 1.5895549400011078
+ }
+}

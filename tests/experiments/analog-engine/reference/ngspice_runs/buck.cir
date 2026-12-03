@@ -1,0 +1,18 @@
+* asynchronous buck 100 kHz D=0.5
+Vin vin 0 DC 12
+Vctrl ctrl 0 PULSE(0 1 0 1n 1n 4.998u 10u)
+S1 vin sw ctrl 0 SWMOD
+.model SWMOD SW(VT=0.5 VH=0 RON=0.05 ROFF=1e6)
+D1 0 sw DMOD
+.model DMOD D(IS=1e-14 N=1)
+L1 sw out 100u IC=0
+C1 out 0 100u IC=0
+RL out 0 5
+.options method=trap
+.tran 20n 2m 0 20n UIC
+.control
+run
+rusage all
+wrdata buck_out.txt v(out) i(L1)
+.endc
+.end

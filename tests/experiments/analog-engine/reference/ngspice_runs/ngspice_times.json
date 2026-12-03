@@ -1,0 +1,22 @@
+{
+ "empty": {
+  "wall_s": 0.005431022999800916,
+  "timepoints": null
+ },
+ "rect": {
+  "wall_s": 0.05770763700002135,
+  "timepoints": null
+ },
+ "buck": {
+  "wall_s": 0.30788871200002177,
+  "timepoints": null
+ },
+ "buck_gear": {
+  "wall_s": 0.3124751249997644,
+  "timepoints": null
+ },
+ "ring": {
+  "wall_s": 0.016571814000144514,
+  "timepoints": null
+ }
+}

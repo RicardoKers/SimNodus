@@ -1,0 +1,64 @@
+{
+ "ring_1ns": {
+  "N": 500,
+  "iters": 9,
+  "conv": true
+ },
+ "ring_2ns": {
+  "N": 1000,
+  "iters": 14,
+  "conv": true
+ },
+ "ring_period_ns": 1.804,
+ "ring_5ns": {
+  "N": 2500,
+  "iters": 32,
+  "conv": true
+ },
+ "ring_10ns": {
+  "N": 5000,
+  "iters": 60,
+  "conv": true
+ },
+ "ring_20ns": {
+  "N": 10000,
+  "iters": 117,
+  "conv": true
+ },
+ "chua_0.5ms": {
+  "N": 500,
+  "iters": 4,
+  "conv": true,
+  "max_diff_vs_seq": 4.498701189348253e-09
+ },
+ "chua_1.0ms": {
+  "N": 1000,
+  "iters": 4,
+  "conv": true,
+  "max_diff_vs_seq": 4.498701189348253e-09
+ },
+ "chua_2.0ms": {
+  "N": 2000,
+  "iters": 6,
+  "conv": true,
+  "max_diff_vs_seq": 4.498701189348253e-09
+ },
+ "chua_5.0ms": {
+  "N": 5000,
+  "iters": 27,
+  "conv": true,
+  "max_diff_vs_seq": 4.2775403175099314e-07
+ },
+ "chua_10.0ms": {
+  "N": 10000,
+  "iters": 94,
+  "conv": true,
+  "max_diff_vs_seq": 0.034943381611665325
+ },
+ "chua_20.0ms": {
+  "N": 20000,
+  "iters": null,
+  "conv": false,
+  "note": "diverged"
+ }
+}
