@@ -32,6 +32,7 @@ third-party file or distribution permission is introduced by SN-017 extraction.
 | ARM GDB | Same toolchain; 15.2.90.20241229-git | `--version` ran; no target/debugger connection |
 | Qt | Local shared 6.11.1 MSVC x64 kit | Core/Gui/Widgets selected for the bounded [SN-022 experiment](../experiments/SN-022-qt-boundary.md); [module/license inventory](../development/QT_INVENTORY.md); production integration and distribution pending |
 | nlohmann/json | 3.11.3 single header, vendored in `third_party/nlohmann` | Project and library files; MIT; header-only, compiled into SimNodus |
+| Eigen | 3.4.0, header-only, the dense modules vendored in `third_party/eigen` (archive SHA-256 `8586084f71f9bde545ee7fa6d00288b264a2b7ac3607b974e54d13e7162c1c72`) | Experiment E-13 (SN-312): the analog engine's matrices, eigenvalues and decompositions; MPL-2.0 (file-level copyleft: the Eigen files stay as published, our files stay MIT); `EIGEN_MPL2_ONLY` defined so no LGPL part can be included |
 | WASM / Verilator | Deferred | No runtime selected or downloaded |
 
 ## Origins and integrity

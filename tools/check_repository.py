@@ -180,6 +180,9 @@ def main() -> int:
             continue
         if relative.startswith("third_party/lwip/") and relative != "third_party/lwip/README.md":
             continue
+        # Eigen 3.4.0 (E-13, SN-312), the modules used, kept as upstream ships them.
+        if relative.startswith("third_party/eigen/"):
+            continue
         if content and not content.endswith("\n"):
             if HISTORICAL_NO_FINAL_NEWLINE.get(relative) != hashlib.sha256(raw).hexdigest():
                 errors.append(f"{relative}: missing final newline")
