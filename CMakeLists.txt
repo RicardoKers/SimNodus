@@ -12,6 +12,7 @@ set(SIMNODUS_VERSION_SUFFIX "dev" CACHE STRING "Pre-release label, for example d
 
 option(SIMNODUS_BUILD_APP "Build the Qt desktop application" ON)
 option(SIMNODUS_BUILD_SPIKES "Build the engine spike programs (SN-103, SN-104)" ON)
+option(SIMNODUS_BUILD_ANALOG_BENCH "Build the E-13 analog engine bench (tests/experiments/analog-engine)" OFF)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -67,6 +68,10 @@ endif()
 
 if(SIMNODUS_BUILD_SPIKES)
     add_subdirectory(tests/spikes)
+endif()
+
+if(SIMNODUS_BUILD_ANALOG_BENCH)
+    add_subdirectory(tests/experiments/analog-engine)
 endif()
 
 if(SIMNODUS_BUILD_APP)
