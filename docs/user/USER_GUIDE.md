@@ -432,7 +432,7 @@ discharged capacitors and inductors without current.
 
 | Mode | Use | Settings |
 |---|---|---|
-| **Interactive** (default) | Continuous run you can interact with | Maximum time step: 100 µs (default), 10 µs (fast signals, more CPU), 1 µs (finest detail: about ten times slower than 10 µs, and the analyzer's history then covers 0.2 s) or 1 ms (slow circuits). Segment length 0.5-2 s (the engine restarts each segment to keep memory bounded). *Exact microcontroller edges* (see below) |
+| **Interactive** (default) | Continuous run you can interact with | Maximum time step: 100 µs (default), 10 µs (fast signals, more CPU), 1 µs (finest detail: about ten times slower than 10 µs; the analyzer then keeps the last 0.2 s at full resolution and older parts as the lowest and highest value of every 250 µs) or 1 ms (slow circuits). Segment length 0.5-2 s (the engine restarts each segment to keep memory bounded). *Exact microcontroller edges* (see below) |
 | **Transient** | A fixed time span, computed completely, then opened in the analyzer | Stop time and maximum time step |
 
 Edges of switches and generators are resolved to the time step. With a
@@ -530,6 +530,14 @@ current probe needs a pin). Ctrl+Z undoes the move.
   stopped, the same works on the retained history, on the scope and on the
   Logic lanes: zoom into a transition to see its detail. Running again
   returns to the live display.
+- **Retained history**: the line under the trigger settings says how much
+  each channel keeps: its last 200 000 samples at full resolution (20 s at
+  the default 100 µs step, 0.2 s at 1 µs). With a short step the plot draws
+  the older part, back to 25 s, from the lowest and highest value of every
+  250 µs, as an oscilloscope's peak-detect mode does: the screen stays full
+  and short spikes stay visible, but zooming into that part shows no more
+  detail. Measurements, the Logic lanes, channels with a reference and
+  **Export CSV** use the full-resolution samples only.
 - **Export CSV** writes the visible channels (the first line says how the
   data was computed); **Export PNG** saves the plot.
 

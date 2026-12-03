@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
+Updated: 2026-12-03 (SN-317: the analyzer's plot keeps an envelope of older samples); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
 steps. Replace it, do not append. History of the first development line
 (2026-08-31 → 2026-10-06) is in
 [archive/2026-10-legacy/CURRENT.md](../archive/2026-10-legacy/CURRENT.md);
@@ -8,6 +8,11 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
 
 ## Where we are
 
+- **SN-317 (owner's report of 2026-12-03)**: at a 1 µs step the Signal
+  Analyzer drew only its last 0.2 s (200 000 samples per channel). A plotted
+  channel now keeps the lowest and highest value of every 250 µs of the
+  samples that fall out, back to 25 s, so the window stays full; measurements,
+  lanes, differences and CSV keep the full-resolution samples. Not released.
 - **Release 0.20.0 published on 2026-11-24** (tag `v0.20.0`, GitHub release with
   `SimNodus-0.20.0-windows-x64.zip` and `-setup.exe`), asked by the owner after
   his test of the 2026-11-24 preview:

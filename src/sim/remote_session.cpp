@@ -184,6 +184,18 @@ std::vector<Sample> RemoteSession::samples_since(const std::string& vector, doub
     return it == rings_.end() ? std::vector<Sample>{} : it->second->since(from, bucket);
 }
 
+std::vector<Sample> RemoteSession::plot_samples_since(const std::string& vector, double from, double bucket) const
+{
+    // The editor's own copy of the samples keeps the envelope; the engine's
+    // rings only send theirs (SN-151).
+    const auto it = rings_.find(lower(vector));
+    if (it == rings_.end()) {
+        return {};
+    }
+    it->second->keep_envelope();
+    return it->second->envelope_since(from, bucket);
+}
+
 std::vector<std::pair<double, bool>> RemoteSession::transitions_since(const std::string& vector, double from,
     double threshold, bool& initial) const
 {
