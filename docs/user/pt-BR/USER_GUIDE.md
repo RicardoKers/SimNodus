@@ -1,4 +1,4 @@
-<!-- source: USER_GUIDE.md sha256 f7ceae18035a967a6db9edc62616ac666bcb4e85dd7135602a173a55c772c5e7 -->
+<!-- source: USER_GUIDE.md sha256 bf00a9088cefe39933287ca298d2c9d1e8ea6b0405a0e0d58c2bf4b037067484 -->
 # Guia do usuário do SimNodus
 
 O SimNodus é um simulador para sala de aula: você desenha um circuito, aperta
@@ -605,6 +605,7 @@ lógico:
 | **I2C** | SCL e SDA | `S` (start), `Sr` (start repetido), `P` (stop); o endereço com a direção e a confirmação (`50 W A`), depois cada byte (`3C A`); um byte que ninguém confirmou fica vermelho (`N`) |
 | **SPI** | SCK e MOSI; MISO e a linha de seleção (ativa em nível baixo), se você as escolher | Uma caixa por palavra, `9F/EF` (MOSI/MISO). Modos 0 a 3, 8 a 32 bits, qualquer ordem de bits. Com linha de seleção, as palavras recomeçam quando ela fica ativa |
 | **UART** | A linha TX ou RX | Uma caixa por quadro, `41 'A'`; `frame error` e `parity error` em vermelho. A taxa é encontrada pelo pulso mais curto, ou digitada; 5 a 9 bits de dados, paridade, linha com repouso em nível baixo |
+| **1-Wire** | A linha DQ, como pino de uma placa | `Reset` para um reset com o pulso de presença dos dispositivos (`Reset (no presence)` em vermelho), depois os bytes, bit menos significativo primeiro: o comando de ROM com o nome (`CC Skip ROM`), os outros em hexadecimal (`44`, `BE`). As janelas de leitura e de escrita são iguais no fio, então um byte não diz quem o enviou. Depois de Search ROM, os oito bytes seguintes são a ROM que o mestre escolheu. Bits que uma pausa interrompe antes de formar um byte aparecem como vieram (`bit 0`: um mestre consultando o fim de uma conversão). Só velocidade padrão |
 
 Escolha os sinais entre as faixas (os pinos não precisam estar visíveis como
 faixas). Aproxime com a base de tempo, ou pause e use a roda do mouse, até o
@@ -612,6 +613,9 @@ texto caber nas caixas; uma caixa estreita mostra só o byte. Passe o mouse
 sobre uma caixa para ver o texto e o instante. **Remover decodificadores**
 tira todos. Os decodificadores leem os níveis dos pinos como a simulação os
 tem, então também mostram o que um chip responde.
+A faixa de uma ponta de tensão só muda uma vez por passo de tempo, grosseira
+demais para as janelas de microssegundos do 1-Wire: decodifique o pino de uma
+placa.
 Eles ficam guardados com as configurações da janela e voltam na próxima
 vez; um decodificador cujos sinais o circuito na tela não tem não mostra
 faixa.

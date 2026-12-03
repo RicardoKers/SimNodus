@@ -1097,7 +1097,8 @@ std::unique_ptr<automation::Automation> ControlServer::make_automation()
             {"decoders", "[{\"protocol\": \"i2c\", \"signals\": [\"U1.PB6\", \"U1.PB7\"]}, {\"protocol\": \"spi\", "
                          "\"signals\": [clock, MOSI, MISO, select], \"mode\": 0, \"bits\": 8, \"order\": \"msb\"}, "
                          "{\"protocol\": \"uart\", \"signals\": [\"U1.PA9\"], \"baud\": 0, \"bits\": 8, \"parity\": "
-                         "\"none\", \"inverted\": false}]; [] removes them"},
+                         "\"none\", \"inverted\": false}, {\"protocol\": \"onewire\", \"signals\": [\"U1.PB5\"]}]; [] "
+                         "removes them"},
             {"display", "run | stop"}, {"window", "[from, to] seconds, when paused or stopped"}},
         [this](const json& args) { return analyzer_set(args); }});
     a->extend({"analyzer.autoscale", "Fits every channel's scale to its signal (the Autoscale button); the scales then "

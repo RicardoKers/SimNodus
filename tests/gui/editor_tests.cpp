@@ -1774,9 +1774,12 @@ private slots:
         const json spi = {{"protocol", "spi"}, {"signals", json::array({"U1.PA5", "U1.PA7", "", "U1.PA4"})}, {"mode", 3},
             {"bits", 16}, {"order", "lsb"}};
         const json i2c = {{"protocol", "i2c"}, {"signals", json::array({"U1.PB6", "U1.PB7"})}};
-        auto state = control("analyzer.set", {{"decoders", json::array({uart, spi, i2c})}});
+        const json onewire = {{"protocol", "onewire"}, {"signals", json::array({"U1.PB5"})}}; // SN-318
+        auto state = control("analyzer.set", {{"decoders", json::array({uart, spi, i2c, onewire})}});
         QVERIFY2(state.is_object(), last_reply_.dump().c_str());
-        QCOMPARE(state["decoders"].size(), std::size_t{3});
+        QCOMPARE(state["decoders"].size(), std::size_t{4});
+        QCOMPARE(state["decoders"][3]["protocol"].get<std::string>(), std::string("onewire"));
+        QCOMPARE(state["decoders"][3]["signals"][0].get<std::string>(), std::string("U1.PB5"));
         QCOMPARE(state["decoders"][0]["protocol"].get<std::string>(), std::string("uart"));
         QCOMPARE(state["decoders"][0]["parity"].get<std::string>(), std::string("even"));
         QCOMPARE(state["decoders"][0]["baud"].get<double>(), 9600.0);
@@ -1784,24 +1787,26 @@ private slots:
         QCOMPARE(state["decoders"][1]["order"].get<std::string>(), std::string("lsb"));
         QCOMPARE(state["decoders"][1]["signals"][3].get<std::string>(), std::string("U1.PA4"));
         QVERIFY(state["decoders"][2]["items"].is_array());
-        QCOMPARE(analyzer->decoders().size(), std::size_t{3});
+        QCOMPARE(analyzer->decoders().size(), std::size_t{4});
+        QVERIFY(analyzer->decoders()[3].protocol == AnalyzerWindow::Decoder::Protocol::OneWire);
         QCOMPARE(analyzer->decoders()[1].spi.mode, 3);
         QCOMPARE(analyzer->decoders()[1].spi.bits, 16);
         QVERIFY(!analyzer->decoders()[1].spi.msb_first);
         // What does not fit is refused with its reason, and changes nothing.
         QVERIFY(control("analyzer.set", {{"decoders", json::array({{{"protocol", "can"}, {"signals", json::array({"A"})}}})}})
                     .is_null());
-        QVERIFY(last_reply_.dump().find("i2c, spi or uart") != std::string::npos);
+        QVERIFY(last_reply_.dump().find("i2c, spi, uart or onewire") != std::string::npos);
         QVERIFY(control("analyzer.set", {{"decoders", json::array({{{"protocol", "i2c"}, {"signals", json::array({"A"})}}})}})
                     .is_null());
         QVERIFY(control("analyzer.set", {{"decoders", "i2c"}}).is_null());
-        QCOMPARE(analyzer->decoders().size(), std::size_t{3});
+        QCOMPARE(analyzer->decoders().size(), std::size_t{4});
         // Kept by the window's settings.
         window_->save_settings();
         analyzer->clear_decoders();
         QVERIFY(analyzer->decoders().empty());
         analyzer->restore_settings(*settings_);
-        QCOMPARE(analyzer->decoders().size(), std::size_t{3});
+        QCOMPARE(analyzer->decoders().size(), std::size_t{4});
+        QCOMPARE(analyzer->decoders()[3].title(), QStringLiteral("1-Wire"));
         QCOMPARE(analyzer->decoders()[0].uart.parity, 'E');
         QCOMPARE(analyzer->decoders()[0].uart.data_bits, 7);
         QCOMPARE(analyzer->decoders()[2].signal_lanes, QStringList({QStringLiteral("U1.PB6"), QStringLiteral("U1.PB7")}));
@@ -1878,6 +1883,44 @@ private slots:
         };
         QTRY_VERIFY_WITH_TIMEOUT(printed().contains(QStringLiteral("Blue Pill ready")), 30000);
         window_->stop();
+        QTRY_VERIFY_WITH_TIMEOUT(!window_->run_controller()->active(), 5000);
+        analyzer->clear_decoders();
+
+        // 1-Wire (SN-318): example 40 reads its DS18B20 (22.5 C, 0x0168 sixteenths) on PB5:
+        // Convert T, bytes read until the conversion is done, then the scratchpad.
+        QVERIFY(doc().open_copy(
+            QStringLiteral(SIMNODUS_TEST_EXAMPLES_DIR "/03_Blue_Pill_STM32F103/40_OneWire_DS18B20_DHT22_HCSR04_WS2812.snx"),
+            errors, warnings));
+        Decoder onewire;
+        onewire.protocol = Decoder::Protocol::OneWire;
+        onewire.signal_lanes = {QStringLiteral("U1.PB5")};
+        analyzer->add_decoder(onewire);
+        window_->run();
+        QTRY_VERIFY_WITH_TIMEOUT(window_->run_controller()->active(), 5000);
+        // The items that follow the first `first, second` pair, `count` of them.
+        auto after = [&texts](const QString& first, const QString& second, int count) {
+            const QStringList all = texts(0);
+            for (int i = 0; i + 1 + count < all.size(); ++i) {
+                if (all[i] == first && all[i + 1] == second) {
+                    return all.mid(i + 2, count);
+                }
+            }
+            return QStringList();
+        };
+        QTRY_VERIFY_WITH_TIMEOUT(!after(QStringLiteral("CC Skip ROM"), QStringLiteral("BE"), 2).isEmpty(), 30000);
+        QCOMPARE(after(QStringLiteral("CC Skip ROM"), QStringLiteral("BE"), 2).join(QLatin1Char(',')),
+            QStringLiteral("68,01"));
+        const QStringList read = texts(0);
+        QCOMPARE(read.first(), QStringLiteral("Reset"));
+        QVERIFY(read.contains(QStringLiteral("CC Skip ROM")));
+        // After Convert T the firmware reads 00 while the chip converts, then FF.
+        const QStringList converting = after(QStringLiteral("CC Skip ROM"), QStringLiteral("44"), 2);
+        QCOMPARE(converting.size(), 2);
+        QVERIFY(converting[0] == QStringLiteral("00") || converting[0] == QStringLiteral("FF"));
+        QVERIFY(!read.contains(QStringLiteral("Reset (no presence)")));
+        QCOMPARE(analyzer->shown_lanes().last(), QStringLiteral("1-Wire"));
+        window_->stop();
+        QTRY_VERIFY_WITH_TIMEOUT(!window_->run_controller()->active(), 5000);
         analyzer->clear_decoders();
         analyzer->set_tab(0);
 #endif

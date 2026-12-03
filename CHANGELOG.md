@@ -4,6 +4,10 @@ All entries describe actual repository changes, not promised simulator capabilit
 
 ## Unreleased
 
+### Added (2026-12-03, SN-318)
+
+- **1-Wire decoder** in the Signal Analyzer's Logic tab (*Add decoder...* > 1-Wire, the DQ line as a board's pin): `Reset` for a reset with the devices' presence pulse (red without one), then the bytes, least significant bit first, with the ROM command named (`CC Skip ROM`, `55 Match ROM`, `F0 Search ROM`); after Search ROM, the ROM the master chose. A master polling one bit at a time while a device converts shows `bit 0` per poll. Read and write slots look alike on the wire, so a byte does not say who sent it; standard speed only. Checked on example 40: Skip ROM, Convert T, then the DS18B20's scratchpad (`68 01` for 22.5 °C). External control takes it as `{"protocol": "onewire", "signals": ["U1.PB5"]}`.
+
 ### Added (2026-12-03, E-13: owner's request, experimental)
 
 - **An own event-driven analog engine, experimental** (`src/analog/`, [ADR 0111](docs/decisions/0111-own-event-driven-analog-engine.md), decision DE13 by the owner): with the environment variable `SIMNODUS_ANALOG_ENGINE=events`, interactive runs of piecewise-linear circuits (resistors, capacitors, inductors, sources, switches, diodes as linear segments) step from event to event instead of through ngspice, and microcontroller edges are always exact (the "Exact microcontroller edges" setting no longer changes a run while the variable is set). Measured on Windows: 54 of the 75 examples run on it; examples 10, 13 and 14 run with exact edges at 14.6x to 20.8x real time (ngspice: 3.6x to 4.6x); a synchronous buck converter stays within 0.06 % of ngspice on the same model. A circuit the engine cannot run goes to ngspice; the Messages panel names the engine, what it approximates (for example a diode's capacitance left out) and why it fell back. Without the variable nothing changes. Eigen 3.4.0 (MPL-2.0, header-only) is a new dependency. The GPU study of the experiment stays as research code and is not part of the application.

@@ -559,12 +559,15 @@ as a lane of its own under the others, as a logic analyzer does:
 | **I2C** | SCL and SDA | `S` (start), `Sr` (repeated start), `P` (stop); the address with its direction and acknowledge (`50 W A`), then each byte (`3C A`); a byte nobody acknowledged is red (`N`) |
 | **SPI** | SCK and MOSI; MISO and the select line (active low) if you choose them | One box per word, `9F/EF` (MOSI/MISO). Mode 0 to 3, 8 to 32 bits, either bit order. With a select line, words start anew when it becomes active |
 | **UART** | The TX or RX line | One box per frame, `41 'A'`; `frame error` and `parity error` in red. The baud rate is found from the shortest pulse, or typed; 5 to 9 data bits, parity, a line that idles low |
+| **1-Wire** | The DQ line, as a board's pin | `Reset` for a reset and the devices' presence pulse (`Reset (no presence)` in red), then bytes, least significant bit first: the ROM command with its name (`CC Skip ROM`), the others in hex (`44`, `BE`). Read and write slots look alike on the wire, so a byte does not tell who sent it. After Search ROM, the next eight bytes are the ROM the master chose. Bits that a pause ends before they make a byte show as they came (`bit 0`: a master polling the end of a conversion). Standard speed only |
 
 Choose the signals among the lanes (pins need not be shown as lanes). Zoom
 in with the time base, or pause and use the wheel, until the text fits in
 the boxes; a narrow box shows only its byte. Hover a box for its text and
 time. **Remove decoders** takes them all away. Decoders read the pins'
 levels as the simulation has them, so they also show what a chip answers.
+A voltage probe's lane changes only once per time step, too coarse for
+1-Wire's microsecond slots: decode a board's pin.
 They are kept with the window's settings and come back the next time; one
 whose signals the circuit on the screen does not have shows no lane.
 

@@ -108,10 +108,10 @@ public:
     // Protocol decoders (SN-286): each reads the lanes named in `signals` and
     // shows what it finds as a lane of its own under the others.
     struct Decoder {
-        enum class Protocol { I2c, Spi, Uart };
+        enum class Protocol { I2c, Spi, Uart, OneWire };
         Protocol protocol = Protocol::I2c;
         // Lane titles. I2C: SCL, SDA. SPI: clock, MOSI, MISO (may be empty),
-        // select (may be empty). UART: the line.
+        // select (may be empty). UART: the line. 1-Wire: DQ (SN-318).
         QStringList signal_lanes;
         sim::SpiOptions spi;
         sim::UartOptions uart;
@@ -119,7 +119,8 @@ public:
         // As text, for the window's settings and external control (SN-288):
         // {"protocol": "i2c", "signals": ["U1.PB6", "U1.PB7"]}; SPI adds "mode",
         // "bits" and "order" ("msb" or "lsb"); UART adds "baud" (0: found from
-        // the line), "bits", "parity" ("none", "even", "odd") and "inverted".
+        // the line), "bits", "parity" ("none", "even", "odd") and "inverted";
+        // 1-Wire is {"protocol": "onewire", "signals": ["U1.PB5"]}.
         QJsonObject to_json() const;
         // Reads that text; nullopt with the reason in `error` when it does not fit.
         static std::optional<Decoder> from_json(const QJsonObject& object, QString* error = nullptr);

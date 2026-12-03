@@ -443,7 +443,8 @@ QWidget* AnalyzerWindow::build_logic_page()
     // Protocol decoders (SN-286).
     auto* add_decoder_button = new QPushButton(tr("Add decoder..."));
     add_decoder_button->setObjectName(QStringLiteral("logicAddDecoder"));
-    add_decoder_button->setToolTip(tr("Read I2C, SPI or UART from the signals and show the bytes as a lane of their own"));
+    add_decoder_button->setToolTip(
+        tr("Read I2C, SPI, UART or 1-Wire from the signals and show the bytes as a lane of their own"));
     connect(add_decoder_button, &QPushButton::clicked, this, &AnalyzerWindow::add_decoder_dialog);
     side->addWidget(add_decoder_button);
     remove_decoders_ = new QPushButton(tr("Remove decoders"));
@@ -483,6 +484,8 @@ QString AnalyzerWindow::Decoder::title() const
         return QStringLiteral("I2C");
     case Protocol::Spi:
         return QStringLiteral("SPI");
+    case Protocol::OneWire:
+        return QStringLiteral("1-Wire");
     default:
         return QStringLiteral("UART");
     }
@@ -515,6 +518,9 @@ QJsonObject AnalyzerWindow::Decoder::to_json() const
                                                                 : QStringLiteral("none");
         object[QStringLiteral("inverted")] = uart.inverted;
         break;
+    case Protocol::OneWire:
+        object[QStringLiteral("protocol")] = QStringLiteral("onewire");
+        break;
     }
     return object;
 }
@@ -535,8 +541,10 @@ std::optional<AnalyzerWindow::Decoder> AnalyzerWindow::Decoder::from_json(const 
         decoder.protocol = Protocol::Spi;
     } else if (protocol == QStringLiteral("uart")) {
         decoder.protocol = Protocol::Uart;
+    } else if (protocol == QStringLiteral("onewire") || protocol == QStringLiteral("1-wire")) {
+        decoder.protocol = Protocol::OneWire;
     } else {
-        return fail(QStringLiteral("A decoder's \"protocol\" is i2c, spi or uart."));
+        return fail(QStringLiteral("A decoder's \"protocol\" is i2c, spi, uart or onewire."));
     }
     const QJsonValue lanes = object.value(QStringLiteral("signals"));
     if (!lanes.isArray()) {
@@ -545,14 +553,14 @@ std::optional<AnalyzerWindow::Decoder> AnalyzerWindow::Decoder::from_json(const 
     for (const auto& lane : lanes.toArray()) {
         decoder.signal_lanes << lane.toString();
     }
-    // I2C: SCL and SDA. SPI: clock and MOSI, then MISO and the select line if any. UART: the line.
-    const int least = decoder.protocol == Protocol::Uart ? 1 : 2;
+    // I2C: SCL and SDA. SPI: clock and MOSI, then MISO and the select line if any. UART: the line. 1-Wire: DQ.
+    const int least = decoder.protocol == Protocol::Uart || decoder.protocol == Protocol::OneWire ? 1 : 2;
     const int most = decoder.protocol == Protocol::Spi ? 4 : least;
     if (decoder.signal_lanes.size() < least || decoder.signal_lanes.size() > most
         || std::any_of(decoder.signal_lanes.begin(), decoder.signal_lanes.begin() + least,
             [](const QString& lane) { return lane.isEmpty(); })) {
         return fail(QStringLiteral("An i2c decoder takes two signals (SCL, SDA), spi two to four (clock, MOSI, MISO, "
-                                   "select) and uart one."));
+                                   "select), uart and onewire one."));
     }
     const int bits = object.value(QStringLiteral("bits")).toInt(8);
     if (decoder.protocol == Protocol::Spi) {
@@ -620,7 +628,7 @@ void AnalyzerWindow::add_decoder_dialog()
     auto* form = new QFormLayout(&dialog);
     auto* protocol = new QComboBox;
     protocol->setObjectName(QStringLiteral("decoderProtocol"));
-    protocol->addItems({QStringLiteral("I2C"), QStringLiteral("SPI"), QStringLiteral("UART")});
+    protocol->addItems({QStringLiteral("I2C"), QStringLiteral("SPI"), QStringLiteral("UART"), QStringLiteral("1-Wire")});
     form->addRow(tr("Protocol"), protocol);
     // Four signal rows; each protocol names and uses its own.
     const QStringList lanes = available_lanes();
@@ -674,9 +682,9 @@ void AnalyzerWindow::add_decoder_dialog()
 
     auto arrange = [&] {
         const int p = protocol->currentIndex();
-        const std::array<QStringList, 3> names{QStringList{tr("SCL (clock)"), tr("SDA (data)")},
+        const std::array<QStringList, 4> names{QStringList{tr("SCL (clock)"), tr("SDA (data)")},
             QStringList{tr("SCK (clock)"), tr("MOSI"), tr("MISO"), tr("CS (select, active low)")},
-            QStringList{tr("Line (TX or RX)")}};
+            QStringList{tr("Line (TX or RX)")}, QStringList{tr("DQ (data)")}};
         const auto& mine = names[static_cast<std::size_t>(p)];
         for (int i = 0; i < 4; ++i) {
             const auto at = static_cast<std::size_t>(i);
@@ -711,8 +719,8 @@ void AnalyzerWindow::add_decoder_dialog()
                  static_cast<QWidget*>(parity_label), static_cast<QWidget*>(inverted), static_cast<QWidget*>(inverted_label)}) {
             w->setVisible(p == 2);
         }
-        bits->setVisible(p != 0);
-        bits_label->setVisible(p != 0);
+        bits->setVisible(p == 1 || p == 2);
+        bits_label->setVisible(p == 1 || p == 2);
         bits->clear();
         for (const int n : p == 1 ? std::vector<int>{8, 16, 24, 32} : std::vector<int>{8, 7, 9, 6, 5}) {
             bits->addItem(QString::number(n), n);
@@ -732,7 +740,10 @@ void AnalyzerWindow::add_decoder_dialog()
     }
     Decoder decoder;
     const int p = protocol->currentIndex();
-    decoder.protocol = p == 0 ? Decoder::Protocol::I2c : p == 1 ? Decoder::Protocol::Spi : Decoder::Protocol::Uart;
+    decoder.protocol = p == 0 ? Decoder::Protocol::I2c
+                     : p == 1 ? Decoder::Protocol::Spi
+                     : p == 2 ? Decoder::Protocol::Uart
+                              : Decoder::Protocol::OneWire;
     const int count = p == 0 ? 2 : p == 1 ? 4 : 1;
     for (int i = 0; i < count; ++i) {
         const QString lane = signal_boxes[static_cast<std::size_t>(i)]->currentData().toString();
@@ -821,6 +832,7 @@ void AnalyzerWindow::refresh_logic()
             auto data = controller_->lane_data(*lane, decode_from, threshold_->value());
             signal.initial = data.initial;
             signal.changes = std::move(data.changes);
+            signal.start = decode_from;
         }
         return signal;
     };
@@ -842,6 +854,9 @@ void AnalyzerWindow::refresh_logic()
         }
         case Decoder::Protocol::Uart:
             items = sim::decode_uart(signal_of(lane_title(0)), decoder.uart);
+            break;
+        case Decoder::Protocol::OneWire:
+            items = sim::decode_onewire(signal_of(lane_title(0)));
             break;
         }
         std::erase_if(items, [from, to](const sim::DecodedItem& item) { return item.end < from || item.start > to; });

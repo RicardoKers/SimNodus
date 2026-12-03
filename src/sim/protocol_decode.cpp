@@ -273,4 +273,156 @@ std::vector<DecodedItem> decode_uart(const LogicSignal& line, const UartOptions&
     return items;
 }
 
+namespace {
+
+// The ROM commands every 1-Wire device knows; nullptr for any other byte.
+const char* rom_command(unsigned value)
+{
+    switch (value) {
+    case 0x33:
+        return "Read ROM";
+    case 0x55:
+        return "Match ROM";
+    case 0xCC:
+        return "Skip ROM";
+    case 0xF0:
+        return "Search ROM";
+    case 0xEC:
+        return "Alarm search";
+    case 0x3C:
+        return "Overdrive skip";
+    case 0x69:
+        return "Overdrive match";
+    default:
+        return nullptr;
+    }
+}
+
+} // namespace
+
+std::vector<DecodedItem> decode_onewire(const LogicSignal& line)
+{
+    // Standard speed: a reset holds the line low for at least 480 us; the
+    // presence pulse starts 15 to 60 us after it and lasts 60 to 240 us; the
+    // master samples a read slot within 15 us of its falling edge, and a slot
+    // lasts at least 60 us.
+    constexpr double reset_low = 360e-6;   // between the longest presence pulse and the shortest reset
+    constexpr double presence_by = 80e-6;  // a presence pulse starts by then (60 us and a margin)
+    constexpr double sample_at = 15e-6;
+    constexpr double slot = 60e-6;
+    constexpr double pause = 1e-3; // a longer pause ends a group of bits (a master polling one bit at a time)
+    enum class Phase { Unknown, Command, Bytes, Search };
+    std::vector<DecodedItem> items;
+    Phase phase = Phase::Unknown; // bytes are counted from a reset
+    double released = -1.0;       // end of the last reset, while its presence pulse may come
+    std::size_t reset_item = 0;
+    int bits = 0;
+    unsigned value = 0;
+    std::string pattern; // the bits of the group so far, in the order they came
+    double byte_start = 0.0;
+    double group_end = 0.0; // end of the last slot counted
+    int slots = 0;          // Search: the slots of the ROM bit being read (three each)
+    int search_bytes = 0;   // Search: the ROM bytes read so far
+    // Bits that did not make a byte (a reset or a pause came first) are shown as they came.
+    auto flush = [&] {
+        if (bits > 0) {
+            items.push_back({byte_start, group_end, DecodedItem::Kind::Data, (bits == 1 ? "bit " : "bits ") + pattern,
+                value, 0, true});
+        }
+        bits = 0;
+        value = 0;
+        pattern.clear();
+        slots = 0;
+    };
+    bool level = line.initial;
+    double fell = 0.0;
+    // A line low from the signal's start was low for at least that long: a
+    // reset if long enough (a pin that starts low until the master's first
+    // reset ends), else a slot of unknown length.
+    bool fell_seen = !level && std::isfinite(line.start);
+    bool fell_before = fell_seen;
+    fell = fell_seen ? line.start : 0.0;
+    for (const auto& [time, next] : line.changes) {
+        if (next == level) {
+            continue;
+        }
+        level = next;
+        if (!next) {
+            fell = time;
+            fell_seen = true;
+            fell_before = false;
+            continue;
+        }
+        if (!fell_seen || (fell_before && time - fell < reset_low)) {
+            fell_seen = false;
+            fell_before = false;
+            continue;
+        }
+        fell_seen = false;
+        fell_before = false;
+        const double low = time - fell;
+        if (low >= reset_low) {
+            flush();
+            items.push_back({fell, time, DecodedItem::Kind::Reset, "Reset (no presence)", 0, 0, false});
+            reset_item = items.size() - 1;
+            released = time;
+            phase = Phase::Command;
+            continue;
+        }
+        if (released >= 0.0 && fell - released <= presence_by) {
+            // The devices' answer to the reset.
+            auto& reset = items[reset_item];
+            reset.end = time;
+            reset.text = "Reset";
+            reset.acknowledged = true;
+            released = -1.0;
+            continue;
+        }
+        released = -1.0;
+        if (phase == Phase::Unknown) {
+            continue;
+        }
+        const bool bit = low < sample_at;
+        if ((bits > 0 || slots > 0) && fell - group_end > pause) {
+            flush();
+        }
+        if (bits == 0 && slots == 0) {
+            byte_start = fell;
+        }
+        group_end = std::max(time, fell + slot);
+        if (phase == Phase::Search && ++slots < 3) {
+            continue; // the devices' bit and its complement; the master's choice comes third
+        }
+        slots = 0;
+        value |= (bit ? 1u : 0u) << bits;
+        pattern += bit ? '1' : '0';
+        if (++bits < 8) {
+            continue;
+        }
+        DecodedItem item;
+        item.start = byte_start;
+        item.end = group_end;
+        item.kind = DecodedItem::Kind::Data;
+        item.value = value;
+        item.text = hex(value, 8);
+        if (phase == Phase::Command) {
+            const char* name = rom_command(value);
+            if (name) {
+                item.text += std::string(" ") + name;
+            }
+            phase = value == 0xF0 || value == 0xEC ? Phase::Search
+                  : value == 0x3C || value == 0x69 ? Phase::Unknown // overdrive speed from here on
+                                                   : Phase::Bytes;
+            search_bytes = 0;
+        } else if (phase == Phase::Search && ++search_bytes == 8) {
+            phase = Phase::Bytes; // the device found is selected: a function command follows
+        }
+        items.push_back(item);
+        bits = 0;
+        value = 0;
+        pattern.clear();
+    }
+    return items;
+}
+
 } // namespace simnodus::sim
