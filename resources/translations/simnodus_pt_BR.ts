@@ -309,8 +309,8 @@
             <translation>Adicionar decodificador...</translation>
         </message>
         <message>
-            <source>Read I2C, SPI or UART from the signals and show the bytes as a lane of their own</source>
-            <translation>Lê I2C, SPI ou UART a partir dos sinais e mostra os bytes em uma faixa própria</translation>
+            <source>Read I2C, SPI, UART or 1-Wire from the signals and show the bytes as a lane of their own</source>
+            <translation>Lê I2C, SPI, UART ou 1-Wire a partir dos sinais e mostra os bytes em uma faixa própria</translation>
         </message>
         <message>
             <source>Remove decoders</source>
@@ -423,6 +423,10 @@
         <message>
             <source>Line (TX or RX)</source>
             <translation>Linha (TX ou RX)</translation>
+        </message>
+        <message>
+            <source>DQ (data)</source>
+            <translation>DQ (dados)</translation>
         </message>
         <message>
             <source>(none)</source>

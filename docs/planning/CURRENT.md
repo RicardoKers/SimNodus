@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-12-03 (SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
+Updated: 2026-12-03 (SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
 steps. Replace it, do not append. History of the first development line
 (2026-08-31 → 2026-10-06) is in
 [archive/2026-10-legacy/CURRENT.md](../archive/2026-10-legacy/CURRENT.md);
@@ -8,6 +8,9 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
 
 ## Where we are
 
+- **SN-318**: a 1-Wire decoder in the Logic tab, the first open item of the
+  review of 2026-11-11 (resets with presence, ROM commands named, bytes,
+  Search ROM; checked on example 40's DS18B20). Not released.
 - **SN-317 (owner's report of 2026-12-03)**: at a 1 µs step the Signal
   Analyzer drew only its last 0.2 s (200 000 samples per channel). A plotted
   channel now keeps the lowest and highest value of every 250 µs of the
@@ -343,7 +346,6 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
    to nothing are left out of the circuit (a blink from 5x to 15x real
    time); the window's thread is half as busy or less while running
    (CHANGELOG). Found and still open, most valuable first:
-   - a 1-Wire decoder is missing (SN-286, SN-288 have I2C, SPI, UART);
    - the Register Viewer (SN-290, SN-291, after 0.18.0:
      `register_window.cpp`, maps in `src/mcu/register_map_data.cpp`) has no
      ESP32-C3 map and is out of reach of external control;

@@ -11,6 +11,7 @@
 #include "sim/vcd.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <utility>
 
@@ -650,4 +651,154 @@ TEST_CASE("the UART decoder reads frames, finds the rate and reports errors (SN-
     inverted.inverted = true;
     CHECK((texts(decode_uart(n.signals[0], inverted)) == std::vector<std::string>{"41 'A'"}));
     CHECK(decode_uart({}, {}).empty());
+}
+
+namespace {
+
+// 1-Wire on line 0 (idle high), one step of `period` = 1 us; the master's and
+// the device's slots as the simulated DS18B20 and example 40's firmware make them.
+void ow_pulse(Lines& l, double low_us, double slot_us)
+{
+    l.set(0, false);
+    l.wait(low_us);
+    l.set(0, true);
+    l.wait(slot_us - low_us);
+}
+
+void ow_reset(Lines& l, bool presence = true)
+{
+    ow_pulse(l, 500, 530); // the master's reset, then the device answers 30 us after it
+    if (presence) {
+        ow_pulse(l, 120, 470);
+    } else {
+        l.wait(470);
+    }
+}
+
+void ow_write(Lines& l, unsigned byte)
+{
+    for (int i = 0; i < 8; ++i) {
+        ow_pulse(l, ((byte >> i) & 1u) != 0 ? 5 : 60, 65);
+    }
+}
+
+// A read slot: the master pulls for 2 us; a device sending 0 holds the line for 30 us.
+void ow_read_bit(Lines& l, bool bit) { ow_pulse(l, bit ? 2 : 30, 67); }
+
+void ow_read(Lines& l, unsigned byte)
+{
+    for (int i = 0; i < 8; ++i) {
+        ow_read_bit(l, ((byte >> i) & 1u) != 0);
+    }
+}
+
+} // namespace
+
+TEST_CASE("the 1-Wire decoder reads resets, presence, ROM commands, bytes and a search (SN-318)")
+{
+    Lines l({true});
+    l.period = 1e-6;
+    l.wait(100);
+    ow_write(l, 0xA5); // before the first reset: not counted
+    ow_reset(l);
+    ow_write(l, 0xCC);
+    ow_write(l, 0x44);
+    for (const bool done : {false, false, true}) { // polled one bit at a time while it converts
+        l.wait(2000);
+        ow_read_bit(l, done);
+    }
+    ow_reset(l);
+    ow_write(l, 0xCC);
+    ow_write(l, 0xBE);
+    for (const unsigned b : {0x50u, 0x05u, 0x4Bu, 0x46u, 0x7Fu, 0xFFu, 0x0Cu, 0x10u, 0x1Cu}) {
+        ow_read(l, b);
+    }
+    ow_reset(l, false); // nobody on the line
+    ow_reset(l);
+    ow_write(l, 0x33);
+    const std::array<unsigned, 8> rom{0x28, 0xFF, 0x4C, 0x90, 0x61, 0x16, 0x04, 0x9D};
+    for (const unsigned b : rom) {
+        ow_read(l, b);
+    }
+    // Search ROM: per ROM bit, the device's bit, its complement and the master's choice.
+    ow_reset(l);
+    ow_write(l, 0xF0);
+    for (const unsigned b : rom) {
+        for (int i = 0; i < 8; ++i) {
+            const bool bit = ((b >> i) & 1u) != 0;
+            ow_read_bit(l, bit);
+            ow_read_bit(l, !bit);
+            ow_pulse(l, bit ? 5 : 60, 65);
+        }
+    }
+    ow_write(l, 0x44); // the device found is selected
+    // A byte cut by a reset; an overdrive command, after which nothing is read until the next reset.
+    ow_reset(l);
+    ow_write(l, 0x55);
+    ow_pulse(l, 5, 65);
+    ow_pulse(l, 60, 65);
+    ow_pulse(l, 5, 65);
+    ow_reset(l);
+    ow_write(l, 0x3C);
+    for (int i = 0; i < 16; ++i) {
+        ow_pulse(l, 8, 10); // overdrive slots
+    }
+    ow_reset(l);
+    ow_write(l, 0xCC);
+    l.wait(100);
+
+    const auto items = decode_onewire(l.signals[0]);
+    const std::vector<std::string> expected{"Reset", "CC Skip ROM", "44", "bit 0", "bit 0", "bit 1", "Reset",
+        "CC Skip ROM", "BE", "50", "05", "4B", "46", "7F", "FF", "0C", "10", "1C", "Reset (no presence)", "Reset",
+        "33 Read ROM", "28", "FF", "4C", "90", "61", "16", "04", "9D", "Reset", "F0 Search ROM", "28", "FF", "4C", "90",
+        "61", "16", "04", "9D", "44", "Reset", "55 Match ROM", "bits 101", "Reset", "3C Overdrive skip", "Reset",
+        "CC Skip ROM"};
+    CHECK(texts(items) == expected);
+    REQUIRE(items.size() == expected.size());
+    CHECK(items[0].kind == DecodedItem::Kind::Reset);
+    CHECK(items[0].acknowledged);
+    // The reset's box runs to the end of the presence pulse: 500 + 30 + 120 us.
+    CHECK(std::abs((items[0].end - items[0].start) - 650e-6) < 1e-9);
+    CHECK(items[1].kind == DecodedItem::Kind::Data);
+    CHECK(items[1].value == 0xCC);
+    CHECK(items[1].start >= items[0].end);
+    CHECK(std::abs((items[1].end - items[1].start) - (7 * 65e-6 + 60e-6)) < 1e-9);
+    CHECK(items[5].value == 1);
+    CHECK(items[5].end - items[5].start < 100e-6);
+    CHECK(items[18].kind == DecodedItem::Kind::Reset);
+    CHECK(!items[18].acknowledged);
+    CHECK(items[42].kind == DecodedItem::Kind::Data);
+    CHECK(items[42].value == 0b101);
+    // A search byte spans its 24 slots: eight of (67 + 67 + 65) us, the last one 60 us long.
+    CHECK(std::abs((items[31].end - items[31].start) - 1587e-6) < 1e-9);
+    CHECK(items[31].value == 0x28);
+
+    // From the middle of a low pulse and of a byte: nothing until the next reset.
+    LogicSignal cut = l.signals[0];
+    const double from = items[8].start + 10e-6; // inside BE's first slot
+    cut.initial = level_at(cut, from);
+    cut.start = from; // low from there for 50 us only: a slot, not a reset
+    std::erase_if(cut.changes, [from](const auto& c) { return c.first <= from; });
+    const auto later = texts(decode_onewire(cut));
+    REQUIRE(!later.empty());
+    CHECK(later[0] == "Reset (no presence)");
+    CHECK(decode_onewire({}).empty());
+
+    // A pin that starts low until the end of the master's first reset: the
+    // device takes it for a reset and answers. Without a known start, its
+    // length is unknown and it is not read.
+    Lines p({false});
+    p.period = 1e-6;
+    p.wait(2000);
+    p.set(0, true);
+    p.wait(30);
+    ow_pulse(p, 120, 470);
+    ow_write(p, 0xCC);
+    LogicSignal from_start = p.signals[0];
+    from_start.start = 0.0;
+    const auto first = decode_onewire(from_start);
+    CHECK((texts(first) == std::vector<std::string>{"Reset", "CC Skip ROM"}));
+    REQUIRE(!first.empty());
+    CHECK(first[0].start == 0.0);
+    CHECK(texts(decode_onewire(p.signals[0])).empty());
 }
