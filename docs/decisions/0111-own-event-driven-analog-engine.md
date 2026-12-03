@@ -89,7 +89,10 @@ The owner accepted all three on 2026-12-03.
 - The session gains an engine choice; the ngspice path is unchanged except
   for two functions moved into shared code.
 - The user guides would describe the option and its approximations once it
-  is offered in the interface (not part of this ADR).
+  is offered in the interface (not part of this ADR). Since SN-319
+  (2026-12-03) it is: Simulate > Event-Driven Analog Engine (Experimental),
+  an application setting that reaches the engine process in the run request;
+  the variable still chooses for the command line and scripts.
 - Merged into `main` on 2026-12-03 at the owner's word (pull request
   #351), before the freeze of 2026-12-15.
 - With the variable set, the "Exact microcontroller edges" setting no

@@ -239,6 +239,7 @@ TEST_CASE("remote: a start message carries the whole run request")
     c3.options.uart_links["uart0"] = {"tcp:4000", "auto_reset"};
     request.mcus.push_back(c3);
     request.debugging = true;
+    request.analog_engine = sim::AnalogEngine::Events; // Simulate > Event-Driven Analog Engine (SN-319)
     sim::protocol::EngineSetup setup;
     setup.library_dir = "lib";
     setup.application_dir = "app";
@@ -254,6 +255,7 @@ TEST_CASE("remote: a start message carries the whole run request")
     CHECK(read.vectors == request.vectors);
     CHECK(read.current_probes == request.current_probes);
     CHECK(read.ring_capacity == 50000 && read.debugging);
+    CHECK(read.analog_engine == sim::AnalogEngine::Events);
     REQUIRE(read.mcus.size() == 2);
     CHECK(read.mcus[0].component == 42);
     CHECK(read.mcus[0].options.chip == "stm32f103");
@@ -340,6 +342,25 @@ TEST_CASE("remote: an interactive run is mirrored and controlled")
     CHECK(session.status().state == sim::RunState::Stopped);
     CHECK(!session.active());
     CHECK(!session.samples("cap").empty()); // the last run stays readable
+}
+
+TEST_CASE("remote: the window's engine choice reaches the engine process and comes back in the status")
+{
+    // SN-319: the choice travels in the run request, not in the engine
+    // process's environment, and the status says which engine ran.
+    REQUIRE(test::engine() != nullptr);
+    for (const auto engine : {sim::AnalogEngine::Events, sim::AnalogEngine::Ngspice}) {
+        Loopback link;
+        sim::RemoteSession session(link, test_setup());
+        auto request = rc_request(model::SimulationMode::Interactive);
+        request.analog_engine = engine;
+        std::string error;
+        REQUIRE(session.start(request, error));
+        REQUIRE(pump_until(link, [&] { return session.status().sim_time > 0.02; }));
+        CHECK(session.status().events_engine == (engine == sim::AnalogEngine::Events));
+        session.stop();
+        CHECK(session.status().events_engine == (engine == sim::AnalogEngine::Events)); // the last run's engine stays
+    }
 }
 
 TEST_CASE("remote: a transient result arrives complete")

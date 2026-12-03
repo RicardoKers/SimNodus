@@ -71,6 +71,16 @@ public:
 
     void set_speed(double speed);
     void set_gdb_port(int port) { gdb_port_ = port; } // -1: no debugging
+    // SimNodus's event engine (experimental, ADR 0111) for the next run's
+    // circuit if it can run it (Simulate > Event-Driven Analog Engine, SN-319);
+    // off: ngspice, unless SIMNODUS_ANALOG_ENGINE=events.
+    void set_events_engine(bool on) { events_engine_ = on; }
+    sim::AnalogEngine analog_engine() const
+    {
+        return events_engine_ ? sim::AnalogEngine::Events : sim::AnalogEngine::FromEnvironment;
+    }
+    // Whether the current or last run's circuit ran on the event engine.
+    bool events_engine_used() const { return session_->status().events_engine; }
     // Whether the project's Wi-Fi gateway may use this computer's network in
     // the next run started from the window (DE9c); runs from automation
     // bring their own decision.
@@ -225,6 +235,7 @@ private:
     QElapsedTimer charts_painted_;
     sim::RunState last_state_ = sim::RunState::Idle;
     int gdb_port_ = -1;
+    bool events_engine_ = false;
     bool network_allowed_ = false;
 };
 

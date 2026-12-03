@@ -45,7 +45,8 @@ namespace simnodus::sim {
 
 class NgspiceSession;
 
-// Which analog engine runs a circuit (experiment E-13, SN-313). The default
+// Which analog engine runs a circuit (experiment E-13, SN-313). The window's
+// Simulate > Event-Driven Analog Engine asks for Events (SN-319). The default
 // reads the environment: SIMNODUS_ANALOG_ENGINE=events selects SimNodus's own
 // event engine (experimental) for the circuits it supports; anything else,
 // or no variable, is ngspice, as before.

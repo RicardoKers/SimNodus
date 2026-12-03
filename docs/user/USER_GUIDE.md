@@ -440,6 +440,33 @@ microcontroller, **Exact microcontroller edges** gives the circuit a time
 point at every firmware edge, so PWM and other square waves are exact on the
 scope; runs are slower.
 
+### Event-driven analog engine (experimental)
+
+**Simulate > Event-Driven Analog Engine (Experimental)** solves the circuit
+on SimNodus's own analog engine instead of ngspice. It is a setting of
+SimNodus on this computer, not of the project: it stays on for the next
+runs and projects until it is turned off, and it changes only while no
+simulation runs.
+
+- It solves circuits of resistors, capacitors, inductors, sources,
+  switches, diodes and LEDs, with or without a microcontroller board, in
+  both modes. A circuit with parts it cannot solve yet (transistors and most
+  integrated circuits) runs on ngspice as before.
+- The Messages panel names the engine of each run: *Analog engine: SimNodus
+  events (experimental)* with what it approximates, or *Analog engine:
+  ngspice* with the parts the event engine cannot run. While it runs, the
+  status bar shows *Interactive, event engine, experimental*.
+- The circuit is one continuous solution, without segments, with points on
+  the maximum time step and on both sides of every input change (a firmware
+  edge, a switch, a button). Microcontroller edges are always exact, so
+  *Exact microcontroller edges* shows on and locked in the settings while
+  the option is on; the project keeps its own setting for ngspice.
+- Diodes and LEDs are straight segments, an approximation listed in
+  Messages.
+- It is experimental: it was measured against ngspice on a set of test
+  circuits (experiment E-13), not on every circuit. Where a result matters,
+  turn the option off and compare with ngspice.
+
 ## Chart recorder
 
 The **Chart Recorder** (Instruments) is a plot placed on the schematic, for
@@ -712,7 +739,7 @@ results are read correctly.
   matches. Open switches are 10^15 Ω, the voltmeter has a 1 GΩ input and
   the ammeter is ideal; LEDs have no current limit, so an LED without a
   resistor draws an unrealistic current.
-- Interactive runs are computed in segments (1 s by default).
+- Interactive runs on ngspice are computed in segments (1 s by default).
   Capacitor voltages and inductor currents are carried over, and so are
   the voltages of nodes held only by semiconductors, resistors, capacitors
   and switches (a transistor's base behind an open switch). Junction charge
