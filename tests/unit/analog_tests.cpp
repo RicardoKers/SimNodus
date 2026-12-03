@@ -540,6 +540,34 @@ TEST_CASE("analog: a switch opening an inductor's path hands the current to the 
     CHECK(e->stats().events > 0);
 }
 
+TEST_CASE("analog: a watch fires when a mode event makes its node jump across it")
+{
+    // The switch closes when C1 reaches 1 V; node o jumps from 3.3 uV to 3.297 V.
+    auto e = make_engine({
+        "V1 in 0 DC 3.3",
+        "R1 in c 1k",
+        "C1 c 0 1u IC=0",
+        "S1 in o c 0 swm",
+        "R2 o 0 1k",
+        ".model swm SW(VT=1 VH=0 RON=1 ROFF=1e9)",
+    });
+    REQUIRE(e->ok());
+    REQUIRE(e->start());
+    const int o = unknown(*e, "o");
+    const int falling = e->add_watch({{o, 1.0}}, -1.83, -1);
+    const int rising = e->add_watch({{o, 1.0}}, -1.83, +1);
+    const auto stop = e->advance(5e-3);
+    REQUIRE(stop.kind == EventEngine::Stop::Kind::watch);
+    CHECK(stop.watch == rising);
+    const double closing = -1e-3 * std::log(1.0 - 1.0 / 3.3);
+    std::printf("  jump: watch at %.12g s, switch at %.12g s, v(o) %.6f V\n", e->time(), closing, e->value(o));
+    CHECK(near(e->time(), closing, 1e-12));
+    CHECK(e->value(o) > 3.29);
+    // The falling watch stays armed and does not fire on a rising jump.
+    CHECK(e->advance(5e-3).kind == EventEngine::Stop::Kind::reached);
+    e->set_watch(falling, -1.83, -1, false);
+}
+
 TEST_CASE("analog: simultaneous events in two identical branches (G13a.2)")
 {
     EngineOptions o;

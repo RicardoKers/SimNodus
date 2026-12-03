@@ -98,7 +98,11 @@ public:
     double input(int index) const { return inputs_[static_cast<std::size_t>(index)]; }
 
     // Watches: g = sum(terms) + c on x. They fire when g crosses zero in the
-    // given direction (+1 rising, -1 falling, 0 both) and stop advance().
+    // given direction (+1 rising, -1 falling, 0 both) and stop advance(),
+    // also when the state jumps across zero at a mode event or a source step
+    // (an algebraic node behind a switch). A fired watch is disabled until
+    // set_watch enables it again. Jumps caused by set_input are the caller's
+    // to check: it knows when it changes an input.
     int add_watch(std::vector<std::pair<int, double>> terms, double c, int direction);
     void set_watch(int id, double c, int direction, bool enabled);
 
@@ -239,6 +243,13 @@ private:
     void refresh_fast();
     void make_guard(GuardState& g, const Topology& T) const;
     void refresh_watches();
+    // The enabled watches' values now, and the first one a jump since then
+    // crossed in its direction (-1 if none).
+    void watch_values(std::vector<double>& out) const;
+    int jumped_watch(const std::vector<double>& before) const;
+    Stop fire_watch(int watch);
+    std::vector<double> watch_before_;
+    mutable Eigen::VectorXd xw_;
     bool settle();
     void update_pieces(bool initial);
     void emit(bool event);

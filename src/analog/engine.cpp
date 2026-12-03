@@ -427,6 +427,47 @@ void EventEngine::refresh_watches()
     }
 }
 
+void EventEngine::watch_values(std::vector<double>& out) const
+{
+    out.clear();
+    if (watch_guards_.empty()) {
+        return;
+    }
+    x_now(xw_);
+    for (const auto& g : watch_guards_) {
+        double v = g.c;
+        for (const auto& [j, a] : g.terms) {
+            v += a * xw_(j);
+        }
+        out.push_back(v);
+    }
+}
+
+int EventEngine::jumped_watch(const std::vector<double>& before) const
+{
+    // The enabled watches are the same before and after (a jump does not
+    // enable or disable any), in the same order.
+    if (before.empty() || watch_guards_.size() != before.size()) {
+        return -1;
+    }
+    x_now(xw_);
+    for (std::size_t k = 0; k < watch_guards_.size(); ++k) {
+        const auto& g = watch_guards_[k];
+        double v = g.c;
+        for (const auto& [j, a] : g.terms) {
+            v += a * xw_(j);
+        }
+        const double a = before[k];
+        const bool crossed = g.direction > 0 ? (a <= 0.0 && v > 0.0)
+                           : g.direction < 0 ? (a >= 0.0 && v < 0.0)
+                                             : ((a < 0.0) != (v < 0.0));
+        if (crossed) {
+            return g.watch;
+        }
+    }
+    return -1;
+}
+
 void EventEngine::load(TrialPtr trial, const Eigen::VectorXd& y1)
 {
     cur_ = std::move(trial);
@@ -1235,6 +1276,17 @@ void EventEngine::emit(bool event)
     sink_(t_, xout_, event);
 }
 
+EventEngine::Stop EventEngine::fire_watch(int watch)
+{
+    ++stats_.watch_events;
+    watches_[static_cast<std::size_t>(watch)].enabled = false;
+    refresh_watches();
+    Stop stop;
+    stop.kind = Stop::Kind::watch;
+    stop.watch = watch;
+    return stop;
+}
+
 EventEngine::Stop EventEngine::advance(double t_end)
 {
     Stop stop;
@@ -1281,12 +1333,7 @@ EventEngine::Stop EventEngine::advance(double t_end)
             const int next_state = hit->next;
             const int watch = hit->watch;
             if (watch >= 0) {
-                ++stats_.watch_events;
-                watches_[static_cast<std::size_t>(watch)].enabled = false;
-                refresh_watches();
-                stop.kind = Stop::Kind::watch;
-                stop.watch = watch;
-                return stop;
+                return fire_watch(watch);
             }
             // Zeno diagnostic: a run of mode events each less than 1 ps after
             // the previous one (chattering at a threshold without hysteresis,
@@ -1310,6 +1357,10 @@ EventEngine::Stop EventEngine::advance(double t_end)
             if (o_.event_samples) {
                 emit(true);
             }
+            const bool watching = !watch_guards_.empty();
+            if (watching) {
+                watch_values(watch_before_);
+            }
             current_y1(y1_);
             next_ = cur_->modes;
             next_[static_cast<std::size_t>(slot)] = next_state;
@@ -1327,20 +1378,36 @@ EventEngine::Stop EventEngine::advance(double t_end)
             if (o_.event_samples) {
                 emit(true);
             }
+            if (watching) {
+                if (const int w = jumped_watch(watch_before_); w >= 0) {
+                    return fire_watch(w);
+                }
+            }
             continue;
         }
         const double eps = 1e-15 + 1e-13 * std::fabs(t_);
+        int jumped = -1;
         if (t_ + eps >= next_break_) {
+            const bool watching = !watch_guards_.empty();
+            if (watching) {
+                watch_values(watch_before_);
+            }
             update_pieces(false);
             if (!ok()) {
                 stop.kind = Stop::Kind::error;
                 return stop;
+            }
+            if (watching) {
+                jumped = jumped_watch(watch_before_);
             }
         }
         if (o_.output_step > 0.0 && t_ + eps >= next_sample_) {
             emit(false);
             ++sample_index_;
             next_sample_ = static_cast<double>(sample_index_) * o_.output_step;
+        }
+        if (jumped >= 0) {
+            return fire_watch(jumped); // after the grid sample of this instant
         }
     }
     return stop;
