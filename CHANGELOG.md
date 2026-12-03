@@ -4,6 +4,11 @@ All entries describe actual repository changes, not promised simulator capabilit
 
 ## Unreleased
 
+### Fixed (2026-12-03, SN-317: owner's report)
+
+- **The Signal Analyzer drew only part of the window at short time steps** (example 02 at 1 µs and 50 ms/div showed its last 0.2 s): each channel keeps its last 200 000 samples, which is 0.2 s at 1 µs. Now the samples that fall out are kept for the plot as the lowest and highest value of every 250 µs, back to 25 s, like an oscilloscope's peak-detect mode (AN-09), so the screen stays full and short spikes stay visible; zooming into that older part shows no more detail. The trigger finds its edges there too. Measurements, the Logic lanes, channels with a reference and Export CSV keep using the full-resolution samples; when a window holds none, the measurement row says from when they begin. The envelope is kept only by the editor's copy of a plotted channel (at most 3.2 MB each).
+- The history line under the trigger settings always gave the span at a 100 µs step ("about 20 s"); it now uses the run's maximum step and mentions the envelope.
+
 ## 0.20.0 — 2026-11-24
 
 ### Added (2026-11-24, SN-305 to SN-310: owner's requests)

@@ -140,7 +140,10 @@ public:
 
     // Analyzer data.
     const std::vector<Channel>& channels() const { return channels_; }
-    // With `bucket` (seconds), thinned for display (see SampleRing::since).
+    // With `bucket` (seconds), thinned for display (see SampleRing::since)
+    // and, for a channel to ground, reaching into the envelope of the samples
+    // the history has dropped (AN-09); without, the full-resolution samples
+    // alone, for measurements and exports.
     std::vector<sim::Sample> samples(const Channel& channel, double from, double bucket = 0.0) const;
     sim::TransientResult transient_result() const { return session_->transient_result(); }
     bool transient_mode() const { return mode_ == model::SimulationMode::Transient; }

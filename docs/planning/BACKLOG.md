@@ -170,6 +170,7 @@ translation; the order may change with the owner's lessons.
 | SN-308 | A small teaching memory of 4 address and 4 data bits (owner's request of 2026-11-24) | done 2026-11-24: part `ram16x4` (Memories, `tools/generate_device_parts.py`), device `ram16x4` (separate D and Q, write while WE is low once armed, words listed on the symbol: `screen.listing`), a level property without supply or ground pins; example 75; fixed the Memory Viewer for the first chip of a group without a board; device, session, library and GUI tests |
 | SN-309 | Highlight a net to see everything connected to it (owner's request of 2026-11-24) | done 2026-11-24: View > Highlight Net (H), right-click menu, Esc; anchored on a pin, wire or label ID, so it follows edits; status bar lists the pins; `view.net`; GUI test |
 | SN-310 | Export the diagram as SVG and PNG with a light or dark background (owner's request of 2026-11-24) | done 2026-11-24: File > Export Diagram (format, background, PNG size), `diagram_export.cpp` with Qt SVG, `theme::canvas_colors`, `view.export` (refreshes the canvas first); GUI test |
+| SN-317 | The analyzer drew half the window at a 1 µs step (owner's report of 2026-12-03, example 02 at 50 ms/div) | done 2026-12-03: `SampleRing::keep_envelope` (lowest and highest of every 250 µs, back to 25 s) for plotted channels only, `Session::plot_samples_since`; measurements, lanes, differences and CSV on the full samples; history line from the run's step; ring and GUI tests; guides in English and pt-BR |
 
 ## ESP32-C3 track — own emulator (from 2026-10-28)
 

@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-12-03 on the branch `experiment/e13-analog-engine` (experiment E-13, the own analog engine; isolated, no merge); 2026-11-24 (release 0.20.0). Keep this file short: present state, last results, next
+Updated: 2026-12-03 (SN-317: the analyzer's plot keeps an envelope of older samples; on the branch `experiment/e13-analog-engine`: experiment E-13, DE13 decided by the owner); 2026-11-24 (release 0.20.0). Keep this file short: present state, last results, next
 steps. Replace it, do not append. History of the first development line
 (2026-08-31 → 2026-10-06) is in
 [archive/2026-10-legacy/CURRENT.md](../archive/2026-10-legacy/CURRENT.md);
@@ -8,16 +8,20 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
 
 ## Where we are
 
+- **SN-317 (owner's report of 2026-12-03)**: at a 1 µs step the Signal
+  Analyzer drew only its last 0.2 s (200 000 samples per channel). A plotted
+  channel now keeps the lowest and highest value of every 250 µs of the
+  samples that fall out, back to 25 s, so the window stays full; measurements,
+  lanes, differences and CSV keep the full-resolution samples. Not released.
 - **Experiment E-13 on the branch `experiment/e13-analog-engine`** (owner's
   request of 2026-12-02; [plan](../experiments/E-13-plan.md),
-  [results](../experiments/E-13-results.md), SN-311..SN-315): an own
+  [results](../experiments/E-13-results.md), SN-311..SN-316): an own
   event-driven engine for piecewise-linear circuits (`src/analog/`) with
   exact edges from the firmware, and a time-parallel Newton with a GPU
   study. Selected only by `SIMNODUS_ANALOG_ENGINE=events`; a draft pull
-  request, no merge, no release; `main` and the freeze of 2026-12-15 stay
-  untouched. Phase 1 meets gate G13a (26.9x real time on the synchronous
-  buck, 9.7x with the PWL diode; within 0.06 % of ngspice on the same
-  model). Phase 2 meets G13b (measured on Windows; the Linux `ctest`
+  request, no release; `main` takes it only when the owner says. Phase 1
+  meets gate G13a (26.9x real time on the synchronous buck, 9.7x with the
+  PWL diode; within 0.06 % of ngspice on the same model). Phase 2 meets G13b (measured on Windows; the Linux `ctest`
   passes on the pull request's CI): with the variable, 54 of the 75
   examples run on the engine (the others on ngspice with an Info note),
   exact edges at 14.6-20.8x real time on examples 10, 13 and 14 (ngspice:

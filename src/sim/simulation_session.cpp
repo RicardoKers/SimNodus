@@ -585,6 +585,17 @@ std::vector<Sample> SimulationSession::samples_since(const std::string& vector, 
     return it == rings_.end() ? std::vector<Sample>{} : it->second->since(from, bucket);
 }
 
+std::vector<Sample> SimulationSession::plot_samples_since(const std::string& vector, double from, double bucket) const
+{
+    std::lock_guard lock(mutex_);
+    const auto it = rings_.find(lower(vector));
+    if (it == rings_.end()) {
+        return {};
+    }
+    it->second->keep_envelope();
+    return it->second->envelope_since(from, bucket);
+}
+
 std::vector<std::pair<double, bool>> SimulationSession::transitions_since(const std::string& vector, double from,
     double threshold, bool& initial) const
 {

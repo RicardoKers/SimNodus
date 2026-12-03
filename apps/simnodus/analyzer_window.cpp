@@ -333,9 +333,19 @@ void AnalyzerWindow::reload()
         return;
     }
     const auto status = controller_->status();
-    history_->setText(tr("Retained history: the last 200 000 samples of each channel (about %1 at the current "
+    // At the run's own maximum step.
+    const double full = static_cast<double>(sim::RunRequest{}.ring_capacity)
+        * std::max(controller_->snapshot().settings().max_step, 1e-9);
+    QString history = tr("Retained history: the last 200 000 samples of each channel (about %1 at the current "
                          "time step).")
-                          .arg(format_seconds(200000 * 1e-4)));
+                          .arg(format_seconds(full));
+    if (full < sim::SampleRing::envelope_span) {
+        history += QLatin1Char(' ')
+            + tr("Older parts are drawn from the lowest and highest value of every %1, back to %2; measurements use "
+                 "only the full samples.")
+                  .arg(format_seconds(sim::SampleRing::envelope_bucket), format_seconds(sim::SampleRing::envelope_span));
+    }
+    history_->setText(history);
     if (controller_->transient_mode() && status.state == sim::RunState::Finished) {
         // Complete record with zoom and pan (AN-06).
         record_mode_ = true;
@@ -1405,6 +1415,10 @@ void AnalyzerWindow::update_measurements()
         if (m->duty) {
             parts << tr("duty %1 %").arg(QString::number(*m->duty * 100, 'f', 1));
         }
+    } else if (!record_mode_ && !t.samples.empty() && t.samples.front().time > scope_->window_start()) {
+        // The window shows only the envelope of older samples (AN-09).
+        parts << QStringLiteral("<b>%1</b>").arg(t.name.toHtmlEscaped())
+              << tr("measurements use the full-resolution samples, from %1").arg(format_seconds(t.samples.front().time));
     }
     QString text = parts.join(QStringLiteral("&nbsp;&nbsp;"));
     if (scope_->cursors_enabled()) {

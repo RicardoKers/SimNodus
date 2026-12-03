@@ -2748,6 +2748,69 @@ private slots:
 #endif
     }
 
+    void analyzer_fills_its_window_at_a_1_us_step()
+    {
+#if !defined(SIMNODUS_TEST_NGSPICE_LIBRARY)
+        QSKIP("No ngspice configured for this build.");
+#else
+        // Owner's report of 2026-12-03: example 02 at a 1 us step, 50 ms/div,
+        // triggered, drew only the last 0.2 s (200 000 samples). The plot now
+        // reaches back through the envelope of the dropped samples (AN-09).
+        QStringList errors;
+        QStringList warnings;
+        QVERIFY(doc().open_copy(
+            QStringLiteral(SIMNODUS_TEST_EXAMPLES_DIR "/01_Analog_circuits/02_RC_filter_with_pulse.snx"), errors, warnings));
+        auto settings = doc().schematic().settings();
+        settings.max_step = 1e-6;
+        settings.speed = 0.0;
+        doc().apply(editing::set_settings(doc().schematic(), settings));
+        window_->show_analyzer();
+        AnalyzerWindow* analyzer = window_->analyzer();
+        analyzer->set_timebase(0.05);
+        analyzer->set_triggered(true);
+        analyzer->set_trigger(0, 1.0, true, 0); // the 2 Hz pulse's rising edges
+        window_->run();
+        QElapsedTimer wall;
+        wall.start();
+        while (window_->run_controller()->status().sim_time < 1.3 && wall.elapsed() < 120000) {
+            QTest::qWait(40);
+        }
+        window_->run_controller()->pause_or_resume();
+        QTRY_COMPARE_WITH_TIMEOUT(window_->run_controller()->state(), sim::RunState::Paused, 5000);
+        const double now = window_->run_controller()->status().sim_time;
+        // The full-resolution samples cover the last 0.2 s only.
+        const auto full = window_->run_controller()->samples(window_->run_controller()->channels()[0], 0.0);
+        QVERIFY(!full.empty());
+        QVERIFY2(full.front().time > now - 0.25, qPrintable(QStringLiteral("full from %1 s").arg(full.front().time)));
+        analyzer->refresh();
+        const double start = analyzer->scope()->window_start();
+        const double end = analyzer->scope()->window_end();
+        QVERIFY(std::abs((end - start) - 0.5) < 1e-6);
+        QVERIFY2(start < now - 0.3, qPrintable(QStringLiteral("window %1-%2 s at %3 s").arg(start).arg(end).arg(now)));
+        const auto& traces = analyzer->scope()->traces();
+        QCOMPARE(traces.size(), std::size_t{2});
+        for (const auto& trace : traces) {
+            QVERIFY(!trace.samples.empty());
+            // Data from the left edge of the window to its right edge.
+            QVERIFY2(trace.samples.front().time <= start + 0.005,
+                qPrintable(QStringLiteral("%1 starts at %2 s, window %3 s").arg(trace.name).arg(trace.samples.front().time).arg(start)));
+            QVERIFY(trace.samples.back().time >= std::min(end, now) - 0.005);
+        }
+        // The pulse keeps its levels and the RC its charge curve.
+        double low = 9;
+        double high = -9;
+        for (const auto& s : traces[0].samples) {
+            if (s.time >= start && s.time <= end) {
+                low = std::min(low, s.value);
+                high = std::max(high, s.value);
+            }
+        }
+        QVERIFY(std::abs(low) < 1e-3);
+        QVERIFY(std::abs(high - 5.0) < 1e-3);
+        window_->stop();
+#endif
+    }
+
     void scrolling_traces_do_not_tremble()
     {
 #if !defined(SIMNODUS_TEST_NGSPICE_LIBRARY)

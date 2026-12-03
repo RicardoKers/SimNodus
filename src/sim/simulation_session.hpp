@@ -141,6 +141,11 @@ public:
     virtual std::vector<Sample> samples(const std::string& vector) const = 0;
     // Only the samples at or after `from` (cheap for a scrolling display).
     virtual std::vector<Sample> samples_since(const std::string& vector, double from, double bucket = 0.0) const = 0;
+    // For a plot (AN-09): as samples_since, but older than the full-resolution
+    // samples it reaches into the envelope of the dropped ones (lowest and
+    // highest per 250 us, back to 25 s; see SampleRing::keep_envelope), which
+    // the vector's ring starts keeping at its first plot.
+    virtual std::vector<Sample> plot_samples_since(const std::string& vector, double from, double bucket) const = 0;
     // Level changes of a vector since `from` (logic lanes of probes), without copying its samples.
     virtual std::vector<std::pair<double, bool>> transitions_since(const std::string& vector, double from,
         double threshold, bool& initial) const = 0;
@@ -210,6 +215,7 @@ public:
 
     std::vector<Sample> samples(const std::string& vector) const override;
     std::vector<Sample> samples_since(const std::string& vector, double from, double bucket = 0.0) const override;
+    std::vector<Sample> plot_samples_since(const std::string& vector, double from, double bucket) const override;
     std::vector<std::pair<double, bool>> transitions_since(const std::string& vector, double from, double threshold,
         bool& initial) const override;
     std::optional<double> latest(const std::string& vector) const override;

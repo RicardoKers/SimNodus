@@ -47,8 +47,9 @@ SimulationSettingsDialog::SimulationSettingsDialog(const model::SimulationSettin
     }
     interactive_step_->setToolTip(tr("The longest step the circuit takes. A shorter one shows faster signals (PWM "
                                      "edges, switching converters, serial bits) and costs time in proportion: 1 µs "
-                                     "runs about ten times slower than 10 µs, and the Signal Analyzer's history "
-                                     "of 200 000 samples then covers 0.2 s."));
+                                     "runs about ten times slower than 10 µs, and the Signal Analyzer then keeps "
+                                     "the last 0.2 s at full resolution (older parts as the lowest and highest "
+                                     "value of every 250 µs)."));
     interactive_form->addRow(tr("Maximum time step"), interactive_step_);
     segment_ = new QLineEdit(QString::fromStdString(model::format_engineering(settings.segment)));
     segment_->setToolTip(tr("The engine restarts every segment to keep memory bounded (0.5 s to 2 s)."));
