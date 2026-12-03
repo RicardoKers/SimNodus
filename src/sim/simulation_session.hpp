@@ -37,9 +37,25 @@
 #include <thread>
 #include <vector>
 
+namespace simnodus::analog {
+class Circuit;
+}
+
 namespace simnodus::sim {
 
 class NgspiceSession;
+
+// Which analog engine runs a circuit (experiment E-13, SN-313). The default
+// reads the environment: SIMNODUS_ANALOG_ENGINE=events selects SimNodus's own
+// event engine (experimental) for the circuits it supports; anything else,
+// or no variable, is ngspice, as before.
+enum class AnalogEngine { FromEnvironment, Ngspice, Events };
+AnalogEngine analog_engine_from_environment();
+
+// Whether an interactive run takes exact edges (ADR 0093): the project's
+// setting, and always when the event engine is asked for (DE13 (B), ADR 0111),
+// whichever engine then runs the circuit. FromEnvironment reads the variable.
+bool uses_exact_edges(const model::SimulationSettings& settings, AnalogEngine engine);
 
 enum class RunState { Idle, Running, Paused, Finished, Stopped, Failed };
 
@@ -67,6 +83,7 @@ struct RunRequest {
     // Firmware lead over the circuit, set from the settings' mcu_quantum by start().
     std::uint64_t mcu_lead_us = 1000;
     bool debugging = false; // set by start(): a board has a GDB server
+    AnalogEngine analog_engine = AnalogEngine::FromEnvironment;
 };
 
 struct RunStatus {
@@ -83,6 +100,7 @@ struct RunStatus {
     int gdb_port = -1;             // first board's GDB port, -1 without debugging
     std::string message;         // failure reason in plain language
     std::vector<std::string> engine_output; // ngspice error lines of a failure
+    bool events_engine = false;  // the run uses SimNodus's event engine (E-13)
 };
 
 struct TransientResult {
@@ -228,7 +246,19 @@ public:
     void watch_registers(model::Id board, const std::vector<std::pair<std::uint32_t, std::uint32_t>>& ranges) override;
     void write_register(model::Id board, std::uint32_t address, unsigned size, std::uint32_t value) override;
 
+    // Input levels the event engine sent to the boards (E-13, SN-313), the
+    // latest 1024: for tests and the experiment's bench (gate G13b.3).
+    struct SentInput {
+        model::Id board = model::no_id;
+        std::string pin;
+        bool level = false;
+        std::uint64_t time_ns = 0;    // shown to the firmware from here
+        std::uint64_t changed_ns = 0; // the threshold crossing
+    };
+    std::vector<SentInput> sent_inputs() const;
+
 private:
+    std::deque<SentInput> sent_inputs_;
     // The key of `component`'s memory in the runner of the group `group` (see device_memory).
     std::uint64_t memory_key(model::Id group, model::Id component) const;
     bool start_mcus();
@@ -243,6 +273,19 @@ private:
     std::vector<std::string> segment_deck(double t0, double length, bool interactive);
     void fail(const std::string& message, NgspiceSession* engine);
     void set_state(RunState state);
+    // After an accepted point at `global` seconds: pause_at, pause, the
+    // debugger's re-anchoring, pacing against the clock and the achieved
+    // factor (shared by both engines).
+    void pace_and_pause(double global, double& last_speed);
+
+    // SimNodus's event engine (E-13, SN-313; events_session.cpp). start()
+    // compiles the circuit when the engine is selected; a circuit it cannot
+    // run falls back to ngspice with an Info diagnostic.
+    void choose_events_engine(bool interactive);
+    std::unique_ptr<analog::Circuit> compile_events_circuit(bool interactive, std::vector<std::string>& reasons);
+    void run_events_interactive();
+    void run_events_transient();
+    std::unique_ptr<analog::Circuit> events_circuit_;
 
     RunRequest request_;
     model::SimulationSettings settings_;
@@ -277,6 +320,10 @@ private:
     };
     std::set<std::string> bouncing_sources_; // lower case
     std::map<std::string, Bounce> bounces_;
+    // The contact's value `since_change` seconds after a change, and the time
+    // after the change at which it changes next (infinity once it rests).
+    static double bounce_value(double since_change, double value, double previous);
+    static double bounce_next(double since_change);
     // Controls with a rate (an encoder's knob): the value moves from `from`
     // at `start` (seconds) towards controls_'s target at `rate` per second.
     struct Slew {
@@ -292,7 +339,10 @@ private:
     // the runners themselves are thread-safe.
     std::map<model::Id, std::unique_ptr<mcu::McuBackend>> mcus_;
     std::shared_ptr<emu::WifiAir> wifi_;                      // the boards' Wi-Fi network (SN-269)
-    std::vector<std::pair<model::Id, std::string>> wifi_notes_; // its messages, with the first board
+    // Its messages, with the first board, and the analog engine's note (E-13,
+    // with no_id): given out by take_mcu_diagnostics, which the engine process
+    // forwards to the editor.
+    std::vector<std::pair<model::Id, std::string>> wifi_notes_;
     // Pin driver sources (SN-132): source name (lower case) -> board pin.
     struct McuCache {
         std::uint64_t time_ns = ~std::uint64_t{0};

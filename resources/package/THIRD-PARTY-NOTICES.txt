@@ -15,6 +15,12 @@ gateway to the computer's network), unmodified core
   contributors.
   Source: https://github.com/lwip-tcpip/lwip (tag STABLE-2_2_1_RELEASE)
 
+Eigen 3.4.0 (header-only; compiled into the simulation engine for the
+experimental analog engine of E-13), unmodified
+  License: Mozilla Public License 2.0, text in licenses/Eigen-MPL-2.0.txt.
+  Copyright (c) the Eigen authors.
+  Source: https://gitlab.com/libeigen/eigen (tag 3.4.0)
+
 Qt 6 (Qt Core, Gui, Widgets, Svg, Network and their plugins)
   License: GNU Lesser General Public License v3.0 (LGPL-3.0-only); texts in
   licenses/LGPL-3.0-only.txt and licenses/GPL-3.0-only.txt.

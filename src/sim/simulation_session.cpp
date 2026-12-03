@@ -3,6 +3,7 @@
 #include "simulation_session.hpp"
 
 #include "engine_host.hpp"
+#include "analog/circuit.hpp"
 #include "emu/wifi_air.hpp"
 #include "mcu/mcu_machine.hpp"
 #include "ngspice_runtime.hpp"
@@ -98,6 +99,9 @@ bool SimulationSession::start(RunRequest request, std::string& error)
     }
     request_ = std::move(request);
     settings_ = request_.schematic.settings();
+    // Before the boards are set up, which the choice of edges shapes; the
+    // engine itself is chosen at the end, once the vectors are known.
+    settings_.exact_edges = uses_exact_edges(settings_, request_.analog_engine);
     const bool interactive = settings_.mode == model::SimulationMode::Interactive;
     netlist_ = netlist::generate_netlist(
         request_.schematic, *request_.library, {interactive, 0.0, request_.current_probes});
@@ -407,6 +411,11 @@ bool SimulationSession::start(RunRequest request, std::string& error)
     pause_requested_ = false;
     resegment_requested_ = false;
     pause_at_ = -1.0;
+    choose_events_engine(interactive);
+    if (events_circuit_) {
+        worker_ = std::thread([this, interactive] { interactive ? run_events_interactive() : run_events_transient(); });
+        return true;
+    }
     worker_ = std::thread([this, interactive] { interactive ? run_interactive() : run_transient(); });
     return true;
 }
@@ -505,18 +514,31 @@ double SimulationSession::slewed(const Slew& slew, double target, double time)
     return target >= slew.from ? std::min(target, slew.from + travel) : std::max(target, slew.from - travel);
 }
 
-static double bounce_value(double since_change, double value, double previous)
+// Intervals (ms after the change) in which the contact is back in its previous
+// state: a fixed pattern, so runs are reproducible.
+static constexpr double bounce_open[][2] = {{0.3, 0.6}, {1.0, 1.5}, {2.1, 2.4}, {3.0, 3.2}};
+
+double SimulationSession::bounce_value(double since_change, double value, double previous)
 {
-    // Intervals (ms after the change) in which the contact is back in its previous
-    // state: a fixed pattern, so runs are reproducible.
-    static constexpr double open[][2] = {{0.3, 0.6}, {1.0, 1.5}, {2.1, 2.4}, {3.0, 3.2}};
     const double ms = since_change * 1e3;
-    for (const auto& interval : open) {
+    for (const auto& interval : bounce_open) {
         if (ms >= interval[0] && ms < interval[1]) {
             return previous;
         }
     }
     return value;
+}
+
+double SimulationSession::bounce_next(double since_change)
+{
+    for (const auto& interval : bounce_open) {
+        for (const double ms : interval) {
+            if (ms * 1e-3 > since_change) {
+                return ms * 1e-3;
+            }
+        }
+    }
+    return std::numeric_limits<double>::infinity();
 }
 
 std::optional<double> SimulationSession::control(model::Id component, int slot) const
@@ -1618,6 +1640,69 @@ void SimulationSession::mcu_reset(model::Id component)
     }
 }
 
+void SimulationSession::pace_and_pause(double global, double& last_speed)
+{
+    if (const double at = pause_at_; at >= 0.0 && global >= at) {
+        pause_at_ = -1.0;
+        pause_requested_ = true;
+    }
+    // Pause inside the callback: the engine thread simply waits.
+    if (pause_requested_ && !stop_requested_) {
+        set_state(RunState::Paused);
+        const auto paused_at = Clock::now();
+        std::unique_lock lock(mutex_);
+        pause_changed_.wait(lock, [this] { return !pause_requested_ || stop_requested_; });
+        status_.state = RunState::Running;
+        lock.unlock();
+        wall_origin_ += Clock::now() - paused_at;
+        history_.clear();
+    }
+    // A debugger halted and resumed a firmware: the wall time it stood still
+    // is not to be caught up.
+    if (request_.debugging) {
+        int resumes = 0;
+        for (const auto& [id, runner] : mcus_) {
+            resumes += runner->status().debug_resumes;
+        }
+        if (resumes != debug_resumes_) {
+            debug_resumes_ = resumes;
+            wall_origin_ = Clock::now();
+            sim_origin_ = global;
+            history_.clear();
+        }
+    }
+    // Pace against wall clock x speed (re-anchored when the speed changes).
+    const double speed = speed_;
+    if (speed != last_speed) {
+        wall_origin_ = Clock::now();
+        sim_origin_ = global;
+        last_speed = speed;
+        // The history's wall times count from the old origin: kept, they froze
+        // the factor for as long as the run had lasted (1.00x shown at Maximum).
+        history_.clear();
+    }
+    if (speed > 0.0 && !stop_requested_) {
+        const auto target = wall_origin_
+            + std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double>((global - sim_origin_) / speed));
+        if (target > Clock::now() + std::chrono::milliseconds(1)) {
+            std::this_thread::sleep_until(target);
+        }
+    }
+    // Achieved factor over the last ~2 s.
+    const double wall = seconds_since(wall_origin_);
+    if (history_.empty() || wall - history_.back().first >= 0.05) {
+        history_.emplace_back(wall, global);
+        while (history_.size() > 2 && history_.back().first - history_.front().first > 2.0) {
+            history_.erase(history_.begin());
+        }
+        if (history_.size() >= 2) {
+            const double dw = history_.back().first - history_.front().first;
+            std::lock_guard lock(mutex_);
+            status_.achieved_factor = dw > 0 ? (history_.back().second - history_.front().second) / dw : 0.0;
+        }
+    }
+}
+
 void SimulationSession::run_interactive()
 {
     // The boards start first; the circuit waits for the firmware.
@@ -1823,65 +1908,7 @@ void SimulationSession::run_interactive()
         }
         feed_edges(*engine, point.time);
         pass_serial_bytes();
-        if (const double at = pause_at_; at >= 0.0 && global >= at) {
-            pause_at_ = -1.0;
-            pause_requested_ = true;
-        }
-        // Pause inside the callback: the engine thread simply waits.
-        if (pause_requested_ && !stop_requested_) {
-            set_state(RunState::Paused);
-            const auto paused_at = Clock::now();
-            std::unique_lock lock(mutex_);
-            pause_changed_.wait(lock, [this] { return !pause_requested_ || stop_requested_; });
-            status_.state = RunState::Running;
-            lock.unlock();
-            wall_origin_ += Clock::now() - paused_at;
-            history_.clear();
-        }
-        // A debugger halted and resumed a firmware: the wall time it stood still
-        // is not to be caught up.
-        if (request_.debugging) {
-            int resumes = 0;
-            for (const auto& [id, runner] : mcus_) {
-                resumes += runner->status().debug_resumes;
-            }
-            if (resumes != debug_resumes_) {
-                debug_resumes_ = resumes;
-                wall_origin_ = Clock::now();
-                sim_origin_ = global;
-                history_.clear();
-            }
-        }
-        // Pace against wall clock x speed (re-anchored when the speed changes).
-        const double speed = speed_;
-        if (speed != last_speed) {
-            wall_origin_ = Clock::now();
-            sim_origin_ = global;
-            last_speed = speed;
-            // The history's wall times count from the old origin: kept, they froze
-            // the factor for as long as the run had lasted (1.00x shown at Maximum).
-            history_.clear();
-        }
-        if (speed > 0.0 && !stop_requested_) {
-            const auto target = wall_origin_
-                + std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double>((global - sim_origin_) / speed));
-            if (target > Clock::now() + std::chrono::milliseconds(1)) {
-                std::this_thread::sleep_until(target);
-            }
-        }
-        // Achieved factor over the last ~2 s.
-        const double wall = seconds_since(wall_origin_);
-        if (history_.empty() || wall - history_.back().first >= 0.05) {
-            history_.emplace_back(wall, global);
-            while (history_.size() > 2 && history_.back().first - history_.front().first > 2.0) {
-                history_.erase(history_.begin());
-            }
-            if (history_.size() >= 2) {
-                const double dw = history_.back().first - history_.front().first;
-                std::lock_guard lock(mutex_);
-                status_.achieved_factor = dw > 0 ? (history_.back().second - history_.front().second) / dw : 0.0;
-            }
-        }
+        pace_and_pause(global, last_speed);
     });
 
     const double segment = std::max(settings_.segment, settings_.max_step * 10);

@@ -1,0 +1,26 @@
+{
+ "rectifier N=20000": {
+  "fp64": 32,
+  "fp32": 32,
+  "conv32": true,
+  "maxdiff": 3.552713678800501e-15
+ },
+ "buck sync N=100000": {
+  "fp64": 3,
+  "fp32": 8,
+  "conv32": true,
+  "maxdiff": 3.6548541970660153e-13
+ },
+ "buck diode N=10000": {
+  "fp64": 22,
+  "fp32": 22,
+  "conv32": true,
+  "maxdiff": 8.881784197001252e-16
+ },
+ "ring 2 ns N=1000": {
+  "fp64": 15,
+  "fp32": 15,
+  "conv32": true,
+  "maxdiff": 2.220446049250313e-16
+ }
+}

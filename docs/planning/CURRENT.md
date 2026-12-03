@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-12-03 (SN-317: the analyzer's plot keeps an envelope of older samples); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
+Updated: 2026-12-03 (SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
 steps. Replace it, do not append. History of the first development line
 (2026-08-31 → 2026-10-06) is in
 [archive/2026-10-legacy/CURRENT.md](../archive/2026-10-legacy/CURRENT.md);
@@ -13,6 +13,30 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
   channel now keeps the lowest and highest value of every 250 µs of the
   samples that fall out, back to 25 s, so the window stays full; measurements,
   lanes, differences and CSV keep the full-resolution samples. Not released.
+- **Experiment E-13, in `main` since 2026-12-03** (owner's request of
+  2026-12-02, merged at his word; [plan](../experiments/E-13-plan.md),
+  [results](../experiments/E-13-results.md), SN-311..SN-316): an own
+  event-driven engine for piecewise-linear circuits (`src/analog/`) with
+  exact edges from the firmware, and a time-parallel Newton with a GPU
+  study. Selected only by `SIMNODUS_ANALOG_ENGINE=events`
+  (experimental); not released yet. Phase 1
+  meets gate G13a (26.9x real time on the synchronous buck, 9.7x with the
+  PWL diode; within 0.06 % of ngspice on the same model). Phase 2 meets G13b (measured on Windows; the Linux `ctest`
+  passes on the pull request's CI): with the variable, 54 of the 75
+  examples run on the engine (the others on ngspice with an Info note),
+  exact edges at 14.6-20.8x real time on examples 10, 13 and 14 (ngspice:
+  3.6-4.6x), input crossings within 0.3 ns, 10 minutes flat in memory.
+  Phase 3 (research only, `tests/experiments/analog-engine/trajectory/`):
+  the trajectory Newton in C++ reproduces the prototype's iterations
+  (G13c.1 met); mixed precision meets G13c.2 on the CPU and the RTX 3050
+  (1.31e-9 V against 1e-9 V in one case on the Iris Xe); G13c.3 found no
+  measured case where the GPU beats the best CPU alternative (step by
+  step on the threads). Phase 4: the report. **DE13 decided** by the owner
+  on 2026-12-03 after his manual test,
+  [ADR 0111](../decisions/0111-own-event-driven-analog-engine.md)
+  accepted: (A) the event engine stays as an experimental option, (B)
+  exact edges whenever it is asked for (SN-316, built), (C) the GPU line
+  stops.
 - **Release 0.20.0 published on 2026-11-24** (tag `v0.20.0`, GitHub release with
   `SimNodus-0.20.0-windows-x64.zip` and `-setup.exe`), asked by the owner after
   his test of the 2026-11-24 preview:

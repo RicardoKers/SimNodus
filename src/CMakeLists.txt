@@ -14,6 +14,7 @@ endif()
 add_subdirectory(sim)
 add_subdirectory(mcu)
 add_subdirectory(emu)
+add_subdirectory(analog)
 
 add_library(simnodus_model STATIC
     model/edit.cpp
@@ -48,9 +49,10 @@ add_library(simnodus_netlist STATIC
 add_library(simnodus::netlist ALIAS simnodus_netlist)
 target_link_libraries(simnodus_netlist PUBLIC simnodus::model simnodus::library PRIVATE simnodus::warnings)
 
-add_library(simnodus_session STATIC sim/simulation_session.cpp)
+add_library(simnodus_session STATIC sim/simulation_session.cpp sim/events_session.cpp)
 add_library(simnodus::session ALIAS simnodus_session)
-target_link_libraries(simnodus_session PUBLIC simnodus::sim simnodus::netlist simnodus::mcu PRIVATE simnodus::io simnodus::emu simnodus::warnings)
+target_link_libraries(simnodus_session PUBLIC simnodus::sim simnodus::netlist simnodus::mcu PRIVATE simnodus::io simnodus::emu
+    simnodus::analog simnodus::warnings)
 
 # The editor/engine process boundary (SN-151, ADR 0101).
 add_library(simnodus_engine_link STATIC

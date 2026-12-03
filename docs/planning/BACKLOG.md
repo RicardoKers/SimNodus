@@ -288,6 +288,25 @@ owner on 2026-11-11.
 | SN-298 | SPI1-3, I2C1-3, DMA streams, the RTC calendar with backup registers, IWDG, WWDG, CRC, RNG (gate G12c) | done 2026-11-12: the F103's SPI and I2C models with the chip's pins, interrupts and DMA requests; DMA1 and DMA2 with the request tables; the RTC with alarms, wakeup and backup registers; the watchdogs, CRC, RNG (fixed sequence), the backup SRAM; ADC and DAC DMA; `f4_buses`, `f4_rtc`, `f4_station`, examples 69 to 71, the Register Viewer's map, `f4_hal_buses` with the STM32CubeF4 HAL, the timers' update and channel DMA requests; open: the board comparison of G12c.7 |
 | SN-299 | E-12 report and the board comparison of the remaining firmware | report done 2026-11-15: every gate met ([review](../experiments/E-12-results.md#gate-review-sn-299)), [ADR 0110](../decisions/0110-stm32f4-on-the-own-emulator.md) accepted (DE12, owner, 2026-11-15): the part, the examples and the guides are no longer experimental; bench session of 2026-11-16 in the results (ADC, DAC, baud rate, RTC, watchdog, SFRs); VREF+ read from the diagram (2026-11-16); `f4_station`'s PWM confirmed with its serial line and the RTC run on the board's LSI (34.3 kHz) |
 
+## Analog engine experiment (from 2026-12-02)
+
+Owner's request of 2026-12-02: see in practice, inside SimNodus, the research
+on accelerated analog simulation (exact events driven by the firmware,
+Newton over the trajectory, GPU). Plan, gates G13a-G13c and decision DE13:
+[E-13-plan.md](../experiments/E-13-plan.md), approved by the owner in the
+terms of his request. In `main` since 2026-12-03 (pull request #351; DE13
+decided by the owner the same day); `SIMNODUS_ANALOG_ENGINE=events`
+selects it.
+
+| ID | Task | Status |
+|---|---|---|
+| SN-311 | E-13 phase 0: the prototype as the Python reference (translated, rerun, golden data), the coverage inventory of the examples, the speed baseline on the owner's laptop | done |
+| SN-312 | E-13 phase 1: `src/analog/` event engine (deck reader, MNA with modes, reduction per topology, exact flow, events, PWL diodes, PWL netlist exporter, `CircuitEngine`), tests `analog-unit` and `analog-ngspice`, the bench (gate G13a) | done (G13a met) |
+| SN-313 | E-13 phase 2: the engine in the session with the own emulator, behind `SIMNODUS_ANALOG_ENGINE=events` (gate G13b) | done (G13b met: measured on Windows; Linux `ctest` 28/28 on the pull request's CI) |
+| SN-314 | E-13 phase 3: trajectory Newton in C++ (sequential, scan, parallel CPU scan), mixed precision, OpenCL, ensembles (gate G13c) | done (G13c.1 met; G13c.2 met on the CPU and the RTX 3050, 1.31e-9 V against 1e-9 V for one case on the Iris Xe; G13c.3 measured) |
+| SN-315 | E-13 phase 4: results report, evidence and the proposal for decision DE13 | done (ADR 0111 proposed) |
+| SN-316 | DE13 (owner, 2026-12-03: A, B, C; ADR 0111 accepted): exact edges whenever the event engine is asked for (B) | done (`sim::uses_exact_edges`, the run's note, test `session-events`) |
+
 ## Later (after freeze or after classroom)
 
 | ID | Task |

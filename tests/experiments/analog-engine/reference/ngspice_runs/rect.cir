@@ -1,0 +1,15 @@
+* half-wave rectifier
+V1 in 0 SIN(0 10 50)
+Rs in a 1
+D1 a out DMOD
+C1 out 0 100u
+RL out 0 1k
+.model DMOD D(IS=1e-14 N=1)
+.options method=trap
+.tran 5u 0.1 0 5u
+.control
+run
+rusage all
+wrdata rect_out.txt v(out) v(a)
+.endc
+.end

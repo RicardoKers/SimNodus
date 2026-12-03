@@ -1,0 +1,281 @@
+{
+ "experiment": "E-13",
+ "phase": 2,
+ "task": "SN-313",
+ "gate": "G13b",
+ "date": "2026-12-03",
+ "machine": "Intel Core i7-11370H, Windows 11, Release build",
+ "b1": {
+  "ctest_without_variable": "28/28 passed",
+  "examples_on_engine": [
+   "01",
+   "02",
+   "03",
+   "05",
+   "06",
+   "07",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "18",
+   "19",
+   "20",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "33",
+   "38",
+   "39",
+   "40",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59",
+   "60",
+   "61",
+   "66",
+   "67",
+   "68",
+   "69",
+   "70",
+   "71",
+   "73"
+  ],
+  "examples_on_ngspice": [
+   "04",
+   "17",
+   "21",
+   "22",
+   "23",
+   "31",
+   "32",
+   "34",
+   "35",
+   "36",
+   "37",
+   "41",
+   "42",
+   "43",
+   "62",
+   "63",
+   "64",
+   "65",
+   "72",
+   "74",
+   "75"
+  ],
+  "new_problems_with_variable": 0
+ },
+ "b2": {
+  "example10_ripple_V": 0.80514,
+  "formula_V": 0.80514,
+  "points_between_levels": 0,
+  "example13_mean_V": 0.82513,
+  "duty_times_3v3": 0.825,
+  "example14_codes_ngspice": [
+   2048,
+   819,
+   3686
+  ],
+  "example14_codes_engine": [
+   2048,
+   819,
+   3686
+  ]
+ },
+ "b3": {
+  "changed_ns": 308087107,
+  "analytic_ns": 308087106.72,
+  "error_ns": 0.28,
+  "largest_input_delay_us": 100,
+  "quantum_us": 1000
+ },
+ "b4": {
+  "method": "baseline.py with SIMNODUS_ANALOG_ENGINE=events, speed 0, 2 s, median of 3",
+  "results": [
+   {
+    "example": "02_RC_filter_with_pulse",
+    "config": "averaged",
+    "median": 268.5,
+    "range": [
+     222.71,
+     275.42
+    ]
+   },
+   {
+    "example": "02_RC_filter_with_pulse",
+    "config": "exact",
+    "median": 248.08,
+    "range": [
+     240.4,
+     254.07
+    ]
+   },
+   {
+    "example": "05_RC_charging_transient",
+    "config": "averaged",
+    "median": 8.43,
+    "range": [
+     7.99,
+     9.64
+    ]
+   },
+   {
+    "example": "05_RC_charging_transient",
+    "config": "exact",
+    "median": 10.58,
+    "range": [
+     9.82,
+     10.59
+    ]
+   },
+   {
+    "example": "06_Half_wave_rectifier",
+    "config": "averaged",
+    "median": 86.18,
+    "range": [
+     85.32,
+     88.9
+    ]
+   },
+   {
+    "example": "06_Half_wave_rectifier",
+    "config": "exact",
+    "median": 89.45,
+    "range": [
+     88.72,
+     91.5
+    ]
+   },
+   {
+    "example": "10_Lesson1_GPIO_output",
+    "config": "averaged",
+    "median": 23.85,
+    "range": [
+     23.47,
+     24.78
+    ]
+   },
+   {
+    "example": "10_Lesson1_GPIO_output",
+    "config": "exact",
+    "median": 20.77,
+    "range": [
+     20.33,
+     20.88
+    ]
+   },
+   {
+    "example": "10_Lesson1_GPIO_output",
+    "config": "board",
+    "median": 25.96,
+    "range": [
+     25.21,
+     26.13
+    ]
+   },
+   {
+    "example": "13_Blue_Pill_timer_PWM",
+    "config": "averaged",
+    "median": 20.77,
+    "range": [
+     19.31,
+     21.06
+    ]
+   },
+   {
+    "example": "13_Blue_Pill_timer_PWM",
+    "config": "exact",
+    "median": 19.16,
+    "range": [
+     18.78,
+     19.36
+    ]
+   },
+   {
+    "example": "13_Blue_Pill_timer_PWM",
+    "config": "board",
+    "median": 22.98,
+    "range": [
+     22.42,
+     23.62
+    ]
+   },
+   {
+    "example": "14_Blue_Pill_ADC_to_PWM",
+    "config": "averaged",
+    "median": 19.17,
+    "range": [
+     18.24,
+     19.43
+    ]
+   },
+   {
+    "example": "14_Blue_Pill_ADC_to_PWM",
+    "config": "exact",
+    "median": 14.55,
+    "range": [
+     14.13,
+     14.56
+    ]
+   },
+   {
+    "example": "14_Blue_Pill_ADC_to_PWM",
+    "config": "board",
+    "median": 21.85,
+    "range": [
+     21.34,
+     21.9
+    ]
+   }
+  ],
+  "limits_exact": {
+   "10": 7.95,
+   "13": 7.18,
+   "14": 6.87
+  }
+ },
+ "b5": {
+  "seconds": 600,
+  "resident_MB_per_minute": [
+   23.5,
+   23.6,
+   23.6,
+   23.6,
+   23.7,
+   23.7,
+   24.3,
+   24.4,
+   24.5,
+   24.5
+  ],
+  "range_MB_vs_first_minute": [
+   0.0,
+   1.0
+  ],
+  "pause_at_s": 300.152,
+  "pause_wall_s": 5
+ }
+}
