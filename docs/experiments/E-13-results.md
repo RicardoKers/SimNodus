@@ -28,7 +28,8 @@ Updated 2026-12-03. Branch `experiment/e13-analog-engine`.
   draft pull request: (A), (B) and (C) as proposed below;
   [ADR 0111](../decisions/0111-own-event-driven-analog-engine.md) accepted.
   (B) is built (SN-316): with the variable, runs take exact edges whatever
-  the project's setting says. Next: the merge, when the owner says.
+  the project's setting says. Merged into `main` on 2026-12-03 at the
+  owner's word (pull request #351); not released yet.
 
 ## Environment
 

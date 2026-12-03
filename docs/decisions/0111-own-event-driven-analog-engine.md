@@ -90,8 +90,8 @@ The owner accepted all three on 2026-12-03.
   for two functions moved into shared code.
 - The user guides would describe the option and its approximations once it
   is offered in the interface (not part of this ADR).
-- When to merge, with respect to the freeze of 2026-12-15, is the owner's
-  call.
+- Merged into `main` on 2026-12-03 at the owner's word (pull request
+  #351), before the freeze of 2026-12-15.
 - With the variable set, the "Exact microcontroller edges" setting no
   longer changes a run; without it, nothing changes.
 

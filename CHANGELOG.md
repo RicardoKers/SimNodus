@@ -4,6 +4,10 @@ All entries describe actual repository changes, not promised simulator capabilit
 
 ## Unreleased
 
+### Added (2026-12-03, E-13: owner's request, experimental)
+
+- **An own event-driven analog engine, experimental** (`src/analog/`, [ADR 0111](docs/decisions/0111-own-event-driven-analog-engine.md), decision DE13 by the owner): with the environment variable `SIMNODUS_ANALOG_ENGINE=events`, interactive runs of piecewise-linear circuits (resistors, capacitors, inductors, sources, switches, diodes as linear segments) step from event to event instead of through ngspice, and microcontroller edges are always exact (the "Exact microcontroller edges" setting no longer changes a run while the variable is set). Measured on Windows: 54 of the 75 examples run on it; examples 10, 13 and 14 run with exact edges at 14.6x to 20.8x real time (ngspice: 3.6x to 4.6x); a synchronous buck converter stays within 0.06 % of ngspice on the same model. A circuit the engine cannot run goes to ngspice; the Messages panel names the engine, what it approximates (for example a diode's capacitance left out) and why it fell back. Without the variable nothing changes. Eigen 3.4.0 (MPL-2.0, header-only) is a new dependency. The GPU study of the experiment stays as research code and is not part of the application.
+
 ### Fixed (2026-12-03, SN-317: owner's report)
 
 - **The Signal Analyzer drew only part of the window at short time steps** (example 02 at 1 µs and 50 ms/div showed its last 0.2 s): each channel keeps its last 200 000 samples, which is 0.2 s at 1 µs. Now the samples that fall out are kept for the plot as the lowest and highest value of every 250 µs, back to 25 s, like an oscilloscope's peak-detect mode (AN-09), so the screen stays full and short spikes stay visible; zooming into that older part shows no more detail. The trigger finds its edges there too. Measurements, the Logic lanes, channels with a reference and Export CSV keep using the full-resolution samples; when a window holds none, the measurement row says from when they begin. The envelope is kept only by the editor's copy of a plotted channel (at most 3.2 MB each).

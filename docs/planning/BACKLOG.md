@@ -294,9 +294,9 @@ Owner's request of 2026-12-02: see in practice, inside SimNodus, the research
 on accelerated analog simulation (exact events driven by the firmware,
 Newton over the trajectory, GPU). Plan, gates G13a-G13c and decision DE13:
 [E-13-plan.md](../experiments/E-13-plan.md), approved by the owner in the
-terms of his request. On the branch `experiment/e13-analog-engine` (draft
-pull request; DE13 decided on 2026-12-03, the merge when the owner says);
-`SIMNODUS_ANALOG_ENGINE=events` selects it.
+terms of his request. In `main` since 2026-12-03 (pull request #351; DE13
+decided by the owner the same day); `SIMNODUS_ANALOG_ENGINE=events`
+selects it.
 
 | ID | Task | Status |
 |---|---|---|
