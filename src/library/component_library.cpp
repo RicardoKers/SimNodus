@@ -335,7 +335,13 @@ EventModel parse_event_model(const json& m, const ComponentDefinition& d)
     // {ext:<output>_s} and {ext:<output>_e}, by the output's lower-case name.
     for (const auto& line : e.spice) {
         std::string error;
-        for (const auto& t : *tokenize_template(line, error)) {
+        // Kept in a variable: a range-for over *temporary would iterate a
+        // vector the optional's destruction has freed (C++20).
+        const auto tokens = tokenize_template(line, error);
+        if (!tokens) {
+            invalid("events.spice: " + error);
+        }
+        for (const auto& t : *tokens) {
             if (t.kind != TemplateToken::Kind::External) {
                 continue;
             }
