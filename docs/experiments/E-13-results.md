@@ -17,9 +17,10 @@ Updated 2026-12-03. Branch `experiment/e13-analog-engine`.
   (proposed).
 - **G13a met**: every item with a limit passes (G13a.1-G13a.3, G13a.5,
   G13a.6); G13a.4 and G13a.7 are reported. Numbers below.
-- **G13b met** on Windows (G13b.1-G13b.5): the engine in the session behind
-  `SIMNODUS_ANALOG_ENGINE=events`; the Linux half of G13b.1 is the pull
-  request's CI.
+- **G13b met** (G13b.1-G13b.5): the engine in the session behind
+  `SIMNODUS_ANALOG_ENGINE=events`, measured on Windows; the Linux half of
+  G13b.1 passed on the pull request's CI (`ctest` 28/28, GCC 13.3,
+  ngspice 42).
 - **G13c**: G13c.1 met; G13c.2 met on the CPU and the RTX 3050, and
   exceeded on the Intel Iris Xe for one case (1.31e-9 V against 1e-9 V);
   G13c.3 measured.
@@ -378,7 +379,7 @@ Release build, this laptop. Numbers also in
 
 | Item | Limit | Result | |
 |---|---|---|---|
-| G13b.1 without the variable | complete `ctest` as before | 28/28 (Windows); Linux on the pull request's CI | met (Windows) |
+| G13b.1 without the variable | complete `ctest` as before | 28/28 on Windows; 28/28 on Linux in the pull request's CI (Ubuntu 24.04, GCC 13.3, ngspice 42, commit `a36f5db`) | met |
 | G13b.1 with the variable | supported examples on the engine, the others on ngspice with the note; no new failure in `examples_pass.py` | 54 of 75 on the engine, 21 on ngspice with the note, **0 new problems** | met |
 | G13b.2 example 10 ripple | 0.805 V within 0.5 %, no points between the levels | 0.80514 V against the formula's 0.80514 V (0.000 %); 281 points in 20 ms, 0 between the levels | met |
 | G13b.2 example 13 mean | duty × 3.3 V within 0.5 % | 0.82513 V against 0.825 V (0.016 %) | met |
@@ -687,8 +688,8 @@ cmake --build build/dev
 ctest --test-dir build/dev
 ```
 
-`ctest` then includes `analog-unit`, `analog-ngspice`, `session-events`
-and, with the bench option, `analog-trajectory` (its GPU test prints why
+`ctest` then includes `analog-unit`, `analog-ngspice`, the
+`session-events` cases (in `engine-ngspice`) and, with the bench option, `analog-trajectory` (its GPU test prints why
 it skips when there is no OpenCL GPU). The measurements, from
 `build/dev/tests/experiments/analog-engine/`:
 
@@ -721,11 +722,15 @@ packages its README lists. The ensembles' random variants are seeded
 
 ### Limitations and what was not tested
 
-- **Linux.** Nothing of E-13 was built or run on Linux here. The pull
-  request's CI builds the engine and the session and runs `ctest`
-  without the bench option, so the trajectory library and its tests are
-  not built there. They passed a GCC 14 front-end check with the CI's
-  warning flags (the bare-metal compiler, with stub thread headers).
+- **Linux.** Nothing of E-13 was built or run on Linux on this laptop.
+  The pull request's CI (Ubuntu 24.04, GCC 13.3, ngspice 42) builds the
+  engine and the session with warnings as errors and runs `ctest`
+  without the bench option: 28/28 passed on `a36f5db`, including
+  `analog-unit`, `analog-ngspice` and the `session-events` cases. The
+  speeds, `examples_pass.py` with the variable and the soak ran only on
+  Windows. The trajectory library and its tests are not built on Linux;
+  they passed a GCC 14 front-end check with the CI's warning flags (the
+  bare-metal compiler, with stub thread headers).
 - **The event engine** covers slice 1 only (54 of 75 examples); it was not
   run as an ensemble, and only on examples, not on student circuits.
 - **GPUs.** One discrete (RTX 3050 Laptop, WDDM) and one integrated (Iris

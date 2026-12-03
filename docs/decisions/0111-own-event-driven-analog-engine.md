@@ -23,7 +23,8 @@ engine code:
   synchronous buck (limit 20x) and 9.7x with the PWL diode (limit 3x).
   Diode and LED currents are approximate (tens of percent between the
   fit's knots; node voltages within tens of millivolts).
-- **G13b (the engine in the session, with the emulator): met on Windows.**
+- **G13b (the engine in the session, with the emulator): met** (measured
+  on Windows; the Linux `ctest` passes on the pull request's CI).
   54 of the 75 examples run on it; the others fall back to ngspice with an
   Info note. With exact edges, examples 10, 13 and 14 run 20.8x, 19.2x and
   14.6x real time (3.3-3.5x the faster ngspice configuration); the RC

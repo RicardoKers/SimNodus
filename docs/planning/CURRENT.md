@@ -17,7 +17,8 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
   request, no merge, no release; `main` and the freeze of 2026-12-15 stay
   untouched. Phase 1 meets gate G13a (26.9x real time on the synchronous
   buck, 9.7x with the PWL diode; within 0.06 % of ngspice on the same
-  model). Phase 2 meets G13b on Windows: with the variable, 54 of the 75
+  model). Phase 2 meets G13b (measured on Windows; the Linux `ctest`
+  passes on the pull request's CI): with the variable, 54 of the 75
   examples run on the engine (the others on ngspice with an Info note),
   exact edges at 14.6-20.8x real time on examples 10, 13 and 14 (ngspice:
   3.6-4.6x), input crossings within 0.3 ns, 10 minutes flat in memory.
