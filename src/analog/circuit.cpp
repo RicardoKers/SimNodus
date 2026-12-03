@@ -1,0 +1,922 @@
+// Copyright (c) 2026 Ricardo Kerschbaumer
+// SPDX-License-Identifier: MIT
+#include "analog/circuit.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <limits>
+
+namespace simnodus::analog {
+
+namespace {
+
+constexpr double kVt = 1.380649e-23 * 300.15 / 1.602176634e-19; // 27 degrees C, as ngspice
+constexpr double kInf = std::numeric_limits<double>::infinity();
+constexpr double kPi = 3.14159265358979323846;
+
+void add(Eigen::MatrixXd& m, int i, int j, double v)
+{
+    if (i >= 0 && j >= 0) {
+        m(i, j) += v;
+    }
+}
+
+void add(Eigen::VectorXd& b, int i, double v)
+{
+    if (i >= 0) {
+        b(i) += v;
+    }
+}
+
+std::string describe(char type)
+{
+    switch (type) {
+    case 'Q': return "bipolar transistor (Q)";
+    case 'M': return "MOSFET (M)";
+    case 'J': return "JFET (J)";
+    case 'X': return "subcircuit (X)";
+    case 'A': return "XSPICE code model (A)";
+    case 'W': return "current-controlled switch (W)";
+    case 'T': return "transmission line (T)";
+    default: return std::string("element type ") + type;
+    }
+}
+
+} // namespace
+
+// --- diode fit -------------------------------------------------------------
+
+DiodeModelParams diode_params(const DeckModel& model, double area)
+{
+    DiodeModelParams m;
+    m.is = model.get("is", 1e-14);
+    m.n = model.get("n", 1.0);
+    m.rs = model.get("rs", 0.0);
+    m.bv = model.get("bv", 0.0);
+    m.ibv = model.get("ibv", 1e-3);
+    m.area = area > 0.0 ? area : 1.0;
+    return m;
+}
+
+double diode_voltage(const DiodeModelParams& m, double current)
+{
+    const double is = m.is * m.area;
+    const double rs = m.rs / m.area;
+    const double nvt = m.n * kVt;
+    if (current > -is) {
+        return nvt * std::log1p(current / is) + rs * current;
+    }
+    if (m.bv > 0.0) {
+        const double ibv = m.ibv * m.area;
+        return -m.bv - nvt * std::log(std::max(-current, ibv) / ibv) + rs * current;
+    }
+    return -kInf;
+}
+
+DiodeFit fit_diode(const DiodeModelParams& m)
+{
+    std::vector<std::pair<double, double>> knots; // (v, i)
+    const double a = m.area;
+    if (m.bv > 0.0) {
+        const double ib = std::max(m.ibv * a, 1e-12);
+        const double i_hard = std::max(10.0 * ib, 1e-2 * a);
+        knots.emplace_back(diode_voltage(m, -i_hard), -i_hard);
+        knots.emplace_back(-m.bv, -ib);
+        knots.emplace_back(-0.5 * m.bv, -m.is * a);
+    } else {
+        knots.emplace_back(-1.0, -m.is * a);
+    }
+    knots.emplace_back(0.0, 0.0);
+    for (double i : {1e-5, 1e-3, 1e-2, 1e-1, 1.0}) {
+        knots.emplace_back(diode_voltage(m, i * a), i * a);
+    }
+    std::sort(knots.begin(), knots.end());
+    DiodeFit f;
+    for (const auto& [v, i] : knots) {
+        f.knot_v.push_back(v);
+        f.knot_i.push_back(i + m.gmin * v);
+    }
+    const std::size_t segments = knots.size() - 1;
+    for (std::size_t k = 0; k < segments; ++k) {
+        const auto [v0, i0] = knots[k];
+        const auto [v1, i1] = knots[k + 1];
+        const double g = (i1 - i0) / (v1 - v0);
+        f.g.push_back(g + m.gmin);
+        f.i0.push_back(i0 - g * v0);
+        f.lo.push_back(k == 0 ? -kInf : v0);
+        f.hi.push_back(k + 1 == segments ? kInf : v1);
+    }
+    return f;
+}
+
+int DiodeFit::segment_at(double v) const
+{
+    for (std::size_t k = 0; k < g.size(); ++k) {
+        if (v <= hi[k]) {
+            return static_cast<int>(k);
+        }
+    }
+    return static_cast<int>(g.size()) - 1;
+}
+
+// --- compile ---------------------------------------------------------------
+
+Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
+{
+    Circuit c;
+    c.deck_ = deck;
+    c.options_ = options;
+    for (const auto& e : deck.errors) {
+        c.errors.push_back(e);
+    }
+    const auto& els = c.deck_.elements;
+
+    // Nodes in order of appearance.
+    auto node_of = [&](const std::string& name) {
+        if (name == "0") {
+            return -1;
+        }
+        auto it = c.node_map_.find(name);
+        if (it != c.node_map_.end()) {
+            return it->second;
+        }
+        const int id = static_cast<int>(c.node_map_.size());
+        c.node_map_.emplace(name, id);
+        c.names.push_back(name);
+        return id;
+    };
+    c.items_.resize(els.size());
+    for (std::size_t i = 0; i < els.size(); ++i) {
+        const auto& e = els[i];
+        auto& it = c.items_[i];
+        it.type = e.type;
+        switch (e.type) {
+        case 'R': case 'C': case 'L': case 'V': case 'I': case 'F': case 'H': case 'D': case 'B':
+            it.a = node_of(e.nodes[0]);
+            it.b = node_of(e.nodes[1]);
+            break;
+        case 'E': case 'G': case 'S':
+            it.a = node_of(e.nodes[0]);
+            it.b = node_of(e.nodes[1]);
+            if (e.nodes.size() >= 4) {
+                it.c = node_of(e.nodes[2]);
+                it.d = node_of(e.nodes[3]);
+            }
+            break;
+        case 'K':
+            break;
+        default:
+            c.unsupported.push_back({e.name, describe(e.type)});
+            break;
+        }
+    }
+    c.node_count = static_cast<int>(c.names.size());
+    for (int k = 0; k < c.node_count; ++k) {
+        c.unknown_index_.emplace(c.names[static_cast<std::size_t>(k)], k);
+    }
+
+    // Branch unknowns.
+    for (std::size_t i = 0; i < els.size(); ++i) {
+        const auto& e = els[i];
+        auto& it = c.items_[i];
+        const bool branch = e.type == 'V' || e.type == 'L' || e.type == 'H' || (e.type == 'B' && e.voltage)
+                         || (e.type == 'E' && e.expression.empty());
+        if (branch) {
+            it.branch = static_cast<int>(c.names.size());
+            c.names.push_back(lower(e.name) + "#branch");
+            c.unknown_index_.emplace(c.names.back(), it.branch);
+        }
+    }
+    auto branch_of = [&](const std::string& name) {
+        for (std::size_t i = 0; i < els.size(); ++i) {
+            if (lower(els[i].name) == name) {
+                return c.items_[i].branch;
+            }
+        }
+        return -1;
+    };
+
+    // Inputs.
+    for (std::size_t i = 0; i < els.size(); ++i) {
+        const auto& e = els[i];
+        if ((e.type == 'V') && e.external) {
+            c.inputs.push_back({lower(e.name), static_cast<int>(i), c.items_[i].branch,
+                                e.wave.kind == Waveform::Kind::dc && !e.wave.p.empty() ? e.wave.p[0] : 0.0});
+        } else if (e.type == 'I' && e.external) {
+            c.unsupported.push_back({e.name, "external current source"});
+        }
+    }
+
+    // Behavioral expressions: parsed now, bound after the parameters.
+    c.exprs_.reserve(els.size());
+    for (std::size_t i = 0; i < els.size(); ++i) {
+        if (els[i].type == 'B') {
+            c.items_[i].expr = static_cast<int>(c.exprs_.size());
+            c.exprs_.push_back(parse_expression(els[i].expression));
+        }
+    }
+    auto bind = [&](Expression& x, std::string* missing) {
+        x.ref_a.assign(x.nodes.size(), Ref{});
+        x.ref_b.assign(x.nodes.size(), Ref{});
+        auto ref_node = [&](const std::string& name) {
+            Ref r;
+            if (name == "0") {
+                return r;
+            }
+            auto it = c.node_map_.find(name);
+            if (it == c.node_map_.end()) {
+                if (missing) {
+                    *missing = name;
+                }
+                return r;
+            }
+            const int node = it->second;
+            const int p = node < static_cast<int>(c.param_of_node_.size()) ? c.param_of_node_[static_cast<std::size_t>(node)] : -1;
+            if (p >= 0) {
+                r.kind = Ref::Kind::parameter;
+                r.index = p;
+            } else {
+                r.kind = Ref::Kind::unknown;
+                r.index = node;
+            }
+            return r;
+        };
+        for (std::size_t k = 0; k < x.nodes.size(); ++k) {
+            const auto& n = x.nodes[k];
+            if (n.op == ExprNode::Op::voltage) {
+                x.ref_a[k] = ref_node(n.node_a);
+                x.ref_b[k] = ref_node(n.node_b);
+            } else if (n.op == ExprNode::Op::current) {
+                const int br = branch_of(n.name);
+                if (br < 0) {
+                    if (missing) {
+                        *missing = "I(" + n.name + ")";
+                    }
+                } else {
+                    x.ref_a[k] = Ref{Ref::Kind::unknown, br};
+                }
+            }
+        }
+    };
+
+    // Parameters: nodes fixed by DC/external V sources and by B voltage
+    // sources of parameters, chained from ground.
+    c.param_of_node_.assign(static_cast<std::size_t>(c.node_count), -1);
+    auto fixed = [&](int node) { return node < 0 || c.param_of_node_[static_cast<std::size_t>(node)] >= 0; };
+    auto base_of = [&](int node) { return node < 0 ? -1 : c.param_of_node_[static_cast<std::size_t>(node)]; };
+    for (bool changed = true; changed;) {
+        changed = false;
+        for (std::size_t i = 0; i < els.size(); ++i) {
+            const auto& e = els[i];
+            const auto& it = c.items_[i];
+            Param p;
+            p.element = static_cast<int>(i);
+            if (e.type == 'V' && (e.external || e.wave.kind == Waveform::Kind::dc)) {
+                if (e.external) {
+                    p.from = Param::From::input;
+                    for (std::size_t k = 0; k < c.inputs.size(); ++k) {
+                        if (c.inputs[k].element == static_cast<int>(i)) {
+                            p.input = static_cast<int>(k);
+                        }
+                    }
+                } else {
+                    p.from = Param::From::dc;
+                    p.dc = e.wave.p.empty() ? 0.0 : e.wave.p[0];
+                }
+            } else if (e.type == 'B' && e.voltage) {
+                auto& x = c.exprs_[static_cast<std::size_t>(it.expr)];
+                if (!x.error.empty()) {
+                    continue;
+                }
+                bind(x, nullptr);
+                classify(x, {options.tanh_ramp});
+                if (x.kind[static_cast<std::size_t>(x.root)] != Expression::Kind::constant) {
+                    continue;
+                }
+                p.from = Param::From::expression;
+                p.expr = it.expr;
+            } else {
+                continue;
+            }
+            // V(a) - V(b) = value.
+            if (fixed(it.a) && !fixed(it.b)) {
+                p.node = it.b;
+                p.base = base_of(it.a);
+                p.sign = -1.0;
+            } else if (fixed(it.b) && !fixed(it.a)) {
+                p.node = it.a;
+                p.base = base_of(it.b);
+                p.sign = 1.0;
+            } else {
+                continue;
+            }
+            c.param_of_node_[static_cast<std::size_t>(p.node)] = static_cast<int>(c.params_.size());
+            c.params_.push_back(p);
+            changed = true;
+        }
+    }
+
+    // Behavioral sources: bind and classify with the final parameters.
+    for (std::size_t i = 0; i < els.size(); ++i) {
+        auto& it = c.items_[i];
+        if (it.type != 'B') {
+            continue;
+        }
+        auto& x = c.exprs_[static_cast<std::size_t>(it.expr)];
+        std::string missing;
+        bind(x, &missing);
+        if (!missing.empty()) {
+            c.unsupported.push_back({els[i].name, "refers to an unknown node or source: " + missing});
+            continue;
+        }
+        classify(x, {options.tanh_ramp});
+        if (x.kind[static_cast<std::size_t>(x.root)] == Expression::Kind::unsupported) {
+            for (const auto& why : x.problems) {
+                c.unsupported.push_back({els[i].name, why});
+            }
+            continue;
+        }
+        if (x.uses_tanh_ramp) {
+            c.approximations.push_back(els[i].name + ": tanh of an unknown as a saturated ramp (optional)");
+        }
+        it.first_slot = static_cast<int>(c.slots.size());
+        for (int s = 0; s < x.slots; ++s) {
+            c.slots.push_back({static_cast<int>(i), 2, s});
+        }
+    }
+
+    // Other elements.
+    for (std::size_t i = 0; i < els.size(); ++i) {
+        const auto& e = els[i];
+        auto& it = c.items_[i];
+        switch (e.type) {
+        case 'R':
+            if (e.value == 0.0) {
+                c.unsupported.push_back({e.name, "zero resistance"});
+            }
+            it.value = e.value;
+            break;
+        case 'C':
+        case 'L':
+            if (e.value < 0.0) {
+                c.unsupported.push_back({e.name, "negative value"});
+            }
+            it.value = e.value;
+            break;
+        case 'E':
+        case 'G':
+            if (!e.expression.empty() || e.nodes.size() < 4) {
+                c.unsupported.push_back({e.name, "controlled source that is not a constant gain"});
+            }
+            it.value = e.value;
+            break;
+        case 'F':
+        case 'H':
+            if (!e.expression.empty()) {
+                c.unsupported.push_back({e.name, "controlled source that is not a constant gain"});
+                break;
+            }
+            it.control_branch = branch_of(e.control);
+            if (it.control_branch < 0) {
+                c.unsupported.push_back({e.name, "controlling source " + e.control + " not found"});
+            }
+            it.value = e.value;
+            break;
+        case 'S': {
+            const auto m = c.deck_.models.find(e.model);
+            if (m == c.deck_.models.end() || m->second.type != "SW") {
+                c.unsupported.push_back({e.name, "switch without an SW model"});
+                break;
+            }
+            it.vt = m->second.get("vt", 0.0);
+            it.vh = m->second.get("vh", 0.0);
+            it.ron = m->second.get("ron", 1.0);
+            it.roff = m->second.get("roff", 1e12);
+            it.value = e.initially_on ? 1.0 : 0.0;
+            it.first_slot = static_cast<int>(c.slots.size());
+            c.slots.push_back({static_cast<int>(i), 2, 0});
+            break;
+        }
+        case 'D': {
+            const auto m = c.deck_.models.find(e.model);
+            if (m == c.deck_.models.end() || m->second.type != "D") {
+                c.unsupported.push_back({e.name, "diode without a D model"});
+                break;
+            }
+            auto params = diode_params(m->second, e.area);
+            if (const auto gmin = c.deck_.options.find("gmin"); gmin != c.deck_.options.end()) {
+                params.gmin = gmin->second;
+            }
+            it.fit = static_cast<int>(c.fits_.size());
+            c.fits_.push_back(fit_diode(params));
+            it.first_slot = static_cast<int>(c.slots.size());
+            c.slots.push_back({static_cast<int>(i), static_cast<int>(c.fits_.back().g.size()), 0});
+            std::string note = e.name + ": diode model " + e.model + " as " + std::to_string(c.fits_.back().g.size())
+                             + " linear segments";
+            if (m->second.has("cjo") || m->second.has("tt")) {
+                note += " (CJO and TT left out)";
+            }
+            c.approximations.push_back(note);
+            break;
+        }
+        case 'V':
+        case 'I':
+            if (!e.external && e.wave.kind != Waveform::Kind::dc) {
+                TimeSource ts;
+                ts.element = static_cast<int>(i);
+                ts.wave = e.wave;
+                if (e.type == 'V') {
+                    ts.column = {{it.branch, 1.0}};
+                } else {
+                    if (it.a >= 0) {
+                        ts.column.emplace_back(it.a, -1.0);
+                    }
+                    if (it.b >= 0) {
+                        ts.column.emplace_back(it.b, 1.0);
+                    }
+                }
+                c.time_sources.push_back(ts);
+            }
+            break;
+        default:
+            break;
+        }
+    }
+
+    // Static matrices.
+    const int n = c.size();
+    c.E_ = Eigen::MatrixXd::Zero(n, n);
+    c.A_static_ = Eigen::MatrixXd::Zero(n, n);
+    auto& E = c.E_;
+    auto& A = c.A_static_;
+    for (std::size_t i = 0; i < els.size(); ++i) {
+        const auto& e = els[i];
+        const auto& it = c.items_[i];
+        switch (e.type) {
+        case 'R': {
+            if (it.value == 0.0) {
+                break;
+            }
+            const double g = 1.0 / it.value;
+            add(A, it.a, it.a, g);
+            add(A, it.b, it.b, g);
+            add(A, it.a, it.b, -g);
+            add(A, it.b, it.a, -g);
+            break;
+        }
+        case 'C':
+            add(E, it.a, it.a, it.value);
+            add(E, it.b, it.b, it.value);
+            add(E, it.a, it.b, -it.value);
+            add(E, it.b, it.a, -it.value);
+            break;
+        case 'L':
+            add(A, it.a, it.branch, 1.0);
+            add(A, it.b, it.branch, -1.0);
+            add(A, it.branch, it.a, 1.0);
+            add(A, it.branch, it.b, -1.0);
+            add(E, it.branch, it.branch, -it.value);
+            break;
+        case 'V':
+        case 'H':
+        case 'E':
+            if (it.branch < 0) {
+                break;
+            }
+            add(A, it.a, it.branch, 1.0);
+            add(A, it.b, it.branch, -1.0);
+            add(A, it.branch, it.a, 1.0);
+            add(A, it.branch, it.b, -1.0);
+            if (e.type == 'E') {
+                add(A, it.branch, it.c, -it.value);
+                add(A, it.branch, it.d, it.value);
+            } else if (e.type == 'H') {
+                add(A, it.branch, it.control_branch, -it.value);
+            }
+            break;
+        case 'G':
+            add(A, it.a, it.c, it.value);
+            add(A, it.a, it.d, -it.value);
+            add(A, it.b, it.c, -it.value);
+            add(A, it.b, it.d, it.value);
+            break;
+        case 'F':
+            add(A, it.a, it.control_branch, it.value);
+            add(A, it.b, it.control_branch, -it.value);
+            break;
+        case 'B':
+            if (it.branch >= 0) {
+                add(A, it.a, it.branch, 1.0);
+                add(A, it.b, it.branch, -1.0);
+                add(A, it.branch, it.a, 1.0);
+                add(A, it.branch, it.b, -1.0);
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    // Mutual inductances, once every self inductance is in E.
+    for (const auto& e : els) {
+        if (e.type != 'K') {
+            continue;
+        }
+        const int l1 = branch_of(e.nodes.size() > 0 ? e.nodes[0] : "");
+        const int l2 = branch_of(e.nodes.size() > 1 ? e.nodes[1] : "");
+        if (l1 < 0 || l2 < 0 || l1 == l2 || std::fabs(e.value) >= 1.0 || E(l1, l1) >= 0.0 || E(l2, l2) >= 0.0) {
+            c.unsupported.push_back({e.name, "coupling needs two inductors and |k| < 1"});
+            continue;
+        }
+        const double m = e.value * std::sqrt(E(l1, l1) * E(l2, l2));
+        E(l1, l2) -= m;
+        E(l2, l1) -= m;
+    }
+    return c;
+}
+
+int Circuit::find_unknown(std::string_view name) const
+{
+    const auto it = unknown_index_.find(lower(name));
+    return it == unknown_index_.end() ? -1 : it->second;
+}
+
+int Circuit::node_index(std::string_view node) const
+{
+    const auto it = node_map_.find(lower(node));
+    return it == node_map_.end() ? -1 : it->second;
+}
+
+int Circuit::find_input(std::string_view name) const
+{
+    const auto key = lower(name);
+    for (std::size_t k = 0; k < inputs.size(); ++k) {
+        if (inputs[k].name == key) {
+            return static_cast<int>(k);
+        }
+    }
+    return -1;
+}
+
+int Circuit::fit_of(int element) const
+{
+    return items_[static_cast<std::size_t>(element)].fit;
+}
+
+const Expression* Circuit::expression_of(int element) const
+{
+    const int e = items_[static_cast<std::size_t>(element)].expr;
+    return e < 0 ? nullptr : &exprs_[static_cast<std::size_t>(e)];
+}
+
+void Circuit::evaluate_parameters(const std::vector<double>& input_values, std::vector<double>& out) const
+{
+    out.assign(params_.size(), 0.0);
+    for (std::size_t k = 0; k < params_.size(); ++k) {
+        const auto& p = params_[k];
+        double v = 0.0;
+        switch (p.from) {
+        case Param::From::dc:
+            v = p.dc;
+            break;
+        case Param::From::input:
+            v = input_values[static_cast<std::size_t>(p.input)];
+            break;
+        case Param::From::expression: {
+            Lin l;
+            analog::linearize(exprs_[static_cast<std::size_t>(p.expr)], out, nullptr, l, nullptr, nullptr);
+            v = l.c;
+            break;
+        }
+        }
+        const double base = p.base < 0 ? 0.0 : out[static_cast<std::size_t>(p.base)];
+        out[k] = base + p.sign * v;
+    }
+}
+
+std::vector<int> Circuit::initial_modes() const
+{
+    std::vector<int> modes(slots.size(), 0);
+    for (std::size_t s = 0; s < slots.size(); ++s) {
+        const auto& it = items_[static_cast<std::size_t>(slots[s].element)];
+        if (it.type == 'D') {
+            modes[s] = fits_[static_cast<std::size_t>(it.fit)].segment_at(0.0);
+        } else if (it.type == 'S') {
+            modes[s] = it.value > 0.5 ? 1 : 0;
+        }
+    }
+    return modes;
+}
+
+bool Circuit::linearize(const std::vector<int>& modes, const std::vector<double>& params, Linear& out) const
+{
+    out.b_lin.assign(items_.size(), Lin{});
+    out.guards.clear();
+    out.key.assign(modes.begin(), modes.end());
+    out.error.clear();
+    auto node_lin = [&](int node) {
+        Lin l;
+        if (node < 0) {
+            return l;
+        }
+        const int p = param_of_node_[static_cast<std::size_t>(node)];
+        if (p >= 0) {
+            l.c = params[static_cast<std::size_t>(p)];
+        } else {
+            l.terms.emplace_back(node, 1.0);
+        }
+        return l;
+    };
+    auto push = [&](Lin g, int slot, int next) {
+        Guard gd;
+        gd.terms = std::move(g.terms);
+        gd.c = g.c;
+        gd.slot = slot;
+        gd.next = next;
+        out.guards.push_back(std::move(gd));
+    };
+    std::vector<SlotGuard> local;
+    for (std::size_t i = 0; i < items_.size(); ++i) {
+        const auto& it = items_[i];
+        if (it.type == 'B' && it.expr >= 0) {
+            const auto& x = exprs_[static_cast<std::size_t>(it.expr)];
+            if (x.kind.empty() || x.kind[static_cast<std::size_t>(x.root)] == Expression::Kind::unsupported) {
+                continue;
+            }
+            local.clear();
+            const int* m = x.slots > 0 ? &modes[static_cast<std::size_t>(it.first_slot)] : nullptr;
+            std::string why;
+            if (!analog::linearize(x, params, m, out.b_lin[i], &local, &why)) {
+                out.error = deck_.elements[i].name + ": " + why;
+                return false;
+            }
+            for (auto& g : local) {
+                push(std::move(g.g), it.first_slot + g.slot, g.next);
+            }
+            for (const auto& [index, coefficient] : out.b_lin[i].terms) {
+                out.key.push_back(static_cast<double>(index));
+                out.key.push_back(coefficient);
+            }
+        } else if (it.type == 'D' && it.fit >= 0) {
+            const auto& f = fits_[static_cast<std::size_t>(it.fit)];
+            const int k = modes[static_cast<std::size_t>(it.first_slot)];
+            Lin v = node_lin(it.a);
+            v.add(node_lin(it.b), -1.0);
+            if (k > 0) {
+                Lin g = v;
+                g.c -= f.lo[static_cast<std::size_t>(k)];
+                push(std::move(g), it.first_slot, k - 1);
+            }
+            if (k + 1 < static_cast<int>(f.g.size())) {
+                Lin g = v;
+                g.scale(-1.0);
+                g.c += f.hi[static_cast<std::size_t>(k)];
+                push(std::move(g), it.first_slot, k + 1);
+            }
+        } else if (it.type == 'S' && it.first_slot >= 0) {
+            Lin v = node_lin(it.c);
+            v.add(node_lin(it.d), -1.0);
+            if (modes[static_cast<std::size_t>(it.first_slot)] == 1) {
+                v.c -= it.vt - it.vh; // stays on while vc >= VT - VH
+                push(std::move(v), it.first_slot, 0);
+            } else {
+                v.scale(-1.0);
+                v.c += it.vt + it.vh; // stays off while vc <= VT + VH
+                push(std::move(v), it.first_slot, 1);
+            }
+        }
+    }
+    return true;
+}
+
+Eigen::MatrixXd Circuit::matrix(const std::vector<int>& modes, const Linear& lin) const
+{
+    Eigen::MatrixXd A = A_static_;
+    for (std::size_t i = 0; i < items_.size(); ++i) {
+        const auto& it = items_[i];
+        double g = 0.0;
+        if (it.type == 'S' && it.first_slot >= 0) {
+            g = modes[static_cast<std::size_t>(it.first_slot)] == 1 ? 1.0 / it.ron : 1.0 / it.roff;
+        } else if (it.type == 'D' && it.fit >= 0) {
+            g = fits_[static_cast<std::size_t>(it.fit)].g[static_cast<std::size_t>(modes[static_cast<std::size_t>(it.first_slot)])];
+        } else if (it.type == 'B' && it.expr >= 0) {
+            for (const auto& [j, a] : lin.b_lin[i].terms) {
+                if (it.branch >= 0) {
+                    add(A, it.branch, j, -a);
+                } else {
+                    add(A, it.a, j, a);
+                    add(A, it.b, j, -a);
+                }
+            }
+            continue;
+        } else {
+            continue;
+        }
+        add(A, it.a, it.a, g);
+        add(A, it.b, it.b, g);
+        add(A, it.a, it.b, -g);
+        add(A, it.b, it.a, -g);
+    }
+    return A;
+}
+
+void Circuit::rhs_static(const std::vector<int>& modes, const Linear& lin, const std::vector<double>& input_values,
+                         Eigen::VectorXd& b) const
+{
+    b = Eigen::VectorXd::Zero(size());
+    for (std::size_t i = 0; i < items_.size(); ++i) {
+        const auto& it = items_[i];
+        const auto& e = deck_.elements[i];
+        switch (it.type) {
+        case 'V':
+            if (!e.external && e.wave.kind == Waveform::Kind::dc) {
+                add(b, it.branch, e.wave.p.empty() ? 0.0 : e.wave.p[0]);
+            }
+            break;
+        case 'I':
+            if (e.wave.kind == Waveform::Kind::dc) {
+                const double v = e.wave.p.empty() ? 0.0 : e.wave.p[0];
+                add(b, it.a, -v);
+                add(b, it.b, v);
+            }
+            break;
+        case 'D':
+            if (it.fit >= 0) {
+                const double i0 = fits_[static_cast<std::size_t>(it.fit)].i0[static_cast<std::size_t>(modes[static_cast<std::size_t>(it.first_slot)])];
+                add(b, it.a, -i0);
+                add(b, it.b, i0);
+            }
+            break;
+        case 'B':
+            if (it.branch >= 0) {
+                add(b, it.branch, lin.b_lin[i].c);
+            } else {
+                add(b, it.a, -lin.b_lin[i].c);
+                add(b, it.b, lin.b_lin[i].c);
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    for (std::size_t k = 0; k < inputs.size(); ++k) {
+        add(b, inputs[k].branch, input_values[k]);
+    }
+}
+
+SourcePiece Circuit::piece(const TimeSource& source, double t) const
+{
+    SourcePiece out;
+    out.next = kInf;
+    const auto& p = source.wave.p;
+    auto at = [&](std::size_t i, double fallback) { return i < p.size() ? p[i] : fallback; };
+    const double eps = 1e-15 + 1e-13 * std::fabs(t);
+    switch (source.wave.kind) {
+    case Waveform::Kind::dc:
+        out.p0 = at(0, 0.0);
+        break;
+    case Waveform::Kind::pulse: {
+        const double step = options_.default_rise >= 0.0 ? options_.default_rise : deck_.tran_step;
+        const double stop = deck_.tran_stop > 0.0 ? deck_.tran_stop : kInf;
+        const double v1 = at(0, 0.0);
+        const double v2 = at(1, 0.0);
+        const double td = at(2, 0.0);
+        double tr = at(3, 0.0);
+        double tf = at(4, 0.0);
+        if (tr <= 0.0) {
+            tr = step;
+        }
+        if (tf <= 0.0) {
+            tf = step;
+        }
+        const double pw = at(5, stop);
+        double per = at(6, stop);
+        if (per <= 0.0) {
+            per = kInf;
+        }
+        if (t < td - eps) {
+            out.p0 = v1;
+            out.next = td;
+            break;
+        }
+        double k = std::isfinite(per) ? std::floor((t - td + eps) / per) : 0.0;
+        if (k < 0.0) {
+            k = 0.0;
+        }
+        const double start = td + k * per;
+        const double u = t - start;
+        const double e_rise = tr;
+        const double e_high = tr + pw;
+        const double e_fall = tr + pw + tf;
+        if (u < e_rise - eps) {
+            out.p1 = tr > 0.0 ? (v2 - v1) / tr : 0.0;
+            out.p0 = tr > 0.0 ? v1 + out.p1 * u : v2;
+            out.next = start + e_rise;
+        } else if (u < e_high - eps) {
+            out.p0 = v2;
+            out.next = start + e_high;
+        } else if (u < e_fall - eps) {
+            out.p1 = tf > 0.0 ? (v1 - v2) / tf : 0.0;
+            out.p0 = tf > 0.0 ? v2 + out.p1 * (u - e_high) : v1;
+            out.next = start + e_fall;
+        } else {
+            out.p0 = v1;
+            out.next = start + per;
+        }
+        break;
+    }
+    case Waveform::Kind::sin: {
+        const double vo = at(0, 0.0);
+        const double va = at(1, 0.0);
+        const double f = at(2, 0.0);
+        const double td = at(3, 0.0);
+        const double theta = at(4, 0.0);
+        const double phase = at(5, 0.0) * kPi / 180.0;
+        if (t < td - eps) {
+            out.p0 = vo + va * std::sin(phase);
+            out.next = td;
+            break;
+        }
+        out.p0 = vo;
+        out.has_sine = true;
+        out.s = {-theta, 2.0 * kPi * f};
+        // va exp(-theta tau) sin(w tau + phase) = Im(va e^{i phase} e^{s tau}), tau = t - td
+        out.a = std::polar(va, phase) * std::exp(out.s * (t - td));
+        break;
+    }
+    case Waveform::Kind::pwl: {
+        const std::size_t count = p.size() / 2;
+        if (count == 0) {
+            break;
+        }
+        if (t < p[0] - eps) {
+            out.p0 = p[1];
+            out.next = p[0];
+            break;
+        }
+        for (std::size_t k = 0; k + 1 < count; ++k) {
+            const double t0 = p[2 * k];
+            const double t1 = p[2 * k + 2];
+            if (t < t1 - eps) {
+                const double v0 = p[2 * k + 1];
+                const double v1 = p[2 * k + 3];
+                out.p1 = t1 > t0 ? (v1 - v0) / (t1 - t0) : 0.0;
+                out.p0 = v0 + out.p1 * (t - t0);
+                out.next = t1;
+                return out;
+            }
+        }
+        out.p0 = p[2 * count - 1];
+        break;
+    }
+    }
+    return out;
+}
+
+Eigen::VectorXd Circuit::initial_charge(const std::vector<double>* node_voltages) const
+{
+    const int n = size();
+    Eigen::VectorXd x = Eigen::VectorXd::Zero(n);
+    if (node_voltages) {
+        for (int k = 0; k < node_count && k < static_cast<int>(node_voltages->size()); ++k) {
+            x(k) = (*node_voltages)[static_cast<std::size_t>(k)];
+        }
+    } else {
+        for (const auto& [node, v] : deck_.node_ic) {
+            const int k = node_index(node);
+            if (k >= 0) {
+                x(k) = v;
+            }
+        }
+    }
+    for (std::size_t i = 0; i < items_.size(); ++i) {
+        const auto& e = deck_.elements[i];
+        if (e.type == 'L' && e.ic) {
+            x(items_[i].branch) = *e.ic;
+        }
+    }
+    Eigen::VectorXd q = Eigen::VectorXd::Zero(n);
+    // Inductor rows from E (mutual coupling included).
+    for (int j = node_count; j < n; ++j) {
+        q(j) = E_.row(j).dot(x);
+    }
+    for (std::size_t i = 0; i < items_.size(); ++i) {
+        const auto& e = deck_.elements[i];
+        const auto& it = items_[i];
+        if (e.type != 'C' || it.value <= 0.0) {
+            continue;
+        }
+        double v = (it.a >= 0 ? x(it.a) : 0.0) - (it.b >= 0 ? x(it.b) : 0.0);
+        if (e.ic && !node_voltages) {
+            v = *e.ic;
+        }
+        if (it.a >= 0) {
+            q(it.a) += it.value * v;
+        }
+        if (it.b >= 0) {
+            q(it.b) -= it.value * v;
+        }
+    }
+    return q;
+}
+
+} // namespace simnodus::analog

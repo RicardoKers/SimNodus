@@ -14,6 +14,7 @@ endif()
 add_subdirectory(sim)
 add_subdirectory(mcu)
 add_subdirectory(emu)
+add_subdirectory(analog)
 
 add_library(simnodus_model STATIC
     model/edit.cpp

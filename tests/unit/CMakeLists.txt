@@ -79,3 +79,23 @@ add_executable(esp32c3_tests esp32c3_tests.cpp)
 target_include_directories(esp32c3_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(esp32c3_tests PRIVATE simnodus::emu simnodus::warnings)
 add_test(NAME emu-esp32c3 COMMAND esp32c3_tests "${PROJECT_SOURCE_DIR}")
+
+# Analog engine of experiment E-13 (SN-312): unit cases, the analytic and
+# structural cases of gate G13a and the prototype's golden data
+# (docs/experiments/E-13-plan.md).
+add_executable(analog_tests analog_tests.cpp test_main.cpp)
+target_include_directories(analog_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(analog_tests PRIVATE simnodus::analog simnodus::warnings)
+target_compile_definitions(analog_tests PRIVATE
+    SIMNODUS_ANALOG_GOLDEN_DIR="${PROJECT_SOURCE_DIR}/tests/experiments/analog-engine/golden")
+add_test(NAME analog-unit COMMAND analog_tests "analog")
+
+# E-13 (SN-312, G13a.3/G13a.4): the analog engine against ngspice.
+add_executable(analog_ngspice_tests analog_ngspice_tests.cpp)
+target_include_directories(analog_ngspice_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(analog_ngspice_tests PRIVATE simnodus::analog simnodus::sim simnodus::warnings)
+if(SIMNODUS_NGSPICE_LIBRARY)
+    add_test(NAME analog-ngspice
+        COMMAND analog_ngspice_tests "${SIMNODUS_NGSPICE_LIBRARY}" "${PROJECT_SOURCE_DIR}/resources/ngspice")
+    set_tests_properties(analog-ngspice PROPERTIES TIMEOUT 900)
+endif()
