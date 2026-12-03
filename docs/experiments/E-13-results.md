@@ -10,23 +10,37 @@ Updated 2026-12-03. Branch `experiment/e13-analog-engine`.
 - Done: the plan (gates recorded before any engine code); the owner's
   prototype translated to English; phase 0 (SN-311); phase 1 (SN-312):
   `src/analog/`, `analog-unit`, `analog-ngspice`, `analog-bench`; phase 2
-  (SN-313): `src/sim/events_session.cpp`.
+  (SN-313): `src/sim/events_session.cpp`; phase 3 (SN-314): the trajectory
+  library and its OpenCL bench; phase 4 (SN-315): this report, the
+  evidence and the proposal for DE13 with
+  [ADR 0111](../decisions/0111-own-event-driven-analog-engine.md)
+  (proposed).
 - **G13a met**: every item with a limit passes (G13a.1-G13a.3, G13a.5,
   G13a.6); G13a.4 and G13a.7 are reported. Numbers below.
-- Phase 2 (SN-313): the engine in the session behind
-  `SIMNODUS_ANALOG_ENGINE=events`. **G13b met** on Windows (G13b.1-G13b.5);
-  the Linux half of G13b.1 is the pull request's CI.
-- Next: phase 3 (SN-314), the trajectory Newton in C++ and the GPU.
+- **G13b met** on Windows (G13b.1-G13b.5): the engine in the session behind
+  `SIMNODUS_ANALOG_ENGINE=events`; the Linux half of G13b.1 is the pull
+  request's CI.
+- **G13c**: G13c.1 met; G13c.2 met on the CPU and the RTX 3050, and
+  exceeded on the Intel Iris Xe for one case (1.31e-9 V against 1e-9 V);
+  G13c.3 measured.
+- Next: the owner's decision DE13 (A, B, C below). Nothing is merged.
 
 ## Environment
 
 The owner's laptop: Intel Core i7-11370H (4 cores, 8 threads, 3.3 GHz),
 31.8 GB RAM, Windows 11 Home 10.0.26300; NVIDIA GeForce RTX 3050 Laptop
 (4 GB, driver 32.0.16.2140) and Intel Iris Xe (driver 31.0.101.4502), with
-`OpenCL.dll` present. MSVC 14.51 (Visual Studio 18 Build Tools), Ninja,
+`OpenCL.dll` present. OpenCL (phase 3): platform "NVIDIA CUDA", OpenCL 3.0
+CUDA 13.5.49, device OpenCL 3.0, OpenCL C 1.2, driver 621.40, 16 compute
+units at 1500 MHz, 4.29 GB, cl_khr_fp64; platform "Intel(R) OpenCL
+Graphics", OpenCL 3.0 NEO, OpenCL C 1.2, driver 31.0.101.4502, 96 compute
+units at 1350 MHz, 13.65 GB shared, no FP64. The kernels are built for
+OpenCL C 1.2. MSVC 14.51 (Visual Studio 18 Build Tools), Ninja,
 Release, Qt 6.11.1; ngspice-47 (the shared library SimNodus ships). The
 Python reference: Python 3.11.9, NumPy 2.4.6, numba 0.68.1, in a venv in
-`build/` (nothing installed on the system).
+`build/` (nothing installed on the system). Code measured: phase 0
+`c9e099f`, phase 1 `631c76b`, phase 2 `41a828f`, phase 3 `5f1854e` (each
+phase's numbers from its own commit's tree).
 
 ## Phase 0 (SN-311)
 
@@ -412,3 +426,346 @@ read every simulated minute: 23.5, 23.6, 23.6, 23.6, 23.7, 23.7, 24.3,
 because the test's own helpers timed out 300 s after the soak began (a
 fault in the test, fixed); its memory up to then was the same (+0.74 MB
 at 240 s).
+
+## Phase 3 (SN-314): the trajectory Newton and the GPU
+
+Research code only, in `tests/experiments/analog-engine/trajectory/`,
+built with `SIMNODUS_BUILD_ANALOG_BENCH` and linked into no product
+target. The mathematics are the prototype's README.
+
+- `trajectory.{hpp,cpp}`: a netlist builder with the prototype's models
+  (R, C, L, sources, time-controlled switches, exponential diodes with
+  GMIN, level-1 MOSFETs, the smoothed Chua diode), compiled to
+  f(x) + d/dt(P S Pᵀ x) = 0. Grids: trapezoidal or backward Euler, and
+  variable-step BDF2, with Euler at the first step and at the switching
+  edges. Solvers:
+  - `solve_stepping`: Newton per step with dense LU and optional pnjlim;
+    the reference and the CPU baseline. An ensemble runs its instances on
+    all threads.
+  - `solve_trajectory`, with `Scan::sequential` (the prototype's
+    algorithm) or `Scan::parallel`: a blocked scan on all threads (each
+    block composes its affine maps (M, c), a sequential carry crosses the
+    blocks, each block replays from its true start).
+  - `solve_homotopy`: gshunt 10 → 0.1 → 1e-3 → 1e-6 → 0 S, SPICE
+    tolerance in the intermediate stages.
+  - `solve_windowed`: windows of K steps, with a periodic guess.
+  - Mixed precision: the Jacobian, the LU, D⁻¹[P | R], M, c and the scan
+    in FP32; the residual and the state in FP64.
+  - Ensembles: B instances of one topology with their own capacitances,
+    inductances and linear conductances, in one call.
+- `opencl.{hpp,cpp}`: OpenCL loaded at run time (`OpenCL.dll`,
+  `libOpenCL.so.1`); only the Khronos headers v2024.10.24 are vendored.
+- `gpu.{hpp,cpp}`: mixed precision on the device. Per iteration the CPU
+  computes the FP64 residual (on all threads) and sends it as FP32. The
+  kernels: `linearize` (one work-item per point: the Jacobian in FP32, D,
+  its LU, D⁻¹[P | R], M and c), `chunk_aggregate` (32 points),
+  `superchunk` (32 chunks per work-group, carried across work-groups in
+  one pass by decoupled look-back: an atomic ticket orders the groups,
+  flags publish the aggregate and then the inclusive prefix), `replay`
+  (the back-substitution, the FP32 state for the next linearization and
+  the convergence ratio per chunk) and `reduce_max`. The correction comes
+  back and updates the FP64 state. The kernels are compiled per circuit
+  (sizes as macros) in about 0.5 s.
+- `circuits.{hpp,cpp}`: the prototype's circuits and the synthetic ladder
+  (10 sections of series R-L with a capacitor to ground and a diode tap:
+  n = 52, r = 20).
+- Tests: `analog-trajectory` (bench builds only): RC against the formula,
+  G13c.1 and G13c.2, an ensemble of 8 against the single runs, windows.
+- `analog-trajectory-bench devices | gate | limits | long | scale`.
+
+### Gate G13c
+
+Release build, this laptop, 8 threads for the parallel runs. Numbers also
+in [evidence/E-13-trajectory.json](evidence/E-13-trajectory.json).
+
+| Item | Limit | Result | |
+|---|---|---|---|
+| G13c.1 rectifier, N = 20 000, TIGHT | 31-32 ± 10 % (28-35); ≤ 1e-9 V from step by step | 32 (sequential and parallel scan, GPU); 9.4e-14 V | met |
+| G13c.1 synchronous buck, N = 1e5, TIGHT | 3 | 3 (FP64); 1.7e-13 V | met |
+| G13c.1 buck with diode, BDF2 + homotopy, N = 1e5, SPICE | 86-88 ± 10 % (78-96); within the tolerance | 86 (2/27/31/24/2, as the prototype); 5.8e-8 V, 0.000 of the tolerance | met |
+| G13c.1 ring, N = 2 500, SPICE | 32 ± 10 % (29-35); within the tolerance | 32; 3.0e-9 V, 0.000 of the tolerance | met |
+| G13c.2 mixed precision, TIGHT, CPU | within 1e-9 V of FP64 in ≤ 3× the iterations | rectifier 32/32, 1.8e-15 V; synchronous buck 6/3, 1.8e-15 V; ring 15/15, 2.2e-16 V; buck with diode 91/88, 4.0e-10 V | met |
+| G13c.2 on the RTX 3050 | the same | 32, 6, 15, 91 iterations; 1.8e-15, 1.8e-15, 2.2e-16, 4.4e-10 V | met |
+| G13c.2 on the Iris Xe | the same | 32, 6, 15, 91 iterations; 1.8e-15, 1.8e-15, 2.2e-16, **1.31e-9 V** (buck with diode) | exceeded by 31 % in one case |
+| G13c.3 | measurements | below | — |
+
+The Iris Xe case: the FP64 reference of the gate is the parallel scan.
+The same device against the sequential FP64 scan (the unit test) gives
+9.6e-10 V, and the CPU's mixed precision 4.0e-10 to 5.9e-10 V depending
+on the reference. The 12 V nodes of that buck converge to reltol 1e-9 ×
+12 V + vntol 1e-9 V = 1.3e-8 V, so 1e-9 V is below what Newton's stopping
+test guarantees, and the rounding of the last iteration decides it. The
+criterion is kept as declared and reported as exceeded on that device.
+
+The prototype's longer spans (`limits`, its `test_limits.py`) are also
+reproduced: the ring needs 9, 14, 32, 60 and 117 iterations for 1, 2, 5,
+10 and 20 ns (the prototype: the same); Chua 4, 4, 6, 27 and 93 for 0.5,
+1, 2, 5 and 10 ms (the prototype: 94 at 10 ms), with the same differences
+from step by step (4.5e-9 V, 4.3e-7 V, 3.5e-2 V at 10 ms), and it
+diverges at 20 ms as the prototype did.
+
+### G13c.3: measurements
+
+**The GPU's latency** (`devices`, 1000 launches each):
+
+| | RTX 3050 Laptop (WDDM) | Iris Xe |
+|---|---|---|
+| Empty kernel, enqueue and wait | 17.4 µs | 60.0 µs |
+| Empty kernels back to back | 8.8 µs each | 3.7 µs each |
+| Queued → start (profiling) | 16.0 µs | 65.8 µs |
+| 4 bytes written / read, blocking | 21.5 / 23.2 µs | 0.5 / 0.5 µs |
+| 64 MB up / down | 3.1 / 3.2 GB/s | 15.6 / 15.2 GB/s |
+| Kernels built per circuit | 0.52 s | 0.65 s |
+
+One Newton iteration on the GPU is 5 kernels and 2 buffer fills, the
+residual up, the ratio and the correction down, and a wait: at least
+about 0.15 ms on the RTX
+3050 whatever N is. The shortest measured iteration took 0.35-0.44 ms.
+
+**Single circuits**, wall time (best of 5 up to N = 1e4, of 2 up to 1e5,
+one run above) and Newton iterations in parentheses. "Step" is Newton per
+step with the same discretization, on one thread; the scans use 8
+threads; ngspice runs the same circuit with its maximum step equal to h
+(it takes 1-7 % more points than N).
+
+| Circuit | N | Step | Sequential scan | Parallel scan | Mixed, parallel | GPU (mixed) | ngspice |
+|---|---|---|---|---|---|---|---|
+| Synchronous buck | 1e3 | 0.32 ms | 0.72 ms (2) | 1.4 ms (2) | 1.4 ms (3) | 1.3 ms (3) | 1.8 ms |
+| | 1e4 | 1.8 ms | 5.5 ms (2) | 3.3 ms (2) | 3.9 ms (3) | 3.2 ms (3) | 15.8 ms |
+| | 1e5 | 21.5 ms | 53.3 ms (2) | 24.4 ms (2) | 45.3 ms (5) | 30.2 ms (4) | 157 ms |
+| | 1e6 | 230 ms | 548 ms (2) | **196 ms** (2) | 464 ms (5) | 292 ms (4) | 1.85 s |
+| Buck with diode (BDF2, homotopy) | 1e3 | 0.30 ms | 6.0 ms (21) | 8.9 ms (21) | 8.1 ms (21) | 9.3 ms (21) | 2.2 ms |
+| | 1e4 | 1.9 ms | 61.5 ms (21) | 28.4 ms (21) | 28.5 ms (21) | 20.2 ms (21) | 17.8 ms |
+| | 1e5 | 24.9 ms | 2.66 s (86) | 798 ms (86) | 848 ms (89) | 497 ms (89) | 210 ms |
+| | 1e6 | 321 ms | — | 8.21 s (86) | 7.99 s (89) | 4.56 s (89) | 2.32 s |
+| Rectifier | 1e3 | 0.23 ms | 2.4 ms (16) | 1.2 ms (16) | 1.2 ms (16) | 5.7 ms (16) | 1.5 ms |
+| | 1e4 | 2.3 ms | 52.9 ms (31) | 17.9 ms (31) | 18.0 ms (31) | 27.5 ms (31) | 15.8 ms |
+| | 1e5 | 23.8 ms | 634 ms (31) | 161 ms (31) | 168 ms (31) | 213 ms (31) | 147 ms |
+| | 1e6 | 252 ms | 5.63 s (31) | 1.78 s (31) | 1.87 s (31) | 1.28 s (31) | 1.50 s |
+| Ring | 1e3 | 0.62 ms | 9.8 ms (14) | 3.8 ms (14) | 4.2 ms (14) | 8.9 ms (14) | 4.5 ms |
+| | 1e4 | 6.1 ms | 879 ms (118) | 252 ms (117) | 215 ms (117) | 161 ms (118) | 40.2 ms |
+| Ladder (n = 52, r = 20) | 1e3 | 23.3 ms | 1.38 s (23) | 249 ms (23) | 299 ms (23) | 993 ms (23) | — |
+| | 1e4 | 321 ms | 13.7 s (23) | 2.61 s (23) | 2.66 s (23) | 1.90 s (23) | — |
+| | 1e5 | 2.53 s | — | 24.9 s (23) | 26.2 s (23) | 16.2 s (23) | — |
+| | 1e6 | 25.0 s | — | 246 s in windows of 1e5 (230) | — | — | — |
+
+The ring stops at N = 1e4 because its iterations grow with the span. The
+dashes are runs left out for time (the sequential scan) or memory (one
+trajectory of the ladder at 1e6 would need about 12 GB); the ladder has
+no ngspice deck.
+
+**Time per iteration and where it goes** (selected; the evidence has all).
+CPU shares are of thread-seconds. GPU shares are of the CPU residual, the
+device's profiled kernels and the transfers, which together cover 0.56 to
+1.0 of the wall time (the rest is waiting between launches).
+
+| Circuit, N | Method | Per iteration | Evaluation | LU | Scan | Back-substitution | Transfers |
+|---|---|---|---|---|---|---|---|
+| Synchronous buck, 1e6 | parallel scan | 98 ms | 17 % | 60 % | 15 % | 8 % | — |
+| | GPU | 73 ms | 40 % | 6 % | 2 % | 23 % | 31 % |
+| Buck with diode, 1e6 | parallel scan | 96 ms | 17 % | 45 % | 31 % | 8 % | — |
+| | GPU | 51 ms | 32 % | 7 % | 7 % | 27 % | 27 % |
+| Rectifier, 1e6 | parallel scan | 58 ms | 32 % | 42 % | 20 % | 7 % | — |
+| | GPU | 41 ms | 46 % | 4 % | 0 % | 20 % | 29 % |
+| Rectifier, 1e3 | parallel scan | 76 µs | 28 % | 40 % | 22 % | 11 % | — |
+| | GPU | 353 µs | 25 % | 7 % | 30 % | 28 % | 11 % |
+| Ladder, 1e5 | parallel scan | 1.08 s | 4 % | 83 % | 11 % | 2 % | — |
+| | GPU | 704 ms | 5 % | 83 % | 5 % | 5 % | 2 % |
+
+On the GPU, "LU" is the `linearize` kernel and "back-substitution" the
+replay with the norm. For the small circuits at N = 1e6 the device's own
+work is a small part: the CPU's FP64 residual and the PCIe transfers take
+59-75 % of an iteration. For the ladder, the kernel with one 52 × 52 LU
+per work-item takes 83 %.
+
+**Ensembles** (B variants: C1 and RL each uniform within ±20 %, seeded;
+"step, threads" runs the instances step by step on all 8 threads; best of
+3 up to B × N = 1e5, one run above):
+
+| Circuit | N | B | Step, threads | Parallel scan | Mixed, parallel | GPU (mixed) |
+|---|---|---|---|---|---|---|
+| Rectifier | 1e3 | 1 | 0.23 ms | 1.4 ms (16) | 1.3 ms (16) | 5.8 ms (16) |
+| | | 64 | 3.7 ms | 43.6 ms (16) | 39.9 ms (16) | 53.8 ms (16) |
+| | | 1024 | **59 ms** | 665 ms (16) | 652 ms (16) | 606 ms (16) |
+| | | 4096 | **237 ms** | 2.76 s (16) | 2.44 s (16) | 2.18 s (16) |
+| | 1e4 | 64 | 71 ms | 880 ms (32) | 783 ms (32) | 885 ms (32) |
+| | | 256 | **134 ms** | 3.60 s (32) | 3.21 s (32) | 2.78 s (32) |
+| Synchronous buck | 1e3 | 64 | 4.0 ms | 9.7 ms (2) | 14.1 ms (3) | 13.5 ms (3) |
+| | | 1024 | **68 ms** | 186 ms (2) | 244 ms (3) | 190 ms (3) |
+| | | 4096 | **263 ms** | 688 ms (2) | 965 ms (3) | 686 ms (3) |
+| | 1e4 | 256 | **113 ms** | 386 ms (2) | 684 ms (3) | 404 ms (3) |
+| Buck with diode | 1e3 | 16 | 1.1 ms | 34.8 ms (21) | 34.9 ms (21) | 30.1 ms (21) |
+| | | 256 | 19 ms | 479 ms (21) | 481 ms (21) | 396 ms (21) |
+| | | 1024 | **79 ms** | 1.77 s (21) | 1.68 s (21) | 1.15 s (21) |
+
+**The long buck** (`long`): 0.1 s at 20 ns (N = 5e6) in windows of K steps
+with the periodic guess (one switching period, 500 steps), against step
+by step on a grid with the same Euler steps at the window starts:
+
+| Circuit | K | Step | CPU windows | GPU windows | Windows against step by step |
+|---|---|---|---|---|---|
+| Synchronous buck | 1e4 | 1.20 s | 1.30 s (535 iterations, 1.07 per window) | 1.06 s (543) | CPU 1.8e-13 V; GPU 1.6e-6 V (0.04 of the SPICE tolerance) |
+| | 1e5 | 1.26 s | 0.90 s (54) | 0.97 s (56) | CPU 1.8e-13 V; GPU 5.5e-7 V |
+| Buck with diode | 1e4 | 1.62 s | 1.26 s (855, 1.71 per window) | 1.34 s (855) | 4.6e-5 V (0.20 of the tolerance), both |
+| | 1e5 | 1.68 s | 1.85 s (138) | 1.43 s (141) | 4.6e-5 V (0.20), both |
+
+In the sweep's run of the same windows (on the grid without the extra
+Euler steps) the CPU took 0.85 s and 0.91 s for the synchronous buck:
+single runs on this laptop vary by up to 50 %. ngspice needs 1.71 s
+(synchronous) and 2.02 s (diode) for 20 ms.
+
+**Crossover points.**
+
+- *The GPU against the same algorithm on the CPU's 8 threads:* the GPU is
+  faster from N ≈ 1e4 for the ring, the buck with diode and the ladder,
+  and from somewhere between 1e5 and 1e6 for the rectifier; at most 1.8x
+  (the buck with diode at 1e6, 4.56 s against 7.99-8.21 s). The synchronous
+  buck needs 4-5 iterations in FP32 against 2 in FP64, so the CPU's FP64
+  scan stays ahead. In ensembles the GPU passes the CPU scan from about
+  B × N = 1e6 for the rectifier and from B = 16 for the buck with diode;
+  for the synchronous buck they are level.
+- *The trajectory Newton against step by step:* step by step on one
+  thread is faster in every single case but one: the synchronous buck at
+  N = 1e6, where the parallel scan (2 iterations of a problem that is
+  linear once the switches are known) takes 196 ms against 230 ms. In the
+  long buck, windows with the periodic guess and step by step are level
+  (0.85-1.85 s against 1.20-1.68 s per 0.1 s). For the synchronous buck
+  at smaller N step by step is 1.1-2.3x faster than the best trajectory
+  run; for the other circuits 5-26x: the trajectory needs 14-118
+  iterations, each costs more per point than a whole step (an LU of D,
+  r + 1 solves and the compositions), and 8 threads give at most 8x.
+- *The GPU against the best CPU alternative:* never ahead. Single cases:
+  step by step is 1.3x (synchronous buck, 1e6) to 43x (ladder, 1e3)
+  faster. Ensembles: step by step on the threads is 2.6x (synchronous
+  buck, B = 4096) to 27x (buck with diode, B = 16) faster. Even without
+  its residual and transfers the GPU would stay behind the threads in the
+  ensembles (the rectifier at B = 1024: about 28 % of 606 ms against
+  59 ms).
+- *ngspice:* step by step with the same models is 6-9x faster than
+  ngspice on these circuits (ngspice's times include loading the deck).
+  The best trajectory run beats ngspice for the synchronous buck at every
+  N, and narrowly for the rectifier at 1e3 and 1e6 and the ring at 1e3.
+- *Mixed precision on the CPU* gains nothing (within ±10 % of FP64, and
+  2x slower where it needs more iterations); it exists for the GPU, whose
+  FP64 rate is 1/64 of its FP32 rate on the RTX 3050.
+
+**The two uses of the plan, with these numbers:**
+
+- *A cloud of 1000 variants of an example.* The best measured method is
+  step by step with the instances spread over the threads: about 45-80 ns
+  per instance and step (the rectifier, B = 1024, N = 1e3, in 59 ms; the
+  synchronous buck, B = 256, N = 1e4, in 113 ms; the buck with diode,
+  B = 1024, N = 1e3, in 79 ms). 1000 variants of 2 ms of
+  the buck at 20 ns (N = 1e5) would take about 4.4 s this way and about
+  16 s on the GPU (158 ns per instance and step at B = 256, N = 1e4);
+  longer with the diode, whose iterations grow with N (21 at 1e3, 86 at
+  1e5). Variants on the event engine were not measured as an ensemble; at
+  its single-run speed (G13a.6: the synchronous buck at 26.9x real time on
+  one thread), 1000 variants of 2 ms would take about 0.1 s of CPU time.
+- *1 s of a buck at 20 ns* (5e7 steps), ten times the 0.1 s above in the
+  periodic steady state: step by step about 12 s (synchronous) and 16 s
+  (diode); windows on the CPU or the GPU about 9-19 s; ngspice about 85 s
+  and 100 s. The event engine runs the same second in 37 ms (synchronous)
+  and 103 ms (PWL diode) on one thread (G13a.6): more than 100x faster
+  than any of these, with the diode approximated.
+
+So the GPU does not beat the best CPU alternative anywhere in the measured
+range, for single circuits, long transients or ensembles. The trajectory
+Newton itself pays only where Newton needs one or two iterations: a
+circuit that is linear once its switches are known, or a periodic guess.
+
+## Phase 4 (SN-315): conclusions
+
+### Reproduction
+
+From a developer shell (Windows: `vcvars64.bat`) at the repository root,
+with the ngspice runtime staged by `python tools/fetch_backends.py`:
+
+```
+cmake --preset dev -DSIMNODUS_BUILD_ANALOG_BENCH=ON
+cmake --build build/dev
+ctest --test-dir build/dev
+```
+
+`ctest` then includes `analog-unit`, `analog-ngspice`, `session-events`
+and, with the bench option, `analog-trajectory` (its GPU test prints why
+it skips when there is no OpenCL GPU). The measurements, from
+`build/dev/tests/experiments/analog-engine/`:
+
+| What | Command |
+|---|---|
+| G13a.6 speed, G13a.7 inventory | `analog-bench speed`; `analog-bench inventory <netlist dir> <out.md> [<out.json>]` (the netlists from `analog-netlist-dump`) |
+| G13b.4 speed | `python tests/experiments/analog-engine/baseline.py --build-dir build/dev` with `SIMNODUS_ANALOG_ENGINE=events` |
+| G13b.1 with the variable | `python tools/examples_pass.py --build-dir build/dev` with `SIMNODUS_ANALOG_ENGINE=events` |
+| G13b.5 soak (10 min) | `engine_tests "soak-events:" soak` |
+| OpenCL devices and latency | `analog-trajectory-bench devices devices.json` |
+| G13c.1, G13c.2 | `analog-trajectory-bench gate gate.json` (another device: `SIMNODUS_OPENCL_DEVICE=<index>`) |
+| The prototype's limits | `analog-trajectory-bench limits limits.json` |
+| G13c.3 (about 10 min) | `analog-trajectory-bench scale scale.json <ngspice library> resources/ngspice` |
+| The long buck | `analog-trajectory-bench long long.json` |
+
+The Python reference (phase 0) runs from a venv in `build/` with the
+packages its README lists. The ensembles' random variants are seeded
+(`std::mt19937`, seed 1).
+
+### Errors, by source
+
+| Source | Where it shows | Size |
+|---|---|---|
+| Numerical, event engine | against analytic solutions and the same PWL model in ngspice (G13a.1-G13a.3, G13a.5) | 1e-13 V to 1e-10 V against formulas and golden states; within 0.06 % of full scale of ngspice outside the edge windows |
+| Numerical, trajectory Newton | against step by step with the same discretization (G13c.1, `long`) | ≤ 1.7e-13 V with TIGHT; within the SPICE tolerance otherwise (0.20 of it at most) |
+| Numerical, mixed precision | against FP64 (G13c.2) | 1.8e-15 V to 4.4e-10 V on the CPU and the RTX 3050; 1.31e-9 V on the Iris Xe |
+| Model | PWL diodes and LEDs against ngspice's exponential ones (G13a.4) | currents tens of percent between the fit's knots (up to 83 % around 1-10 mA); node voltages within tens of millivolts while conducting, up to 0.64 V where leakages set an off node |
+| Coupling | the firmware and the circuit (G13b.2, G13b.3) | exact edges: example 10's ripple equal to the formula (0.000 %), a crossing 0.28 ns from the analytic one; averaged edges keep ADR 0091's averaging; the ADC keeps ADR 0092's lag rule |
+| Subsampling | the session's output grid | points every output step and on both sides of every input step, so edges and extremes of an RC are points; between points the plot is a straight line, as with ngspice's points. In G13a.3 the edge windows differ by up to the full swing for under 1 ns (edge timing) |
+
+### Limitations and what was not tested
+
+- **Linux.** Nothing of E-13 was built or run on Linux here. The pull
+  request's CI builds the engine and the session and runs `ctest`
+  without the bench option, so the trajectory library and its tests are
+  not built there. They passed a GCC 14 front-end check with the CI's
+  warning flags (the bare-metal compiler, with stub thread headers).
+- **The event engine** covers slice 1 only (54 of 75 examples); it was not
+  run as an ensemble, and only on examples, not on student circuits.
+- **GPUs.** One discrete (RTX 3050 Laptop, WDDM) and one integrated (Iris
+  Xe) GPU on Windows; no AMD, no Linux driver, no TCC mode, no desktop GPU
+  with more FP64. The design is one of several: one work-item per point
+  (no cooperative LU for larger n), the residual on the CPU, pageable host
+  memory, buffers allocated per solve, no overlap of transfers and
+  kernels. Removing the CPU residual and the transfers alone would cut at
+  most 59-75 % of an iteration at N = 1e6 (2.4-4x); the gap to step by
+  step on the threads is 2.6-27x in the ensembles.
+- **ngspice** was compared on single cases only, with its own adaptive
+  step bounded by h; its times include loading the deck.
+- **Ensembles** vary C1 and RL only. The cloud of 1000 variants and the
+  1 s buck are extrapolated from measured runs (B up to 4096, 0.1 s of the
+  buck), as stated next to each number.
+- **Timing spread.** Single runs on this laptop vary by up to 50 % (turbo
+  and temperature); most small cases are the best of several runs, the
+  largest ones a single run.
+
+### Decision DE13: the proposal
+
+The owner decides; [ADR 0111](../decisions/0111-own-event-driven-analog-engine.md)
+records the proposal as "proposed".
+
+- **(A) Keep the event engine as an experimental option: yes.** G13a and
+  G13b are met: on the examples with a board it runs 14.6-20.8x real
+  time with exact edges, 3.3-3.5x the faster ngspice configuration, and
+  analog-only examples 3.1-6.4x faster than ngspice (G13b.4). It stays behind
+  `SIMNODUS_ANALOG_ENGINE=events`, with ngspice as the default and the
+  fallback. The next element kinds by coverage gain (the inventory): the
+  tanh ramp in the session (unblocks 75); products of two unknowns (14
+  examples; 17 and 72 alone); bipolar transistors (4; 04 alone); other
+  nonlinear behavioral sources (5, among them 31's `floor`); MOSFETs (3);
+  current-controlled switches and vendor subcircuits (1 each).
+- **(B) Exact edges by default when the event engine runs: yes.** They
+  cost 13-24 % against averaged edges and remain 3.3x or more the faster
+  ngspice configuration, and the waveform is the one the formula gives.
+- **(C) The GPU line: stop.** No region of the measured range where the
+  GPU beats the best CPU alternative (G13c.3), and the second use of the
+  plan (1 s of a buck) is served 100x better by the event engine. The
+  trajectory library stays as research code behind the bench option; it
+  shows where a time-parallel Newton pays (problems linear once the
+  switches are known, periodic guesses), should that come back.

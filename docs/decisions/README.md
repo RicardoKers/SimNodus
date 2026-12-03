@@ -2,6 +2,8 @@
 
 ## Latest decisions (2026-10-14 rebuild)
 
+- [0111: SimNodus's own event-driven analog engine, as an experimental option](0111-own-event-driven-analog-engine.md):
+  **proposed** (DE13, E-13, the owner's to take); the event engine behind `SIMNODUS_ANALOG_ENGINE=events`, exact edges by default with it, the GPU line stopped.
 - [0110: The STM32F407 on SimNodus's own emulator](0110-stm32f4-on-the-own-emulator.md):
   DE12 (E-12); the STM32F407, its timing calibrated on a real chip, no longer experimental. (0109 is kept for DE9.)
 - [0108: AVR microcontrollers on SimNodus's own emulator](0108-avr-on-own-emulator.md):
