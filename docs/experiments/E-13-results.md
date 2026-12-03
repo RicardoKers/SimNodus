@@ -24,7 +24,11 @@ Updated 2026-12-03. Branch `experiment/e13-analog-engine`.
 - **G13c**: G13c.1 met; G13c.2 met on the CPU and the RTX 3050, and
   exceeded on the Intel Iris Xe for one case (1.31e-9 V against 1e-9 V);
   G13c.3 measured.
-- Next: the owner's decision DE13 (A, B, C below). Nothing is merged.
+- **DE13 decided** by the owner on 2026-12-03, after his manual test of the
+  draft pull request: (A), (B) and (C) as proposed below;
+  [ADR 0111](../decisions/0111-own-event-driven-analog-engine.md) accepted.
+  (B) is built (SN-316): with the variable, runs take exact edges whatever
+  the project's setting says. Next: the merge, when the owner says.
 
 ## Environment
 
@@ -400,7 +404,10 @@ short for the session's factor (it needs 50 ms between samples), so
 **G13b.4 speed.** The same `baseline.py` as the phase 0 baseline, with
 `SIMNODUS_ANALOG_ENGINE=events`: Release `simnodus-cli serve`, speed 0,
 2 s simulated (example 05: its own stop time), median of 3 with the range,
-idle machine. The ngspice columns are phase 0's.
+idle machine. The ngspice columns are phase 0's. The "averaged" column
+was measured with the project's setting off on commit `41a828f`; since
+SN-316 (DE13 (B)) the variable always takes exact edges, so that column is
+reproducible only on that commit.
 
 | Example | Engine, averaged | Engine, exact | Engine, board alone | ngspice, faster config. | Limit for exact (0.8 × board alone, ngspice) |
 |---|---|---|---|---|---|
@@ -752,8 +759,9 @@ packages its README lists. The ensembles' random variants are seeded
 
 ### Decision DE13: the proposal
 
-The owner decides; [ADR 0111](../decisions/0111-own-event-driven-analog-engine.md)
-records the proposal as "proposed".
+The owner accepted (A), (B) and (C) on 2026-12-03;
+[ADR 0111](../decisions/0111-own-event-driven-analog-engine.md) records the
+decision and how (B) is built.
 
 - **(A) Keep the event engine as an experimental option: yes.** G13a and
   G13b are met: on the examples with a board it runs 14.6-20.8x real

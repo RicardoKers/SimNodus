@@ -99,6 +99,9 @@ bool SimulationSession::start(RunRequest request, std::string& error)
     }
     request_ = std::move(request);
     settings_ = request_.schematic.settings();
+    // Before the boards are set up, which the choice of edges shapes; the
+    // engine itself is chosen at the end, once the vectors are known.
+    settings_.exact_edges = uses_exact_edges(settings_, request_.analog_engine);
     const bool interactive = settings_.mode == model::SimulationMode::Interactive;
     netlist_ = netlist::generate_netlist(
         request_.schematic, *request_.library, {interactive, 0.0, request_.current_probes});

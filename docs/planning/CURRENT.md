@@ -27,11 +27,12 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
   (G13c.1 met); mixed precision meets G13c.2 on the CPU and the RTX 3050
   (1.31e-9 V against 1e-9 V in one case on the Iris Xe); G13c.3 found no
   measured case where the GPU beats the best CPU alternative (step by
-  step on the threads). Phase 4: the report and the proposal for DE13,
+  step on the threads). Phase 4: the report. **DE13 decided** by the owner
+  on 2026-12-03 after his manual test,
   [ADR 0111](../decisions/0111-own-event-driven-analog-engine.md)
-  (proposed): (A) keep the event engine as an experimental option, (B)
-  exact edges by default with it, (C) stop the GPU line. **Next: the
-  owner's decision DE13** and his manual test of the draft pull request.
+  accepted: (A) the event engine stays as an experimental option, (B)
+  exact edges whenever it is asked for (SN-316, built), (C) the GPU line
+  stops. **Next: the merge, when the owner says.**
 - **Release 0.20.0 published on 2026-11-24** (tag `v0.20.0`, GitHub release with
   `SimNodus-0.20.0-windows-x64.zip` and `-setup.exe`), asked by the owner after
   his test of the 2026-11-24 preview:

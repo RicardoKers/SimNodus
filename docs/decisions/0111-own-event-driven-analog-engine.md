@@ -1,6 +1,7 @@
 # ADR 0111: SimNodus's own event-driven analog engine, as an experimental option
 
-Date: 2026-12-03. Status: **proposed** (decision DE13, the owner's to take).
+Date: 2026-12-03. Status: **accepted** (decision DE13, the owner, 2026-12-03:
+A, B and C, after his manual test of the draft pull request).
 
 ## Context
 
@@ -41,7 +42,7 @@ engine code:
 
 ## Decision
 
-Proposed; nothing is merged until the owner decides.
+The owner accepted all three on 2026-12-03.
 
 - **(A) Keep the event engine as an experimental option.** `src/analog/`
   and `src/sim/events_session.cpp` go into the product behind
@@ -57,7 +58,12 @@ Proposed; nothing is merged until the owner decides.
 - **(B) Exact edges by default when the event engine runs.** They cost the
   engine 13-24 % against averaged edges (still 3.3x or more the faster
   ngspice configuration) and give the waveform the formula predicts, with
-  no averaging artifact.
+  no averaging artifact. As built (SN-316): while the event engine is asked
+  for, interactive runs take exact edges whatever the project's setting
+  says (`sim::uses_exact_edges`), and so does the ngspice run of a circuit
+  the engine refuses, since the boards are set up before the engine is
+  chosen. The run's note says so. The setting keeps its meaning for
+  ngspice without the variable.
 - **(C) Stop the GPU line.** The trajectory library and its OpenCL bench
   stay as research code under `tests/experiments/analog-engine/` (built
   only with `SIMNODUS_BUILD_ANALOG_BENCH`); no GPU code enters the engine
@@ -86,6 +92,8 @@ Proposed; nothing is merged until the owner decides.
   is offered in the interface (not part of this ADR).
 - When to merge, with respect to the freeze of 2026-12-15, is the owner's
   call.
+- With the variable set, the "Exact microcontroller edges" setting no
+  longer changes a run; without it, nothing changes.
 
 ## Revisit criteria
 
@@ -97,4 +105,4 @@ Proposed; nothing is merged until the owner decides.
   the step-by-step solver cannot run fast enough; start from the G13c.3
   numbers.
 
-Tasks SN-311..SN-315; experiment E-13.
+Tasks SN-311..SN-316; experiment E-13.

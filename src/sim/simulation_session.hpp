@@ -52,6 +52,11 @@ class NgspiceSession;
 enum class AnalogEngine { FromEnvironment, Ngspice, Events };
 AnalogEngine analog_engine_from_environment();
 
+// Whether an interactive run takes exact edges (ADR 0093): the project's
+// setting, and always when the event engine is asked for (DE13 (B), ADR 0111),
+// whichever engine then runs the circuit. FromEnvironment reads the variable.
+bool uses_exact_edges(const model::SimulationSettings& settings, AnalogEngine engine);
+
 enum class RunState { Idle, Running, Paused, Finished, Stopped, Failed };
 
 // A microcontroller of the circuit (SN-131): its firmware runs in SimNodus's own

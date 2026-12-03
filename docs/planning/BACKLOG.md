@@ -293,8 +293,9 @@ Owner's request of 2026-12-02: see in practice, inside SimNodus, the research
 on accelerated analog simulation (exact events driven by the firmware,
 Newton over the trajectory, GPU). Plan, gates G13a-G13c and decision DE13:
 [E-13-plan.md](../experiments/E-13-plan.md), approved by the owner in the
-terms of his request. Isolated on the branch `experiment/e13-analog-engine`
-(draft pull request, no merge); `SIMNODUS_ANALOG_ENGINE=events` selects it.
+terms of his request. On the branch `experiment/e13-analog-engine` (draft
+pull request; DE13 decided on 2026-12-03, the merge when the owner says);
+`SIMNODUS_ANALOG_ENGINE=events` selects it.
 
 | ID | Task | Status |
 |---|---|---|
@@ -302,7 +303,8 @@ terms of his request. Isolated on the branch `experiment/e13-analog-engine`
 | SN-312 | E-13 phase 1: `src/analog/` event engine (deck reader, MNA with modes, reduction per topology, exact flow, events, PWL diodes, PWL netlist exporter, `CircuitEngine`), tests `analog-unit` and `analog-ngspice`, the bench (gate G13a) | done (G13a met) |
 | SN-313 | E-13 phase 2: the engine in the session with the own emulator, behind `SIMNODUS_ANALOG_ENGINE=events` (gate G13b) | done (G13b met: measured on Windows; Linux `ctest` 28/28 on the pull request's CI) |
 | SN-314 | E-13 phase 3: trajectory Newton in C++ (sequential, scan, parallel CPU scan), mixed precision, OpenCL, ensembles (gate G13c) | done (G13c.1 met; G13c.2 met on the CPU and the RTX 3050, 1.31e-9 V against 1e-9 V for one case on the Iris Xe; G13c.3 measured) |
-| SN-315 | E-13 phase 4: results report, evidence and the proposal for decision DE13 | done (ADR 0111 proposed; DE13 is the owner's) |
+| SN-315 | E-13 phase 4: results report, evidence and the proposal for decision DE13 | done (ADR 0111 proposed) |
+| SN-316 | DE13 (owner, 2026-12-03: A, B, C; ADR 0111 accepted): exact edges whenever the event engine is asked for (B) | done (`sim::uses_exact_edges`, the run's note, test `session-events`) |
 
 ## Later (after freeze or after classroom)
 

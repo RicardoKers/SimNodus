@@ -164,6 +164,37 @@ TEST_CASE("session-events: lesson 1's RC ripple is the formula's 0.805 V from th
     CHECK(std::abs((high - low) / expected - 1) <= 0.005);
 }
 
+TEST_CASE("session-events: the event engine takes exact edges without the project's setting (DE13 B)")
+{
+    auto s = example("03_Blue_Pill_STM32F103/10_Lesson1_GPIO_output.snx");
+    auto settings = s.settings();
+    settings.speed = 0.0;
+    settings.max_step = 1e-4;
+    settings.exact_edges = false;
+    s.set_settings(settings);
+    CHECK(sim::uses_exact_edges(settings, sim::AnalogEngine::Events));
+    CHECK(!sim::uses_exact_edges(settings, sim::AnalogEngine::Ngspice));
+    sim::SimulationSession session;
+    std::string error;
+    REQUIRE(session.start(board_request(s, {"pa1"}, sim::AnalogEngine::Events), error));
+    CHECK(session.status().events_engine);
+    CHECK(has_note(session, "Microcontroller edges are exact"));
+    const auto begin = std::chrono::steady_clock::now();
+    run_until(session, 0.05, begin);
+    session.stop();
+    int between = 0;
+    int points = 0;
+    for (const auto& p : session.samples("pa1")) {
+        if (p.time >= 0.03 && p.time <= 0.05) {
+            between += p.value > 0.3 && p.value < 3.0 ? 1 : 0;
+            ++points;
+        }
+    }
+    std::printf("  %d PA1 points in 20 ms, %d between the levels\n", points, between);
+    CHECK(points > 100);
+    CHECK(between == 0);
+}
+
 TEST_CASE("session-events: example 13's RC averages duty x 3.3 V (G13b.2)")
 {
     auto s = example("03_Blue_Pill_STM32F103/13_Blue_Pill_timer_PWM.snx");

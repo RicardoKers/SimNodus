@@ -1007,7 +1007,8 @@ QString RunController::mode_description() const
                    "GPIO outputs drive the circuit through %L2 Ohm, %1; circuit voltages reach GPIO inputs "
                    "through Schmitt thresholds (%L3 V / %L4 V) less than 0.1 ms late, and the ADC reads them "
                    "0.1-0.2 ms back")
-                    .arg(s.exact_edges ? tr("with a time point at every edge (exact edges)")
+                    .arg(sim::uses_exact_edges(s, sim::AnalogEngine::FromEnvironment)
+                            ? tr("with a time point at every edge (exact edges)")
                                        : tr("averaged over each time step (an edge is spread over one step)"))
                     .arg(pm.output_resistance)
                     .arg(pm.input_low)

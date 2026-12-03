@@ -90,6 +90,12 @@ AnalogEngine analog_engine_from_environment()
     return analog::lower(environment("SIMNODUS_ANALOG_ENGINE")) == "events" ? AnalogEngine::Events : AnalogEngine::Ngspice;
 }
 
+bool uses_exact_edges(const model::SimulationSettings& settings, AnalogEngine engine)
+{
+    const AnalogEngine wanted = engine == AnalogEngine::FromEnvironment ? analog_engine_from_environment() : engine;
+    return settings.exact_edges || wanted == AnalogEngine::Events;
+}
+
 std::vector<SimulationSession::SentInput> SimulationSession::sent_inputs() const
 {
     std::lock_guard lock(mutex_);
@@ -145,6 +151,9 @@ void SimulationSession::choose_events_engine(bool interactive)
         if (!circuit->approximations.empty()) {
             note += " Approximate: " + joined(circuit->approximations, 6) + ".";
         }
+    }
+    if (interactive && !request_.mcus.empty()) {
+        note += " Microcontroller edges are exact with this variable (DE13).";
     }
     diagnostics_.push_back({netlist::Severity::Info, "analog-engine", note, {}, std::nullopt});
     // The editor gets the note the way it gets the boards' messages.
