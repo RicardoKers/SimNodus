@@ -242,6 +242,7 @@ void write_status(Writer& w, const RunStatus& s)
     w.boolean(s.debugger_waiting);
     w.boolean(s.debugger_halted);
     w.i32(s.gdb_port);
+    w.boolean(s.events_engine);
     w.str(s.message);
     write_strings(w, s.engine_output);
 }
@@ -260,6 +261,7 @@ RunStatus read_status(Reader& r)
     s.debugger_waiting = r.boolean();
     s.debugger_halted = r.boolean();
     s.gdb_port = r.i32();
+    s.events_engine = r.boolean();
     s.message = r.str();
     s.engine_output = read_strings(r);
     return s;
@@ -394,6 +396,7 @@ std::string start_message(const RunRequest& request, const EngineSetup& setup)
     }
     w.u64(request.mcu_lead_us);
     w.boolean(request.debugging);
+    w.u8(static_cast<std::uint8_t>(request.analog_engine));
     return w.payload();
 }
 
@@ -424,6 +427,10 @@ bool read_start(Reader& r, RunRequest& request, EngineSetup& setup, std::string&
     }
     request.mcu_lead_us = r.u64();
     request.debugging = r.boolean();
+    const auto engine = r.u8();
+    request.analog_engine = engine == static_cast<std::uint8_t>(AnalogEngine::Events)    ? AnalogEngine::Events
+                          : engine == static_cast<std::uint8_t>(AnalogEngine::Ngspice) ? AnalogEngine::Ngspice
+                                                                                       : AnalogEngine::FromEnvironment;
     if (!r.ok() || !loaded.schematic) {
         error = loaded.errors.empty() ? "The simulation engine received an incomplete request."
                                       : "The simulation engine could not read the circuit: " + loaded.errors.front();

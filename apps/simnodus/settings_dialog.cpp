@@ -16,7 +16,8 @@
 
 namespace simnodus::ui {
 
-SimulationSettingsDialog::SimulationSettingsDialog(const model::SimulationSettings& settings, QWidget* parent)
+SimulationSettingsDialog::SimulationSettingsDialog(
+    const model::SimulationSettings& settings, bool events_engine, QWidget* parent)
     : QDialog(parent), result_(settings)
 {
     setWindowTitle(tr("Simulation Settings"));
@@ -61,6 +62,13 @@ SimulationSettingsDialog::SimulationSettingsDialog(const model::SimulationSettin
                                 "the run is fastest, but an edge is spread over one step on the scope. On: the circuit "
                                 "takes a time point at every firmware edge, so square waves stay square at the 100 us "
                                 "step; runs are slower (about 1x real time with a 1 kHz PWM)."));
+    if (events_engine) {
+        edges_locked_ = true;
+        exact_edges_->setChecked(true);
+        exact_edges_->setEnabled(false);
+        exact_edges_->setToolTip(tr("Always on while Simulate > Event-Driven Analog Engine is on: that engine takes "
+                                    "every firmware edge at its time. The project keeps its own setting for ngspice."));
+    }
     interactive_form->addRow(QString(), exact_edges_);
     layout->addWidget(interactive_box);
 
@@ -129,7 +137,9 @@ void SimulationSettingsDialog::validate_and_accept()
     result_.mode = interactive_->isChecked() ? model::SimulationMode::Interactive : model::SimulationMode::Transient;
     result_.max_step = interactive_step_->currentData().toDouble();
     result_.segment = *segment;
-    result_.exact_edges = exact_edges_->isChecked();
+    if (!edges_locked_) { // locked by the event engine: the project's value stays
+        result_.exact_edges = exact_edges_->isChecked();
+    }
     result_.cortex_m3_timing = cortex_m3_timing_->isChecked();
     result_.transient_stop = *stop;
     result_.transient_max_step = *step;

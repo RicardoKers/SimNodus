@@ -206,6 +206,7 @@ bool RunController::start(QString& error, const sim::RunRequest* base)
     }
     request.schematic = snapshot_;
     request.library = &library;
+    request.analog_engine = analog_engine();
     // Every net for tooltips and wire colors, plus meter and LED currents.
     const auto connectivity = netlist::build_connectivity(snapshot_, library);
     for (const auto& net : connectivity.nets) {
@@ -988,9 +989,15 @@ QString RunController::mode_description() const
         return tr("transient analysis, stop %1s, maximum step %2s")
             .arg(QString::fromStdString(model::format_engineering(s.transient_stop)), step);
     }
-    QString text = tr("interactive (approximate): %1s segments, maximum step %2s, Gear integration; switch, button and "
-                      "generator edges are resolved to the time step; semiconductor charge is not carried across segments")
-                       .arg(QString::fromStdString(model::format_engineering(s.segment)), step);
+    const bool events = events_engine_used();
+    QString text = events
+        ? tr("interactive on SimNodus's event engine (experimental): one continuous solution, exact between events, "
+             "with points every %1s and at every input change; diodes and LEDs as straight segments (approximate, "
+             "listed in Messages)")
+              .arg(step)
+        : tr("interactive (approximate): %1s segments, maximum step %2s, Gear integration; switch, button and "
+             "generator edges are resolved to the time step; semiconductor charge is not carried across segments")
+              .arg(QString::fromStdString(model::format_engineering(s.segment)), step);
     const auto& library = document_.library();
     const library::McuBoard* first = nullptr;
     bool stm32 = false;
@@ -1011,7 +1018,7 @@ QString RunController::mode_description() const
                    "GPIO outputs drive the circuit through %L2 Ohm, %1; circuit voltages reach GPIO inputs "
                    "through Schmitt thresholds (%L3 V / %L4 V) less than 0.1 ms late, and the ADC reads them "
                    "0.1-0.2 ms back")
-                    .arg(sim::uses_exact_edges(s, sim::AnalogEngine::FromEnvironment)
+                    .arg(events || sim::uses_exact_edges(s, analog_engine())
                             ? tr("with a time point at every edge (exact edges)")
                                        : tr("averaged over each time step (an edge is spread over one step)"))
                     .arg(pm.output_resistance)

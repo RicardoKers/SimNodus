@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: MIT
 //
 // SimNodus's event engine in the simulation session (experiment E-13,
-// SN-313). It is selected only by SIMNODUS_ANALOG_ENGINE=events (or by a
-// request); a circuit the engine cannot run goes to ngspice, with an Info
-// diagnostic that lists why.
+// SN-313). It is selected by the request (the window's Simulate > Event-Driven
+// Analog Engine, SN-319) or by SIMNODUS_ANALOG_ENGINE=events; a circuit the
+// engine cannot run goes to ngspice, with an Info diagnostic that lists why.
 //
 // The run reuses everything of the ngspice path but the engine: rings,
 // latest_, controls (bounce, slew, detents), pacing, pause, pause_at, stop,
@@ -153,7 +153,7 @@ void SimulationSession::choose_events_engine(bool interactive)
         }
     }
     if (interactive && !request_.mcus.empty()) {
-        note += " Microcontroller edges are exact with this variable (DE13).";
+        note += " Microcontroller edges are exact on this engine (DE13).";
     }
     diagnostics_.push_back({netlist::Severity::Info, "analog-engine", note, {}, std::nullopt});
     // The editor gets the note the way it gets the boards' messages.

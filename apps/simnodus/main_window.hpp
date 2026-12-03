@@ -226,6 +226,8 @@ private:
     QAction* stop_action_ = nullptr;
     QAction* reset_action_ = nullptr;
     QAction* debug_action_ = nullptr;
+    QAction* events_action_ = nullptr; // Simulate > Event-Driven Analog Engine (SN-319)
+    bool events_from_environment_ = false; // SIMNODUS_ANALOG_ENGINE=events chose it
     static constexpr int default_gdb_port = 3333; // OpenOCD's default, which CubeIDE's dialog offers
     QComboBox* speed_ = nullptr;
     QMenu* recent_menu_ = nullptr;

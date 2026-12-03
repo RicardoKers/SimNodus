@@ -1,4 +1,4 @@
-<!-- source: USER_GUIDE.md sha256 bf00a9088cefe39933287ca298d2c9d1e8ea6b0405a0e0d58c2bf4b037067484 -->
+<!-- source: USER_GUIDE.md sha256 47af6d6efa981bce6baf888c620bf0e5926305f7b5d5c0bb6e5d0e638179fbbf -->
 # Guia do usuário do SimNodus
 
 O SimNodus é um simulador para sala de aula: você desenha um circuito, aperta
@@ -478,6 +478,35 @@ microcontrolador, **Bordas exatas do microcontrolador** dá ao circuito um
 ponto de tempo em cada borda do firmware, para que PWM e outras ondas
 quadradas fiquem exatas no osciloscópio; as execuções ficam mais lentas.
 
+### Motor analógico por eventos (experimental)
+
+**Simular > Motor analógico por eventos (experimental)** resolve o circuito
+no motor analógico próprio do SimNodus em vez do ngspice. É uma
+configuração do SimNodus neste computador, não do projeto: continua ligada
+nas próximas execuções e projetos até ser desligada, e só muda enquanto
+nenhuma simulação está rodando.
+
+- Resolve circuitos de resistores, capacitores, indutores, fontes, chaves,
+  diodos e LEDs, com ou sem uma placa de microcontrolador, nos dois modos.
+  Um circuito com peças que ele ainda não resolve (transistores e a maioria
+  dos circuitos integrados) roda no ngspice como antes.
+- O painel Mensagens informa o motor de cada execução: *Analog engine:
+  SimNodus events (experimental)* com o que ele aproxima, ou *Analog
+  engine: ngspice* com as peças que o motor por eventos não consegue
+  rodar. Durante a execução, a barra de status mostra *Interativo, motor
+  por eventos, experimental*.
+- O circuito é uma solução contínua, sem segmentos, com pontos no passo de
+  tempo máximo e dos dois lados de cada mudança de entrada (uma borda do
+  firmware, uma chave, um botão). As bordas do microcontrolador são sempre
+  exatas, então *Bordas exatas do microcontrolador* aparece ligada e
+  travada nas configurações enquanto a opção está ligada; o projeto mantém
+  a própria configuração para o ngspice.
+- Diodos e LEDs são segmentos de reta, uma aproximação listada em
+  Mensagens.
+- É experimental: foi medido contra o ngspice num conjunto de circuitos de
+  teste (experimento E-13), não em todo circuito. Quando um resultado
+  importa, desligue a opção e compare com o ngspice.
+
 ## Registrador gráfico
 
 O **Registrador gráfico** (Instrumentos) é um gráfico colocado no
@@ -773,8 +802,8 @@ declarados para que os resultados sejam lidos corretamente.
   voltímetro tem entrada de 1 GΩ e o amperímetro é ideal; os LEDs não têm
   limite de corrente, então um LED sem resistor consome uma corrente
   irreal.
-- Execuções interativas são calculadas em segmentos (1 s por padrão). A
-  As tensões dos capacitores e as correntes dos indutores são preservadas,
+- Execuções interativas no ngspice são calculadas em segmentos (1 s por
+  padrão). As tensões dos capacitores e as correntes dos indutores são preservadas,
   assim como as tensões dos nós ligados só a semicondutores, resistores,
   capacitores e chaves (a base de um transistor atrás de uma chave aberta).
   A carga das junções em nós com um indutor, uma fonte ou um subcircuito não

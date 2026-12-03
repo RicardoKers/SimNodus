@@ -22,6 +22,7 @@
 #include "run_controller.hpp"
 #include "schematic_scene.hpp"
 #include "schematic_view.hpp"
+#include "settings_dialog.hpp"
 #include "theme.hpp"
 #include "uart_terminal.hpp"
 
@@ -37,6 +38,7 @@
 #include <QAction>
 #include <QApplication>
 #include <QCheckBox>
+#include <QDialogButtonBox>
 #include <QClipboard>
 #include <QComboBox>
 #include <QCursor>
@@ -982,6 +984,78 @@ private slots:
         window_->run();
         QVERIFY(!window_->run_controller()->active());
         QVERIFY(window_->messages()->error_count() > 0);
+    }
+
+    void event_engine_menu_option_runs_on_the_event_engine()
+    {
+        // SN-319: Simulate > Event-Driven Analog Engine (Experimental).
+        if (!engine_available()) {
+            QSKIP("No ngspice library configured for this build.");
+        }
+        if (sim::analog_engine_from_environment() == sim::AnalogEngine::Events) {
+            QSKIP("SIMNODUS_ANALOG_ENGINE chooses the engine in this environment.");
+        }
+        auto* action = window_->findChild<QAction*>(QStringLiteral("eventEngineAction"));
+        QVERIFY(action);
+        QVERIFY(action->isCheckable() && action->isEnabled() && !action->isChecked());
+        action->setChecked(true);
+        QCOMPARE(settings_->value(QStringLiteral("simulation/eventEngine")).toBool(), true);
+        {
+            MainWindow second(*settings_); // an app setting, not the project's
+            auto* again = second.findChild<QAction*>(QStringLiteral("eventEngineAction"));
+            QVERIFY(again && again->isChecked());
+        }
+
+        const model::Id v = place("vdc", {0, 0});
+        label(v, "+", "VCC");
+        label(v, "-", "0");
+        const model::Id r = place("resistor", {20, 0});
+        label(r, "1", "VCC");
+        label(r, "2", "OUT");
+        const model::Id c = place("capacitor", {40, 0});
+        label(c, "1", "OUT");
+        label(c, "2", "0");
+        const bool project_edges = doc().schematic().settings().exact_edges;
+        auto* mode = window_->findChild<QLabel*>(QStringLiteral("runMode"));
+        QVERIFY(mode);
+
+        window_->run();
+        QTRY_VERIFY2_WITH_TIMEOUT(window_->run_controller()->active(), qPrintable(window_->messages()->text(false)), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(window_->run_controller()->status().sim_time > 0.05, 10000);
+        QVERIFY(window_->run_controller()->events_engine_used());
+        QVERIFY(!action->isEnabled()); // the engine is chosen before a run
+        QTRY_VERIFY_WITH_TIMEOUT(mode->text().contains(QStringLiteral("event engine")), 2000);
+        QVERIFY(mode->toolTip().contains(QStringLiteral("event engine")));
+        QVERIFY(window_->messages()->text(false).contains(QStringLiteral("SimNodus events")));
+
+        // The settings dialog shows exact edges on and locked, and keeps the project's value.
+        {
+            SimulationSettingsDialog dialog(doc().schematic().settings(), window_->run_controller()->analog_engine() == sim::AnalogEngine::Events);
+            auto* edges = dialog.findChild<QCheckBox*>(QStringLiteral("exactEdges"));
+            QVERIFY(edges && edges->isChecked() && !edges->isEnabled());
+            auto* buttons = dialog.findChild<QDialogButtonBox*>();
+            QVERIFY(buttons);
+            buttons->button(QDialogButtonBox::Ok)->click();
+            QCOMPARE(dialog.result(), int(QDialog::Accepted));
+            QCOMPARE(dialog.settings().exact_edges, project_edges);
+        }
+        {
+            SimulationSettingsDialog dialog(doc().schematic().settings(), false);
+            auto* edges = dialog.findChild<QCheckBox*>(QStringLiteral("exactEdges"));
+            QVERIFY(edges && edges->isEnabled() && edges->isChecked() == project_edges);
+        }
+
+        window_->stop();
+        QVERIFY(!window_->run_controller()->active());
+        QVERIFY(action->isEnabled());
+        action->setChecked(false);
+        QCOMPARE(settings_->value(QStringLiteral("simulation/eventEngine")).toBool(), false);
+        window_->run();
+        QTRY_VERIFY_WITH_TIMEOUT(window_->run_controller()->active(), 5000);
+        QTRY_VERIFY_WITH_TIMEOUT(window_->run_controller()->status().sim_time > 0.05, 10000);
+        QVERIFY(!window_->run_controller()->events_engine_used());
+        QTRY_VERIFY_WITH_TIMEOUT(mode->text().contains(QStringLiteral("approximate timing")), 2000);
+        window_->stop();
     }
 
     void interactive_run_button_lights_the_led()

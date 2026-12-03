@@ -22,7 +22,11 @@ namespace simnodus::ui {
 class SimulationSettingsDialog : public QDialog {
     Q_OBJECT
 public:
-    SimulationSettingsDialog(const model::SimulationSettings& settings, QWidget* parent = nullptr);
+    // With `events_engine` (Simulate > Event-Driven Analog Engine, SN-319) the
+    // microcontroller edges are always exact: the setting shows so, locked,
+    // and the project keeps its own value for ngspice.
+    SimulationSettingsDialog(const model::SimulationSettings& settings, bool events_engine = false,
+        QWidget* parent = nullptr);
 
     // Valid after accept().
     model::SimulationSettings settings() const { return result_; }
@@ -35,6 +39,7 @@ private:
     QRadioButton* transient_ = nullptr;
     QComboBox* interactive_step_ = nullptr;
     QCheckBox* exact_edges_ = nullptr;
+    bool edges_locked_ = false; // by the event engine
     QCheckBox* cortex_m3_timing_ = nullptr;
     QLineEdit* segment_ = nullptr;
     QLineEdit* stop_ = nullptr;

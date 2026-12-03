@@ -1479,6 +1479,18 @@ Pinos: %2</translation>
             <translation>&amp;Configurações da simulação...</translation>
         </message>
         <message>
+            <source>E&amp;vent-Driven Analog Engine (Experimental)</source>
+            <translation>Motor analógico por e&amp;ventos (experimental)</translation>
+        </message>
+        <message>
+            <source>Chosen by the SIMNODUS_ANALOG_ENGINE variable of this session</source>
+            <translation>Escolhido pela variável SIMNODUS_ANALOG_ENGINE desta sessão</translation>
+        </message>
+        <message>
+            <source>The next run solves circuits of resistors, capacitors, inductors, sources, switches and diodes on SimNodus&apos;s own engine, faster and with exact microcontroller edges; other circuits run on ngspice. Messages names the engine of each run and what it approximates</source>
+            <translation>A próxima simulação resolve circuitos de resistores, capacitores, indutores, fontes, chaves e diodos no motor próprio do SimNodus, mais rápido e com bordas exatas do microcontrolador; os outros circuitos rodam no ngspice. O painel Mensagens informa o motor de cada simulação e o que ele aproxima</translation>
+        </message>
+        <message>
             <source>&amp;Debug Firmware with GDB (port %1)</source>
             <translation>&amp;Depurar firmware com GDB (porta %1)</translation>
         </message>
@@ -1719,6 +1731,10 @@ Pinos: %2</translation>
         <message>
             <source>Interactive, approximate timing (step %1s)</source>
             <translation>Interativo, tempo aproximado (passo %1s)</translation>
+        </message>
+        <message>
+            <source>Interactive, event engine, experimental (step %1s)</source>
+            <translation>Interativo, motor por eventos, experimental (passo %1s)</translation>
         </message>
         <message>
             <source>Transient</source>
@@ -3009,6 +3025,10 @@ Permitir para este projeto neste computador? Sem isso, a rede das placas fica de
             <translation>interativo (aproximado): segmentos de %1s, passo máximo %2s, integração Gear; bordas de chaves, botões e geradores têm a resolução do passo de tempo; a carga dos semicondutores não passa de um segmento ao outro</translation>
         </message>
         <message>
+            <source>interactive on SimNodus&apos;s event engine (experimental): one continuous solution, exact between events, with points every %1s and at every input change; diodes and LEDs as straight segments (approximate, listed in Messages)</source>
+            <translation>interativo no motor por eventos do SimNodus (experimental): uma solução contínua, exata entre eventos, com pontos a cada %1s e em cada mudança de entrada; diodos e LEDs como segmentos de reta (aproximado, listado em Mensagens)</translation>
+        </message>
+        <message>
             <source>; microcontroller firmware runs in the SimNodus emulator at most 0.1 ms ahead of the circuit; GPIO outputs drive the circuit through %L2 Ohm, %1; circuit voltages reach GPIO inputs through Schmitt thresholds (%L3 V / %L4 V) less than 0.1 ms late, and the ADC reads them 0.1-0.2 ms back</source>
             <translation>; o firmware do microcontrolador roda no emulador do SimNodus no máximo 0,1 ms à frente do circuito; as saídas GPIO acionam o circuito através de %L2 Ohm, %1; as tensões do circuito chegam às entradas GPIO por limiares Schmitt (%L3 V / %L4 V) com menos de 0,1 ms de atraso, e o ADC as lê 0,1-0,2 ms antes</translation>
         </message>
@@ -3214,6 +3234,10 @@ Permitir para este projeto neste computador? Sem isso, a rede das placas fica de
         <message>
             <source>Exact microcontroller edges (slower)</source>
             <translation>Bordas exatas do microcontrolador (mais lento)</translation>
+        </message>
+        <message>
+            <source>Always on while Simulate &gt; Event-Driven Analog Engine is on: that engine takes every firmware edge at its time. The project keeps its own setting for ngspice.</source>
+            <translation>Sempre ligado enquanto Simular &gt; Motor analógico por eventos estiver ligado: esse motor toma cada borda do firmware no seu instante. O projeto mantém a própria configuração para o ngspice.</translation>
         </message>
         <message>
             <source>Off: each time step gets the pin's average output, so PWM averages are right and the run is fastest, but an edge is spread over one step on the scope. On: the circuit takes a time point at every firmware edge, so square waves stay square at the 100 us step; runs are slower (about 1x real time with a 1 kHz PWM).</source>

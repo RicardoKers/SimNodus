@@ -482,6 +482,26 @@ void MainWindow::build_actions_and_menus()
     reset_action_->setStatusTip(tr("Restart the simulation from the beginning"));
     simulate->addSeparator();
     simulate->addAction(tr("Simulation &Settings..."), this, &MainWindow::edit_settings);
+    // SimNodus's own analog engine (experimental, ADR 0111, SN-319): remembered
+    // by this computer, never by a project, so opening a file does not change it.
+    events_action_ = simulate->addAction(tr("E&vent-Driven Analog Engine (Experimental)"));
+    events_action_->setObjectName(QStringLiteral("eventEngineAction"));
+    events_action_->setCheckable(true);
+    events_from_environment_ = sim::analog_engine_from_environment() == sim::AnalogEngine::Events;
+    events_action_->setChecked(
+        events_from_environment_ || settings_.value(QStringLiteral("simulation/eventEngine"), false).toBool());
+    events_action_->setStatusTip(events_from_environment_
+            ? tr("Chosen by the SIMNODUS_ANALOG_ENGINE variable of this session")
+            : tr("The next run solves circuits of resistors, capacitors, inductors, sources, switches and diodes on "
+                 "SimNodus's own engine, faster and with exact microcontroller edges; other circuits run on ngspice. "
+                 "Messages names the engine of each run and what it approximates"));
+    run_->set_events_engine(events_action_->isChecked());
+    connect(events_action_, &QAction::toggled, this, [this](bool on) {
+        if (!events_from_environment_) {
+            settings_.setValue(QStringLiteral("simulation/eventEngine"), on);
+        }
+        run_->set_events_engine(on);
+    });
     simulate->addAction(tr("&Wi-Fi Network..."), this, &MainWindow::edit_wifi);
     auto* sound = simulate->addAction(tr("S&ound"));
     sound->setCheckable(true);
@@ -634,6 +654,7 @@ void MainWindow::build_status_bar()
     time_label_ = new QLabel;
     speed_label_ = new QLabel;
     mode_label_ = new QLabel;
+    mode_label_->setObjectName(QStringLiteral("runMode"));
     warnings_label_ = new QLabel;
     cursor_label_ = new QLabel;
     zoom_label_ = new QLabel(tr("%1 %").arg(qRound(view_->zoom() * 100)));
@@ -809,10 +830,12 @@ void MainWindow::update_status()
         speed_label_->setText(tr("- x real time"));
     }
     mode_label_->setToolTip(run_->mode_description());
-    mode_label_->setText(interactive ? tr("Interactive, approximate timing (step %1s)")
-                                           .arg(QString::fromStdString(
-                                               model::format_engineering(document_->schematic().settings().max_step)))
-                                     : tr("Transient"));
+    const auto step = QString::fromStdString(model::format_engineering(document_->schematic().settings().max_step));
+    const bool events = run_->events_engine_used()
+        && (status.state == sim::RunState::Running || status.state == sim::RunState::Paused);
+    mode_label_->setText(!interactive ? tr("Transient")
+            : events                  ? tr("Interactive, event engine, experimental (step %1s)").arg(step)
+                                      : tr("Interactive, approximate timing (step %1s)").arg(step));
 }
 
 void MainWindow::update_run_state()
@@ -825,6 +848,7 @@ void MainWindow::update_run_state()
     stop_action_->setEnabled(active);
     reset_action_->setEnabled(active);
     engine_action_->setEnabled(!active && !engine_check_running());
+    events_action_->setEnabled(!active && !events_from_environment_); // the choice applies when a run starts
     view_->set_running(active);
     speed_->setEnabled(document_->schematic().settings().mode == model::SimulationMode::Interactive);
     update_status();
@@ -1070,7 +1094,8 @@ bool MainWindow::network_allowed()
 
 void MainWindow::edit_settings()
 {
-    SimulationSettingsDialog dialog(document_->schematic().settings(), this);
+    SimulationSettingsDialog dialog(
+        document_->schematic().settings(), run_->analog_engine() == sim::AnalogEngine::Events, this);
     if (dialog.exec() == QDialog::Accepted) {
         document_->apply(editing::set_settings(document_->schematic(), dialog.settings()));
         update_run_state();

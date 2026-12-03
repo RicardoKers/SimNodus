@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-12-03 (SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
+Updated: 2026-12-03 (SN-319: Simulate > Event-Driven Analog Engine; SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
 steps. Replace it, do not append. History of the first development line
 (2026-08-31 → 2026-10-06) is in
 [archive/2026-10-legacy/CURRENT.md](../archive/2026-10-legacy/CURRENT.md);
@@ -8,6 +8,12 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
 
 ## Where we are
 
+- **SN-319 (owner's request of 2026-12-03)**: Simulate > Event-Driven
+  Analog Engine (Experimental) turns the E-13 engine on and off without the
+  environment variable: an application setting, never the project's; the
+  choice reaches the engine process in the run request (engine protocol 16)
+  and the status bar names the engine. ngspice stays the default. Not
+  released.
 - **SN-318**: a 1-Wire decoder in the Logic tab, the first open item of the
   review of 2026-11-11 (resets with presence, ROM commands named, bytes,
   Search ROM; checked on example 40's DS18B20). Not released.
@@ -21,8 +27,8 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
   [results](../experiments/E-13-results.md), SN-311..SN-316): an own
   event-driven engine for piecewise-linear circuits (`src/analog/`) with
   exact edges from the firmware, and a time-parallel Newton with a GPU
-  study. Selected only by `SIMNODUS_ANALOG_ENGINE=events`
-  (experimental); not released yet. Phase 1
+  study. Selected by Simulate > Event-Driven Analog Engine (SN-319) or
+  `SIMNODUS_ANALOG_ENGINE=events` (experimental); not released yet. Phase 1
   meets gate G13a (26.9x real time on the synchronous buck, 9.7x with the
   PWL diode; within 0.06 % of ngspice on the same model). Phase 2 meets G13b (measured on Windows; the Linux `ctest`
   passes on the pull request's CI): with the variable, 54 of the 75

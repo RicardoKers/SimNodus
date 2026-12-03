@@ -4,6 +4,10 @@ All entries describe actual repository changes, not promised simulator capabilit
 
 ## Unreleased
 
+### Added (2026-12-03, SN-319: owner's request)
+
+- **Simulate > Event-Driven Analog Engine (Experimental)** turns SimNodus's own analog engine (E-13) on and off without the environment variable. It is a setting of the application on this computer, not of the project, and changes only while nothing runs. The next run, interactive or transient, solves circuits of resistors, capacitors, inductors, sources, switches, diodes and LEDs on it; other circuits run on ngspice, and the Messages panel says which engine ran and why. While it runs, the status bar shows *Interactive, event engine, experimental* and its tooltip what the engine approximates; the simulation settings show *Exact microcontroller edges* on and locked, and the project keeps its own value for ngspice. `SIMNODUS_ANALOG_ENGINE=events` still chooses for the command line and scripts, and then checks and locks the menu item. The choice reaches the engine process in the run request (engine protocol 16), not through its environment. User guide: *Event-driven analog engine (experimental)*.
+
 ### Added (2026-12-03, SN-318)
 
 - **1-Wire decoder** in the Signal Analyzer's Logic tab (*Add decoder...* > 1-Wire, the DQ line as a board's pin): `Reset` for a reset with the devices' presence pulse (red without one), then the bytes, least significant bit first, with the ROM command named (`CC Skip ROM`, `55 Match ROM`, `F0 Search ROM`); after Search ROM, the ROM the master chose. A master polling one bit at a time while a device converts shows `bit 0` per poll. Read and write slots look alike on the wire, so a byte does not say who sent it; standard speed only. Checked on example 40: Skip ROM, Convert T, then the DS18B20's scratchpad (`68 01` for 22.5 °C). External control takes it as `{"protocol": "onewire", "signals": ["U1.PB5"]}`.
