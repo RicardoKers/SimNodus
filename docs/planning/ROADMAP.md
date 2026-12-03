@@ -1,6 +1,9 @@
 # Roadmap
 
-Revision 2 — 2026-10-14. Replaces the August baseline (archived in
+Revision 3 — 2026-12-03: the owner moved the feature freeze from 2026-12-15
+to 2027-01-29 to improve the analog event engine (transistors, logic,
+products of voltages and currents; experiment E-14). Revision 2 —
+2026-10-14 replaced the August baseline (archived in
 [archive/2026-10-legacy/ROADMAP.md](../archive/2026-10-legacy/ROADMAP.md)).
 The owner needs a usable tool now to prepare lessons, so the plan delivers a
 usable release every two weeks, analog first, then the microcontroller.
@@ -15,9 +18,9 @@ Each release is tested hands-on by the owner; feedback adjusts the next phase.
 | 2 — MCU GPIO | 11-02 → **11-13** | **0.2** | Blue Pill component, microcontroller engine (Renode first, then the own emulator), ELF load/reload, GPIO out/in, EXTI from schematic buttons, UART terminal, logic lanes, lesson 1–2 examples | Button on schematic → interrupt → LED, observed in analyzer |
 | 3 — ADC, PWM, components B | 11-16 → **11-27** | **0.3** | ADC with circuit voltages, timer PWM (after audit), component set B, lesson 3 example | ADC reads a potentiometer; PWM drives RC/LED |
 | 4 — Debugging and packaging | 11-30 → **12-11** | **0.4** | CubeIDE/GDB debugging, engine process isolation, Windows installer, pt-BR translation, user guide, diagnostics polish | Clean-PC install and a full lesson run by the owner |
-| Freeze | **12-15** | 0.5 RC | Feature freeze; only fixes afterwards | Known-limitations list published |
-| 5 — Stabilization | 12-15 → 2027-01-31 | 1.0 | Bug fixes, performance, lab rehearsal by 2027-01-15, go/no-go by 2027-01-31 | Rehearsal on a lab-like PC |
-| Classroom | February 2027 | 1.0 | Frozen tested release | — |
+| Freeze | **2027-01-29** | 1.0 RC | Feature freeze; only fixes afterwards | Known-limitations list published |
+| 5 — Stabilization | 2027-01-29 → 02-26 | 1.0 | Bug fixes, performance, lab rehearsal by 2027-02-12, go/no-go and 1.0 by 2027-02-26 | Rehearsal on a lab-like PC |
+| Classroom | Classes from mid-February 2027 (theory first); simulations from March 2027 | 1.0 | Frozen tested release | — |
 
 Weekly cadence inside each phase: a test build every Friday (Windows package
 from CI) with a short list of what to try.
@@ -26,9 +29,16 @@ from CI) with a short list of what to try.
 0.1.0 to 0.20.0 were published between 2026-10-14 and 2026-11-24, covering
 phases 1-4 and more (digital parts, SPI/I2C/1-Wire chips, AI agent control,
 external I/O, Cortex-M3 timing, pt-BR guides, a large sensor, logic chip,
-motion and automation part library with buzzer sound, a real serial port in the circuit, recorded tutorials driven by commands, an experimental ESP32-C3 board with Wi-Fi, AVR chips, solar panels, lithium batteries and BLDC motor control, the Arduino UNO with GDB debugging, a chart recorder and protocol decoders, the STM32F407VET6 compared with a real chip). The freeze, stabilization and
-the lab rehearsal before the February 2027 classroom keep their dates; until
-then, work follows the owner's choices from the [backlog](BACKLOG.md) and
+motion and automation part library with buzzer sound, a real serial port in the circuit, recorded tutorials driven by commands, an experimental ESP32-C3 board with Wi-Fi, AVR chips, solar panels, lithium batteries and BLDC motor control, the Arduino UNO with GDB debugging, a chart recorder and protocol decoders, the STM32F407VET6 compared with a real chip).
+
+**Revision 3 (2026-12-03).** The owner gained time for the project and moved
+the freeze to 2027-01-29: classes start in mid-February with theory, and
+the simulations begin in March. Until the freeze, releases continue every
+two weeks (each cut when the owner asks), and the analog event engine
+(E-13, offered as Simulate > Event-Driven Analog Engine since SN-319) is
+extended by experiment E-14 under predeclared gates; it stays experimental
+and ngspice stays the default in the classroom release. Work otherwise
+follows the owner's choices from the [backlog](BACKLOG.md) and
 [current state](CURRENT.md), and every release runs `tools/examples_pass.py`
 and `tools/examples_gui_pass.py`.
 

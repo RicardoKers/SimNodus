@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-12-03 (SN-319: Simulate > Event-Driven Analog Engine; SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
+Updated: 2026-12-03 (freeze moved to 2027-01-29 and experiment E-14 approved by the owner; SN-319: Simulate > Event-Driven Analog Engine; SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
 steps. Replace it, do not append. History of the first development line
 (2026-08-31 → 2026-10-06) is in
 [archive/2026-10-legacy/CURRENT.md](../archive/2026-10-legacy/CURRENT.md);
@@ -8,12 +8,25 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
 
 ## Where we are
 
+- **Freeze moved to 2027-01-29 (owner, 2026-12-03)**: classes start in
+  mid-February with theory and simulate from March; rehearsal by
+  2027-02-12, go/no-go and 1.0 by 2027-02-26
+  ([roadmap](ROADMAP.md)). Releases continue every two weeks, each when the
+  owner asks.
+- **Experiment E-14 approved (2026-12-03)**
+  ([plan](../experiments/E-14-plan.md), SN-320..SN-324): the event engine
+  for logic as events (G14a, by 12-19), bipolar and MOS transistors as PWL
+  (G14b, by 2027-01-12) and, as research with a stopping criterion on
+  01-15, products of unknowns (G14c); comparison examples and
+  `tools/compare_engines.py` against ngspice (the owner's addition). A
+  phase is merged at the owner's word once its gate is met; ngspice stays
+  the default.
 - **SN-319 (owner's request of 2026-12-03)**: Simulate > Event-Driven
   Analog Engine (Experimental) turns the E-13 engine on and off without the
   environment variable: an application setting, never the project's; the
   choice reaches the engine process in the run request (engine protocol 16)
-  and the status bar names the engine. ngspice stays the default. Not
-  released.
+  and the status bar names the engine. ngspice stays the default. In
+  `main` since 2026-12-03 (pull request #354); not released.
 - **SN-318**: a 1-Wire decoder in the Logic tab, the first open item of the
   review of 2026-11-11 (resets with presence, ROM commands named, bytes,
   Search ROM; checked on example 40's DS18B20). Not released.
@@ -295,6 +308,11 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
   analog input (differences only from real resistor tolerance).
 
 ## Next steps
+
+**First: E-14 phase 0 (SN-320, 12-04 → 12-08)**: assign the 21 fallback
+examples to the phases, choose the logic event model's form, the ngspice
+references, and `tools/compare_engines.py` with its first report on the 75
+examples. Then phase 1 (SN-321).
 
 0. **AVR track** (experiment E-10, [plan](../experiments/E-10-plan.md),
    [results](../experiments/E-10-results.md); tasks SN-255..SN-263 in the

@@ -309,6 +309,23 @@ selects it.
 | SN-315 | E-13 phase 4: results report, evidence and the proposal for decision DE13 | done (ADR 0111 proposed) |
 | SN-316 | DE13 (owner, 2026-12-03: A, B, C; ADR 0111 accepted): exact edges whenever the event engine is asked for (B) | done (`sim::uses_exact_edges`, the run's note, test `session-events`) |
 
+## Analog engine beyond piecewise-linear parts (from 2026-12-03)
+
+Owner's request of 2026-12-03: improve the event engine for bipolar and MOS
+transistors and products of voltages and currents before the freeze, moved
+to 2027-01-29. Plan, gates G14a-G14c and decision DE14:
+[E-14-plan.md](../experiments/E-14-plan.md), approved by the owner on
+2026-12-03 with his addition of comparison examples. ngspice stays the
+default; a phase is merged at the owner's word once its gate is met.
+
+| ID | Task | Status |
+|---|---|---|
+| SN-320 | E-14 phase 0: the 21 fallback examples assigned to phases, the logic event model's form, ngspice references, `tools/compare_engines.py` and its first report on the 75 examples | planned (12-04 → 12-08) |
+| SN-321 | E-14 phase 1: logic gates and chips, the 555 and the digital parts as digital elements (threshold watches, push-pull outputs, inertial delay), with comparison examples (gate G14a) | planned (→ 12-19) |
+| SN-322 | E-14 phase 2: bipolar and LEVEL 1 MOS transistors as PWL, flattened vendor subcircuits, with comparison examples (gate G14b) | planned (12-21 → 2027-01-12) |
+| SN-323 | E-14 phase 3, research: products and smooth functions of unknowns (slow states as inputs, PWL of the functions), with comparison examples; stopping criterion on 2027-01-15 (gate G14c) | planned (2027-01-04 → 01-22) |
+| SN-324 | E-14 phase 4: results report, evidence and the proposal for decision DE14 | planned (by 2027-01-26) |
+
 ## Later (after freeze or after classroom)
 
 | ID | Task |
