@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-12-02 on the branch `experiment/e13-analog-engine` (experiment E-13, the own analog engine; isolated, no merge); 2026-11-24 (release 0.20.0). Keep this file short: present state, last results, next
+Updated: 2026-12-03 on the branch `experiment/e13-analog-engine` (experiment E-13, the own analog engine; isolated, no merge); 2026-11-24 (release 0.20.0). Keep this file short: present state, last results, next
 steps. Replace it, do not append. History of the first development line
 (2026-08-31 → 2026-10-06) is in
 [archive/2026-10-legacy/CURRENT.md](../archive/2026-10-legacy/CURRENT.md);
@@ -15,8 +15,10 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
   exact edges from the firmware, and a time-parallel Newton with a GPU
   study. Selected only by `SIMNODUS_ANALOG_ENGINE=events`; a draft pull
   request, no merge, no release; `main` and the freeze of 2026-12-15 stay
-  untouched. The results' Status section says what is done and what is
-  next.
+  untouched. Phase 1 is done: the engine meets gate G13a (26.9x real
+  time on the synchronous buck, 9.7x with the PWL diode; within 0.06 % of
+  ngspice on the same model); phase 2 (the session) is next. The results'
+  Status section says what is done and what is next.
 - **Release 0.20.0 published on 2026-11-24** (tag `v0.20.0`, GitHub release with
   `SimNodus-0.20.0-windows-x64.zip` and `-setup.exe`), asked by the owner after
   his test of the 2026-11-24 preview:

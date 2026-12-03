@@ -5,12 +5,15 @@ work; a gate is marked met only with its numbers here.
 
 ## Status
 
-Updated 2026-12-02. Branch `experiment/e13-analog-engine`.
+Updated 2026-12-03. Branch `experiment/e13-analog-engine`.
 
 - Done: the plan (gates recorded before any engine code); the owner's
-  prototype translated to English; phase 0 (SN-311): the reference rerun in
-  a venv, golden data, the coverage inventory, the speed baseline.
-- Next: phase 1 (SN-312): Eigen in `third_party/eigen`, then `src/analog/`.
+  prototype translated to English; phase 0 (SN-311); phase 1 (SN-312):
+  `src/analog/`, `analog-unit`, `analog-ngspice`, `analog-bench`.
+- **G13a met**: every item with a limit passes (G13a.1-G13a.3, G13a.5,
+  G13a.6); G13a.4 and G13a.7 are reported. Numbers below.
+- Next: phase 2 (SN-313), the engine in the session behind
+  `SIMNODUS_ANALOG_ENGINE=events`.
 
 ## Environment
 
@@ -113,3 +116,178 @@ that overlapped the Python reference gave numbers 0-15 % lower). For
 G13b.4 this means: with exact edges the new engine must reach at least
 7.95x on example 10, 7.18x on 13 and 6.87x on 14 (0.8 of the board alone,
 which is above the faster ngspice configuration in all three).
+
+## Phase 1 (SN-312): gate G13a
+
+`src/analog/` (Qt-free, C++20, Eigen 3.4.0 under `EIGEN_MPL2_ONLY`): the
+deck reader, the expression classifier, MNA with modes, the reduction per
+topology, the exact modal flow, events, the PWL diode fit, the PWL netlist
+exporter and `CircuitEngine`. Tests: `analog-unit` (27 cases, always
+built) and `analog-ngspice` (8 cases, registered when the build has the
+ngspice library). `analog-bench` (behind `SIMNODUS_BUILD_ANALOG_BENCH`)
+measures speed and redoes the inventory. All runs: Release, MSVC, the
+owner's laptop, one thread.
+
+| Item | Limit | Result | |
+|---|---|---|---|
+| G13a.1 RC step | 1e-9 V; crossing 1 ps | 1.35e-13 V over 10 001 samples; crossing error -3.2e-17 s | met |
+| G13a.1 RLC | 1e-9 | 3.0e-15 V, 1.4e-16 A | met |
+| G13a.2 structural | analytic or ngspice reference | all cases (below) | met |
+| G13a.3 same model in ngspice | 0.1 % of full scale outside windows | worst 0.052 % (potentiometer); all others 0.021 % or less | met |
+| G13a.4 model error | reported | tables below | — |
+| G13a.5 golden, synchronous buck | 1e-9 | 2.75e-14 (2 ms), 5.65e-11 (1 s) | met |
+| G13a.5 golden, buck with diode | 1e-6 | 1.42e-14 (2 ms, 27 events as the prototype), 6.16e-11 (1 s, 26 events) | met |
+| G13a.6 speed, synchronous buck 1 s | 20x | **26.9x** (best of 7; median 26.8x) | met |
+| G13a.6 speed, buck with PWL diode 1 s | 3x | **9.7x** (best of 7; median 9.7x) | met |
+| G13a.7 inventory | reported | 55 of 75 examples run 10 ms (below) | — |
+
+### G13a.2: structural cases
+
+| Case | Reference | Result |
+|---|---|---|
+| Capacitor across an ideal PULSE source | i = C dV/dt | 1.3e-15 V, 1.1e-16 A |
+| Capacitors in parallel | charge shared at the start | within 1e-9 V over 10 ms |
+| Capacitor loop with a source | charge conserved across the jump | 6.4e-16 V |
+| Three capacitors in a loop | analytic | within 1e-9 V over 10 ms |
+| Inductors in series (flux jump) | flux conserved | 1.1e-15 A |
+| Inductor driven by a current source | V = L dI/dt | 0 V, 1.9e-15 A |
+| Switch opening an inductor's path onto a freewheeling diode | consistent mode at the same instant, the open switch's leak included | iL 0.998956 A kept, v(sw) -0.8337 V right after; against ngspice in G13a.3 |
+| Simultaneous events in two identical branches | equal branches | 17 events, difference 0 |
+| Extreme values (1 mohm to 1e15 ohm, a 1 fF fast mode) | analytic | 3.3e-16 V; source current 2.5e-13 A off at 11 nA (the rounding of (1 - v) / 1 mohm) |
+
+Also covered: a mode cycle at one instant ends with the tie break, never
+a loop; chattering without hysteresis stops with the Zeno diagnostic
+(more than 1000 events each less than 1 ps after the previous one; the
+message names the element); a small topology cache and a value change
+while running give the same result; the exported PWL deck read back by
+the engine differs by 0 V.
+
+### G13a.3: the same model in ngspice
+
+ngspice-47 (the shared library SimNodus ships) runs the exported PWL
+netlist (Gear, reltol 1e-6, vntol 1e-9, abstol 1e-12, maximum step at
+most T/1000; inputs as PWL with 1 ns transitions); the engine is read at
+ngspice's own time points.
+
+"The discontinuities" of the criterion are taken as: input edges, source
+corners, and the engine's mode events where a compared vector jumps or
+moves, right after the event, at a rate that would cross its whole full
+scale within the window width. The last kind is a jump carried by a fast
+mode: when the diode of the buck turns off, the switching node rises 9 V
+in about 0.4 ns through the 100 µH / 1 Mohm mode. There the engine turns
+the diode off 0.6 ns before ngspice, which gives a 9 V difference for
+about a nanosecond. A change of diode segment is continuous and gets no
+window. The share of points inside windows is printed. It is near 50 % for
+the bucks because ngspice concentrates its points at the edges. In time,
+the ±1 µs windows around two edges per 10 µs period cover 40 %, as the
+predeclared criterion implies.
+
+| Case | ngspice points | Worst outside windows (% of full scale) | Inside windows |
+|---|---|---|---|
+| RC with PULSE | 3 074 | out 0.0021 %; V1 current 0.0012 % | 0.002 % |
+| Half-wave rectifier, PWL diode | 6 097 | out 0.0033 % | 0 |
+| Synchronous buck, 2 ms | 46 022 | out 0.0009 %; iL 0.0019 %; sw 0.0000 % | sw 99 % (edge timing) |
+| Buck with PWL diode, 2 ms | 49 734 | out 0.0007 %; iL 0.0016 %; sw 0.0002 % | sw 107 % |
+| Freewheeling diode | 3 235 | sw 0.0064 %; out 0.0012 %; iL 0.0012 % | sw 108 % |
+| Saturating op-amp (B with max/min, gain 1e5) | 6 079 | o 0.021 %; x 0.021 % | x 0.83 % |
+| Potentiometer with control changes | 5 139 | wiper 0.041 %; battery current 0.052 % | current 99.9 % (the step) |
+| Pin driver with edges into an LED and an RC | 5 121 | pa0 0.0000 %; rc 0.0001 %; LED current 0.0000 % | 99.8 % (the edges) |
+
+ngspice took 4-179 ms per case; the engine at the same points 0.3-13 ms.
+The comparison found one engine bug, now fixed with a unit test: for a
+mode faster than about 1e9 1/s driven by a sine, the term
+tau e^(l tau) phi1((s - l) tau) became 0 times infinity on long steps
+(the op-amp case). It is now (e^(s tau) - e^(l tau)) / (s - l) wherever
+(s - l) tau is not small.
+
+### G13a.4: model error against exponential diodes
+
+The same circuits with ngspice's exponential diodes and LEDs (the decks
+as written, inputs as PWL), against the engine with the PWL fit; outside
+the same windows (taken from the engine's events), by diode current. The
+fit is exact at 10 µA, 1 mA, 10 mA, 100 mA, 1 A and the origin; between
+the knots its chords carry more current than the exponential. So the
+relative current error is large where the curve is steepest, while the
+node voltages stay within tens of millivolts.
+
+| Circuit | Diode current | Points | Node voltages within | Diode current within |
+|---|---|---|---|---|
+| Rectifier | < 1 µA | 4 735 | 17 mV | 5.8 µA |
+| | 1-10 µA | 115 | 17 mV | 5.9 µA |
+| | 10 µA-1 mA | 280 | 17 mV | 0.45 mA |
+| | 1-10 mA | 221 | 16 mV | 2.3 mA (83 %) |
+| | 10-100 mA | 631 | 29 mV | 18 mA (70 %) |
+| | ≥ 100 mA | 248 | 14 mV | 17 mA (15 %) |
+| Buck with diode | < 1 µA | 12 205 | 0.17 V | 1.1e-13 A |
+| | 10-100 mA | 227 | 0.16 V | 31 mA (47 %) |
+| | ≥ 100 mA | 10 937 | 0.27 V | 0.12 A (30 %) |
+| Freewheeling diode | < 1 µA | 2 832 | 0.64 V | 0.84 mA |
+| | 1-10 mA | 16 | 10 mV | 0.95 mA (78 %) |
+| | 10-100 mA | 72 | 15 mV | 1.0 mA (9 %) |
+| | ≥ 100 mA | 178 | 16 mV | 1.0 mA (0.8 %) |
+| Pin driver, red LED | < 1 µA | 1 507 | 1.7 mV | 40 nA |
+| | 1-10 µA | 381 | 33 mV | 1.8 µA (23 %) |
+| | 10 µA-1 mA | 1 119 | 37 mV | 3.5 µA (16 %) |
+| | 1-10 mA | 1 996 | 2.1 mV | 86 µA (2.1 %) |
+
+The 0.64 V and 0.27 V rows are the diode's off state, where the node is
+set by leakages that differ between the two models (the exponential
+diode's IS against the fit's reverse segment). For the run's note this
+means: currents in a diode or LED are approximate (tens of percent
+between the knots); node voltages are good to tens of millivolts while
+the diode conducts.
+
+### G13a.7: the inventory with the engine
+
+`analog-bench inventory` compiles each of the 75 netlists of phase 0 and
+runs it for 10 ms with the inputs at rest
+([evidence](evidence/E-13-inventory.json)):
+
+- **21 exact**: 02 03 05 16 20 33 38 39 40 46 47 48 49 53 56 58 61 66 68
+  71 73.
+- **33 approximate** (PWL diodes and LEDs): 01 06 07 08 09 10 11 12 13 14
+  15 18 19 24 25 26 27 28 29 30 44 45 50 51 52 54 55 57 59 60 67 69 70.
+- **1 with the tanh ramp**: 75.
+- **20 not supported**: 04 17 21 22 23 31 32 34 35 36 37 41 42 43 62 63 64
+  65 72 74. By element: product of two unknowns 107, sin of an unknown
+  13, Q 12, floor 5, exp 3, M 3, X 2, W 2, ddt 1, pwl of an unknown 1,
+  cos 1, division by an unknown 1.
+- All 55 supported examples run 10 ms without error (the largest, 26 with
+  268 unknowns, in 22 ms with the inputs at rest).
+
+One difference from phase 0: 31 is not supported here, because the
+engine's classifier refuses `floor()` of an unknown (the ADC codes),
+which `inventory.py` counted under the ramp. Slice 1 therefore covers 54
+examples, 55 with the ramp.
+
+Two fixes came from this run:
+
+- **GMIN in the diode fit.** ngspice adds GMIN (1e-12 S) across every
+  junction. Without it, an LED behind an open 1e15-ohm switch (01, 18) or
+  in series with a current source (29) left part of the circuit held by
+  4.8e-19 S, and A22 looked singular.
+- **The singular-A22 test.** It is now a relative pivot of 1e-14 after
+  equilibration, instead of 1e-11. Over all 55 netlists the smallest
+  regular pivot is 1e-12 (parts held by GMIN, or the netlists' own 1e-8
+  to 1e-10 shunts). A real loop of voltage sources or cutset of current
+  sources cancels exactly: pivot 0 in the test decks, n eps at most.
+  ngspice's own pivot tolerance is 1e-13.
+
+### Notes from the implementation
+
+- **Fast states are eliminated before the eigendecomposition.** States
+  whose rate is above 1e12 1/s are eliminated by singular perturbation,
+  provided the fast block is fast as a whole. The rest is balanced
+  (Parlett-Reinsch) before the eigensolver. Without this, the
+  extreme-values circuit lost its slow eigenvalue next to the 1e18 1/s
+  mode. Conjugate pairs are evaluated once.
+- **Speed.** Most of the time went into the transitions on input changes
+  (a switch pair per edge). Four things removed it: a memo from (modes,
+  inputs) to the derived statics, a per-trial cache of input transitions,
+  guards that the inputs alone decide being settled without touching the
+  state, and polynomial phi functions for small arguments. Cost parts: an
+  input change 97 ns, an advance of 10 µs with a sample 96 ns, without
+  71 ns.
+- **Not in slice 1** (refused with the reason, listed by the inventory):
+  products and divisions of unknowns, nonlinear functions of unknowns
+  other than the tanh ramp (sin, cos, exp, floor, pwl), ddt, Q, M, X, W.

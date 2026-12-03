@@ -298,8 +298,8 @@ terms of his request. Isolated on the branch `experiment/e13-analog-engine`
 
 | ID | Task | Status |
 |---|---|---|
-| SN-311 | E-13 phase 0: the prototype as the Python reference (translated, rerun, golden data), the coverage inventory of the examples, the speed baseline on the owner's laptop | in progress |
-| SN-312 | E-13 phase 1: `src/analog/` event engine (deck reader, MNA with modes, reduction per topology, exact flow, events, PWL diodes, PWL netlist exporter, `CircuitEngine`), tests `analog-unit` and `analog-ngspice`, the bench (gate G13a) | planned |
+| SN-311 | E-13 phase 0: the prototype as the Python reference (translated, rerun, golden data), the coverage inventory of the examples, the speed baseline on the owner's laptop | done |
+| SN-312 | E-13 phase 1: `src/analog/` event engine (deck reader, MNA with modes, reduction per topology, exact flow, events, PWL diodes, PWL netlist exporter, `CircuitEngine`), tests `analog-unit` and `analog-ngspice`, the bench (gate G13a) | done (G13a met) |
 | SN-313 | E-13 phase 2: the engine in the session with the own emulator, behind `SIMNODUS_ANALOG_ENGINE=events` (gate G13b) | planned |
 | SN-314 | E-13 phase 3: trajectory Newton in C++ (sequential, scan, parallel CPU scan), mixed precision, OpenCL, ensembles (gate G13c) | planned |
 | SN-315 | E-13 phase 4: results report, evidence and the proposal for decision DE13 | planned |
