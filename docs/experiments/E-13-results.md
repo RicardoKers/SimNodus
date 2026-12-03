@@ -9,11 +9,14 @@ Updated 2026-12-03. Branch `experiment/e13-analog-engine`.
 
 - Done: the plan (gates recorded before any engine code); the owner's
   prototype translated to English; phase 0 (SN-311); phase 1 (SN-312):
-  `src/analog/`, `analog-unit`, `analog-ngspice`, `analog-bench`.
+  `src/analog/`, `analog-unit`, `analog-ngspice`, `analog-bench`; phase 2
+  (SN-313): `src/sim/events_session.cpp`.
 - **G13a met**: every item with a limit passes (G13a.1-G13a.3, G13a.5,
   G13a.6); G13a.4 and G13a.7 are reported. Numbers below.
-- Next: phase 2 (SN-313), the engine in the session behind
-  `SIMNODUS_ANALOG_ENGINE=events`.
+- Phase 2 (SN-313): the engine in the session behind
+  `SIMNODUS_ANALOG_ENGINE=events`. **G13b met** on Windows (G13b.1-G13b.5);
+  the Linux half of G13b.1 is the pull request's CI.
+- Next: phase 3 (SN-314), the trajectory Newton in C++ and the GPU.
 
 ## Environment
 
@@ -291,3 +294,121 @@ Two fixes came from this run:
 - **Not in slice 1** (refused with the reason, listed by the inventory):
   products and divisions of unknowns, nonlinear functions of unknowns
   other than the tanh ramp (sin, cos, exp, floor, pwl), ddt, Q, M, X, W.
+
+## Phase 2 (SN-313): the engine in the session
+
+`src/sim/events_session.cpp`. `SimulationSession::start` compiles the
+first segment's deck (`segment_deck` at t0 = 0, so the same initial
+conditions as the ngspice path) when `SIMNODUS_ANALOG_ENGINE=events` or
+`RunRequest::analog_engine` selects the engine. A circuit it supports runs
+on it; otherwise ngspice runs. Either way an Info diagnostic
+(`analog-engine`) says which engine runs and why: "Analog engine: SimNodus
+events (experimental)." with the approximations, or "Analog engine:
+ngspice. SimNodus events (experimental) cannot run this circuit: ..." with
+the elements. The same text goes out with the boards' messages
+(`take_mcu_diagnostics`, board `no_id`), which the engine process already
+forwards to the editor and the CLI puts in the run's messages: no
+protocol change. The ngspice path is unchanged except for
+`pace_and_pause` and the bounce pattern, moved into shared functions.
+
+How the interactive run works:
+
+- **One continuous solution, no segments.** The `segments` counter still
+  counts segment lengths of simulated time. A value change (SN-232)
+  compiles the circuit again and continues from the present charges and
+  fluxes (`EventEngine::replace_circuit`), as the next ngspice segment
+  would start from them.
+- **Points** on the output grid (the maximum step, at whole nanoseconds)
+  and on both sides of every real input step (a board edge, a control or a
+  bounce change), so a square wave stays square and the extremes of an RC
+  it drives are points. A knob turned at a rate (slew) moves in steps of
+  the grid.
+- **Exact edges (ADR 0093)** go from edge to edge. Before passing the time
+  up to which a board's edges are known, the session lets the firmware run
+  to its next window boundary and asks for the edges there
+  (`drive_changes`). At each edge `drives_at` gives the new drive. The
+  limit leads the circuit by at least one coupling window, or no edge
+  could ever become known. Without exact edges, or for a board that
+  reports its edges late, the drive is the average over each output step
+  (ADR 0091), held over the step.
+- **Schmitt inputs (MCU-04)** are engine watches on the pin voltage. A
+  watch is rising through the high threshold while the level is low and
+  falling through the low one while it is high. A crossing stops the flow
+  at its instant. The level goes to the firmware with that `changed_ns`
+  and is shown from the crossing, or from where the board's limit already
+  let the firmware run (as the ngspice path's accepted point). Input steps
+  and value changes are checked for jumps across a threshold. In the
+  engine, a watch now also fires when a mode event or a source step makes
+  the state jump across it (a node behind a switch; unit test "a watch
+  fires when a mode event makes its node jump across it").
+- **The ADC (ADR 0092)** gets the pin voltages at every grid point and, at
+  a step, the old value 1 ns before it and the new one at it. The
+  firmware's lag rule is unchanged.
+- **The lockstep, pacing, pause, `pause_at`, stop, serial links and the
+  digital devices' outputs** are the ngspice path's own code or the same
+  calls at the grid points.
+- `SimulationSession::sent_inputs()` keeps the last 1024 levels the
+  engine sent (board, pin, level, `time_ns`, `changed_ns`) for the tests
+  and the bench.
+
+Transient mode runs the same engine with the output grid at the transient
+maximum step, both sides of every switching instant, and a last point at
+the stop time.
+
+### Gate G13b
+
+Tests in `tests/unit/session_events_tests.cpp` (`engine_tests
+"session-events"`; the soak runs only when asked: `"soak-events:" soak`).
+Release build, this laptop. Numbers also in
+[evidence/E-13-session.json](evidence/E-13-session.json).
+
+| Item | Limit | Result | |
+|---|---|---|---|
+| G13b.1 without the variable | complete `ctest` as before | 28/28 (Windows); Linux on the pull request's CI | met (Windows) |
+| G13b.1 with the variable | supported examples on the engine, the others on ngspice with the note; no new failure in `examples_pass.py` | 54 of 75 on the engine, 21 on ngspice with the note, **0 new problems** | met |
+| G13b.2 example 10 ripple | 0.805 V within 0.5 %, no points between the levels | 0.80514 V against the formula's 0.80514 V (0.000 %); 281 points in 20 ms, 0 between the levels | met |
+| G13b.2 example 13 mean | duty × 3.3 V within 0.5 % | 0.82513 V against 0.825 V (0.016 %) | met |
+| G13b.2 example 14 codes | ngspice path ±1 LSB | 2048/819/3686 in both engines (0 LSB) | met |
+| G13b.3 button with RC | `changed_ns` within 1 ns; delay up to Q | 0.280 ns from the analytic crossing (308 087 106.720 ns); largest delay 100 µs with Q = 1 ms | met |
+| G13b.4 speed | ≥ the faster ngspice configuration and ≥ 0.8 × board alone | table below | met |
+| G13b.5 soak | RSS within ±5 MB over 10 min at speed 1; pause, resume, stop | +0.00 to +1.00 MB of the first minute over 600 s (23.5 → 24.5 MB); paused at 300.152 s for 5 s with the time standing still, resumed, stopped | met |
+
+The examples that fall back to ngspice, with what stops them (the note
+names the elements): 04, 17, 21, 22, 23, 31, 32, 34, 35, 36, 37, 41, 42,
+43, 62, 63, 64, 65, 72, 74, 75: the inventory's 20 unsupported ones and
+75, which needs the optional tanh ramp that the session does not turn on.
+So the session runs the inventory's 54 (21 exact, 33 approximate). Analog-only examples finish 3 s of simulated
+time in 10-30 ms of wall time on the engine (0.09-0.27 s on ngspice), too
+short for the session's factor (it needs 50 ms between samples), so
+`examples_pass.py` prints them as "fast".
+
+**G13b.4 speed.** The same `baseline.py` as the phase 0 baseline, with
+`SIMNODUS_ANALOG_ENGINE=events`: Release `simnodus-cli serve`, speed 0,
+2 s simulated (example 05: its own stop time), median of 3 with the range,
+idle machine. The ngspice columns are phase 0's.
+
+| Example | Engine, averaged | Engine, exact | Engine, board alone | ngspice, faster config. | Limit for exact (0.8 × board alone, ngspice) |
+|---|---|---|---|---|---|
+| 02 RC filter with pulse | 268.5x (222.7-275.4) | 248.1x (240.4-254.1) | — | 39.0x | — |
+| 05 RC charging transient | 8.43x (7.99-9.64) | 10.58x (9.82-10.59) | — | 2.85x | — |
+| 06 Half-wave rectifier | 86.2x (85.3-88.9) | 89.5x (88.7-91.5) | — | 29.0x | — |
+| 10 Lesson 1 GPIO output | 23.85x (23.47-24.78) | **20.77x** (20.33-20.88) | 25.96x (25.21-26.13) | 5.95x | 7.95x |
+| 13 Blue Pill timer PWM | 20.77x (19.31-21.06) | **19.16x** (18.78-19.36) | 22.98x (22.42-23.62) | 5.89x | 7.18x |
+| 14 Blue Pill ADC to PWM | 19.17x (18.24-19.43) | **14.55x** (14.13-14.56) | 21.85x (21.34-21.90) | 4.42x | 6.87x |
+
+With exact edges the engine is 3.5x (10), 3.3x (13) and 3.3x (14) the
+faster ngspice configuration, and 3.9-5.3x the exact-edge ngspice runs.
+The predeclared ceiling was the phase 0 "board alone", which still had
+ngspice behind the board's pins; with the engine the board alone runs
+2.2-2.6x faster, so that ceiling turned out to be ngspice-bound. Against
+the new board-alone numbers, exact edges reach 0.80 (10), 0.83 (13) and
+0.67 (14): the remaining cost is the board's lockstep and the edge feed,
+not the circuit.
+
+**G13b.5 soak.** Example 13 with exact edges at speed 1 for 600 s of
+simulated time (605 s of wall time, 1.000x throughout), the resident set
+read every simulated minute: 23.5, 23.6, 23.6, 23.6, 23.7, 23.7, 24.3,
+24.4, 24.5, 24.5 MB. The first run of the test failed at the pause
+because the test's own helpers timed out 300 s after the soak began (a
+fault in the test, fixed); its memory up to then was the same (+0.74 MB
+at 240 s).

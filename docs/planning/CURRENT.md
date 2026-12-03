@@ -15,10 +15,14 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
   exact edges from the firmware, and a time-parallel Newton with a GPU
   study. Selected only by `SIMNODUS_ANALOG_ENGINE=events`; a draft pull
   request, no merge, no release; `main` and the freeze of 2026-12-15 stay
-  untouched. Phase 1 is done: the engine meets gate G13a (26.9x real
-  time on the synchronous buck, 9.7x with the PWL diode; within 0.06 % of
-  ngspice on the same model); phase 2 (the session) is next. The results'
-  Status section says what is done and what is next.
+  untouched. Phase 1 meets gate G13a (26.9x real time on the synchronous
+  buck, 9.7x with the PWL diode; within 0.06 % of ngspice on the same
+  model). Phase 2 meets G13b on Windows: with the variable, 54 of the 75
+  examples run on the engine (the others on ngspice with an Info note),
+  exact edges at 14.6-20.8x real time on examples 10, 13 and 14 (ngspice:
+  3.6-4.6x), input crossings within 0.3 ns, 10 minutes flat in memory.
+  Phase 3 (the trajectory Newton and the GPU, research only) is next. The
+  results' Status section says what is done and what is next.
 - **Release 0.20.0 published on 2026-11-24** (tag `v0.20.0`, GitHub release with
   `SimNodus-0.20.0-windows-x64.zip` and `-setup.exe`), asked by the owner after
   his test of the 2026-11-24 preview:
