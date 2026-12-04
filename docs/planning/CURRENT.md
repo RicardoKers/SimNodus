@@ -22,9 +22,9 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
   phase is merged at the owner's word once its gate is met; ngspice stays
   the default.
   - Phase 0 (SN-320): `sim.run`/`sim.start` choose the engine,
-    `tools/compare_engines.py` and its reports; first part in `main` (pull
-    request #356), the second in pull request #357.
-  - Phase 1 (SN-321), branch `experiment/e14-phase1`: 39 logic parts with
+    `tools/compare_engines.py` and its reports; in `main` (pull requests
+    #356 and #357).
+  - Phase 1 (SN-321), pull request #358: 39 logic parts with
     an event model (`events` in the part's file, run by
     `src/devices/logic.cpp`): inputs are watches at the SPICE model's
     thresholds, outputs step after its delay. Examples 17, 21, 23, 31, 32,
@@ -325,8 +325,7 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
 ## Next steps
 
 **First: E-14 phase 1 (SN-321)**: G14a met (G14a.2 by the owner's
-reading); its pull request is merged at his word, after pull request #357
-(phase 0's second part). Then phase 2 (SN-322, by 2027-01-12):
+reading); pull request #358 is merged at his word. Then phase 2 (SN-322, by 2027-01-12):
 bipolar and LEVEL 1 MOS transistors as PWL, flattened vendor subcircuits,
 example 28's topologies split at fixed nodes, with comparison examples
 (gate G14b). SN-325 (the ngspice segment restart) is in the backlog.

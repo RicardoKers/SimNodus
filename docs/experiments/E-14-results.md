@@ -5,8 +5,8 @@ work; a gate is marked met only with its numbers here.
 
 ## Status
 
-Updated 2026-12-03. Branch `experiment/e14-phase1` (phase 0: pull requests
-#356, in `main`, and #357).
+Updated 2026-12-03. Pull request #358, branch `experiment/e14-phase1`
+(phase 0 is in `main`: pull requests #356 and #357).
 
 - Done: phase 0 (SN-320): `tools/compare_engines.py` and its reports on the
   75 examples; `sim.run` and `sim.start` take `"engine"` and report
@@ -25,8 +25,8 @@ Updated 2026-12-03. Branch `experiment/e14-phase1` (phase 0: pull requests
   the firmware's 68.8 %; examples 38 and 40, a 30 µs ramp on a 1-Wire
   line); example 28 is slower on the event engine because every change of
   a pin's drive builds a topology of the whole circuit.
-- Next: phase 1's merge at the owner's word, after phase 0's second part;
-  then phase 2 (SN-322), transistors as PWL (gate G14b).
+- Next: phase 1's merge at the owner's word; then phase 2 (SN-322),
+  transistors as PWL (gate G14b).
 
 ## Environment
 
