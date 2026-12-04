@@ -760,6 +760,12 @@ void EventEngine::set_watch(int id, double c, int direction, bool enabled)
     }
 }
 
+void EventEngine::set_watch(int id, std::vector<std::pair<int, double>> terms, double c, int direction, bool enabled)
+{
+    watches_[static_cast<std::size_t>(id)].terms = std::move(terms);
+    set_watch(id, c, direction, enabled);
+}
+
 // --- flow evaluation ---------------------------------------------------------
 
 cd EventEngine::mode_value(int i, double tau, cd* d1, cd* d2) const

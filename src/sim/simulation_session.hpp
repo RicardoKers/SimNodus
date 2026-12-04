@@ -18,6 +18,7 @@
 
 #include "sample_ring.hpp"
 
+#include "devices/logic.hpp"
 #include "library/component_library.hpp"
 #include "mcu/mcu_runner.hpp"
 #include "mcu/native_mcu_runner.hpp"
@@ -287,6 +288,43 @@ private:
     void run_events_interactive();
     void run_events_transient();
     std::unique_ptr<analog::Circuit> events_circuit_;
+
+    // Logic elements (E-14, SN-321; events_session.cpp): on the event engine,
+    // an interactive run takes the parts' event models when the engine can
+    // run the whole circuit with them (use_event_models); their logic then
+    // runs in the engine's loop, in step with the circuit.
+    bool use_event_models(bool interactive) const;
+    // Builds logic_ and logic_inputs_ from the schematic and netlist_; false with `error`.
+    bool prepare_logic(std::string& error);
+    bool event_models_ = false;
+    struct LogicElement {
+        model::Id component = model::no_id;
+        std::string designator;
+        std::unique_ptr<devices::LogicDevice> device;
+        std::vector<std::string> pins;
+        std::vector<bool> output;               // per pin: driven by the logic (bidirectional pins are read too)
+        std::vector<std::string> state_source;  // per output pin: "v_ext_u1_y_s", empty when not in the netlist
+        std::vector<std::string> enable_source; // per output pin: "..._e" or empty
+    };
+    struct LogicInput {
+        std::size_t element = 0;
+        std::size_t pin = 0;
+        std::string node;       // the pin's net (lower case)
+        std::string ground;     // the part's ground net, "0" for the circuit's ground
+        std::string reference;  // the net the fractions apply to; empty: reference_volts
+        double reference_volts = 0.0;
+        double fall = 0.5;      // fractions of the reference (volts when reference_volts is 1)
+        double rise = 0.5;
+        double fall_offset = 0.0; // volts added to the fractions' thresholds
+        double rise_offset = 0.0;
+        bool level = false;
+        int steps = 0;          // > 0: read as a code, floor(steps x voltage / (rise x reference))
+        std::uint32_t code = 0;
+    };
+    std::vector<LogicElement> logic_;
+    std::vector<LogicInput> logic_inputs_;
+    std::set<std::string> logic_sources_; // their state and enable sources (lower case)
+    std::vector<std::string> logic_labels_; // for the run's note
 
     RunRequest request_;
     model::SimulationSettings settings_;

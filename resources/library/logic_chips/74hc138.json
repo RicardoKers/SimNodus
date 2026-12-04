@@ -703,5 +703,63 @@
     "R_{ref}_ie2n {node:E2N} {node:GND} 1G",
     "R_{ref}_ie3 {node:E3} {node:GND} 1G",
     "R_{ref}_q {node:VCC} {node:GND} 10Meg"
-  ]
+  ],
+  "events": {
+    "kind": "decoder_3to8",
+    "pins": [
+      "A0",
+      "A1",
+      "A2",
+      "E1N",
+      "E2N",
+      "E3",
+      "Y7N",
+      "Y6N",
+      "Y5N",
+      "Y4N",
+      "Y3N",
+      "Y2N",
+      "Y1N",
+      "Y0N"
+    ],
+    "outputs": [
+      "Y0N",
+      "Y1N",
+      "Y2N",
+      "Y3N",
+      "Y4N",
+      "Y5N",
+      "Y6N",
+      "Y7N"
+    ],
+    "supply_pin": "VCC",
+    "ground_pin": "GND",
+    "threshold": 0.5,
+    "delay": 6.93e-09,
+    "spice": [
+      "B_{ref}_uy0n {node:VCC} {node:Y0N} I=V({ext:y0n_s})*V({node:VCC},{node:Y0N})/50",
+      "B_{ref}_ly0n {node:Y0N} {node:GND} I=(1-V({ext:y0n_s}))*V({node:Y0N},{node:GND})/50",
+      "B_{ref}_uy1n {node:VCC} {node:Y1N} I=V({ext:y1n_s})*V({node:VCC},{node:Y1N})/50",
+      "B_{ref}_ly1n {node:Y1N} {node:GND} I=(1-V({ext:y1n_s}))*V({node:Y1N},{node:GND})/50",
+      "B_{ref}_uy2n {node:VCC} {node:Y2N} I=V({ext:y2n_s})*V({node:VCC},{node:Y2N})/50",
+      "B_{ref}_ly2n {node:Y2N} {node:GND} I=(1-V({ext:y2n_s}))*V({node:Y2N},{node:GND})/50",
+      "B_{ref}_uy3n {node:VCC} {node:Y3N} I=V({ext:y3n_s})*V({node:VCC},{node:Y3N})/50",
+      "B_{ref}_ly3n {node:Y3N} {node:GND} I=(1-V({ext:y3n_s}))*V({node:Y3N},{node:GND})/50",
+      "B_{ref}_uy4n {node:VCC} {node:Y4N} I=V({ext:y4n_s})*V({node:VCC},{node:Y4N})/50",
+      "B_{ref}_ly4n {node:Y4N} {node:GND} I=(1-V({ext:y4n_s}))*V({node:Y4N},{node:GND})/50",
+      "B_{ref}_uy5n {node:VCC} {node:Y5N} I=V({ext:y5n_s})*V({node:VCC},{node:Y5N})/50",
+      "B_{ref}_ly5n {node:Y5N} {node:GND} I=(1-V({ext:y5n_s}))*V({node:Y5N},{node:GND})/50",
+      "B_{ref}_uy6n {node:VCC} {node:Y6N} I=V({ext:y6n_s})*V({node:VCC},{node:Y6N})/50",
+      "B_{ref}_ly6n {node:Y6N} {node:GND} I=(1-V({ext:y6n_s}))*V({node:Y6N},{node:GND})/50",
+      "B_{ref}_uy7n {node:VCC} {node:Y7N} I=V({ext:y7n_s})*V({node:VCC},{node:Y7N})/50",
+      "B_{ref}_ly7n {node:Y7N} {node:GND} I=(1-V({ext:y7n_s}))*V({node:Y7N},{node:GND})/50",
+      "R_{ref}_ia0 {node:A0} {node:GND} 1G",
+      "R_{ref}_ia1 {node:A1} {node:GND} 1G",
+      "R_{ref}_ia2 {node:A2} {node:GND} 1G",
+      "R_{ref}_ie1n {node:E1N} {node:GND} 1G",
+      "R_{ref}_ie2n {node:E2N} {node:GND} 1G",
+      "R_{ref}_ie3 {node:E3} {node:GND} 1G",
+      "R_{ref}_q {node:VCC} {node:GND} 10Meg"
+    ]
+  }
 }

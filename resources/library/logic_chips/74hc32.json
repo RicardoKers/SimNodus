@@ -533,5 +533,51 @@
     "R_{ref}_i4a {node:4A} {node:GND} 1G",
     "R_{ref}_i4b {node:4B} {node:GND} 1G",
     "R_{ref}_q {node:VCC} {node:GND} 10Meg"
-  ]
+  ],
+  "events": {
+    "kind": "or",
+    "pins": [
+      "1A",
+      "1B",
+      "1Y",
+      "2A",
+      "2B",
+      "2Y",
+      "3A",
+      "3B",
+      "3Y",
+      "4A",
+      "4B",
+      "4Y"
+    ],
+    "outputs": [
+      "1Y",
+      "2Y",
+      "3Y",
+      "4Y"
+    ],
+    "supply_pin": "VCC",
+    "ground_pin": "GND",
+    "threshold": 0.5,
+    "delay": 6.93e-09,
+    "spice": [
+      "B_{ref}_u1y {node:VCC} {node:1Y} I=V({ext:1y_s})*V({node:VCC},{node:1Y})/50",
+      "B_{ref}_l1y {node:1Y} {node:GND} I=(1-V({ext:1y_s}))*V({node:1Y},{node:GND})/50",
+      "B_{ref}_u2y {node:VCC} {node:2Y} I=V({ext:2y_s})*V({node:VCC},{node:2Y})/50",
+      "B_{ref}_l2y {node:2Y} {node:GND} I=(1-V({ext:2y_s}))*V({node:2Y},{node:GND})/50",
+      "B_{ref}_u3y {node:VCC} {node:3Y} I=V({ext:3y_s})*V({node:VCC},{node:3Y})/50",
+      "B_{ref}_l3y {node:3Y} {node:GND} I=(1-V({ext:3y_s}))*V({node:3Y},{node:GND})/50",
+      "B_{ref}_u4y {node:VCC} {node:4Y} I=V({ext:4y_s})*V({node:VCC},{node:4Y})/50",
+      "B_{ref}_l4y {node:4Y} {node:GND} I=(1-V({ext:4y_s}))*V({node:4Y},{node:GND})/50",
+      "R_{ref}_i1a {node:1A} {node:GND} 1G",
+      "R_{ref}_i1b {node:1B} {node:GND} 1G",
+      "R_{ref}_i2a {node:2A} {node:GND} 1G",
+      "R_{ref}_i2b {node:2B} {node:GND} 1G",
+      "R_{ref}_i3a {node:3A} {node:GND} 1G",
+      "R_{ref}_i3b {node:3B} {node:GND} 1G",
+      "R_{ref}_i4a {node:4A} {node:GND} 1G",
+      "R_{ref}_i4b {node:4B} {node:GND} 1G",
+      "R_{ref}_q {node:VCC} {node:GND} 10Meg"
+    ]
+  }
 }

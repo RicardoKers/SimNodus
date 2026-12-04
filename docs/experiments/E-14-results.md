@@ -5,21 +5,28 @@ work; a gate is marked met only with its numbers here.
 
 ## Status
 
-Updated 2026-12-03. Branch `experiment/e14-phase0b` (the first part of
-phase 0 is in `main`, pull request #356).
+Updated 2026-12-03. Pull request #358, branch `experiment/e14-phase1`
+(phase 0 is in `main`: pull requests #356 and #357).
 
 - Done: phase 0 (SN-320): `tools/compare_engines.py` and its reports on the
   75 examples; `sim.run` and `sim.start` take `"engine"` and report
   `status.engine`; the 21 fallback examples assigned to phases; the open
   points of the first report explained; the form of phase 1's logic model
   and of its ngspice references decided.
+- Built: phase 1 (SN-321), 39 logic parts as events and the comparison
+  examples 76-79; 67 of the 79 examples run on the event engine. Gate G14a:
+  met. G14a.2 by the owner's reading of 2026-12-03: with an LED load the
+  output differs by 1.8 mV, all of it the LED's PWL fit (E-13), and the
+  output's own law agrees within 1 mV.
+- Found in phase 1: the 4511's SPICE latch leaked (fixed); SN-325, an
+  ngspice segment restart adds a clock edge to a 74HC14 oscillator.
 - Findings for the owner: ngspice draws and measures a fast exact edge as a
   ramp up to its next time point (example 68, a 20 kHz PWM: 59.6 % against
   the firmware's 68.8 %; examples 38 and 40, a 30 µs ramp on a 1-Wire
   line); example 28 is slower on the event engine because every change of
   a pin's drive builds a topology of the whole circuit.
-- Next: phase 1 (SN-321), logic and timers as events (gate G14a), with its
-  comparison examples.
+- Next: phase 1's merge at the owner's word; then phase 2 (SN-322),
+  transistors as PWL (gate G14b).
 
 ## Environment
 
@@ -226,3 +233,160 @@ ngspice.
   themselves, with the ngspice SimNodus ships (as `analog-ngspice` does in
   E-13), so a reference cannot drift from the models it checks; the numbers
   each test measures are recorded here.
+
+## Phase 1 (SN-321)
+
+### What runs as events
+
+39 library parts have an event model (`events` in their file,
+[COMPONENT_LIBRARY.md](../architecture/COMPONENT_LIBRARY.md#event-models)):
+the six gates, the 74HC00, 02, 04, 08, 14, 32, 74, 86, 138, 157 and 245, the
+latches, flip-flops, counters and the shift register, the 4511, 7447 and
+hex decoders, the 555, the 4-, 8-, 10- and 12-bit A/D and D/A converters and
+the digital output. Their logic runs in C++ (`src/devices/logic.cpp`) as
+synchronous elements of the session's event loop. In an interactive run on
+the event engine, the session builds the event models' lines when the whole
+circuit then compiles for the engine and has no block; otherwise the SPICE
+models run on ngspice, as before.
+
+- **Inputs** are watches of the engine: at a fraction of the supply (or of
+  another pin, the 555's CTRL), at a Schmitt pair, at fixed volts, at an
+  A/D converter's codes, or at a fraction of the supply plus volts (the
+  74HC14). A watch fires 1 nV past its threshold. Inputs that cross at the
+  same instant reach their part together (an SR latch whose S and R are
+  released by one edge).
+- **Outputs** step after the SPICE model's delay (about 7 ns; 3 ns for the
+  555), as an inertial delay, through the same output resistance; a pulse
+  shorter than the delay does not pass. They start low and take their first
+  values one delay later, as the SPICE models do from UIC.
+
+### Gate G14a
+
+Tests in `tests/unit/logic_events_tests.cpp` compute their references with
+the ngspice SimNodus ships; `tools/compare_engines.py` runs the examples.
+
+| ID | Measured | Met |
+|---|---|---|
+| G14a.1 | Every one of the 39 parts compared with its SPICE model on ngspice, at the middle of each input combination or clock window: 0 different levels (gates over 11, 10, 01, 00 with three loads; storage over 16-31 clock windows; the 74HC74, 138, 157 and 245; the decoders; the 555; the converters inside, below and above their range and on code boundaries; the digital output; a CD4017 on the chips-only runner). A library test fails when a part gains an event model that no test compares | yes |
+| G14a.2 | Gate outputs with 10 kΩ or no load: 1.8 × 10⁻¹² mV; chips and decoders within 5.2 × 10⁻⁵ mV (the 4511's segments). With 330 Ω and an LED: 1.8 mV, all of it the LED's PWL fit (E-13 G13a.4: its current differs, and so the drop across the output's 50 Ω); once that current difference is accounted for, the outputs' own law agrees to 1.8 × 10⁻⁹ µV | yes, by the owner's reading (below) |
+| G14a.3 | A gate's 50 % crossing 7.50 ns after its input's, ngspice 6.87-6.90 ns; four in a chain 28.50 ns, ngspice 28.34-29.47 ns. Clock to output 8.5 ns, ngspice 7.75 ns. 555 astable: period 147.16 µs against 147.03 µs (0.09 %), duty 51.82 % against 51.81 %; monostable 109.77 µs against 109.69 µs (0.07 %). A 74HC14 RC oscillator: 869.35 µs against 868.81 µs (0.06 %) at 5 V, 846.85 µs against 845.49 µs (0.16 %) at 3.3 V | yes |
+| G14a.4 | Examples 17, 21, 23, 31, 32, 34, 37, 72, 75 and the new 76-79 run on the engine with the same LED states, digits and counts as on ngspice over their scripts (table below); `tools/examples_pass.py` with the option on: no new failure on either engine against phase 0's runs (every example opens, checks and runs 3 s; the only messages are those phase 0's runs had and the engine's own note), and 76-79 pass clean on both; 67 run on the event engine | yes |
+| G14a.5 | Speed 0, 2 s, median of 3 (table below): the event engine runs 5.8 (75) to 88 (76) times as fast as the faster ngspice configuration | yes |
+
+**G14a.2 with the LED, the owner's reading.** Read literally, the criterion
+compares the output's voltage with an LED as its load, and that differs by
+1.8 mV. The difference is not the logic model's: the LED's PWL fit
+(E-13) draws a slightly different current, and the output's 50 Ω turns it
+into that voltage; the same output with the same current agrees to
+1.8 × 10⁻⁹ µV. The tests check the outputs' own law within 1 mV and report the
+raw difference. The owner accepted this reading on 2026-12-03: with an LED
+load, G14a.2 checks the output's own law within 1 mV, and the LED's share is
+the PWL fit E-13 measured (G13a.4). The criterion's text is unchanged.
+
+### The phase's examples on both engines
+
+`python tools/compare_engines.py --build-dir build/release` on all 79
+examples with the scripts of `tools/compare_engines.json`
+([evidence](evidence/E-14-compare-phase1.json),
+[table](evidence/E-14-compare-phase1.md)): 66 ran on the event engine (53
+before the phase), 12 fell back, the list left for phases 2 and 3 (04, 22,
+35, 36, 41, 42, 43, 62, 63, 64, 65, 74), and 44 was skipped; it runs on the
+engine too, so 67 of the 79 do, 63 of the first 75 as phase 0 expected. The
+others did not change beyond run-to-run variation (38's SDA frequency reads
+0.30 %, 0.68 % and 0.44 % in three runs: its data changes).
+
+| Example | P95 | Mean | Duty (points) | Frequency |
+|---|---|---|---|---|
+| 17 Half adder (switch script) | 0.048 % | 0.010 % | 0.01 | 0.021 % |
+| 21 Counter with a push button | 0.000 % | 0.000 % | 0.00 | 0.000 % |
+| 23 Seven-segment counter | 0.000 % | 0.006 % | 0.02 | 0.000 % |
+| 31 A/D and D/A converters | 0.001 % | 0.003 % | 0.08 | 0.000 % |
+| 32 ROM lookup | 0.000 % | 0.006 % | 0.02 | 0.000 % |
+| 34 555 astable and monostable | 0.006 % | 0.001 % | 0.00 | 0.000 % |
+| 37 74HC14 and CD4017 (3 s, one segment) | 0.264 % | 0.081 % | 0.01 | 0.018 % |
+| 72 Digital inputs (key script) | 0.048 % | 0.010 % | 0.01 | 0.021 % |
+| 75 RAM 16x4 | 0.000 % | 0.000 % | 0.00 | 0.000 % |
+| 76 Gate chain, 1 ns edge | 0.000 % | 0.001 % | 0.00 | 0.000 % |
+| 77 Flip-flop and counter, four presses | 0.048 % | 0.026 % | 0.01 | 0.008 % |
+| 78 555 with CTRL, one-shot | 1.244 % | 0.061 % | 0.05 | 0.090 % |
+| 79 74HC245, DIR and OEN script | 0.000 % | 0.016 % | 0.02 | 0.007 % |
+
+37's 95th percentile is its LEDs' PWL fit. 78's is the capacitor's phase:
+ngspice's 100 µs step makes each period about 0.05 % shorter (161.64 ms
+against 161.73 ms at CTRL = 3.6 V, 132.59 ms against 132.63 ms at 3 V; a
+10 µs step gives 161.68 ms; the event engine's crossings are exact), and
+after ten periods the ramps are 0.9 ms apart.
+
+### Speed (G14a.5)
+
+`tests/experiments/analog-engine/baseline.py --build-dir build/release`, a
+Release build, speed 0, 2 s, median of 3, real-time ratio, the faster of
+the averaged and exact edge configurations on each engine
+([ngspice](evidence/E-14-speed-phase1-ngspice.json),
+[events](evidence/E-14-speed-phase1-events.json)):
+
+| Example | ngspice, averaged | ngspice, exact | Event engine, slower configuration | Factor |
+|---|---|---|---|---|
+| 17 | 7.04x | 7.04x | 106.06x | 15.1 |
+| 21 | 3.94x | 3.93x | 80.87x | 20.5 |
+| 23 | 1.02x | 1.02x | 39.13x | 38.3 |
+| 31 | 2.27x | 2.28x | 31.13x | 13.6 |
+| 32 | 2.86x | 2.88x | 19.96x | 6.9 |
+| 34 | 1.27x | 1.28x | 44.74x | 35.0 |
+| 37 | 2.26x | 2.23x | 19.65x | 8.7 |
+| 72 | 7.08x | 7.07x | 117.83x | 16.6 |
+| 75 | 5.51x | 5.73x | 33.31x | 5.8 |
+| 76 | 0.02x | 0.02x | 2.07x | 87.8 |
+| 77 | 3.30x | 3.26x | 74.51x | 22.6 |
+| 78 | 1.21x | 1.23x | 46.32x | 37.7 |
+| 79 | 1.15x | 1.15x | 32.11x | 27.8 |
+
+The factor divides the event engine's slower configuration by ngspice's
+faster one. 76 is the extreme: ngspice takes about 2 × 10⁶ steps of at most
+1 µs across 40 000 edges of 1 ns, the event engine one event per crossing.
+
+### Found and fixed on the way
+
+- **The 4511's latch leaked** in its SPICE model: 2 × 10⁻⁹ of the input
+  per nanosecond while LE was high, so a held code followed the inputs
+  within a second on ngspice. It now leaks about 4 × 10⁻¹⁸.
+- **The 74HC14's switch points** are not its comparator's: the output's
+  feedback in its SPICE model pulls them 0.03-0.05 V towards each other,
+  more at a lower supply (example 37's clock ran 4 % fast with the
+  comparator's). The event model takes, for each, a fraction of the supply
+  plus volts, fitted to the SPICE model from 2 to 6 V
+  (`tools/generate_logic_chip_parts.py`).
+- **A CD4017 on no board pin never counted** on the event engine: the
+  chips-only runner answers at the end of the window it was given, and the
+  session read its changes after that instant. It now reads from the
+  window's last nanosecond.
+- **An input exactly on an A/D converter's code boundary hung the engine**
+  (example 31 at rest, 2.5 V into an 8-bit converter): the watch fired at
+  the threshold, the code read the step below it and the watch was set
+  again at the same voltage. Watches fire 1 nV past their thresholds, a
+  voltage within rounding of a boundary reads the code above it, and a run
+  whose logic inputs cross more than 100 000 times without time passing
+  stops with a message.
+- **SN-325, an ngspice bug in interactive runs**: a segment restart pulls a
+  74HC14 output that is high to low for a moment, although the carried
+  `.ic` values are right, so example 37's CD4017 takes an extra step at
+  each 1 s segment boundary while 1Y is high. The comparison of 37 runs one
+  10 s segment on both engines; the bug is in the backlog.
+
+### Approximations and what phase 1 leaves
+
+- Outputs step after the delay instead of following the SPICE model's RC
+  ramp: the 50 % crossing is where ngspice's is (G14a.3), the shape of the
+  edge is not.
+- Start-up: outputs start low on both engines; the event engine records
+  its first values at t = 0, ngspice from its first step (about 1 µs), so a
+  glitch at the start (example 76's chain, 78's OUT) is drawn only on the
+  event engine. The comparison scripts of 76 and 78 start after it.
+- Not covered: the digital gating of the sensors, the ULN2003 and the L298
+  (examples 36, 41, 43), which wait for their other blockers in phases 2
+  and 3; the 74HC245's enable takes effect after the delay, not at once; the
+  74HC74 with PRE and CLR released together from both low (undefined in its
+  SPICE model too); transient runs keep the SPICE models.
+- Example 28's topologies (a whole-circuit topology per change of a pin's
+  drive) are unchanged: 1.31 s against 0.48 s on ngspice. Splitting the
+  circuit at fixed nodes is left for phase 2, where transistors add regions.

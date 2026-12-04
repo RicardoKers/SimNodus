@@ -110,10 +110,14 @@ def run(path, engine, script):
             return {"error": r["error"]}
         if options.edges == "exact":
             s.call("settings.set", exact_edges=True)
+        if script.get("settings"):
+            s.call("settings.set", **script["settings"])  # the same on both engines
         inspect = s.call("circuit.inspect")["result"]
         settings = s.call("settings.get")["result"]
         signals = script.get("signals") or signals_of(inspect)
         args = {"signals": signals, "points": options.points, "engine": engine}
+        if "from" in script:
+            args["from"] = script["from"]  # points and measurements after a start-up, on both engines
         if settings["mode"] != "transient":
             args["duration"] = script.get("seconds", options.seconds)
             if "events" in script:

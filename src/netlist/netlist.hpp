@@ -67,6 +67,9 @@ struct NetlistOptions {
     // Pins whose current is measured: a 0 V source is inserted between the
     // net and the pin; its branch current is the current into the pin.
     std::vector<PinRef> current_probes;
+    // Parts with an event model (E-14) take its lines instead of their SPICE
+    // model: only for SimNodus's event engine, which runs their logic.
+    bool event_models = false;
 };
 
 struct Netlist {

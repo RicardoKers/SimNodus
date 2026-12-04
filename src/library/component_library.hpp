@@ -227,6 +227,60 @@ struct DigitalDevice {
     std::size_t memory_bytes(const std::map<std::string, std::string>& parameters) const;
 };
 
+// An event model (experiment E-14, SN-321): how the part runs on SimNodus's
+// event engine, next to its SPICE model for ngspice. The logic runs in C++
+// (devices::make_device with `kind`) in step with the circuit: each input is
+// a watch of the engine at a fraction of the supply (or of another pin), so a
+// crossing is an event at its exact time; each output changes `delay`
+// seconds later (inertial: a shorter pulse does not pass) and drives the
+// circuit through the event model's own template lines, which read the
+// output's state as {ext:<output>_s} (0 low, 1 high, a fraction for an analog
+// level) and its enable as {ext:<output>_e} (0 released, 1 driving). The
+// session uses these lines instead of `spice` only on the event engine; on
+// ngspice, or when the event engine cannot run the rest of the circuit, the
+// SPICE model runs.
+struct EventModel {
+    std::string kind; // "nand", "d_flipflop", ...
+    // Signal pins in the order the kind expects, inputs and outputs; an output
+    // may be a name that is not a pin of the symbol (an internal state such
+    // as a lamp's light).
+    std::vector<std::string> pins;
+    std::vector<std::string> outputs;
+    // The supply the thresholds are fractions of: a pin, or a parameter in
+    // volts (the hidden supply of the gates); ground_pin empty: the circuit's ground.
+    std::string supply_pin;
+    std::string supply_parameter;
+    std::string ground_pin;
+    // An input's thresholds: it reads high when its voltage to ground rises
+    // above `rise` x the reference's and low when it falls below `fall` x it
+    // (equal for a plain input, a Schmitt trigger's differ). The reference is
+    // the supply, or the voltage of pin `of` to ground (the 555's control
+    // pin); `volts`: the thresholds are volts (the 555's reset at 0.7 V, TTL
+    // inputs at 1.4 V). `steps` > 0: the input reads a code 0..steps-1,
+    // floor(steps x voltage / (rise x reference)) limited to that range (an
+    // A/D converter's input against its reference), with an event at each step.
+    struct Threshold {
+        double fall = 0.5;
+        double rise = 0.5;
+        std::string of;
+        bool volts = false;
+        int steps = 0;
+        double fall_offset = 0.0; // volts added to a ratio's threshold
+        double rise_offset = 0.0;
+    };
+    Threshold threshold;                          // every input's, unless listed in `inputs`
+    std::map<std::string, Threshold> inputs;      // per input pin
+    double delay = 0.0;                           // seconds from an input's crossing to the output's change
+    std::vector<std::string> spice;               // template lines used instead of the part's `spice`
+    // Outputs that are inputs as well (a bus transceiver's tri-state pins):
+    // the kind reads their net and drives it only while enabled.
+    std::vector<std::string> bidirectional;
+
+    const Threshold& threshold_of(const std::string& pin) const;
+    bool is_output(const std::string& pin) const;
+    bool is_input(const std::string& pin) const; // read by the kind: not an output, or bidirectional
+};
+
 // Interactive control (INT-02). The netlist generator creates an external
 // voltage source on node "{control}" whose value is the control state:
 // 0/1 for toggle and button, 0..1 for a potentiometer position, and for a
@@ -383,6 +437,7 @@ struct ComponentDefinition {
     std::optional<Lights> lights;
     std::optional<McuBoard> mcu;  // unconnected pins of a board are not reported
     std::optional<DigitalDevice> device;
+    std::optional<EventModel> events; // E-14: the part on the event engine
     std::optional<Screen> screen;
     std::optional<Chart> chart;
     // A buzzer (SN-228): its node readout is the frequency it sounds at (0: silent).

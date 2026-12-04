@@ -1,5 +1,5 @@
 {
-  "comment": "Scripted runs for tools/compare_engines.py (E-14). Per example number: optional seconds, signals and events (as sim.run takes them), or skip with the reason. Examples not listed run with their inputs at rest.",
+  "comment": "Scripted runs for tools/compare_engines.py (E-14). Per example number: optional seconds, signals, events (as sim.run takes them), from (where the compared points and the measurements start: after a start-up) and settings (as settings.set takes them), the same on both engines, and why (a note); or skip with the reason. Examples not listed run with their inputs at rest.",
   "examples": {
     "01": {
       "seconds": 0.5,
@@ -16,8 +16,179 @@
         }
       ]
     },
+    "17": {
+      "events": [
+        {
+          "at": "0.2",
+          "component": "SW1",
+          "value": "1"
+        },
+        {
+          "at": "0.4",
+          "component": "SW2",
+          "value": "1"
+        },
+        {
+          "at": "0.6",
+          "component": "SW1",
+          "value": "0"
+        },
+        {
+          "at": "0.8",
+          "component": "SW2",
+          "value": "0"
+        }
+      ]
+    },
+    "37": {
+      "seconds": 3.0,
+      "from": 0.1,
+      "settings": {
+        "segment": 10
+      },
+      "why": "seven clock periods after the start-up edge; one ngspice segment, whose restarts add a clock edge (SN-325)"
+    },
     "44": {
       "skip": "depends on the computer's serial port, not only on the engine"
+    },
+    "72": {
+      "events": [
+        {
+          "at": "0.2",
+          "component": "IN1",
+          "value": "1"
+        },
+        {
+          "at": "0.4",
+          "component": "IN2",
+          "value": "1"
+        },
+        {
+          "at": "0.6",
+          "component": "IN1",
+          "value": "0"
+        },
+        {
+          "at": "0.8",
+          "component": "IN2",
+          "value": "0"
+        }
+      ]
+    },
+    "76": {
+      "seconds": 0.002,
+      "from": 0.0001,
+      "why": "twenty periods of the 10 kHz edge after the start-up, where the outputs settle from low (UIC) through a glitch"
+    },
+    "77": {
+      "events": [
+        {
+          "at": "0.10",
+          "component": "SW1",
+          "value": "1"
+        },
+        {
+          "at": "0.15",
+          "component": "SW1",
+          "value": "0"
+        },
+        {
+          "at": "0.30",
+          "component": "SW1",
+          "value": "1"
+        },
+        {
+          "at": "0.35",
+          "component": "SW1",
+          "value": "0"
+        },
+        {
+          "at": "0.50",
+          "component": "SW1",
+          "value": "1"
+        },
+        {
+          "at": "0.55",
+          "component": "SW1",
+          "value": "0"
+        },
+        {
+          "at": "0.70",
+          "component": "SW1",
+          "value": "1"
+        },
+        {
+          "at": "0.75",
+          "component": "SW1",
+          "value": "0"
+        }
+      ]
+    },
+    "78": {
+      "seconds": 2.0,
+      "from": 0.01,
+      "events": [
+        {
+          "at": "0.3",
+          "component": "SW1",
+          "value": "1"
+        },
+        {
+          "at": "0.35",
+          "component": "SW1",
+          "value": "0"
+        },
+        {
+          "at": "1.0",
+          "component": "V2",
+          "value": "0.8"
+        },
+        {
+          "at": "1.5",
+          "component": "SW1",
+          "value": "1"
+        },
+        {
+          "at": "1.55",
+          "component": "SW1",
+          "value": "0"
+        }
+      ],
+      "why": "two CTRL voltages and two one-shot pulses, after the start-up, where OUT settles from low (UIC)"
+    },
+    "79": {
+      "events": [
+        {
+          "at": "0.1",
+          "component": "IN1",
+          "value": "1"
+        },
+        {
+          "at": "0.2",
+          "component": "IN6",
+          "value": "1"
+        },
+        {
+          "at": "0.3",
+          "component": "IN9",
+          "value": "0"
+        },
+        {
+          "at": "0.5",
+          "component": "IN10",
+          "value": "1"
+        },
+        {
+          "at": "0.7",
+          "component": "IN10",
+          "value": "0"
+        },
+        {
+          "at": "0.8",
+          "component": "IN9",
+          "value": "1"
+        }
+      ]
     }
   }
 }

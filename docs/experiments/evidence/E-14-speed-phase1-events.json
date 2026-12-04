@@ -1,0 +1,1073 @@
+{
+ "engine": "events",
+ "seconds": 2.0,
+ "results": [
+  {
+   "example": "17_Logic_gates_half_adder",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.018189099966548383,
+     "ratio": 109.95596283918417,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (XOR gate, 7 ns); U2 (AND gate, 7 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.020386300049722195,
+     "ratio": 98.10509975434479,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (XOR gate, 7 ns); U2 (AND gate, 7 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.018857199931517243,
+     "ratio": 106.06028505097791,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (XOR gate, 7 ns); U2 (AND gate, 7 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 106.06028505097791,
+   "spread": 11.850863084839375
+  },
+  {
+   "example": "17_Logic_gates_half_adder",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.01748310006223619,
+     "ratio": 114.39618791177864,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (XOR gate, 7 ns); U2 (AND gate, 7 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.018911499995738268,
+     "ratio": 105.7557571028582,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (XOR gate, 7 ns); U2 (AND gate, 7 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.018708499963395298,
+     "ratio": 106.90327946725621,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (XOR gate, 7 ns); U2 (AND gate, 7 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 106.90327946725621,
+   "spread": 8.640430808920442
+  },
+  {
+   "example": "21_Counter_with_push_button",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.024730500066652894,
+     "ratio": 80.87179776428542,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D4: diode model led_green as 8 linear segments; D_D3: diode model led_green as 8 linear segments; D_D2: diode model led_green as 8 linear segments; D_D1: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (4-bit counter, 8 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.022829000023193657,
+     "ratio": 87.60786709746608,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D4: diode model led_green as 8 linear segments; D_D3: diode model led_green as 8 linear segments; D_D2: diode model led_green as 8 linear segments; D_D1: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (4-bit counter, 8 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.025226500001735985,
+     "ratio": 79.28170772252862,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D4: diode model led_green as 8 linear segments; D_D3: diode model led_green as 8 linear segments; D_D2: diode model led_green as 8 linear segments; D_D1: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (4-bit counter, 8 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 80.87179776428542,
+   "spread": 8.326159374937461
+  },
+  {
+   "example": "21_Counter_with_push_button",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.024442599969916046,
+     "ratio": 81.82435593846809,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D4: diode model led_green as 8 linear segments; D_D3: diode model led_green as 8 linear segments; D_D2: diode model led_green as 8 linear segments; D_D1: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (4-bit counter, 8 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.024815700016915798,
+     "ratio": 80.59413994514303,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D4: diode model led_green as 8 linear segments; D_D3: diode model led_green as 8 linear segments; D_D2: diode model led_green as 8 linear segments; D_D1: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (4-bit counter, 8 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.02315129991620779,
+     "ratio": 86.38823769026627,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D4: diode model led_green as 8 linear segments; D_D3: diode model led_green as 8 linear segments; D_D2: diode model led_green as 8 linear segments; D_D1: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (4-bit counter, 8 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 81.82435593846809,
+   "spread": 5.7940977451232385
+  },
+  {
+   "example": "23_Seven_segment_counter",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.049545399961061776,
+     "ratio": 40.36701694954163,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_DS1_a: diode model led_red as 8 linear segments; D_DS1_b: diode model led_red as 8 linear segments; D_DS1_c: diode model led_red as 8 linear segments; D_DS1_d: diode model led_red as 8 linear segments; D_DS1_e: diode model led_red as 8 linear segments; D_DS1_f: diode model led_red as 8 linear segments; and 2 more. Digital elements (outputs step after their delay): U1 (Decade counter, 8 ns); U2 (BCD to 7-segment decoder (4511), 8 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.050717500038444996,
+     "ratio": 39.434120342760494,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_DS1_a: diode model led_red as 8 linear segments; D_DS1_b: diode model led_red as 8 linear segments; D_DS1_c: diode model led_red as 8 linear segments; D_DS1_d: diode model led_red as 8 linear segments; D_DS1_e: diode model led_red as 8 linear segments; D_DS1_f: diode model led_red as 8 linear segments; and 2 more. Digital elements (outputs step after their delay): U1 (Decade counter, 8 ns); U2 (BCD to 7-segment decoder (4511), 8 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.049656499992124736,
+     "ratio": 40.276700941814056,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_DS1_a: diode model led_red as 8 linear segments; D_DS1_b: diode model led_red as 8 linear segments; D_DS1_c: diode model led_red as 8 linear segments; D_DS1_d: diode model led_red as 8 linear segments; D_DS1_e: diode model led_red as 8 linear segments; D_DS1_f: diode model led_red as 8 linear segments; and 2 more. Digital elements (outputs step after their delay): U1 (Decade counter, 8 ns); U2 (BCD to 7-segment decoder (4511), 8 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 40.276700941814056,
+   "spread": 0.9328966067811351
+  },
+  {
+   "example": "23_Seven_segment_counter",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.05111420003231615,
+     "ratio": 39.12807006146103,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_DS1_a: diode model led_red as 8 linear segments; D_DS1_b: diode model led_red as 8 linear segments; D_DS1_c: diode model led_red as 8 linear segments; D_DS1_d: diode model led_red as 8 linear segments; D_DS1_e: diode model led_red as 8 linear segments; D_DS1_f: diode model led_red as 8 linear segments; and 2 more. Digital elements (outputs step after their delay): U1 (Decade counter, 8 ns); U2 (BCD to 7-segment decoder (4511), 8 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.0498458999209106,
+     "ratio": 40.12366118724622,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_DS1_a: diode model led_red as 8 linear segments; D_DS1_b: diode model led_red as 8 linear segments; D_DS1_c: diode model led_red as 8 linear segments; D_DS1_d: diode model led_red as 8 linear segments; D_DS1_e: diode model led_red as 8 linear segments; D_DS1_f: diode model led_red as 8 linear segments; and 2 more. Digital elements (outputs step after their delay): U1 (Decade counter, 8 ns); U2 (BCD to 7-segment decoder (4511), 8 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.062100699986331165,
+     "ratio": 32.2057561418827,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_DS1_a: diode model led_red as 8 linear segments; D_DS1_b: diode model led_red as 8 linear segments; D_DS1_c: diode model led_red as 8 linear segments; D_DS1_d: diode model led_red as 8 linear segments; D_DS1_e: diode model led_red as 8 linear segments; D_DS1_f: diode model led_red as 8 linear segments; and 2 more. Digital elements (outputs step after their delay): U1 (Decade counter, 8 ns); U2 (BCD to 7-segment decoder (4511), 8 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 39.12807006146103,
+   "spread": 7.9179050453635185
+  },
+  {
+   "example": "31_AD_and_DA_converters",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.06423930008895695,
+     "ratio": 31.13358951966243,
+     "reported": 39.88592022815955,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (A/D converter 4-bit, 7 ns); U2 (D/A converter 4-bit); U3 (A/D converter 8-bit, 7 ns); U4 (D/A converter 8-bit)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.06422780000139028,
+     "ratio": 31.139164037328197,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (A/D converter 4-bit, 7 ns); U2 (D/A converter 4-bit); U3 (A/D converter 8-bit, 7 ns); U4 (D/A converter 8-bit)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.06573909998405725,
+     "ratio": 30.423294515517114,
+     "reported": 39.0606407848925,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (A/D converter 4-bit, 7 ns); U2 (D/A converter 4-bit); U3 (A/D converter 8-bit, 7 ns); U4 (D/A converter 8-bit)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 31.13358951966243,
+   "spread": 0.7158695218110829
+  },
+  {
+   "example": "31_AD_and_DA_converters",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.06319489993620664,
+     "ratio": 31.648123535584993,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (A/D converter 4-bit, 7 ns); U2 (D/A converter 4-bit); U3 (A/D converter 8-bit, 7 ns); U4 (D/A converter 8-bit)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.063419200014323,
+     "ratio": 31.53619092559205,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (A/D converter 4-bit, 7 ns); U2 (D/A converter 4-bit); U3 (A/D converter 8-bit, 7 ns); U4 (D/A converter 8-bit)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.06753910006955266,
+     "ratio": 29.612476298031414,
+     "reported": 37.08636819979921,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (A/D converter 4-bit, 7 ns); U2 (D/A converter 4-bit); U3 (A/D converter 8-bit, 7 ns); U4 (D/A converter 8-bit)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 31.53619092559205,
+   "spread": 2.0356472375535795
+  },
+  {
+   "example": "32_ROM_lookup_seven_segment",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.101289700018242,
+     "ratio": 19.745344291076048,
+     "reported": 27.863554183133072,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_DS1_a: diode model led_red as 8 linear segments; D_DS1_b: diode model led_red as 8 linear segments; D_DS1_c: diode model led_red as 8 linear segments; D_DS1_d: diode model led_red as 8 linear segments; D_DS1_e: diode model led_red as 8 linear segments; D_DS1_f: diode model led_red as 8 linear segments; and 2 more. Digital elements (outputs step after their delay): U1 (4-bit counter, 8 ns). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.09787840000353754,
+     "ratio": 20.43351750669929,
+     "reported": 29.445469981540334,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_DS1_a: diode model led_red as 8 linear segments; D_DS1_b: diode model led_red as 8 linear segments; D_DS1_c: diode model led_red as 8 linear segments; D_DS1_d: diode model led_red as 8 linear segments; D_DS1_e: diode model led_red as 8 linear segments; D_DS1_f: diode model led_red as 8 linear segments; and 2 more. Digital elements (outputs step after their delay): U1 (4-bit counter, 8 ns). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.09574480005539954,
+     "ratio": 20.888862881772866,
+     "reported": 28.012062253176616,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_DS1_a: diode model led_red as 8 linear segments; D_DS1_b: diode model led_red as 8 linear segments; D_DS1_c: diode model led_red as 8 linear segments; D_DS1_d: diode model led_red as 8 linear segments; D_DS1_e: diode model led_red as 8 linear segments; D_DS1_f: diode model led_red as 8 linear segments; and 2 more. Digital elements (outputs step after their delay): U1 (4-bit counter, 8 ns). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 20.43351750669929,
+   "spread": 1.143518590696818
+  },
+  {
+   "example": "32_ROM_lookup_seven_segment",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.10018239996861666,
+     "ratio": 19.96358642462672,
+     "reported": 27.5606770874998,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_DS1_a: diode model led_red as 8 linear segments; D_DS1_b: diode model led_red as 8 linear segments; D_DS1_c: diode model led_red as 8 linear segments; D_DS1_d: diode model led_red as 8 linear segments; D_DS1_e: diode model led_red as 8 linear segments; D_DS1_f: diode model led_red as 8 linear segments; and 2 more. Digital elements (outputs step after their delay): U1 (4-bit counter, 8 ns). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.1004337000194937,
+     "ratio": 19.913634563018284,
+     "reported": 28.633141005769833,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_DS1_a: diode model led_red as 8 linear segments; D_DS1_b: diode model led_red as 8 linear segments; D_DS1_c: diode model led_red as 8 linear segments; D_DS1_d: diode model led_red as 8 linear segments; D_DS1_e: diode model led_red as 8 linear segments; D_DS1_f: diode model led_red as 8 linear segments; and 2 more. Digital elements (outputs step after their delay): U1 (4-bit counter, 8 ns). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.09879049996379763,
+     "ratio": 20.24486160848373,
+     "reported": 28.691139265822024,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_DS1_a: diode model led_red as 8 linear segments; D_DS1_b: diode model led_red as 8 linear segments; D_DS1_c: diode model led_red as 8 linear segments; D_DS1_d: diode model led_red as 8 linear segments; D_DS1_e: diode model led_red as 8 linear segments; D_DS1_f: diode model led_red as 8 linear segments; and 2 more. Digital elements (outputs step after their delay): U1 (4-bit counter, 8 ns). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 19.96358642462672,
+   "spread": 0.3312270454654467
+  },
+  {
+   "example": "34_Timer_555_astable_and_monostable",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.044250600039958954,
+     "ratio": 45.197127229776996,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (Timer 555, 3 ns); U2 (Timer 555, 3 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.04644229996483773,
+     "ratio": 43.0641893600066,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (Timer 555, 3 ns); U2 (Timer 555, 3 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.044700499973259866,
+     "ratio": 44.74222886089447,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (Timer 555, 3 ns); U2 (Timer 555, 3 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 44.74222886089447,
+   "spread": 2.1329378697703945
+  },
+  {
+   "example": "34_Timer_555_astable_and_monostable",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.04441590001806617,
+     "ratio": 45.02891980544129,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (Timer 555, 3 ns); U2 (Timer 555, 3 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.044568900018930435,
+     "ratio": 44.87434060859723,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (Timer 555, 3 ns); U2 (Timer 555, 3 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.045342299970798194,
+     "ratio": 44.108922601810235,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (Timer 555, 3 ns); U2 (Timer 555, 3 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 44.87434060859723,
+   "spread": 0.9199972036310555
+  },
+  {
+   "example": "37_Logic_chips_74HC14_CD4017_chaser",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.10137940000277013,
+     "ratio": 19.727873709504607,
+     "reported": 27.828719878885572,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_yellow as 8 linear segments; D_LED3: diode model led_green as 8 linear segments; D_LED4: diode model led_blue as 8 linear segments; D_LED5: diode model led_white as 8 linear segments. Digital elements (outputs step after their delay): U1 (74HC14 hex Schmitt inverter, 8 ns). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.10350570001173764,
+     "ratio": 19.32260735179993,
+     "reported": 27.555393781336814,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_yellow as 8 linear segments; D_LED3: diode model led_green as 8 linear segments; D_LED4: diode model led_blue as 8 linear segments; D_LED5: diode model led_white as 8 linear segments. Digital elements (outputs step after their delay): U1 (74HC14 hex Schmitt inverter, 8 ns). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.10176859993953258,
+     "ratio": 19.652427184694805,
+     "reported": 26.493470130597387,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_yellow as 8 linear segments; D_LED3: diode model led_green as 8 linear segments; D_LED4: diode model led_blue as 8 linear segments; D_LED5: diode model led_white as 8 linear segments. Digital elements (outputs step after their delay): U1 (74HC14 hex Schmitt inverter, 8 ns). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 19.652427184694805,
+   "spread": 0.4052663577046758
+  },
+  {
+   "example": "37_Logic_chips_74HC14_CD4017_chaser",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.1008502000477165,
+     "ratio": 19.83139348314347,
+     "reported": 26.35570974422562,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_yellow as 8 linear segments; D_LED3: diode model led_green as 8 linear segments; D_LED4: diode model led_blue as 8 linear segments; D_LED5: diode model led_white as 8 linear segments. Digital elements (outputs step after their delay): U1 (74HC14 hex Schmitt inverter, 8 ns). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.10023790004197508,
+     "ratio": 19.95253291581818,
+     "reported": 27.781611057445197,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_yellow as 8 linear segments; D_LED3: diode model led_green as 8 linear segments; D_LED4: diode model led_blue as 8 linear segments; D_LED5: diode model led_white as 8 linear segments. Digital elements (outputs step after their delay): U1 (74HC14 hex Schmitt inverter, 8 ns). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.09968900005333126,
+     "ratio": 20.062394034748543,
+     "reported": 27.771555655109516,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_yellow as 8 linear segments; D_LED3: diode model led_green as 8 linear segments; D_LED4: diode model led_blue as 8 linear segments; D_LED5: diode model led_white as 8 linear segments. Digital elements (outputs step after their delay): U1 (74HC14 hex Schmitt inverter, 8 ns). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 19.95253291581818,
+   "spread": 0.23100055160507438
+  },
+  {
+   "example": "72_Digital_inputs_and_keys",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.01741009997203946,
+     "ratio": 114.87584811184259,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (XOR gate, 7 ns); U2 (AND gate, 7 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.016229999950155616,
+     "ratio": 123.22858941110617,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (XOR gate, 7 ns); U2 (AND gate, 7 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.01697310002055019,
+     "ratio": 117.8335128867737,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (XOR gate, 7 ns); U2 (AND gate, 7 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 117.8335128867737,
+   "spread": 8.352741299263585
+  },
+  {
+   "example": "72_Digital_inputs_and_keys",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.01622970006428659,
+     "ratio": 123.23086637940983,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (XOR gate, 7 ns); U2 (AND gate, 7 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.01654370001051575,
+     "ratio": 120.89194066192753,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (XOR gate, 7 ns); U2 (AND gate, 7 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.017906199907884,
+     "ratio": 111.69315713488773,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (XOR gate, 7 ns); U2 (AND gate, 7 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 120.89194066192753,
+   "spread": 11.537709244522105
+  },
+  {
+   "example": "75_RAM_16x4_with_digital_inputs_and_outputs",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.05682960001286119,
+     "ratio": 35.192927621299056,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): OUT1 (Digital output); OUT2 (Digital output); OUT3 (Digital output); OUT4 (Digital output). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.05905829998664558,
+     "ratio": 33.86484203663576,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): OUT1 (Digital output); OUT2 (Digital output); OUT3 (Digital output); OUT4 (Digital output). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.05946549994405359,
+     "ratio": 33.632946866361884,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): OUT1 (Digital output); OUT2 (Digital output); OUT3 (Digital output); OUT4 (Digital output). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 33.86484203663576,
+   "spread": 1.5599807549371718
+  },
+  {
+   "example": "75_RAM_16x4_with_digital_inputs_and_outputs",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.06004949996713549,
+     "ratio": 33.30585602035955,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): OUT1 (Digital output); OUT2 (Digital output); OUT3 (Digital output); OUT4 (Digital output). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.06324110005516559,
+     "ratio": 31.62500333256993,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): OUT1 (Digital output); OUT2 (Digital output); OUT3 (Digital output); OUT4 (Digital output). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.05976029997691512,
+     "ratio": 33.467034147629484,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): OUT1 (Digital output); OUT2 (Digital output); OUT3 (Digital output); OUT4 (Digital output). Microcontroller edges are exact on this engine (DE13)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 33.30585602035955,
+   "spread": 1.8420308150595552
+  },
+  {
+   "example": "76_Gate_chain_with_a_fast_edge",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.9693639000179246,
+     "ratio": 2.0632086670062892,
+     "reported": 2.1044019431255454,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (74HC04 hex inverter, 7 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.9597217000555247,
+     "ratio": 2.083937457998803,
+     "reported": 2.1234657200157776,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (74HC04 hex inverter, 7 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.94493799994234,
+     "ratio": 2.116540979537324,
+     "reported": 2.15914248544249,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (74HC04 hex inverter, 7 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 2.083937457998803,
+   "spread": 0.05333231253103454
+  },
+  {
+   "example": "76_Gate_chain_with_a_fast_edge",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.9649247999768704,
+     "ratio": 2.072700380431657,
+     "reported": 2.1130257548020537,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (74HC04 hex inverter, 7 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.9652850000420585,
+     "ratio": 2.0719269437656833,
+     "reported": 2.113421872286536,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (74HC04 hex inverter, 7 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.9531365000875667,
+     "ratio": 2.0983353379251093,
+     "reported": 2.1398729912173833,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (74HC04 hex inverter, 7 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 2.072700380431657,
+   "spread": 0.026408394159425974
+  },
+  {
+   "example": "77_Flip-flop_and_counter_with_a_button",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.02684370009228587,
+     "ratio": 74.50537716947389,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model led_red as 8 linear segments; D_D2: diode model led_green as 8 linear segments; D_D3: diode model led_green as 8 linear segments; D_D4: diode model led_green as 8 linear segments; D_D5: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (D flip-flop, 8 ns); U2 (4-bit counter, 8 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.02569059992674738,
+     "ratio": 77.84948602612157,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model led_red as 8 linear segments; D_D2: diode model led_green as 8 linear segments; D_D3: diode model led_green as 8 linear segments; D_D4: diode model led_green as 8 linear segments; D_D5: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (D flip-flop, 8 ns); U2 (4-bit counter, 8 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.026987999910488725,
+     "ratio": 74.1070107689867,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model led_red as 8 linear segments; D_D2: diode model led_green as 8 linear segments; D_D3: diode model led_green as 8 linear segments; D_D4: diode model led_green as 8 linear segments; D_D5: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (D flip-flop, 8 ns); U2 (4-bit counter, 8 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 74.50537716947389,
+   "spread": 3.7424752571348705
+  },
+  {
+   "example": "77_Flip-flop_and_counter_with_a_button",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.027062000008299947,
+     "ratio": 73.90436772546735,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model led_red as 8 linear segments; D_D2: diode model led_green as 8 linear segments; D_D3: diode model led_green as 8 linear segments; D_D4: diode model led_green as 8 linear segments; D_D5: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (D flip-flop, 8 ns); U2 (4-bit counter, 8 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.02550720004364848,
+     "ratio": 78.40923333715799,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model led_red as 8 linear segments; D_D2: diode model led_green as 8 linear segments; D_D3: diode model led_green as 8 linear segments; D_D4: diode model led_green as 8 linear segments; D_D5: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (D flip-flop, 8 ns); U2 (4-bit counter, 8 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.02678920002654195,
+     "ratio": 74.65695123476846,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model led_red as 8 linear segments; D_D2: diode model led_green as 8 linear segments; D_D3: diode model led_green as 8 linear segments; D_D4: diode model led_green as 8 linear segments; D_D5: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (D flip-flop, 8 ns); U2 (4-bit counter, 8 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 74.65695123476846,
+   "spread": 4.504865611690633
+  },
+  {
+   "example": "78_Timer_555_control_voltage_and_one_shot",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.04069669998716563,
+     "ratio": 49.14403380693601,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model led_red as 8 linear segments; D_D2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (Timer 555, 3 ns); U2 (Timer 555, 3 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.044386800029315054,
+     "ratio": 45.058440767956,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model led_red as 8 linear segments; D_D2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (Timer 555, 3 ns); U2 (Timer 555, 3 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.04317530000116676,
+     "ratio": 46.32278177443938,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model led_red as 8 linear segments; D_D2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (Timer 555, 3 ns); U2 (Timer 555, 3 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 46.32278177443938,
+   "spread": 4.085593038980008
+  },
+  {
+   "example": "78_Timer_555_control_voltage_and_one_shot",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.04059270001016557,
+     "ratio": 49.26994261281321,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model led_red as 8 linear segments; D_D2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (Timer 555, 3 ns); U2 (Timer 555, 3 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.044660600018687546,
+     "ratio": 44.78220174299339,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model led_red as 8 linear segments; D_D2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (Timer 555, 3 ns); U2 (Timer 555, 3 ns)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.043058999930508435,
+     "ratio": 46.44789714642089,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model led_red as 8 linear segments; D_D2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (Timer 555, 3 ns); U2 (Timer 555, 3 ns)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 46.44789714642089,
+   "spread": 4.487740869819824
+  },
+  {
+   "example": "79_Bus_transceiver_74HC245",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.062162799993529916,
+     "ratio": 32.17358291788925,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (74HC245 octal bus transceiver, 7 ns); OUT1 (Digital output); OUT5 (Digital output); OUT2 (Digital output); OUT6 (Digital output); OUT3 (Digital output); and 3 more."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.06208070006687194,
+     "ratio": 32.21613154886534,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (74HC245 octal bus transceiver, 7 ns); OUT1 (Digital output); OUT5 (Digital output); OUT2 (Digital output); OUT6 (Digital output); OUT3 (Digital output); and 3 more."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.06176809989847243,
+     "ratio": 32.37917312152031,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (74HC245 octal bus transceiver, 7 ns); OUT1 (Digital output); OUT5 (Digital output); OUT2 (Digital output); OUT6 (Digital output); OUT3 (Digital output); and 3 more."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 32.21613154886534,
+   "spread": 0.20559020363106129
+  },
+  {
+   "example": "79_Bus_transceiver_74HC245",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.0641857999144122,
+     "ratio": 31.159540002101345,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (74HC245 octal bus transceiver, 7 ns); OUT1 (Digital output); OUT5 (Digital output); OUT2 (Digital output); OUT6 (Digital output); OUT3 (Digital output); and 3 more."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.061504999990575016,
+     "ratio": 32.5176814942928,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (74HC245 octal bus transceiver, 7 ns); OUT1 (Digital output); OUT5 (Digital output); OUT2 (Digital output); OUT6 (Digital output); OUT3 (Digital output); and 3 more."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.06229529995471239,
+     "ratio": 32.10515081320686,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (74HC245 octal bus transceiver, 7 ns); OUT1 (Digital output); OUT5 (Digital output); OUT2 (Digital output); OUT6 (Digital output); OUT3 (Digital output); and 3 more."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 32.10515081320686,
+   "spread": 1.3581414921914572
+  }
+ ],
+ "note": "E-14 phase 1 (SN-321): tests/experiments/analog-engine/baseline.py --build-dir build/release, Release build, speed 0, 2 s, 3 runs, SIMNODUS_ANALOG_ENGINE=events"
+}

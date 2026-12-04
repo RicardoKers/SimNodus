@@ -551,5 +551,59 @@
     "R_{ref}_p5 {node:RBI} {node:VCC} 4k",
     "R_{ref}_p6 {node:BI/RBO} {node:VCC} 4k",
     "R_{ref}_q {node:VCC} {node:GND} 125"
-  ]
+  ],
+  "events": {
+    "kind": "decoder_7447",
+    "pins": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "LT",
+      "RBI",
+      "BI/RBO",
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "rbo"
+    ],
+    "outputs": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "rbo"
+    ],
+    "supply_pin": "VCC",
+    "ground_pin": "GND",
+    "threshold": {
+      "volts": 1.4
+    },
+    "delay": 6.93e-09,
+    "spice": [
+      "B_{ref}_wa {node:a} {node:GND} I=V({ext:a_e})*max(V({node:a},{node:GND}),0)/20+V({node:a},{node:GND})*1e-9",
+      "B_{ref}_wb {node:b} {node:GND} I=V({ext:b_e})*max(V({node:b},{node:GND}),0)/20+V({node:b},{node:GND})*1e-9",
+      "B_{ref}_wc {node:c} {node:GND} I=V({ext:c_e})*max(V({node:c},{node:GND}),0)/20+V({node:c},{node:GND})*1e-9",
+      "B_{ref}_wd {node:d} {node:GND} I=V({ext:d_e})*max(V({node:d},{node:GND}),0)/20+V({node:d},{node:GND})*1e-9",
+      "B_{ref}_we {node:e} {node:GND} I=V({ext:e_e})*max(V({node:e},{node:GND}),0)/20+V({node:e},{node:GND})*1e-9",
+      "B_{ref}_wf {node:f} {node:GND} I=V({ext:f_e})*max(V({node:f},{node:GND}),0)/20+V({node:f},{node:GND})*1e-9",
+      "B_{ref}_wg {node:g} {node:GND} I=V({ext:g_e})*max(V({node:g},{node:GND}),0)/20+V({node:g},{node:GND})*1e-9",
+      "B_{ref}_rbo {node:BI/RBO} {node:GND} I=V({ext:rbo_e})*max(V({node:BI/RBO},{node:GND}),0)/100",
+      "R_{ref}_p0 {node:A} {node:VCC} 4k",
+      "R_{ref}_p1 {node:B} {node:VCC} 4k",
+      "R_{ref}_p2 {node:C} {node:VCC} 4k",
+      "R_{ref}_p3 {node:D} {node:VCC} 4k",
+      "R_{ref}_p4 {node:LT} {node:VCC} 4k",
+      "R_{ref}_p5 {node:RBI} {node:VCC} 4k",
+      "R_{ref}_p6 {node:BI/RBO} {node:VCC} 4k",
+      "R_{ref}_q {node:VCC} {node:GND} 125"
+    ]
+  }
 }

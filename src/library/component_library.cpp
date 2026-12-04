@@ -183,9 +183,9 @@ std::optional<double> bound(const json& p, const char* key, const std::string& u
     return parsed;
 }
 
-void validate_templates(const ComponentDefinition& d)
+void validate_templates(const ComponentDefinition& d, const std::vector<std::string>& spice)
 {
-    for (const auto& line : d.spice) {
+    for (const auto& line : spice) {
         std::string error;
         const auto tokens = tokenize_template(line, error);
         if (!tokens) {
@@ -213,6 +213,154 @@ void validate_templates(const ComponentDefinition& d)
             }
         }
     }
+}
+
+// A threshold: a fraction, [fall, rise], {"ratio": fraction or [fall, rise],
+// "of": pin, "steps": count, "offset": volts or [fall, rise]}, or
+// {"volts": volts or [fall, rise]}.
+EventModel::Threshold parse_threshold(const json& value, const ComponentDefinition& d)
+{
+    EventModel::Threshold t;
+    const json* ratio = &value;
+    if (value.is_object()) {
+        if (value.contains("ratio") == value.contains("volts")) {
+            invalid("events: a threshold object needs \"ratio\" or \"volts\"");
+        }
+        t.volts = value.contains("volts");
+        ratio = t.volts ? &value["volts"] : &value["ratio"];
+        t.of = text(value, "of");
+        if (!t.of.empty() && !d.pin(t.of)) {
+            invalid("events: a threshold's \"of\" must be a pin of the part: " + t.of);
+        }
+        if (t.volts && !t.of.empty()) {
+            invalid("events: a threshold in volts has no \"of\"");
+        }
+        if (value.contains("steps")) {
+            const double steps = number(value["steps"], "events threshold steps");
+            if (t.volts || steps < 2 || steps > 65536 || steps != std::floor(steps)) {
+                invalid("events: \"steps\" is a whole number from 2 to 65536, with a ratio");
+            }
+            t.steps = static_cast<int>(steps);
+        }
+        if (value.contains("offset")) {
+            if (t.volts || t.steps > 0) {
+                invalid("events: \"offset\" goes with a ratio, without \"steps\"");
+            }
+            const json& offset = value["offset"];
+            if (offset.is_array()) {
+                const auto pair = numbers(offset, 2, "events threshold offset");
+                t.fall_offset = pair[0];
+                t.rise_offset = pair[1];
+            } else {
+                t.fall_offset = t.rise_offset = number(offset, "events threshold offset");
+            }
+        }
+    }
+    if (ratio->is_array()) {
+        const auto pair = numbers(*ratio, 2, "events threshold");
+        t.fall = pair[0];
+        t.rise = pair[1];
+    } else {
+        t.fall = t.rise = number(*ratio, "events threshold");
+    }
+    if (t.fall <= 0 || t.rise <= 0 || t.fall > t.rise) {
+        invalid("events: thresholds are positive fractions with fall <= rise");
+    }
+    return t;
+}
+
+EventModel parse_event_model(const json& m, const ComponentDefinition& d)
+{
+    EventModel e;
+    e.kind = text(m, "kind", true);
+    e.pins = strings(m, "pins");
+    e.outputs = strings(m, "outputs");
+    e.supply_pin = text(m, "supply_pin");
+    e.supply_parameter = text(m, "supply_parameter");
+    e.ground_pin = text(m, "ground_pin");
+    if (m.contains("threshold")) {
+        e.threshold = parse_threshold(m["threshold"], d);
+    }
+    if (m.contains("inputs")) {
+        if (!m["inputs"].is_object()) {
+            invalid("events.inputs must map input pins to thresholds");
+        }
+        for (const auto& [pin, value] : m["inputs"].items()) {
+            e.inputs[pin] = parse_threshold(value, d);
+        }
+    }
+    if (m.contains("delay")) {
+        e.delay = number(m["delay"], "events.delay");
+    }
+    e.spice = strings(m, "spice");
+    if (m.contains("bidirectional")) {
+        e.bidirectional = strings(m, "bidirectional");
+    }
+    for (const auto& pin : e.bidirectional) {
+        if (!e.is_output(pin) || !d.pin(pin)) {
+            invalid("events.bidirectional must name outputs that are pins of the part: " + pin);
+        }
+    }
+    if (e.pins.empty() || e.spice.empty()) {
+        invalid("events needs its pins and spice lines");
+    }
+    if (e.supply_pin.empty() == e.supply_parameter.empty()) {
+        invalid("events needs either a supply_pin or a supply_parameter");
+    }
+    if ((!e.supply_pin.empty() && !d.pin(e.supply_pin)) || (!e.ground_pin.empty() && !d.pin(e.ground_pin))) {
+        invalid("events.supply_pin and events.ground_pin must be pins of the part");
+    }
+    if (!e.supply_parameter.empty() && !d.parameter(e.supply_parameter)) {
+        invalid("events.supply_parameter must name a parameter of the part");
+    }
+    if (e.delay < 0 || e.delay > 1e-3) {
+        invalid("events.delay must be between 0 and 1 ms");
+    }
+    for (const auto& pin : e.pins) {
+        if (!d.pin(pin) && !e.is_output(pin)) {
+            invalid("events.pins names an input the part does not have: " + pin);
+        }
+    }
+    for (const auto& pin : e.outputs) {
+        if (std::find(e.pins.begin(), e.pins.end(), pin) == e.pins.end()) {
+            invalid("events.outputs must be among events.pins: " + pin);
+        }
+    }
+    for (const auto& [pin, threshold] : e.inputs) {
+        if (!d.pin(pin) || !e.is_input(pin) || std::find(e.pins.begin(), e.pins.end(), pin) == e.pins.end()) {
+            invalid("events.inputs names a pin that is not an input of the event model: " + pin);
+        }
+    }
+    validate_templates(d, e.spice);
+    // {ext:<output>_s} and {ext:<output>_e}, by the output's lower-case name.
+    for (const auto& line : e.spice) {
+        std::string error;
+        // Kept in a variable: a range-for over *temporary would iterate a
+        // vector the optional's destruction has freed (C++20).
+        const auto tokens = tokenize_template(line, error);
+        if (!tokens) {
+            invalid("events.spice: " + error);
+        }
+        for (const auto& t : *tokens) {
+            if (t.kind != TemplateToken::Kind::External) {
+                continue;
+            }
+            const auto split = t.text.rfind('_');
+            const std::string suffix = split == std::string::npos ? std::string() : t.text.substr(split + 1);
+            const std::string name = split == std::string::npos ? t.text : t.text.substr(0, split);
+            const bool known = std::any_of(e.outputs.begin(), e.outputs.end(), [&](const std::string& o) {
+                std::string lower = o;
+                for (auto& c : lower) {
+                    c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+                }
+                return lower == name;
+            });
+            if (!known || (suffix != "s" && suffix != "e")) {
+                invalid("events spice uses {ext:" + t.text + "}: only {ext:<output>_s} and {ext:<output>_e}");
+            }
+        }
+    }
+    return e;
 }
 
 ComponentDefinition parse_definition(const json& j)
@@ -848,11 +996,30 @@ ComponentDefinition parse_definition(const json& j)
             invalid("ties_net_parameter must name a text parameter");
         }
     }
-    validate_templates(d);
+    validate_templates(d, d.spice);
+    if (j.contains("events") && !j["events"].is_null()) {
+        d.events = parse_event_model(j["events"], d);
+    }
     return d;
 }
 
 } // namespace
+
+const EventModel::Threshold& EventModel::threshold_of(const std::string& pin) const
+{
+    const auto it = inputs.find(pin);
+    return it == inputs.end() ? threshold : it->second;
+}
+
+bool EventModel::is_output(const std::string& pin) const
+{
+    return std::find(outputs.begin(), outputs.end(), pin) != outputs.end();
+}
+
+bool EventModel::is_input(const std::string& pin) const
+{
+    return !is_output(pin) || std::find(bidirectional.begin(), bidirectional.end(), pin) != bidirectional.end();
+}
 
 const Pin* ComponentDefinition::pin(const std::string& pin_name) const
 {

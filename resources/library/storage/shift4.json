@@ -271,5 +271,45 @@
     "R_{ref}_id {node:D} 0 1G",
     "R_{ref}_iclk {node:CLK} 0 1G",
     "R_{ref}_iclr {node:CLR} 0 1G"
-  ]
+  ],
+  "events": {
+    "kind": "shift4",
+    "pins": [
+      "D",
+      "CLK",
+      "CLR",
+      "Q0",
+      "Q1",
+      "Q2",
+      "Q3"
+    ],
+    "outputs": [
+      "Q0",
+      "Q1",
+      "Q2",
+      "Q3"
+    ],
+    "supply_parameter": "VDD",
+    "threshold": 0.5,
+    "inputs": {
+      "CLK": [
+        0.4,
+        0.6
+      ]
+    },
+    "delay": 7.6e-09,
+    "spice": [
+      "B_{ref}_oq0 zq0_{ref} 0 V={VDD}*V({ext:q0_s})",
+      "R_{ref}_oq0 zq0_{ref} {node:Q0} 50",
+      "B_{ref}_oq1 zq1_{ref} 0 V={VDD}*V({ext:q1_s})",
+      "R_{ref}_oq1 zq1_{ref} {node:Q1} 50",
+      "B_{ref}_oq2 zq2_{ref} 0 V={VDD}*V({ext:q2_s})",
+      "R_{ref}_oq2 zq2_{ref} {node:Q2} 50",
+      "B_{ref}_oq3 zq3_{ref} 0 V={VDD}*V({ext:q3_s})",
+      "R_{ref}_oq3 zq3_{ref} {node:Q3} 50",
+      "R_{ref}_id {node:D} 0 1G",
+      "R_{ref}_iclk {node:CLK} 0 1G",
+      "R_{ref}_iclr {node:CLR} 0 1G"
+    ]
+  }
 }

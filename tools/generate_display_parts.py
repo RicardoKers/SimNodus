@@ -147,6 +147,12 @@ def cmos(pin, vdd, vss):
     return (f"0.5*(1+tanh(20*(V({{node:{pin}}},{{node:{vss}}})/max(V({{node:{vdd}}},{{node:{vss}}}),0.5)-0.5)))")
 
 
+def cmos_hold(pin, vdd, vss):
+    """cmos() twice as steep, for a latch's hold: at the rail tanh(20) lets 4e-18 of the input through, where
+    tanh(10) let 2e-9 through and a held 4511 followed its inputs within a second (found in E-14, SN-321)."""
+    return (f"0.5*(1+tanh(40*(V({{node:{pin}}},{{node:{vss}}})/max(V({{node:{vdd}}},{{node:{vss}}}),0.5)-0.5)))")
+
+
 def ttl(pin, gnd):
     """0..1: the pin against the TTL threshold of 1.4 V."""
     return f"0.5*(1+tanh(10*(V({{node:{pin}}},{{node:{gnd}}})-1.4)))"
@@ -217,8 +223,8 @@ def decoder_symbol(title, left, right, top, bottom, inverted=(), optional=()):
     return {"graphics": graphics, "pins": pins}, upper
 
 
-def decoder_part(type_, name, description, symbol, upper, spice):
-    return {
+def decoder_part(type_, name, description, symbol, upper, spice, events=None):
+    result = {
         "type": type_,
         "name": name,
         "category": "Displays",
@@ -229,13 +235,34 @@ def decoder_part(type_, name, description, symbol, upper, spice):
         "value_offset": [5, -upper + 1],
         "spice": spice,
     }
+    if events:
+        result["events"] = events
+    return result
+
+
+# ---- Event models (experiment E-14, SN-321) ------------------------------------
+# On SimNodus's event engine each decoder's logic runs in C++
+# (src/devices/logic.cpp): inputs are watches at the SPICE model's threshold,
+# each segment output steps one delay after its cause and drives through the
+# same switches as the SPICE model's, set by its state {ext:<segment>_s} (push-pull)
+# or its enable {ext:<segment>_e} (open collector, sinking while on).
+RC_DELAY = 6.93e-9  # the output's RC (1k, 10p): 50 % at RC ln 2
+LATCH_DELAY = 7.6e-9  # the 4511's input latch (1 ns time constant, half way at 0.69 ns), then the RC
+
+
+def event_push_pull(segment, vdd, vss):
+    state = f"V({{ext:{segment}_s}})"
+    return [
+        f"B_{{ref}}_u{segment} {{node:{vdd}}} {{node:{segment}}} I={state}*V({{node:{vdd}}},{{node:{segment}}})/50",
+        f"B_{{ref}}_w{segment} {{node:{segment}}} {{node:{vss}}} I=(1-{state})*V({{node:{segment}}},{{node:{vss}}})/50",
+    ]
 
 
 def decoder_4511():
     vdd, vss = "VDD", "VSS"
     spice = []
     # Input latches: while LE is low each bit follows its input; while LE is high it holds.
-    hold = cmos("LE", vdd, vss)
+    hold = cmos_hold("LE", vdd, vss)
     for i, pin in enumerate("ABCD"):
         spice += [f"B_{{ref}}_l{i} 0 l{i}_{{ref}} I=1m*(1-{hold})*({cmos(pin, vdd, vss)}-V(l{i}_{{ref}}))",
                   f"C_{{ref}}_l{i} l{i}_{{ref}} 0 1p"]
@@ -249,12 +276,20 @@ def decoder_4511():
     spice.append("R_{ref}_q {node:VDD} {node:VSS} 100k")
     symbol, upper = decoder_symbol("4511", ["A", "B", "C", "D", "LT", "BI", "LE"], SEGMENTS, "VDD", "VSS",
                                    inverted=("LT", "BI"))
+    inputs = ["A", "B", "C", "D", "LT", "BI", "LE"]
+    events_spice = []
+    for s in SEGMENTS:
+        events_spice += event_push_pull(s, vdd, vss)
+    events_spice += [f"R_{{ref}}_i{p} {{node:{p}}} {{node:VSS}} 1G" for p in inputs]
+    events_spice.append("R_{ref}_q {node:VDD} {node:VSS} 100k")
+    events = {"kind": "decoder_4511", "pins": inputs + SEGMENTS, "outputs": SEGMENTS, "supply_pin": vdd,
+              "ground_pin": vss, "threshold": 0.5, "delay": LATCH_DELAY, "spice": events_spice}
     return decoder_part("decoder_4511", "BCD to 7-segment decoder (4511)",
                         "CMOS BCD to 7-segment latch/decoder/driver like the CD4511 for a common-cathode display: "
                         "outputs a-g source current from VDD (high = segment on, one resistor per segment); LT low "
                         "lights every segment, BI low blanks them, LE high holds the last code; codes 10-15 are "
                         "blank; tie LT and BI high and LE low for normal use; supply 3-15 V on VDD and VSS",
-                        symbol, upper, spice)
+                        symbol, upper, spice, events)
 
 
 def decoder_7447():
@@ -279,13 +314,23 @@ def decoder_7447():
     symbol, upper = decoder_symbol("7447", ["A", "B", "C", "D", "LT", "RBI", "BI/RBO"], SEGMENTS, "VCC", "GND",
                                    inverted=("LT", "RBI", "BI/RBO") + tuple(SEGMENTS),
                                    optional=("LT", "RBI", "BI/RBO"))
+    inputs = ["A", "B", "C", "D", "LT", "RBI", "BI/RBO"]
+    # Open collectors sinking while on; RBO (internal output "rbo") pulls BI/RBO low at once.
+    events_spice = [f"B_{{ref}}_w{s} {{node:{s}}} {{node:GND}} I=V({{ext:{s}_e}})*max(V({{node:{s}}},{{node:GND}}),0)/20"
+                    f"+V({{node:{s}}},{{node:GND}})*1e-9" for s in SEGMENTS]
+    events_spice.append("B_{ref}_rbo {node:BI/RBO} {node:GND} I=V({ext:rbo_e})*max(V({node:BI/RBO},{node:GND}),0)/100")
+    events_spice += [f"R_{{ref}}_p{i} {{node:{p}}} {{node:VCC}} 4k" for i, p in enumerate(inputs)]
+    events_spice.append("R_{ref}_q {node:VCC} {node:GND} 125")
+    events = {"kind": "decoder_7447", "pins": inputs + SEGMENTS + ["rbo"], "outputs": SEGMENTS + ["rbo"],
+              "supply_pin": vcc, "ground_pin": gnd, "threshold": {"volts": 1.4}, "delay": RC_DELAY,
+              "spice": events_spice}
     return decoder_part("decoder_7447", "BCD to 7-segment decoder (7447)",
                         "TTL BCD to 7-segment decoder/driver like the 7447 for a common-anode display: open-collector "
                         "outputs a-g sink the segment current (low = on, one resistor per segment to the display); LT "
                         "low lights every segment, BI/RBO low blanks them, RBI low blanks a zero and pulls RBO low "
                         "(leading-zero blanking over several digits); codes 10-15 give the chip's symbols, 15 blank; "
                         "unconnected inputs float high as in TTL; supply 5 V on VCC and GND, about 40 mA",
-                        symbol, upper, spice)
+                        symbol, upper, spice, events)
 
 
 def decoder_hex(common_anode):
@@ -302,13 +347,21 @@ def decoder_hex(common_anode):
     kind = "common anode" if common_anode else "common cathode"
     symbol, upper = decoder_symbol("HEX", ["A", "B", "C", "D"], SEGMENTS, "VCC", "GND",
                                    inverted=tuple(SEGMENTS) if common_anode else ())
+    events_spice = []
+    for s in SEGMENTS:
+        events_spice += event_push_pull(s, vcc, gnd)
+    events_spice += [f"R_{{ref}}_i{p} {{node:{p}}} {{node:GND}} 1G" for p in "ABCD"]
+    events_spice.append("R_{ref}_q {node:VCC} {node:GND} 100k")
+    events = {"kind": "decoder_hex_ca" if common_anode else "decoder_hex_cc", "pins": list("ABCD") + SEGMENTS,
+              "outputs": SEGMENTS, "supply_pin": vcc, "ground_pin": gnd, "threshold": 0.5, "delay": RC_DELAY,
+              "spice": events_spice}
     return decoder_part("decoder_hex_ca" if common_anode else "decoder_hex_cc",
                         f"Hex to 7-segment decoder ({kind})",
                         f"Generic 4-bit decoder for a {kind} display: shows 0-9 and A, b, C, d, E, F; push-pull outputs "
                         + ("low = segment on" if common_anode else "high = segment on")
                         + " through about 50 ohm from the supply (one resistor per segment); inputs switch at half "
                           "the supply on VCC and GND",
-                        symbol, upper, spice)
+                        symbol, upper, spice, events)
 
 
 # ---- Multiplexed displays (SN-204) ------------------------------------------

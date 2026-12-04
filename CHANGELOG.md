@@ -4,6 +4,16 @@ All entries describe actual repository changes, not promised simulator capabilit
 
 ## Unreleased
 
+### Added (2026-12-03, SN-321: experiment E-14, phase 1)
+
+- **Logic parts run on the event-driven analog engine (experimental)**: in interactive runs with Simulate > Event-Driven Analog Engine on, the gates, the 74HC chips (00, 02, 04, 08, 14, 32, 74, 86, 138, 157, 245), the latches, flip-flops, counters and shift register, the 4511, 7447 and hex 7-segment decoders, the 555, the A/D and D/A converters and the digital output run as digital elements: each input switches exactly when its voltage crosses the part's threshold (the 555's against its CTRL pin), and each output steps after the delay of the part's SPICE model (about 7 ns; 3 ns for the 555) through the same output resistance, instead of ramping over those nanoseconds; a pulse shorter than the delay does not pass. Examples 17, 21, 23, 31, 32, 34, 37, 72 and 75 now run on the engine, and a CD4017 on no board pin counts on it as on ngspice. The 74HC14's switch points are those its SPICE model shows, fitted from 2 to 6 V (its output's feedback pulls them 0.03-0.05 V towards each other); an input exactly on an A/D converter's code boundary reads the code above it. The Messages panel lists the digital elements and their delays. On ngspice, and in circuits with a block, the parts keep their SPICE models. Library format: a part's optional `events` block ([COMPONENT_LIBRARY.md](docs/architecture/COMPONENT_LIBRARY.md#event-models)); measurements against ngspice in [E-14-results.md](docs/experiments/E-14-results.md).
+
+- **Four examples compare the engines on logic** (`examples/02_Digital_logic`): a chain of four 74HC04 inverters driven by a 1 ns edge (76), a D flip-flop and a 4-bit counter stepped by a push button (77), a 555 astable with its CTRL pin on an adjustable source and a 555 one-shot (78), and a 74HC245 between two sides of digital inputs, with DIR and OEN (79). `tools/compare_engines.json` scripts their inputs.
+
+### Fixed (2026-12-03, SN-321)
+
+- **The 4511 decoder followed its inputs after about a second with LE high**: its latch leaked 2 × 10⁻⁹ of the input per nanosecond while holding (a held 1 showed the inputs' 8 within a second on ngspice). The hold now leaks about 4 × 10⁻¹⁸, so a code stays latched for as long as LE is high.
+
 ### Added (2026-12-03, SN-320: experiment E-14, phase 0)
 
 - **External control chooses the analog engine**: `sim.run` and `sim.start` take `"engine": "ngspice"` or `"events"` (experimental), and the reply's `status.engine` says which engine ran; a circuit the event engine cannot solve runs on ngspice, with the reason in `messages`. Without the argument a run takes the window's Simulate > Event-Driven Analog Engine choice, or `SIMNODUS_ANALOG_ENGINE` without a window. AI agents reach it through the MCP server's `sim_run` and `sim_start`.

@@ -118,5 +118,24 @@
       "unit": ""
     }
   ],
-  "hidden_ground": true
+  "hidden_ground": true,
+  "events": {
+    "kind": "buffer",
+    "pins": [
+      "1",
+      "lit"
+    ],
+    "outputs": [
+      "lit"
+    ],
+    "supply_parameter": "Vhigh",
+    "threshold": 0.5,
+    "delay": 0,
+    "spice": [
+      "R_{ref} {node:1} 0 1G",
+      "B_{ref} s_{ref} 0 V=V({ext:lit_s})",
+      "V_{ref}_s s_{ref} t_{ref} DC 0",
+      "R_{ref}_s t_{ref} 0 1k"
+    ]
+  }
 }

@@ -330,5 +330,58 @@
     "R_{ref}_o7 z7_{ref} {node:D7} 50",
     "R_{ref}_in {node:VIN} 0 1G",
     "R_{ref}_ref {node:VREF} 0 1G"
-  ]
+  ],
+  "events": {
+    "kind": "adc",
+    "pins": [
+      "VIN",
+      "D0",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7"
+    ],
+    "outputs": [
+      "D0",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7"
+    ],
+    "supply_parameter": "VDD",
+    "inputs": {
+      "VIN": {
+        "ratio": 1,
+        "of": "VREF",
+        "steps": 256
+      }
+    },
+    "delay": 6.93e-09,
+    "spice": [
+      "B_{ref}_o0 z0_{ref} 0 V={VDD}*V({ext:d0_s})",
+      "R_{ref}_o0 z0_{ref} {node:D0} 50",
+      "B_{ref}_o1 z1_{ref} 0 V={VDD}*V({ext:d1_s})",
+      "R_{ref}_o1 z1_{ref} {node:D1} 50",
+      "B_{ref}_o2 z2_{ref} 0 V={VDD}*V({ext:d2_s})",
+      "R_{ref}_o2 z2_{ref} {node:D2} 50",
+      "B_{ref}_o3 z3_{ref} 0 V={VDD}*V({ext:d3_s})",
+      "R_{ref}_o3 z3_{ref} {node:D3} 50",
+      "B_{ref}_o4 z4_{ref} 0 V={VDD}*V({ext:d4_s})",
+      "R_{ref}_o4 z4_{ref} {node:D4} 50",
+      "B_{ref}_o5 z5_{ref} 0 V={VDD}*V({ext:d5_s})",
+      "R_{ref}_o5 z5_{ref} {node:D5} 50",
+      "B_{ref}_o6 z6_{ref} 0 V={VDD}*V({ext:d6_s})",
+      "R_{ref}_o6 z6_{ref} {node:D6} 50",
+      "B_{ref}_o7 z7_{ref} 0 V={VDD}*V({ext:d7_s})",
+      "R_{ref}_o7 z7_{ref} {node:D7} 50",
+      "R_{ref}_in {node:VIN} 0 1G",
+      "R_{ref}_ref {node:VREF} 0 1G"
+    ]
+  }
 }

@@ -29,6 +29,8 @@
 #include "analog/circuit.hpp"
 #include "analog/deck.hpp"
 #include "analog/engine.hpp"
+#include "devices/logic.hpp"
+#include "model/engineering.hpp"
 
 #include <Eigen/Core>
 
@@ -102,6 +104,133 @@ std::vector<SimulationSession::SentInput> SimulationSession::sent_inputs() const
     return {sent_inputs_.begin(), sent_inputs_.end()};
 }
 
+bool SimulationSession::use_event_models(bool interactive) const
+{
+    const AnalogEngine choice = request_.analog_engine == AnalogEngine::FromEnvironment ? analog_engine_from_environment()
+                                                                                        : request_.analog_engine;
+    if (choice != AnalogEngine::Events || !interactive || !request_.library) {
+        return false;
+    }
+    const auto& library = *request_.library;
+    const auto& components = request_.schematic.components();
+    bool any = false;
+    for (const auto& c : components) {
+        const auto* d = library.find(c.type);
+        if (d && d->block) {
+            return false; // the parts inside a block keep their SPICE models (not yet covered)
+        }
+        any = any || (d && d->events);
+    }
+    if (!any) {
+        return false;
+    }
+    // The whole circuit with the event models, as compile_events_circuit
+    // will read it: if the engine cannot run something else in it, the run
+    // goes to ngspice with the SPICE models.
+    const auto trial = netlist::generate_netlist(
+        request_.schematic, library, {interactive, 0.0, request_.current_probes, true});
+    if (!trial.ok()) {
+        return false;
+    }
+    const double step = settings_.max_step > 0.0 ? settings_.max_step : 1e-4;
+    const analog::Deck deck = analog::read_deck(netlist::build_deck(trial, "SimNodus",
+        {".options method=gear", ".tran " + model::spice_number(step) + " " + model::spice_number(10 * step) + " 0 "
+                + model::spice_number(step) + " uic"}));
+    return deck.errors.empty() && analog::Circuit::compile(deck).supported();
+}
+
+bool SimulationSession::prepare_logic(std::string& error)
+{
+    const auto& library = *request_.library;
+    auto lower_text = [](std::string s) { return analog::lower(s); };
+    for (const auto& c : request_.schematic.components()) {
+        const auto* d = library.find(c.type);
+        if (!d || !d->events) {
+            continue;
+        }
+        const auto& m = *d->events;
+        auto parameters = d->default_parameters();
+        for (const auto& [name, value] : c.parameters) {
+            parameters[name] = value;
+        }
+        const auto delay_ns = static_cast<std::uint64_t>(std::llround(m.delay * 1e9));
+        parameters["@delay_ns"] = std::to_string(delay_ns);
+        LogicElement e;
+        e.component = c.id;
+        e.designator = c.designator;
+        e.pins = m.pins;
+        std::string why;
+        e.device = devices::make_logic_device(m.kind, m.pins, m.outputs, m.bidirectional, parameters, why);
+        if (!e.device) {
+            error = c.designator + ": " + (why.empty() ? "SimNodus has no logic of kind \"" + m.kind + "\"" : why) + ".";
+            return false;
+        }
+        auto net_of = [&](const std::string& pin) {
+            const auto it = netlist_.pin_node.find({c.id, pin});
+            return it == netlist_.pin_node.end() ? std::string() : lower_text(it->second);
+        };
+        auto source_of = [&](const std::string& name) {
+            for (const auto& x : netlist_.externals) {
+                if (x.component == c.id && x.name == name) {
+                    return lower_text(x.source);
+                }
+            }
+            return std::string();
+        };
+        const std::string ground = m.ground_pin.empty() ? std::string("0") : net_of(m.ground_pin);
+        double supply_volts = 0.0;
+        if (!m.supply_parameter.empty()) {
+            const auto value = model::parse_engineering(parameters[m.supply_parameter]);
+            supply_volts = value ? *value : 0.0;
+        }
+        const std::string supply_net = m.supply_pin.empty() ? std::string() : net_of(m.supply_pin);
+        const std::size_t index = logic_.size();
+        for (std::size_t i = 0; i < m.pins.size(); ++i) {
+            const std::string& pin = m.pins[i];
+            const bool output = m.is_output(pin);
+            e.output.push_back(output);
+            e.state_source.emplace_back();
+            e.enable_source.emplace_back();
+            if (output) {
+                e.state_source.back() = source_of(lower_text(pin) + "_s");
+                e.enable_source.back() = source_of(lower_text(pin) + "_e");
+                for (const auto& s : {e.state_source.back(), e.enable_source.back()}) {
+                    if (!s.empty()) {
+                        logic_sources_.insert(s);
+                    }
+                }
+                if (!m.is_input(pin)) {
+                    continue;
+                }
+            }
+            LogicInput in;
+            in.element = index;
+            in.pin = i;
+            in.node = net_of(pin);
+            in.ground = ground.empty() ? std::string("0") : ground;
+            const auto& t = m.threshold_of(pin);
+            if (t.volts) {
+                in.reference_volts = 1.0; // the fractions are volts
+            } else {
+                in.reference = t.of.empty() ? supply_net : net_of(t.of);
+                in.reference_volts = t.of.empty() && supply_net.empty() ? supply_volts : 0.0;
+            }
+            in.fall = t.fall;
+            in.rise = t.rise;
+            in.fall_offset = t.fall_offset;
+            in.rise_offset = t.rise_offset;
+            in.steps = t.steps;
+            if (!in.node.empty() && in.node != "0") {
+                logic_inputs_.push_back(std::move(in));
+            }
+        }
+        logic_labels_.push_back(
+            c.designator + " (" + d->name + (delay_ns > 0 ? ", " + std::to_string(delay_ns) + " ns" : std::string()) + ")");
+        logic_.push_back(std::move(e));
+    }
+    return true;
+}
+
 std::unique_ptr<analog::Circuit> SimulationSession::compile_events_circuit(bool interactive,
     std::vector<std::string>& reasons)
 {
@@ -150,6 +279,10 @@ void SimulationSession::choose_events_engine(bool interactive)
         note = "Analog engine: SimNodus events (experimental).";
         if (!circuit->approximations.empty()) {
             note += " Approximate: " + joined(circuit->approximations, 6) + ".";
+        }
+        if (!logic_labels_.empty()) {
+            // E-14: the logic runs as events; its outputs step instead of ramping.
+            note += " Digital elements (outputs step after their delay): " + joined(logic_labels_, 6) + ".";
         }
     }
     if (interactive && !request_.mcus.empty()) {
@@ -215,6 +348,25 @@ void SimulationSession::run_events_interactive()
     std::vector<Slot> slots;
     std::vector<PinWatch> watches(input_watches_.size());
     std::vector<std::size_t> watch_owner; // engine watch -> input watch
+    // Logic elements (E-14): an output's state and enable inputs of the
+    // engine, and each logic input's unknowns and its two watches (rising
+    // through its rise threshold, falling through its fall threshold).
+    struct LogicOut {
+        std::size_t element = 0;
+        std::size_t pin = 0;
+        int state = -1;
+        int enable = -1;
+    };
+    struct LogicWatch {
+        int node = -1;
+        int ground = -1;
+        int reference = -1;
+        int rise_id = -1;
+        int fall_id = -1;
+    };
+    std::vector<LogicOut> logic_outs;
+    std::vector<LogicWatch> logic_watches(logic_inputs_.size());
+    std::vector<long long> logic_owner; // engine watch -> logic input, -1 for none
 
     auto bind = [&](const analog::Circuit& c) {
         controls.clear();
@@ -240,7 +392,7 @@ void SimulationSession::run_events_interactive()
             board->inputs.push_back({index, ref.pin, ref.conductance});
         }
         for (const auto& input : c.inputs) {
-            if (!external_refs_.count(input.name)) {
+            if (!external_refs_.count(input.name) && !logic_sources_.count(input.name)) {
                 controls.push_back({c.find_input(input.name), input.name});
             }
         }
@@ -249,6 +401,30 @@ void SimulationSession::run_events_interactive()
             watches[i].node = w.node == "0" ? -1 : c.find_unknown(w.node);
             watches[i].ground = w.ground == "0" ? -1 : c.find_unknown(w.ground);
             watches[i].points = &analog_points_[w.runner];
+        }
+        logic_outs.clear();
+        for (std::size_t e = 0; e < logic_.size(); ++e) {
+            for (std::size_t p = 0; p < logic_[e].pins.size(); ++p) {
+                if (!logic_[e].output[p]) {
+                    continue;
+                }
+                LogicOut o{e, p, -1, -1};
+                if (!logic_[e].state_source[p].empty()) {
+                    o.state = c.find_input(logic_[e].state_source[p]);
+                }
+                if (!logic_[e].enable_source[p].empty()) {
+                    o.enable = c.find_input(logic_[e].enable_source[p]);
+                }
+                if (o.state >= 0 || o.enable >= 0) {
+                    logic_outs.push_back(o);
+                }
+            }
+        }
+        auto unknown = [&](const std::string& net) { return net.empty() || net == "0" ? -1 : c.find_unknown(net); };
+        for (std::size_t i = 0; i < logic_inputs_.size(); ++i) {
+            logic_watches[i].node = unknown(logic_inputs_[i].node);
+            logic_watches[i].ground = unknown(logic_inputs_[i].ground);
+            logic_watches[i].reference = unknown(logic_inputs_[i].reference);
         }
         std::lock_guard lock(mutex_);
         slots.clear();
@@ -284,6 +460,23 @@ void SimulationSession::run_events_interactive()
                 circuit.inputs[static_cast<std::size_t>(d.index)].initial =
                     d.conductance ? drives[d.pin].conductance : drives[d.pin].current;
             }
+        }
+    }
+    // A logic output's state (0 low, 1 high, a fraction for an analog level)
+    // and enable (0 released).
+    auto logic_state = [&](const LogicOut& o) {
+        const auto out = logic_[o.element].device->output(o.pin);
+        return out.driven && out.high ? out.strength : 0.0;
+    };
+    auto logic_enable = [&](const LogicOut& o) {
+        return logic_[o.element].device->output(o.pin).driven ? 1.0 : 0.0;
+    };
+    for (const auto& o : logic_outs) {
+        if (o.state >= 0) {
+            circuit.inputs[static_cast<std::size_t>(o.state)].initial = logic_state(o);
+        }
+        if (o.enable >= 0) {
+            circuit.inputs[static_cast<std::size_t>(o.enable)].initial = logic_enable(o);
         }
     }
     analog::EngineOptions options;
@@ -377,6 +570,122 @@ void SimulationSession::run_events_interactive()
         }
         watch_owner[static_cast<std::size_t>(w.id)] = i;
     };
+    // Logic inputs (E-14): g = V(in) - V(gnd) - r (V(ref) - V(gnd)) - r volts,
+    // with r the rise or the fall fraction.
+    auto logic_terms = [&](const LogicWatch& w, double r) {
+        std::map<int, double> sum;
+        if (w.node >= 0) {
+            sum[w.node] += 1.0;
+        }
+        if (w.ground >= 0) {
+            sum[w.ground] += r - 1.0;
+        }
+        if (w.reference >= 0) {
+            sum[w.reference] -= r;
+        }
+        std::vector<std::pair<int, double>> terms;
+        for (const auto& [k, a] : sum) {
+            if (a != 0.0) {
+                terms.emplace_back(k, a);
+            }
+        }
+        return terms;
+    };
+    // A code input's (steps > 0) watches are the steps above and below its code.
+    // Each fires a nanovolt past its threshold: an input resting exactly on a
+    // threshold (a converter's input at a code boundary) would otherwise read
+    // its rounding noise as crossings back and forth at one instant.
+    constexpr double kLogicMargin = 1e-9;
+    auto arm_logic = [&](std::size_t i) {
+        const auto& in = logic_inputs_[i];
+        auto& w = logic_watches[i];
+        const bool code = in.steps > 0;
+        const double up = code ? in.rise * (in.code + 1.0) / in.steps : in.rise;
+        const double down = code ? in.rise * static_cast<double>(in.code) / in.steps : in.fall;
+        const bool rise_on = code ? in.code + 1 < static_cast<std::uint32_t>(in.steps) : !in.level;
+        const bool fall_on = code ? in.code > 0 : in.level;
+        const double c_up = -up * in.reference_volts - in.rise_offset - kLogicMargin;
+        const double c_down = -down * in.reference_volts - in.fall_offset + kLogicMargin;
+        if (w.rise_id < 0) {
+            w.rise_id = engine.add_watch(logic_terms(w, up), c_up, 1);
+            w.fall_id = engine.add_watch(logic_terms(w, down), c_down, -1);
+            const auto most = static_cast<std::size_t>(std::max(w.rise_id, w.fall_id)) + 1;
+            if (logic_owner.size() < most) {
+                logic_owner.resize(most, -1);
+            }
+            logic_owner[static_cast<std::size_t>(w.rise_id)] = static_cast<long long>(i);
+            logic_owner[static_cast<std::size_t>(w.fall_id)] = static_cast<long long>(i);
+        }
+        if (code) {
+            engine.set_watch(w.rise_id, logic_terms(w, up), c_up, 1, rise_on);
+            engine.set_watch(w.fall_id, logic_terms(w, down), c_down, -1, fall_on);
+        } else {
+            engine.set_watch(w.rise_id, c_up, 1, rise_on);
+            engine.set_watch(w.fall_id, c_down, -1, fall_on);
+        }
+    };
+    // Input i's voltage and its reference's in `state`.
+    auto logic_volts = [&](std::size_t i, const Eigen::VectorXd& state) {
+        const auto& in = logic_inputs_[i];
+        const auto& w = logic_watches[i];
+        auto volts = [&](int k) { return k >= 0 ? state(k) : 0.0; };
+        const double v = volts(w.node) - volts(w.ground);
+        const double reference = w.reference >= 0 ? volts(w.reference) - volts(w.ground) : in.reference_volts;
+        return std::pair{v, reference};
+    };
+    // The level input i reads from `state`, from its present level (hysteresis).
+    auto logic_level = [&](std::size_t i, const Eigen::VectorXd& state) {
+        const auto& in = logic_inputs_[i];
+        const auto [v, reference] = logic_volts(i, state);
+        return in.level ? v > in.fall * reference + in.fall_offset : v > in.rise * reference + in.rise_offset;
+    };
+    // The code input i reads (as the A/D converters' SPICE models: the
+    // reference at least 1 uV, the code limited to 0..steps-1); its present
+    // code while within a millionth of a step of it, so a crossing just
+    // reached is not read back as the code before it. Otherwise a voltage
+    // within rounding of a boundary reads the code above it, as exact
+    // arithmetic would (an input of exactly half the reference reads half the codes).
+    auto logic_code = [&](std::size_t i, const Eigen::VectorXd& state) {
+        const auto& in = logic_inputs_[i];
+        const auto [v, reference] = logic_volts(i, state);
+        const double unit = in.rise * std::max(reference, 1e-6) / in.steps;
+        const double tolerance = 1e-6 * unit;
+        if (v >= in.code * unit - tolerance && v < (in.code + 1.0) * unit + tolerance) {
+            return in.code;
+        }
+        const double x = std::min(std::max(std::floor(v / unit + 1e-9), 0.0), in.steps - 1.0);
+        return static_cast<std::uint32_t>(x);
+    };
+    // The level inputs that change at this instant (from `state`; `crossed`,
+    // whose watch fired, changes in any case), each part's together.
+    auto logic_inputs_at = [&](double at, const Eigen::VectorXd& state, long long crossed) {
+        std::map<std::size_t, std::vector<std::pair<std::size_t, bool>>> by_element;
+        std::vector<std::size_t> changed;
+        for (std::size_t i = 0; i < logic_inputs_.size(); ++i) {
+            auto& in = logic_inputs_[i];
+            if (logic_watches[i].rise_id < 0 || in.steps > 0) {
+                continue;
+            }
+            const bool level = static_cast<long long>(i) == crossed ? !in.level : logic_level(i, state);
+            if (level != in.level) {
+                in.level = level;
+                by_element[in.element].emplace_back(in.pin, level);
+                changed.push_back(i);
+            }
+        }
+        for (const auto& [element, levels] : by_element) {
+            logic_[element].device->set_inputs(levels, to_ns(at));
+        }
+        for (const std::size_t i : changed) {
+            arm_logic(i);
+        }
+    };
+    auto logic_step = [&](std::size_t i, std::uint32_t code, double at) {
+        auto& in = logic_inputs_[i];
+        in.code = code;
+        logic_[in.element].device->set_code(in.pin, code, to_ns(at));
+        arm_logic(i);
+    };
     // After an input jump: levels the jump moved across a threshold.
     auto check_levels = [&](double at) {
         engine.state(x);
@@ -391,6 +700,14 @@ void SimulationSession::run_events_interactive()
                 arm(i);
             }
         }
+        for (std::size_t i = 0; i < logic_inputs_.size(); ++i) {
+            if (logic_watches[i].rise_id >= 0 && logic_inputs_[i].steps > 0) {
+                if (const auto code = logic_code(i, x); code != logic_inputs_[i].code) {
+                    logic_step(i, code, at);
+                }
+            }
+        }
+        logic_inputs_at(at, x, -1);
     };
     auto record = [&](double t, const Eigen::VectorXd& state, bool latest) {
         std::lock_guard lock(mutex_);
@@ -429,6 +746,32 @@ void SimulationSession::run_events_interactive()
         send(i, mcu::schmitt(false, volts_of(watches[i], x), input_watches_[i].model), 0.0);
         arm(i);
     }
+    // The logic's inputs at 0, each part's all at once: not edges; the
+    // outputs follow one delay later, as the SPICE models start (UIC). An
+    // input on ground reads low.
+    {
+        std::vector<std::vector<bool>> levels(logic_.size());
+        std::vector<std::vector<std::uint32_t>> codes(logic_.size());
+        for (std::size_t e = 0; e < logic_.size(); ++e) {
+            levels[e].assign(logic_[e].pins.size(), false);
+            codes[e].assign(logic_[e].pins.size(), 0);
+        }
+        for (std::size_t i = 0; i < logic_inputs_.size(); ++i) {
+            auto& in = logic_inputs_[i];
+            if (in.steps > 0) {
+                in.code = logic_code(i, x);
+                codes[in.element][in.pin] = in.code;
+                levels[in.element][in.pin] = in.code != 0;
+            } else {
+                in.level = logic_level(i, x);
+                levels[in.element][in.pin] = in.level;
+            }
+            arm_logic(i);
+        }
+        for (std::size_t e = 0; e < logic_.size(); ++e) {
+            logic_[e].device->initial_levels(levels[e], codes[e]);
+        }
+    }
 
     bool exact = false;
     for (const auto& b : boards) {
@@ -457,7 +800,12 @@ void SimulationSession::run_events_interactive()
                 if (!wait_for(f->runner, horizon)) {
                     return;
                 }
-                for (const std::uint64_t e : f->runner->drive_changes(f->pins, f->done_ns, horizon)) {
+                // From the last nanosecond read, which it includes: a circuit
+                // input applies at the runner's time, the end of the window
+                // already read, and a chip answers at that instant (a CD4017
+                // on no board pin never counted). One read twice is no change.
+                const std::uint64_t from = f->done_ns > 0 ? f->done_ns - 1 : 0;
+                for (const std::uint64_t e : f->runner->drive_changes(f->pins, from, horizon)) {
                     edges.emplace_back(e, b);
                     added = true;
                 }
@@ -480,6 +828,10 @@ void SimulationSession::run_events_interactive()
     double grid = 0.0;
     double next_segment = segment;
     double next_control = kInf;
+    std::uint64_t logic_instant_ns = 0;
+    long long logic_instant_steps = 0;
+    double logic_cross_t = -1.0;
+    long long logic_crossings = 0;
     while (running && !stop_requested_) {
         const double t = engine.time();
         const bool at_grid = t >= grid;
@@ -549,9 +901,41 @@ void SimulationSession::run_events_interactive()
             check_levels(t);
         }
 
-        // Inputs that change now: board edges, controls, averaged drives.
+        // Inputs that change now: logic outputs, board edges, controls, averaged drives.
         changes.clear();
         bool sharp = false; // a real step: points on both sides of it
+        {
+            const std::uint64_t now_ns = to_ns(t);
+            bool due = false;
+            for (auto& e : logic_) {
+                if (e.device->next_event_ns() <= now_ns) {
+                    e.device->advance(now_ns);
+                    due = true;
+                }
+            }
+            for (std::size_t n = 0; due && n < logic_outs.size(); ++n) {
+                const auto& o = logic_outs[n];
+                if (o.state >= 0 && logic_state(o) != engine.input(o.state)) {
+                    changes.emplace_back(o.state, logic_state(o));
+                    sharp = true;
+                }
+                if (o.enable >= 0 && logic_enable(o) != engine.input(o.enable)) {
+                    changes.emplace_back(o.enable, logic_enable(o));
+                    sharp = true;
+                }
+            }
+            // A loop of logic without delay never leaves its instant.
+            if (due && to_ns(t) == logic_instant_ns && ++logic_instant_steps > 100000) {
+                fail("Logic parts keep changing at " + model::format_engineering(t, 6)
+                        + " s without time passing (a loop without delay).",
+                    nullptr);
+                break;
+            }
+            if (due && now_ns != logic_instant_ns) {
+                logic_instant_ns = now_ns;
+                logic_instant_steps = 0;
+            }
+        }
         while (edge_next < edges.size() && static_cast<double>(edges[edge_next].first) * 1e-9 <= t) {
             const auto edge = edges[edge_next];
             while (edge_next < edges.size() && edges[edge_next] == edge) {
@@ -662,6 +1046,11 @@ void SimulationSession::run_events_interactive()
         if (exact) {
             target = std::min(target, static_cast<double>(known_ns) * 1e-9);
         }
+        for (const auto& e : logic_) {
+            if (const std::uint64_t next = e.device->next_event_ns(); next != devices::no_event) {
+                target = std::min(target, static_cast<double>(next) * 1e-9);
+            }
+        }
         for (;;) {
             const auto stop = engine.advance(target);
             if (stop.kind == analog::EventEngine::Stop::Kind::error) {
@@ -672,11 +1061,45 @@ void SimulationSession::run_events_interactive()
             if (stop.kind != analog::EventEngine::Stop::Kind::watch) {
                 break;
             }
-            // An input crossed its threshold: the level goes to the firmware
-            // with the crossing's instant.
-            const std::size_t i = watch_owner[static_cast<std::size_t>(stop.watch)];
-            send(i, !input_watches_[i].level, engine.time());
-            arm(i);
+            const auto fired = static_cast<std::size_t>(stop.watch);
+            if (fired < logic_owner.size() && logic_owner[fired] >= 0) {
+                // A logic input crossed its threshold (E-14). Crossings that
+                // never leave their instant stop the run instead of hanging it.
+                if (engine.time() != logic_cross_t) {
+                    logic_cross_t = engine.time();
+                    logic_crossings = 0;
+                } else if (++logic_crossings > 100000) {
+                    fail("Logic inputs keep crossing their thresholds at " + model::format_engineering(logic_cross_t, 6)
+                            + " s without time passing.",
+                        nullptr);
+                    running = false;
+                    break;
+                }
+                const auto i = static_cast<std::size_t>(logic_owner[fired]);
+                auto& in = logic_inputs_[i];
+                if (in.steps > 0) {
+                    const bool up = stop.watch == logic_watches[i].rise_id;
+                    logic_step(i, up ? in.code + 1 : in.code - 1, engine.time());
+                } else {
+                    // With the inputs that cross at this same instant.
+                    engine.state(x);
+                    logic_inputs_at(engine.time(), x, static_cast<long long>(i));
+                }
+            } else {
+                // An input crossed its threshold: the level goes to the firmware
+                // with the crossing's instant.
+                const std::size_t i = watch_owner[fired];
+                send(i, !input_watches_[i].level, engine.time());
+                arm(i);
+            }
+            if (!logic_.empty()) {
+                // The engine stops at one watch at a time: inputs that crossed at
+                // the same instant (two inputs on one edge) are found from the
+                // state. A logic part may now change an output before the
+                // target, so the next instant is chosen again.
+                check_levels(engine.time());
+                break;
+            }
         }
     }
     stop_mcus();

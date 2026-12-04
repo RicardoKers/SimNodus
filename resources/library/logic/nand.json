@@ -115,5 +115,25 @@
     "R_{ref}_a {node:A} 0 1G",
     "R_{ref}_b {node:B} 0 1G"
   ],
+  "events": {
+    "kind": "nand",
+    "pins": [
+      "A",
+      "B",
+      "Y"
+    ],
+    "outputs": [
+      "Y"
+    ],
+    "supply_parameter": "VDD",
+    "threshold": 0.5,
+    "delay": 6.93e-09,
+    "spice": [
+      "B_{ref}_o z_{ref} 0 V={VDD}*V({ext:y_s})",
+      "R_{ref}_o z_{ref} {node:Y} 50",
+      "R_{ref}_a {node:A} 0 1G",
+      "R_{ref}_b {node:B} 0 1G"
+    ]
+  },
   "hidden_ground": true
 }
