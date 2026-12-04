@@ -342,7 +342,9 @@ TEST_CASE("session-events: lesson 2's input reaches the firmware at the threshol
 TEST_CASE("session-events: a circuit the engine cannot run goes to ngspice with an Info note")
 {
     REQUIRE(test::engine() != nullptr);
-    auto s = example("01_Analog_circuits/04_Transistor_switch.snx");
+    // The regulators' behavioral sources (tanh of an unknown) are left for
+    // phase 3 of E-14.
+    auto s = example("01_Analog_circuits/22_Regulators_and_reference.snx");
     sim::RunRequest request;
     request.schematic = s;
     request.library = &events_library();
@@ -351,7 +353,7 @@ TEST_CASE("session-events: a circuit the engine cannot run goes to ngspice with 
     std::string error;
     REQUIRE(session.start(request, error));
     CHECK(!session.status().events_engine);
-    CHECK(has_note(session, "Q_Q1: bipolar transistor"));
+    CHECK(has_note(session, "tanh of an unknown"));
     const auto begin = std::chrono::steady_clock::now();
     run_until(session, 0.05, begin);
     session.stop();
@@ -501,6 +503,71 @@ TEST_CASE("soak-events: ten minutes of example 13 at speed 1 keep memory flat (G
     }
     session.stop();
     CHECK(session.status().state == sim::RunState::Stopped);
+    CHECK(!session.active());
+    std::printf("  resident set within %+.2f .. %+.2f MB of the first minute\n", low, high);
+    CHECK(low >= -5.0);
+    CHECK(high <= 5.0);
+}
+
+// Gate G14b.5: ten minutes of example 74 at speed 1, its 200 Hz pulse
+// switching the 4N25's phototransistor and IN1 toggled every 30 s through
+// the PC817's: the run stays on the event engine with no chattering
+// diagnostic (a Zeno stop would end it) and memory flat (RSS within +-5 MB
+// of the first minute). Run it explicitly:
+//   engine_tests <ngspice> <scripts> "soak-events:" soak
+TEST_CASE("soak-events: ten minutes of example 74 with its pulse keep running and memory flat (G14b.5)")
+{
+    if (!test_soak) {
+        std::printf("  skipped: run explicitly with \"soak-events:\" soak\n");
+        return;
+    }
+    auto s = example("01_Analog_circuits/74_Optocoupler_PC817_and_4N25.snx");
+    auto settings = s.settings();
+    settings.speed = 1.0;
+    s.set_settings(settings);
+    const auto in1 = designator(s, "IN1");
+    REQUIRE(in1 != model::no_id);
+    sim::SimulationSession session;
+    std::string error;
+    REQUIRE(session.start(board_request(s, {"out", "out2"}, sim::AnalogEngine::Events), error));
+    REQUIRE(session.status().events_engine);
+    const auto begin = std::chrono::steady_clock::now();
+    std::uint64_t warm = 0;
+    double low = 0;
+    double high = 0;
+    double next_report = 60.0;
+    double next_toggle = 30.0;
+    bool in1_on = false;
+    while (session.status().sim_time < 600.0) {
+        REQUIRE(session.active());
+        REQUIRE(std::chrono::steady_clock::now() - begin < 900s);
+        std::this_thread::sleep_for(200ms);
+        const auto status = session.status();
+        if (status.sim_time >= next_toggle) {
+            in1_on = !in1_on;
+            session.set_control(in1, in1_on ? 1.0 : 0.0);
+            next_toggle += 30.0;
+        }
+        if (status.sim_time >= next_report) {
+            const auto memory = sim::current_process_memory();
+            if (warm == 0) {
+                warm = memory.resident_bytes;
+            }
+            const double change = (static_cast<double>(memory.resident_bytes) - static_cast<double>(warm)) / 1e6;
+            low = std::min(low, change);
+            high = std::max(high, change);
+            std::printf("  %6.0f s simulated after %6.0f s: resident %.1f MB (%+.2f MB since 60 s), %.3fx\n",
+                status.sim_time, std::chrono::duration<double>(std::chrono::steady_clock::now() - begin).count(),
+                static_cast<double>(memory.resident_bytes) / 1e6, change, status.achieved_factor);
+            std::fflush(stdout);
+            next_report += 60.0;
+        }
+    }
+    REQUIRE(session.status().events_engine);
+    for (const auto& d : session.diagnostics()) {
+        CHECK(d.message.find("Zeno") == std::string::npos);
+    }
+    session.stop();
     CHECK(!session.active());
     std::printf("  resident set within %+.2f .. %+.2f MB of the first minute\n", low, high);
     CHECK(low >= -5.0);

@@ -4,7 +4,9 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <limits>
+#include <tuple>
 
 namespace simnodus::analog {
 
@@ -146,12 +148,189 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
         return id;
     };
     c.items_.resize(els.size());
+    const double gmin = c.deck_.options.count("gmin") != 0 ? c.deck_.options.at("gmin") : 1e-12;
+
+    // Transistors (E-14 phase 2): one mesh per model and size, shared; one
+    // note per mesh for the run's list of approximations.
+    struct MeshNote {
+        std::string first;
+        int count = 0;
+        std::string text;
+    };
+    std::map<std::string, int> mesh_index;
+    std::vector<MeshNote> mesh_notes;
+    auto share = [&](const std::string& key, const std::string& element, auto build, auto describe_mesh) {
+        auto found = mesh_index.find(key);
+        if (found == mesh_index.end()) {
+            found = mesh_index.emplace(key, static_cast<int>(c.meshes_.size())).first;
+            c.meshes_.push_back(build());
+            mesh_notes.push_back({element, 0, describe_mesh(c.meshes_.back())});
+        }
+        ++mesh_notes[static_cast<std::size_t>(found->second)].count;
+        return found->second;
+    };
+    auto number = [](double v) {
+        char text[32];
+        std::snprintf(text, sizeof text, "%.10g", v);
+        return std::string(text);
+    };
+    auto add_junction = [&](std::size_t i, int anode, int cathode, double saturation, double n, int local) {
+        DiodeModelParams d;
+        d.is = saturation;
+        d.n = n;
+        d.gmin = gmin;
+        c.fits_.push_back(fit_diode(d));
+        const int slot = static_cast<int>(c.slots.size());
+        c.slots.push_back({static_cast<int>(i), static_cast<int>(c.fits_.back().g.size()), local});
+        c.junctions_.push_back({anode, cathode, static_cast<int>(c.fits_.size()) - 1, slot});
+    };
+    auto bipolar = [&](std::size_t i) {
+        const auto& e = els[i];
+        auto& it = c.items_[i];
+        const auto m = c.deck_.models.find(e.model);
+        if (m == c.deck_.models.end() || (m->second.type != "NPN" && m->second.type != "PNP")) {
+            c.unsupported.push_back({e.name, "bipolar transistor without an NPN or PNP model"});
+            return;
+        }
+        const auto mult = e.params.find("m");
+        const auto p = bjt_params(m->second, e.area * (mult == e.params.end() ? 1.0 : mult->second), gmin);
+        const int nc = node_of(e.nodes[0]);
+        const int nb = node_of(e.nodes[1]);
+        const int ne = node_of(e.nodes[2]);
+        const int ns = e.nodes.size() > 3 ? node_of(e.nodes[3]) : -1;
+        const auto inner = lower(e.name) + "#";
+        const int ci = p.rc > 0.0 ? node_of(inner + "collector") : nc;
+        const int bi = p.rb > 0.0 ? node_of(inner + "base") : nb;
+        const int ei = p.re > 0.0 ? node_of(inner + "emitter") : ne;
+        for (const auto& [a, b, r] : {std::tuple{nc, ci, p.rc}, std::tuple{nb, bi, p.rb}, std::tuple{ne, ei, p.re}}) {
+            if (r > 0.0) {
+                c.resistors_.push_back({a, b, r / p.area});
+            }
+        }
+        // The capacitances at the terminals, outside the series resistances
+        // (ngspice has them inside): the internal nodes stay algebraic, so a
+        // series resistance of an ohm on a few picofarads does not become a
+        // picosecond mode whose rate crosses the engine's fast rate from one
+        // triangle to the next (quasi-static on one side, dynamic on the
+        // other: chattering). The difference is a time constant of
+        // picoseconds.
+        for (const auto& [a, b, cap] : {std::tuple{nb, ne, p.cje}, std::tuple{nb, nc, p.cjc}, std::tuple{ns, nc, p.cjs}}) {
+            if (cap > 0.0 && a != b) {
+                c.capacitors_.push_back({a, b, cap * p.area});
+            }
+        }
+        it.mesh = share("Q " + e.model + " " + number(p.area), e.name, [&] { return bjt_mesh(p); },
+            [&](const Mesh& mesh) {
+                std::string note = "bipolar model " + e.model + " as a piecewise-linear table ("
+                                 + std::to_string(mesh.triangle_count()) + " triangles, exact at the grid points)";
+                if (p.cje > 0.0 || p.cjc > 0.0 || p.cjs > 0.0) {
+                    note += ", capacitances at zero bias, at the terminals";
+                }
+                if (!p.left_out.empty()) {
+                    note += ", left out:";
+                    for (const auto& k : p.left_out) {
+                        note += " " + k;
+                    }
+                }
+                return note;
+            });
+        it.ctl = p.type > 0 ? std::array<int, 4>{bi, ei, bi, ci} : std::array<int, 4>{ei, bi, ci, bi};
+        it.term = {ci, bi, ei};
+        it.a = ci;
+        it.b = bi;
+        it.c = ei;
+        it.first_slot = static_cast<int>(c.slots.size());
+        c.slots.push_back({static_cast<int>(i), c.meshes_[static_cast<std::size_t>(it.mesh)].triangle_count(), 0});
+    };
+    auto mosfet = [&](std::size_t i) {
+        const auto& e = els[i];
+        auto& it = c.items_[i];
+        const auto m = c.deck_.models.find(e.model);
+        if (m == c.deck_.models.end() || (m->second.type != "NMOS" && m->second.type != "PMOS")) {
+            c.unsupported.push_back({e.name, "MOSFET without an NMOS or PMOS model"});
+            return;
+        }
+        const auto p = mos_params(m->second, e.params, gmin);
+        if (!p.unsupported.empty()) {
+            c.unsupported.push_back({e.name, p.unsupported});
+            return;
+        }
+        const int nd = node_of(e.nodes[0]);
+        const int ng = node_of(e.nodes[1]);
+        const int ns = node_of(e.nodes[2]);
+        const int nb = node_of(e.nodes[3]);
+        if (p.gamma != 0.0 && nb != ns) {
+            c.unsupported.push_back({e.name, "MOSFET body effect (GAMMA) with the bulk apart from the source"});
+            return;
+        }
+        const auto inner = lower(e.name) + "#";
+        const int di = p.rd > 0.0 ? node_of(inner + "drain") : nd;
+        const int si = p.rs > 0.0 ? node_of(inner + "source") : ns;
+        for (const auto& [a, b, r] : {std::tuple{nd, di, p.rd}, std::tuple{ns, si, p.rs}}) {
+            if (r > 0.0) {
+                c.resistors_.push_back({a, b, r});
+            }
+        }
+        // At the terminals, as for the bipolar transistor.
+        for (const auto& [a, b, cap] : {std::tuple{ng, ns, p.cgs}, std::tuple{ng, nd, p.cgd}, std::tuple{ng, nb, p.cgb},
+                                        std::tuple{nb, nd, p.cbd}, std::tuple{nb, ns, p.cbs}}) {
+            if (cap > 0.0 && a != b) {
+                c.capacitors_.push_back({a, b, cap});
+            }
+        }
+        std::string key = "M " + e.model;
+        for (const auto& [k, v] : e.params) {
+            key += " " + k + "=" + number(v);
+        }
+        it.mesh = share(key, e.name, [&] { return mos_mesh(p); }, [&](const Mesh& mesh) {
+            std::string note = "MOSFET model " + e.model + " as a piecewise-linear table ("
+                             + std::to_string(mesh.triangle_count()) + " triangles, exact at the grid points)"
+                             + ", bulk junctions as piecewise-linear fits";
+            if (p.cbd > 0.0 || p.cbs > 0.0) {
+                note += ", junction capacitances at zero bias, at the terminals";
+            }
+            for (const auto& k : p.left_out) {
+                note += ", left out: " + k;
+            }
+            return note;
+        });
+        it.ctl = p.type > 0 ? std::array<int, 4>{ng, si, di, si} : std::array<int, 4>{si, ng, si, di};
+        it.term = {di, si, -1};
+        it.a = di;
+        it.b = ng;
+        it.c = si;
+        it.d = nb;
+        it.first_slot = static_cast<int>(c.slots.size());
+        c.slots.push_back({static_cast<int>(i), c.meshes_[static_cast<std::size_t>(it.mesh)].triangle_count(), 0});
+        // Bulk junctions (NMOS: from the bulk to the drain and the source).
+        if (nb != di) {
+            add_junction(i, p.type > 0 ? nb : di, p.type > 0 ? di : nb, p.drain_is, p.n, 1);
+        }
+        if (nb != si) {
+            add_junction(i, p.type > 0 ? nb : si, p.type > 0 ? si : nb, p.source_is, p.n, 2);
+        }
+    };
+
     for (std::size_t i = 0; i < els.size(); ++i) {
         const auto& e = els[i];
         auto& it = c.items_[i];
         it.type = e.type;
         switch (e.type) {
-        case 'R': case 'C': case 'L': case 'V': case 'I': case 'F': case 'H': case 'D': case 'B':
+        case 'Q':
+            if (e.nodes.size() < 3) {
+                c.unsupported.push_back({e.name, "bipolar transistor without its three nodes"});
+            } else {
+                bipolar(i);
+            }
+            break;
+        case 'M':
+            if (e.nodes.size() < 4) {
+                c.unsupported.push_back({e.name, "MOSFET without its four nodes"});
+            } else {
+                mosfet(i);
+            }
+            break;
+        case 'R': case 'C': case 'L': case 'V': case 'I': case 'F': case 'H': case 'D': case 'B': case 'W':
             it.a = node_of(e.nodes[0]);
             it.b = node_of(e.nodes[1]);
             break;
@@ -382,14 +561,26 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
             }
             it.value = e.value;
             break;
-        case 'S': {
+        case 'S':
+        case 'W': {
+            // W: as S, controlled by the current through a voltage source
+            // (a relay's coil) instead of a voltage: IT and IH in place of VT
+            // and VH.
+            const bool current = e.type == 'W';
             const auto m = c.deck_.models.find(e.model);
-            if (m == c.deck_.models.end() || m->second.type != "SW") {
-                c.unsupported.push_back({e.name, "switch without an SW model"});
+            if (m == c.deck_.models.end() || m->second.type != (current ? "CSW" : "SW")) {
+                c.unsupported.push_back({e.name, current ? "switch without a CSW model" : "switch without an SW model"});
                 break;
             }
-            it.vt = m->second.get("vt", 0.0);
-            it.vh = m->second.get("vh", 0.0);
+            if (current) {
+                it.control_branch = branch_of(e.control);
+                if (it.control_branch < 0) {
+                    c.unsupported.push_back({e.name, "controlling source " + e.control + " not found"});
+                    break;
+                }
+            }
+            it.vt = m->second.get(current ? "it" : "vt", 0.0);
+            it.vh = m->second.get(current ? "ih" : "vh", 0.0);
             it.ron = m->second.get("ron", 1.0);
             it.roff = m->second.get("roff", 1e12);
             it.value = e.initially_on ? 1.0 : 0.0;
@@ -404,13 +595,12 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
                 break;
             }
             auto params = diode_params(m->second, e.area);
-            if (const auto gmin = c.deck_.options.find("gmin"); gmin != c.deck_.options.end()) {
-                params.gmin = gmin->second;
-            }
+            params.gmin = gmin;
             it.fit = static_cast<int>(c.fits_.size());
             c.fits_.push_back(fit_diode(params));
             it.first_slot = static_cast<int>(c.slots.size());
             c.slots.push_back({static_cast<int>(i), static_cast<int>(c.fits_.back().g.size()), 0});
+            c.junctions_.push_back({it.a, it.b, it.fit, it.first_slot});
             std::string note = e.name + ": diode model " + e.model + " as " + std::to_string(c.fits_.back().g.size())
                              + " linear segments";
             if (m->second.has("cjo") || m->second.has("tt")) {
@@ -516,6 +706,19 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
             break;
         }
     }
+    for (const auto& r : c.resistors_) {
+        const double g = 1.0 / r.value;
+        add(A, r.a, r.a, g);
+        add(A, r.b, r.b, g);
+        add(A, r.a, r.b, -g);
+        add(A, r.b, r.a, -g);
+    }
+    for (const auto& k : c.capacitors_) {
+        add(E, k.a, k.a, k.value);
+        add(E, k.b, k.b, k.value);
+        add(E, k.a, k.b, -k.value);
+        add(E, k.b, k.a, -k.value);
+    }
     // Mutual inductances, once every self inductance is in E.
     for (const auto& e : els) {
         if (e.type != 'K') {
@@ -531,7 +734,26 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
         E(l1, l2) -= m;
         E(l2, l1) -= m;
     }
+    for (const auto& note : mesh_notes) {
+        c.approximations.push_back(note.first
+                                   + (note.count > 1 ? " and " + std::to_string(note.count - 1) + " more" : std::string())
+                                   + ": " + note.text);
+    }
     return c;
+}
+
+std::vector<std::pair<int, int>> Circuit::capacitor_edges() const
+{
+    std::vector<std::pair<int, int>> out;
+    for (const auto& it : items_) {
+        if (it.type == 'C' && it.value > 0.0) {
+            out.emplace_back(it.a, it.b);
+        }
+    }
+    for (const auto& k : capacitors_) {
+        out.emplace_back(k.a, k.b);
+    }
+    return out;
 }
 
 int Circuit::find_unknown(std::string_view name) const
@@ -596,13 +818,18 @@ void Circuit::evaluate_parameters(const std::vector<double>& input_values, std::
 std::vector<int> Circuit::initial_modes() const
 {
     std::vector<int> modes(slots.size(), 0);
-    for (std::size_t s = 0; s < slots.size(); ++s) {
-        const auto& it = items_[static_cast<std::size_t>(slots[s].element)];
-        if (it.type == 'D') {
-            modes[s] = fits_[static_cast<std::size_t>(it.fit)].segment_at(0.0);
-        } else if (it.type == 'S') {
-            modes[s] = it.value > 0.5 ? 1 : 0;
+    for (const auto& it : items_) {
+        if (it.first_slot < 0) {
+            continue;
         }
+        if (it.type == 'S' || it.type == 'W') {
+            modes[static_cast<std::size_t>(it.first_slot)] = it.value > 0.5 ? 1 : 0;
+        } else if (it.mesh >= 0) {
+            modes[static_cast<std::size_t>(it.first_slot)] = meshes_[static_cast<std::size_t>(it.mesh)].locate(0.0, 0.0);
+        }
+    }
+    for (const auto& j : junctions_) {
+        modes[static_cast<std::size_t>(j.slot)] = fits_[static_cast<std::size_t>(j.fit)].segment_at(0.0);
     }
     return modes;
 }
@@ -656,25 +883,29 @@ bool Circuit::linearize(const std::vector<int>& modes, const std::vector<double>
                 out.key.push_back(static_cast<double>(index));
                 out.key.push_back(coefficient);
             }
-        } else if (it.type == 'D' && it.fit >= 0) {
-            const auto& f = fits_[static_cast<std::size_t>(it.fit)];
-            const int k = modes[static_cast<std::size_t>(it.first_slot)];
-            Lin v = node_lin(it.a);
-            v.add(node_lin(it.b), -1.0);
-            if (k > 0) {
-                Lin g = v;
-                g.c -= f.lo[static_cast<std::size_t>(k)];
-                push(std::move(g), it.first_slot, k - 1);
+        } else if (it.mesh >= 0 && it.first_slot >= 0) {
+            const auto& mesh = meshes_[static_cast<std::size_t>(it.mesh)];
+            const auto& tri = mesh.triangles[static_cast<std::size_t>(modes[static_cast<std::size_t>(it.first_slot)])];
+            Lin u = node_lin(it.ctl[0]);
+            u.add(node_lin(it.ctl[1]), -1.0);
+            Lin w = node_lin(it.ctl[2]);
+            w.add(node_lin(it.ctl[3]), -1.0);
+            for (int k = 0; k < tri.edge_count; ++k) {
+                const auto& edge = tri.edges[static_cast<std::size_t>(k)];
+                Lin g = u;
+                g.scale(edge.a);
+                g.add(w, edge.b);
+                g.c += edge.c;
+                push(std::move(g), it.first_slot, edge.next);
             }
-            if (k + 1 < static_cast<int>(f.g.size())) {
-                Lin g = v;
-                g.scale(-1.0);
-                g.c += f.hi[static_cast<std::size_t>(k)];
-                push(std::move(g), it.first_slot, k + 1);
+        } else if ((it.type == 'S' || it.type == 'W') && it.first_slot >= 0) {
+            Lin v;
+            if (it.type == 'W') {
+                v.terms.emplace_back(it.control_branch, 1.0); // the controlling current
+            } else {
+                v = node_lin(it.c);
+                v.add(node_lin(it.d), -1.0);
             }
-        } else if (it.type == 'S' && it.first_slot >= 0) {
-            Lin v = node_lin(it.c);
-            v.add(node_lin(it.d), -1.0);
             if (modes[static_cast<std::size_t>(it.first_slot)] == 1) {
                 v.c -= it.vt - it.vh; // stays on while vc >= VT - VH
                 push(std::move(v), it.first_slot, 0);
@@ -683,6 +914,23 @@ bool Circuit::linearize(const std::vector<int>& modes, const std::vector<double>
                 v.c += it.vt + it.vh; // stays off while vc <= VT + VH
                 push(std::move(v), it.first_slot, 1);
             }
+        }
+    }
+    for (const auto& j : junctions_) {
+        const auto& f = fits_[static_cast<std::size_t>(j.fit)];
+        const int k = modes[static_cast<std::size_t>(j.slot)];
+        Lin v = node_lin(j.a);
+        v.add(node_lin(j.b), -1.0);
+        if (k > 0) {
+            Lin g = v;
+            g.c -= f.lo[static_cast<std::size_t>(k)];
+            push(std::move(g), j.slot, k - 1);
+        }
+        if (k + 1 < static_cast<int>(f.g.size())) {
+            Lin g = v;
+            g.scale(-1.0);
+            g.c += f.hi[static_cast<std::size_t>(k)];
+            push(std::move(g), j.slot, k + 1);
         }
     }
     return true;
@@ -694,10 +942,20 @@ Eigen::MatrixXd Circuit::matrix(const std::vector<int>& modes, const Linear& lin
     for (std::size_t i = 0; i < items_.size(); ++i) {
         const auto& it = items_[i];
         double g = 0.0;
-        if (it.type == 'S' && it.first_slot >= 0) {
+        if ((it.type == 'S' || it.type == 'W') && it.first_slot >= 0) {
             g = modes[static_cast<std::size_t>(it.first_slot)] == 1 ? 1.0 / it.ron : 1.0 / it.roff;
-        } else if (it.type == 'D' && it.fit >= 0) {
-            g = fits_[static_cast<std::size_t>(it.fit)].g[static_cast<std::size_t>(modes[static_cast<std::size_t>(it.first_slot)])];
+        } else if (it.mesh >= 0 && it.first_slot >= 0) {
+            const auto& mesh = meshes_[static_cast<std::size_t>(it.mesh)];
+            const int t = modes[static_cast<std::size_t>(it.first_slot)];
+            for (int k = 0; k < mesh.currents; ++k) {
+                const double* p = mesh.plane(t, k);
+                const int n = it.term[static_cast<std::size_t>(k)];
+                add(A, n, it.ctl[0], p[0]);
+                add(A, n, it.ctl[1], -p[0]);
+                add(A, n, it.ctl[2], p[1]);
+                add(A, n, it.ctl[3], -p[1]);
+            }
+            continue;
         } else if (it.type == 'B' && it.expr >= 0) {
             for (const auto& [j, a] : lin.b_lin[i].terms) {
                 if (it.branch >= 0) {
@@ -715,6 +973,13 @@ Eigen::MatrixXd Circuit::matrix(const std::vector<int>& modes, const Linear& lin
         add(A, it.b, it.b, g);
         add(A, it.a, it.b, -g);
         add(A, it.b, it.a, -g);
+    }
+    for (const auto& j : junctions_) {
+        const double g = fits_[static_cast<std::size_t>(j.fit)].g[static_cast<std::size_t>(modes[static_cast<std::size_t>(j.slot)])];
+        add(A, j.a, j.a, g);
+        add(A, j.b, j.b, g);
+        add(A, j.a, j.b, -g);
+        add(A, j.b, j.a, -g);
     }
     return A;
 }
@@ -739,11 +1004,14 @@ void Circuit::rhs_static(const std::vector<int>& modes, const Linear& lin, const
                 add(b, it.b, v);
             }
             break;
-        case 'D':
-            if (it.fit >= 0) {
-                const double i0 = fits_[static_cast<std::size_t>(it.fit)].i0[static_cast<std::size_t>(modes[static_cast<std::size_t>(it.first_slot)])];
-                add(b, it.a, -i0);
-                add(b, it.b, i0);
+        case 'Q':
+        case 'M':
+            if (it.mesh >= 0 && it.first_slot >= 0) {
+                const auto& mesh = meshes_[static_cast<std::size_t>(it.mesh)];
+                const int t = modes[static_cast<std::size_t>(it.first_slot)];
+                for (int k = 0; k < mesh.currents; ++k) {
+                    add(b, it.term[static_cast<std::size_t>(k)], -mesh.plane(t, k)[2]);
+                }
             }
             break;
         case 'B':
@@ -757,6 +1025,11 @@ void Circuit::rhs_static(const std::vector<int>& modes, const Linear& lin, const
         default:
             break;
         }
+    }
+    for (const auto& j : junctions_) {
+        const double i0 = fits_[static_cast<std::size_t>(j.fit)].i0[static_cast<std::size_t>(modes[static_cast<std::size_t>(j.slot)])];
+        add(b, j.a, -i0);
+        add(b, j.b, i0);
     }
     for (std::size_t k = 0; k < inputs.size(); ++k) {
         add(b, inputs[k].branch, input_values[k]);
@@ -914,6 +1187,15 @@ Eigen::VectorXd Circuit::initial_charge(const std::vector<double>* node_voltages
         }
         if (it.b >= 0) {
             q(it.b) -= it.value * v;
+        }
+    }
+    for (const auto& k : capacitors_) {
+        const double v = (k.a >= 0 ? x(k.a) : 0.0) - (k.b >= 0 ? x(k.b) : 0.0);
+        if (k.a >= 0) {
+            q(k.a) += k.value * v;
+        }
+        if (k.b >= 0) {
+            q(k.b) -= k.value * v;
         }
     }
     return q;

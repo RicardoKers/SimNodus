@@ -5,28 +5,36 @@ work; a gate is marked met only with its numbers here.
 
 ## Status
 
-Updated 2026-12-03. Pull request #358, branch `experiment/e14-phase1`
-(phase 0 is in `main`: pull requests #356 and #357).
+Updated 2026-12-03. Branch `experiment/e14-phase2` (phases 0 and 1 are in
+`main`: pull requests #356, #357 and #358).
 
 - Done: phase 0 (SN-320): `tools/compare_engines.py` and its reports on the
   75 examples; `sim.run` and `sim.start` take `"engine"` and report
   `status.engine`; the 21 fallback examples assigned to phases; the open
   points of the first report explained; the form of phase 1's logic model
   and of its ngspice references decided.
-- Built: phase 1 (SN-321), 39 logic parts as events and the comparison
-  examples 76-79; 67 of the 79 examples run on the event engine. Gate G14a:
-  met. G14a.2 by the owner's reading of 2026-12-03: with an LED load the
-  output differs by 1.8 mV, all of it the LED's PWL fit (E-13), and the
-  output's own law agrees within 1 mV.
-- Found in phase 1: the 4511's SPICE latch leaked (fixed); SN-325, an
-  ngspice segment restart adds a clock edge to a 74HC14 oscillator.
+- Done: phase 1 (SN-321), 39 logic parts as events and the comparison
+  examples 76-79. Gate G14a met (G14a.2 by the owner's reading of
+  2026-12-03: with an LED load the output differs by 1.8 mV, all of it the
+  LED's PWL fit, and the output's own law agrees within 1 mV). Found: the
+  4511's SPICE latch leaked (fixed); SN-325, an ngspice segment restart
+  adds a clock edge to a 74HC14 oscillator.
+- Built: phase 2 (SN-322), bipolar transistors and LEVEL 1 MOSFETs as
+  tables of ngspice's own currents, flattened vendor subcircuits and
+  current-controlled switches, with the comparison examples 80 and 81;
+  72 of the 81 examples run on the event engine. Gate G14b:
+  met, the speed on example 80 by 3 %. Found and fixed: memory held by
+  remembered trials, the root search's speed.
 - Findings for the owner: ngspice draws and measures a fast exact edge as a
   ramp up to its next time point (example 68, a 20 kHz PWM: 59.6 % against
   the firmware's 68.8 %; examples 38 and 40, a 30 µs ramp on a 1-Wire
   line); example 28 is slower on the event engine because every change of
-  a pin's drive builds a topology of the whole circuit.
-- Next: phase 1's merge at the owner's word; then phase 2 (SN-322),
-  transistors as PWL (gate G14b).
+  a pin's drive builds a topology of the whole circuit: splitting a circuit
+  at its fixed nodes, left by phase 1 for phase 2, is not built and is
+  proposed for phase 3; a small-signal amplifier (81) runs slower than on
+  ngspice.
+- Next: phase 2's merge at the owner's word; then phase 3 (SN-323,
+  research, gate G14c).
 
 ## Environment
 
@@ -390,3 +398,173 @@ faster one. 76 is the extreme: ngspice takes about 2 × 10⁶ steps of at most
 - Example 28's topologies (a whole-circuit topology per change of a pin's
   drive) are unchanged: 1.31 s against 0.48 s on ngspice. Splitting the
   circuit at fixed nodes is left for phase 2, where transistors add regions.
+
+## Phase 2 (SN-322)
+
+### What runs as events
+
+- **Bipolar transistors (Q).** ngspice's DC model (Gummel-Poon, IS, BF,
+  NF, VAF, IKF, ISE, NE, BR, NR, VAR, IKR, ISC, NC, NKF) is tabulated,
+  exactly as ngspice computes it, at the knots of a grid of vbe and vbc,
+  and interpolated over the grid's triangles (`src/analog/transistor.cpp`;
+  the Generic NPN: 2160 triangles). In a triangle the collector, base and
+  emitter currents are affine in the two voltages: one mode of the engine,
+  whose edges are its guards. The knots follow the junctions' exponentials
+  at constant current ratios and are sparse where the currents are nearly
+  linear. RB, RE and RC are resistors to internal nodes; CJE, CJC and CJS
+  are capacitors at their zero-bias values between the external terminals;
+  TF and TR (the transit times) are left out. This replaces the plan's
+  region model (a PWL base-emitter diode, β·Ib and a saturation segment):
+  the table follows ngspice's equations in every region, the fall of β at
+  high current and the Early effect included, and the MOSFET uses the same
+  mechanism.
+- **MOSFETs (M), LEVEL 1.** Id(vgs, vds) of ngspice's LEVEL 1 tabulated the
+  same way (the IRLZ44N: 68 × 59 knots, 7772 triangles): geometric knots
+  from 20 mV above VTO (each step under 2 % of the square law), every
+  0.25 V up to 3 V of overdrive and every 0.5 V to 20 V; on the drain 10 mV
+  to 100 V, both signs; the usual gate drives (1.8, 2.5, 3.3, 5, 10, 12 and
+  15 V) are knots, so an on-resistance at those drives is the model's. The
+  overlap capacitances (CGSO, CGDO, CGBO) are constant, so exact; the bulk
+  junctions are PWL diodes (E-13's fit) with their capacitances at zero
+  bias. The body effect is modeled with the bulk on the source (the
+  library's parts); other levels and a threshold from NSUB fall back to
+  ngspice with the reason.
+- **Vendor subcircuits (X)** are flattened when every element inside is
+  supported, with their nodes and elements named per instance as ngspice
+  names them (`x1.x2.node`), local models and nested definitions, and the
+  references of behavioral expressions renamed: example 35's DARLINGTON4
+  runs on the engine.
+- **Current-controlled switches (W)**, the relays' contacts, which phase
+  0's inventory moved into this phase: as the voltage-controlled switch S,
+  with IT and IH on the current through the controlling source, so a
+  contact changes at the exact crossing of its coil's current (a unit test:
+  closed at 7.000000000 ms and open at 17.000000000 ms on a ramp, as
+  computed). Example 43 still falls back for its sensors' gated outputs
+  (`tanh`, products), which wait for phase 3.
+- Messages lists each table once: *Q_Q1: bipolar model bm_npn_generic as a
+  piecewise-linear table (2160 triangles, exact at the grid points),
+  capacitances at zero bias, at the terminals, left out: TF TR*.
+
+### Gate G14b
+
+Tests `tests/unit/transistor_events_tests.cpp` (G14b.1 and G14b.2) compute
+their references with the ngspice SimNodus ships, from the library's own
+models (`basic_models.lib`); `tools/compare_engines.py` runs the examples
+(G14b.3 and G14b.4); the soak is in `tests/unit/session_events_tests.cpp`.
+
+| ID | Measured | Met |
+|---|---|---|
+| G14b.1 | Generic NPN, 2N2222A, 2N3904, BC547B and their PNPs (Generic PNP, 2N2907A, 2N3906, BC557B), against ngspice with the same model: cutoff (the base at 0 and 0.3 V through 10 kΩ, Vce 1, 5 and 10 V) at most 79 nA (the Generic PNP, IS = 650 fA; the others below 2.5 nA); saturation at a forced β of 10 (1 mA, 10 mA and IKF/4): Vce within 5.5 mV; active region (Ib in steps of 2 from 10 nA, Ic from 10 µA to IKF/4, Vce 1, 2, 5 and 10 V, 39 to 56 points per part): Ic within 1.73 % | yes |
+| G14b.2 | Generic NMOS, 2N7000, BS170, IRF540N, IRLZ44N, Generic PMOS, BS250, IRF9540N: Id within 1.90 % of each curve's full scale (Vgs from VTO to 10 V in 0.25 V steps, on the knots and between them, Vds 0 to 12 V in 0.5 V steps; 725 to 875 points per part); RDS(on) at 3.3, 5 and 10 V where the channel is linear at the part's load: within 0.7 % (BS250 at 3.3 V: 61.01 Ω against 60.59 Ω; the others within 0.2 %) | yes |
+| G14b.3 | Example 04 (SW1 on and off twice), 74 (IN1 and ten periods of the 200 Hz pulse) and the new 80 (an IRLZ44N switching 0.5 A at 1 kHz): LED and load currents within 0.22 % of ngspice's at both levels (04's LED 0.22 %, 74's 0.14 %, 80's load 0.0001 %), their switching instants within 0.46, 0.66 and 0.63 output steps | yes |
+| G14b.4 | Example 81, a BC547B common-emitter stage (50 mV, 1 kHz): gain −9.585 against ngspice's −9.517 (0.72 %); distortion 0.04 % against 0.08 % (reported) | yes |
+| G14b.5 | Ten minutes of example 74 at speed 1, its 200 Hz pulse running and IN1 toggled every 30 s: no chattering diagnostic, real time kept (0.998x to 1.001x per minute), resident memory within +0.00 to +0.13 MB of the first minute's 23.9 MB. Speed (table below): 04 at 3.7, 74 at 2.1 and 80 at 1.03 times the faster ngspice configuration | yes (80 by 3 %) |
+
+**G14b.3, what the columns of 04 show.** The comparison also lists 04's
+base voltage: 7.2 % at the 95th percentile and its 50 % crossing 1.61 steps
+(161 µs) apart. With SW1 open the base floats, held only by the junctions'
+capacitances and leakage, and decays over milliseconds: at zero bias on the
+engine, voltage-dependent on ngspice. That decay is not a switching instant
+of the load; the LED current, which the criterion names, switches within
+0.46 steps.
+
+### The examples on both engines
+
+`python tools/compare_engines.py --build-dir build/release` on all 81
+examples ([evidence](evidence/E-14-compare-phase2.json),
+[table](evidence/E-14-compare-phase2.md)): 71 ran on the event engine (66
+after phase 1: 04, 35 and 74 joined, with the new 80 and 81), 9 fell back
+(22, 36, 41, 42, 43, 62, 63, 64, 65) and 44 was skipped; it runs on the
+engine too, so 72 of the 81 do. 58 of the 71 are within 1 % at the 95th
+percentile and 63 in the mean; the rest are the causes phase 0 found (the
+diodes' PWL fit: 07, 10, 19, 24, 45, 60; ngspice drawing a fast exact
+edge as a ramp: 13, 14, 16, 40, 52, 68; 78's capacitor phase) and 04's
+floating base. The others did not change beyond run-to-run variation. The
+switching instants and levels are measured on the examples whose script
+marks them `switching` (04, 74, 80): on a program's serial line or a
+signal that is not two-level they would not mean anything.
+
+Expected after phase 2 by phase 0's inventory: 68 of the first 75; 66 run
+(04, 35 and 74 joined; 43 and 63 did not). 43 waits for its sensors' gated
+outputs (`tanh` and products: phase 3) besides its relay, which now runs;
+63 for the LM317's `tanh` (phase 3) and the cell's `pwl` of an unknown,
+which phase 0 counted as exact for phase 1 and is not built yet.
+
+### Speed (G14b.5)
+
+`tests/experiments/analog-engine/baseline.py --build-dir build/release`, a
+Release build, speed 0, 2 s, median of 3, real-time ratio, the averaged and
+exact edge configurations on each engine
+([ngspice](evidence/E-14-speed-phase2-ngspice.json),
+[events](evidence/E-14-speed-phase2-events.json)):
+
+| Example | ngspice, averaged | ngspice, exact | Event engine, slower configuration | Factor |
+|---|---|---|---|---|
+| 04 | 21.98x | 22.38x | 83.46x | 3.7 |
+| 74 | 2.07x | 1.99x | 4.28x | 2.1 |
+| 80 | 2.20x | 2.22x | 2.29x | 1.03 |
+| 81 | 4.68x | 4.68x | 3.64x | 0.78 |
+
+The factor divides the event engine's slower configuration by ngspice's
+faster one. The gate names 04, 74 and the switch (80): met, 80 by 3 %.
+Five more runs of 80 on each engine gave the same order (2.30x and 2.31x
+against 2.22x and 2.20x). 80 is close because each of its 4000 gate edges
+in 2 s crosses about a hundred triangles of the IRLZ44N's table while its
+gate charges through 100 Ω, an event each, where ngspice takes a few
+steps per edge. 81, outside the gate, is slower than ngspice: its sine
+input moves the transistor across the table's triangles all the time, and
+with a sine source the search keeps to the output step (its longer reach
+needs a mode without sines).
+
+### Found and fixed on the way
+
+- **Chattering at a capacitance behind a series resistance.** With a
+  junction capacitance on the internal node behind RB or RC, a picosecond
+  mode's rate crossed the engine's fast-mode threshold from one triangle to
+  the next: quasi-static on one side, dynamic on the other, and the engine
+  stopped with its Zeno diagnostic at an NPN's turn-off. The capacitances
+  sit at the external terminals (a difference of a picosecond time
+  constant), and a test steps a supply on a cut-off NPN and PNP.
+- **Slivers beyond the grid.** Each knot's own extrapolation slope on the
+  outer cells left thin triangles whose guards were a few microvolts apart
+  (a 2N3906 chattered). The far knots now take one slope per current and
+  side, the mean of the outer segments.
+- **Speed of the root search.** Example 80 ran at 0.68 times real time
+  at first (ngspice about 2.2): about 100 mesh events per edge, each searching every guard
+  with a second evaluation per bound. Five changes, none to a result: the
+  longest step a bound allows instead of halving towards it; the
+  exponentials of a real eigenvalue in real arithmetic; the
+  second-derivative bound from the evaluation the search makes anyway
+  (without sines, a mode's second derivative is its value at the start of
+  the step times e^{λτ}); Newton aimed at the middle of the guard's
+  tolerance band (two or three evaluations instead of seven); and a search
+  that reaches past the output samples to the next breakpoint, kept until
+  something changes. All the unit tests and the engine tests pass
+  unchanged.
+- **Memory held by remembered trials.** A trial remembers its topology, so
+  topologies the cache had evicted stayed in memory as long as their
+  trials did (up to 4096): example 74's two optocouplers switch
+  independently, every combination of their triangles is a topology of the
+  whole circuit, and the soak grew 40 MB in three minutes. A topology's
+  trials now leave with it, so memory is bounded by the cache (256
+  topologies); 74's working set fits, so the speed did not change (240 s
+  of 74 in 21.2 s with the fix, 20.7 s without).
+
+### Approximations and what phase 2 leaves
+
+- Capacitances at their zero-bias values, at the external terminals, and
+  no transit times: switching that depends on stored charge (a saturated
+  bipolar's storage time) is faster than on ngspice; the base of a floating
+  transistor decays differently (04).
+- Start-up: both engines start from zero (UIC), but the event engine's
+  t = 0 has the junction capacitances uncharged where ngspice computes its
+  first point; the scripts of 04, 80 and 81 compare after the start-up.
+- An amplifier is a teaching approximation: the gain agrees within 1 %;
+  the distortion of a PWL table at a small signal is not ngspice's (0.04 %
+  against 0.08 %).
+- Splitting a circuit at its fixed nodes, left by phase 1 for this phase,
+  is not built: a topology is still the whole circuit's, so two transistors
+  that switch independently multiply their topologies (74: about 3100 in
+  four minutes). The cache bounds the memory; example 28 is unchanged
+  (1.70 s against 0.50 s in this report). It moves to phase 3's list.
+- `pwl` of an unknown (63's cell) is not built.

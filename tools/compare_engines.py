@@ -31,6 +31,23 @@ points fell rather than the engines (ngspice's edges take a few
 microseconds; the event engine's are steps), and the 95th percentile leaves
 those few points out.
 
+In a script marked "switching", for a signal that switches (span above the
+floor), the switching instants and levels as well (E-14 phase 2, G14b.3):
+the instants where it crosses the middle of ngspice's span, on both
+engines, matched in order, and the largest shift in output steps (the
+project's maximum step; the script's "points" set the resolution, which
+must be finer than a step); the levels, the medians of the points above and
+below that middle, as differences in % of the full scale. Elsewhere they
+would mislead: a program's serial data or timing moves its edges, and a
+signal that is not two-level has no levels.
+
+A script's "gain" ({"in", "out", "frequency"}) measures an amplifier on
+both engines (G14b.4): the components at the frequency and its harmonics
+up to the fifth, by a discrete Fourier transform over a whole number of
+periods of the compared points; the gain (out over in at the frequency,
+negative when inverted), its difference in %, and the distortion of the
+output (the harmonics' RMS over the fundamental).
+
 Run from the repository root:
   python tools/compare_engines.py --build-dir build/release [--examples 10,13] [--json out.json] [--markdown out.md]
 """
@@ -115,7 +132,7 @@ def run(path, engine, script):
         inspect = s.call("circuit.inspect")["result"]
         settings = s.call("settings.get")["result"]
         signals = script.get("signals") or signals_of(inspect)
-        args = {"signals": signals, "points": options.points, "engine": engine}
+        args = {"signals": signals, "points": script.get("points", options.points), "engine": engine}
         if "from" in script:
             args["from"] = script["from"]  # points and measurements after a start-up, on both engines
         if settings["mode"] != "transient":
@@ -129,7 +146,7 @@ def run(path, engine, script):
             return {"error": r["error"], "signals": signals}
         result = r["result"]
         messages = result.get("messages", [])
-        return {"mode": settings["mode"], "signals": signals, "wall": round(wall, 3),
+        return {"mode": settings["mode"], "signals": signals, "wall": round(wall, 3), "max_step": settings["max_step"],
                 "sim_time": result["status"]["time"], "engine": result["status"].get("engine", "?"),
                 "fallback": fallback_reason(messages) if engine == "events" else "",
                 "values": {x["signal"]: x for x in result["signals"]}}
@@ -137,7 +154,55 @@ def run(path, engine, script):
         s.close()
 
 
-def compare(a, b):
+def crossings(points, level):
+    """Instants where the points cross the level (linear between points), with the direction."""
+    out = []
+    for (t0, v0), (t1, v1) in zip(points, points[1:]):
+        if v0 is None or v1 is None:
+            continue
+        if (v0 < level) != (v1 < level):
+            out.append((t0 + (t1 - t0) * (level - v0) / (v1 - v0), 1 if v1 > v0 else -1))
+    return out
+
+
+def tones(points, frequency, harmonics=5):
+    """Complex amplitudes at the frequency and its harmonics over a whole number of periods."""
+    pts = [(t, v) for t, v in points if v is not None]
+    if len(pts) < 2:
+        return None
+    t0 = pts[0][0]
+    periods = math.floor((pts[-1][0] - t0) * frequency + 1e-9)
+    if periods < 1:
+        return None
+    sel = [(t, v) for t, v in pts if t < t0 + periods / frequency - 1e-12]
+    mean = sum(v for _, v in sel) / len(sel)
+    out = []
+    for k in range(1, harmonics + 1):
+        w = 2 * math.pi * k * frequency
+        re = sum((v - mean) * math.cos(w * t) for t, v in sel)
+        im = sum((v - mean) * math.sin(w * t) for t, v in sel)
+        out.append(complex(re, -im) * 2 / len(sel))
+    return out
+
+
+def amplifier(a_in, a_out, frequency):
+    """Gain at the frequency (negative when inverted) and the output's distortion."""
+    ti = tones(a_in.get("points") or [], frequency)
+    to = tones(a_out.get("points") or [], frequency)
+    if not ti or not to or abs(ti[0]) == 0 or abs(to[0]) == 0:
+        return None
+    ratio = to[0] / ti[0]
+    gain = abs(ratio) * (1 if ratio.real >= 0 else -1)
+    thd = math.sqrt(sum(abs(c) ** 2 for c in to[1:])) / abs(to[0])
+    return gain, thd
+
+
+def median(values):
+    values = sorted(values)
+    return values[len(values) // 2] if values else None
+
+
+def compare(a, b, step=None, switching=False):
     """Differences of signal b against the reference a."""
     if "error" in a or "error" in b:
         return {"error": a.get("error") or b.get("error")}
@@ -169,6 +234,21 @@ def compare(a, b):
     da, db = a.get("duty"), b.get("duty")
     if da is not None and db is not None:
         out["duty_diff"] = round(abs(db - da), 5)
+    if switching and hi - lo > floor:
+        middle = (hi + lo) / 2
+        ea = crossings(a.get("points") or [], middle)
+        eb = crossings(b.get("points") or [], middle)
+        out["edges"] = [len(ea), len(eb)]
+        if ea and len(ea) == len(eb) and all(x[1] == y[1] for x, y in zip(ea, eb)):
+            shift = max(abs(x[0] - y[0]) for x, y in zip(ea, eb))
+            out["edge_shift"] = shift
+            if step:
+                out["edge_shift_steps"] = round(shift / step, 3)
+        for key, above in (("high_pct", True), ("low_pct", False)):
+            ma = median([x for x, _ in pairs if (x >= middle) == above])
+            mb = median([y for _, y in pairs if (y >= middle) == above])
+            if ma is not None and mb is not None:
+                out[key] = round(100 * abs(mb - ma) / scale, 4)
     return out
 
 
@@ -193,9 +273,21 @@ for path in sorted(glob.glob(os.path.join(ROOT, "examples", "[0-9]*", "[0-9][0-9
     row = {"example": name, "ngspice": {k: v for k, v in ref.items() if k != "values"},
            "events": {k: v for k, v in ev.items() if k != "values"}, "signals": {}}
     if "values" in ref and "values" in ev and ev.get("engine") == "events":
+        switching = bool(script.get("switching"))
         for sig, a in ref["values"].items():
             if sig in ev["values"]:
-                row["signals"][sig] = compare(a, ev["values"][sig])
+                row["signals"][sig] = compare(a, ev["values"][sig], ref.get("max_step"), switching)
+    if script.get("gain") and "values" in ref and "values" in ev and ev.get("engine") == "events":
+        g = script["gain"]
+        try:
+            a = amplifier(ref["values"][g["in"]], ref["values"][g["out"]], float(g["frequency"]))
+            b = amplifier(ev["values"][g["in"]], ev["values"][g["out"]], float(g["frequency"]))
+        except KeyError:
+            a = b = None
+        if a and b:
+            row["gain"] = {"ngspice": round(a[0], 5), "events": round(b[0], 5),
+                           "diff_pct": round(100 * abs(b[0] - a[0]) / abs(a[0]), 4),
+                           "thd_ngspice_pct": round(100 * a[1], 4), "thd_events_pct": round(100 * b[1], 4)}
     found = [c for c in row["signals"].values() if c and "max_pct" in c]
     row["worst_max_pct"] = max((c["max_pct"] for c in found), default=None)
     row["worst_rms_pct"] = max((c["rms_pct"] for c in found), default=None)
@@ -203,6 +295,11 @@ for path in sorted(glob.glob(os.path.join(ROOT, "examples", "[0-9]*", "[0-9][0-9
     row["worst_mean_pct"] = max((c["mean_pct"] or 0 for c in found), default=None)
     row["worst_duty_diff"] = max((c.get("duty_diff", 0) for c in found), default=None)
     row["worst_frequency_rel_pct"] = max((c.get("frequency_rel_pct", 0) for c in found), default=None)
+    row["worst_edge_steps"] = max((c["edge_shift_steps"] for c in found if "edge_shift_steps" in c), default=None)
+    row["edges_unmatched"] = [s for s, c in row["signals"].items()
+                              if c and "edges" in c and "edge_shift" not in c and c["edges"] != [0, 0]]
+    row["worst_level_pct"] = max((max(c.get("high_pct", 0), c.get("low_pct", 0)) for c in found
+                                  if "high_pct" in c or "low_pct" in c), default=None)
     report.append(row)
     if "error" in ev or "error" in ref:
         used = "error: " + str((ev.get("error") or ref.get("error") or {}).get("message", ""))[:50]
@@ -212,6 +309,16 @@ for path in sorted(glob.glob(os.path.join(ROOT, "examples", "[0-9]*", "[0-9][0-9
     worst = "-" if row["worst_rms_pct"] is None else (
         f"p95 {row['worst_p95_pct']:.3f} %, mean {row['worst_mean_pct']:.3f} %, "
         f"duty {100 * row['worst_duty_diff']:.2f} pts, freq {row['worst_frequency_rel_pct']:.3f} %")
+    if row.get("worst_edge_steps") is not None:
+        worst += f", edges {row['worst_edge_steps']:.2f} steps"
+    if row.get("edges_unmatched"):
+        worst += ", edges unmatched: " + " ".join(row["edges_unmatched"])
+    if row.get("worst_level_pct") is not None:
+        worst += f", levels {row['worst_level_pct']:.3f} %"
+    if row.get("gain"):
+        g = row["gain"]
+        worst += (f", gain {g['events']:.4g} against {g['ngspice']:.4g} ({g['diff_pct']:.2f} %), "
+                  f"THD {g['thd_events_pct']:.2f} % against {g['thd_ngspice_pct']:.2f} %")
     print(f"{name:45} {used:20} {walls:17} {worst}", flush=True)
 
 if options.json:
@@ -220,11 +327,12 @@ if options.json:
                   f, indent=1)
         f.write("\n")
 if options.markdown:
-    lines = ["| Example | Engine | Wall, ngspice | Wall, events | P95 | Mean | Duty (points) | Frequency |",
-             "|---|---|---|---|---|---|---|---|"]
+    lines = ["| Example | Engine | Wall, ngspice | Wall, events | P95 | Mean | Duty (points) | Frequency | Edges (steps) "
+             "| Levels |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for row in report:
         if "skipped" in row:
-            lines.append(f"| {row['example']} | skipped: {row['skipped']} | | | | | | |")
+            lines.append(f"| {row['example']} | skipped: {row['skipped']} | | | | | | | | |")
             continue
         ev, ref = row["events"], row["ngspice"]
         engine = ev.get("engine", "error") + (" (fallback)" if ev.get("fallback") else "")
@@ -232,6 +340,8 @@ if options.markdown:
         duty = "—" if row["worst_duty_diff"] is None else f"{100 * row['worst_duty_diff']:.2f}"
         lines.append(f"| {row['example']} | {engine} | {ref.get('wall', '—')} s | {ev.get('wall', '—')} s | "
                      f"{cell(row['worst_p95_pct'])} | {cell(row['worst_mean_pct'])} | {duty} | "
-                     f"{cell(row['worst_frequency_rel_pct'])} |")
+                     f"{cell(row['worst_frequency_rel_pct'])} | "
+                     f"{'—' if row.get('worst_edge_steps') is None else format(row['worst_edge_steps'], '.2f')}"
+                     f"{' (unmatched)' if row.get('edges_unmatched') else ''} | {cell(row.get('worst_level_pct'))} |")
     with open(options.markdown, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")

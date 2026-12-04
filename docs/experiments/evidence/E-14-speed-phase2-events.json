@@ -1,0 +1,334 @@
+{
+ "engine": "events",
+ "seconds": 2.0,
+ "results": [
+  {
+   "example": "04_Transistor_switch",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.027742899954319,
+     "ratio": 72.09051697166363,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.02396220003720373,
+     "ratio": 83.46479024859147,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.023771199979819357,
+     "ratio": 84.13542445050763,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 83.46479024859147,
+   "spread": 12.044907478843996
+  },
+  {
+   "example": "04_Transistor_switch",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.023344499990344048,
+     "ratio": 85.67328496336427,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.023673799936659634,
+     "ratio": 84.4815790177789,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.02240899996832013,
+     "ratio": 89.24985509515925,
+     "reported": 0.0,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 85.67328496336427,
+   "spread": 4.768276077380349
+  },
+  {
+   "example": "74_Optocoupler_PC817_and_4N25",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.4686217999551445,
+     "ratio": 4.267833891192078,
+     "reported": 4.386127561820307,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_U1: diode model opto_irled as 8 linear segments (CJO and TT left out); D_U2: diode model opto_irled as 8 linear segments (CJO and TT left out); Q_U1 and 1 more: bipolar model opto_photo_npn as a piecewise-linear table (2030 triangles, exact at the grid points), capacitances at zero bias, at the terminals. Digital elements (outputs step after their delay): OUT1 (Digital output)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.46679789992049336,
+     "ratio": 4.284509421187728,
+     "reported": 4.382261729025425,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_U1: diode model opto_irled as 8 linear segments (CJO and TT left out); D_U2: diode model opto_irled as 8 linear segments (CJO and TT left out); Q_U1 and 1 more: bipolar model opto_photo_npn as a piecewise-linear table (2030 triangles, exact at the grid points), capacitances at zero bias, at the terminals. Digital elements (outputs step after their delay): OUT1 (Digital output)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.46655370004009455,
+     "ratio": 4.286751985523048,
+     "reported": 4.40151546277517,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_U1: diode model opto_irled as 8 linear segments (CJO and TT left out); D_U2: diode model opto_irled as 8 linear segments (CJO and TT left out); Q_U1 and 1 more: bipolar model opto_photo_npn as a piecewise-linear table (2030 triangles, exact at the grid points), capacitances at zero bias, at the terminals. Digital elements (outputs step after their delay): OUT1 (Digital output)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 4.284509421187728,
+   "spread": 0.018918094330969915
+  },
+  {
+   "example": "74_Optocoupler_PC817_and_4N25",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.4675973999546841,
+     "ratio": 4.277183748656054,
+     "reported": 4.3769237588984575,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_U1: diode model opto_irled as 8 linear segments (CJO and TT left out); D_U2: diode model opto_irled as 8 linear segments (CJO and TT left out); Q_U1 and 1 more: bipolar model opto_photo_npn as a piecewise-linear table (2030 triangles, exact at the grid points), capacitances at zero bias, at the terminals. Digital elements (outputs step after their delay): OUT1 (Digital output)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.46261160005815327,
+     "ratio": 4.323281127729151,
+     "reported": 4.435900461604108,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_U1: diode model opto_irled as 8 linear segments (CJO and TT left out); D_U2: diode model opto_irled as 8 linear segments (CJO and TT left out); Q_U1 and 1 more: bipolar model opto_photo_npn as a piecewise-linear table (2030 triangles, exact at the grid points), capacitances at zero bias, at the terminals. Digital elements (outputs step after their delay): OUT1 (Digital output)."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.4550882999319583,
+     "ratio": 4.3947515247019675,
+     "reported": 4.53455772113943,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_U1: diode model opto_irled as 8 linear segments (CJO and TT left out); D_U2: diode model opto_irled as 8 linear segments (CJO and TT left out); Q_U1 and 1 more: bipolar model opto_photo_npn as a piecewise-linear table (2030 triangles, exact at the grid points), capacitances at zero bias, at the terminals. Digital elements (outputs step after their delay): OUT1 (Digital output)."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 4.323281127729151,
+   "spread": 0.11756777604591306
+  },
+  {
+   "example": "80_MOSFET_low-side_PWM_switch",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.8741294000064954,
+     "ratio": 2.287990771143424,
+     "reported": 2.340843119357878,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.9105691999429837,
+     "ratio": 2.196428344078882,
+     "reported": 2.2465249835888215,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.8638931999448687,
+     "ratio": 2.3151009871678982,
+     "reported": 2.371113018294934,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 2.287990771143424,
+   "spread": 0.11867264308901637
+  },
+  {
+   "example": "80_MOSFET_low-side_PWM_switch",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.8649183000670746,
+     "ratio": 2.3123571322804706,
+     "reported": 2.365477443200755,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.8555404000217095,
+     "ratio": 2.337703748355133,
+     "reported": 2.391303886584893,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.8909850000636652,
+     "ratio": 2.244706700850284,
+     "reported": 2.289721432954215,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 2.3123571322804706,
+   "spread": 0.09299704750484894
+  },
+  {
+   "example": "81_Common-emitter_amplifier",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.5350735000101849,
+     "ratio": 3.7378042455138045,
+     "reported": 3.859829324431373,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: Q_Q1: bipolar model bm_npn_bc547b as a piecewise-linear table (2030 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.5662321000127122,
+     "ratio": 3.532120485495434,
+     "reported": 3.6483374158628266,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: Q_Q1: bipolar model bm_npn_bc547b as a piecewise-linear table (2030 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.5501836000476032,
+     "ratio": 3.635150156833019,
+     "reported": 3.7548985393628076,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: Q_Q1: bipolar model bm_npn_bc547b as a piecewise-linear table (2030 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 3.635150156833019,
+   "spread": 0.20568376001837052
+  },
+  {
+   "example": "81_Common-emitter_amplifier",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.5375357000157237,
+     "ratio": 3.7206831098687903,
+     "reported": 3.8406924606111033,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: Q_Q1: bipolar model bm_npn_bc547b as a piecewise-linear table (2030 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.5385880999965593,
+     "ratio": 3.7134129031309393,
+     "reported": 3.8426124620966533,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: Q_Q1: bipolar model bm_npn_bc547b as a piecewise-linear table (2030 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.5357087999582291,
+     "ratio": 3.733371563349242,
+     "reported": 3.873090778840037,
+     "messages": [
+      "Analog engine: SimNodus events (experimental). Approximate: Q_Q1: bipolar model bm_npn_bc547b as a piecewise-linear table (2030 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 3.7206831098687903,
+   "spread": 0.019958660218302615
+  }
+ ]
+}

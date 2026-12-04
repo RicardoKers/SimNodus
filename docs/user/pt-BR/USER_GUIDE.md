@@ -1,4 +1,4 @@
-<!-- source: USER_GUIDE.md sha256 625342278ac15b726c9fd0a92810305e150defe6b67f07c3ad3f27d1b7051e1b -->
+<!-- source: USER_GUIDE.md sha256 a3e844e22711b6332ffc52ba98ab74fdc7d678a82fb29aebbcf6b94bbb7da9c9 -->
 # Guia do usuário do SimNodus
 
 O SimNodus é um simulador para sala de aula: você desenha um circuito, aperta
@@ -487,9 +487,11 @@ nas próximas execuções e projetos até ser desligada, e só muda enquanto
 nenhuma simulação está rodando.
 
 - Resolve circuitos de resistores, capacitores, indutores, fontes, chaves,
-  diodos e LEDs, com ou sem uma placa de microcontrolador, nos dois modos.
-  Um circuito com peças que ele ainda não resolve (transistores e a maioria
-  dos circuitos integrados) roda no ngspice como antes.
+  diodos, LEDs, transistores bipolares e MOSFETs, e subcircuitos feitos
+  deles (um array Darlington de fabricante), com ou sem uma placa de
+  microcontrolador, nos dois modos. Um circuito com peças que ele ainda não
+  resolve (a maioria dos circuitos integrados, os sensores) roda no ngspice
+  como antes.
 - Nas execuções interativas, as peças lógicas rodam nele como elementos
   digitais: as portas, os chips lógicos, os flip-flops, latches, contadores
   e o registrador de deslocamento, os decodificadores de 7 segmentos, o 555,
@@ -513,7 +515,12 @@ nenhuma simulação está rodando.
   travada nas configurações enquanto a opção está ligada; o projeto mantém
   a própria configuração para o ngspice.
 - Diodos e LEDs são segmentos de reta, uma aproximação listada em
-  Mensagens.
+  Mensagens. As correntes de um transistor são as do seu modelo do ngspice
+  nos pontos de uma grade das suas duas tensões de controle, e retas entre
+  eles (a poucos por cento do ngspice em chaves e em CC); as capacitâncias
+  ficam nos valores de polarização zero e os tempos de trânsito ficam de
+  fora. Num amplificador isso é uma aproximação didática: o ganho confere a
+  cerca de 1 %; a distorção, só na ordem de grandeza.
 - É experimental: foi medido contra o ngspice num conjunto de circuitos de
   teste (experimento E-13), não em todo circuito. Quando um resultado
   importa, desligue a opção e compare com o ngspice.

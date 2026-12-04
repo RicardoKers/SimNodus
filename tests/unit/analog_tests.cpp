@@ -540,6 +540,41 @@ TEST_CASE("analog: a switch opening an inductor's path hands the current to the 
     CHECK(e->stats().events > 0);
 }
 
+TEST_CASE("analog: a current-controlled switch (W) follows its coil's current with hysteresis")
+{
+    // The coil's current ramps from 0 to 10 mA in 10 ms and back; the
+    // contact closes at IT + IH = 7 mA (7 ms) and opens at IT - IH = 3 mA
+    // (17 ms), at the exact crossings.
+    auto e = make_engine({
+        "V1 in 0 PWL(0 0 10m 10 20m 0)",
+        "R1 in s 1k",
+        "VS s 0 DC 0",
+        "V2 vcc 0 DC 5",
+        "W1 vcc out VS relay",
+        "RL out 0 100",
+        ".model relay CSW(IT=5m IH=2m RON=0.1 ROFF=1e9)",
+    });
+    REQUIRE(e->ok());
+    REQUIRE(e->start());
+    const int out = unknown(*e, "out");
+    std::vector<std::pair<double, double>> changes; // (time, V(out) after)
+    double last = 0.0;
+    e->set_sink([&](double t, const Eigen::VectorXd& x, bool) {
+        if (std::fabs(x(out) - last) > 1.0) {
+            changes.emplace_back(t, x(out));
+        }
+        last = x(out);
+    });
+    REQUIRE(e->advance(25e-3).kind == EventEngine::Stop::Kind::reached);
+    REQUIRE(changes.size() == 2);
+    std::printf("  closed at %.9f ms (%.4f V), opened at %.9f ms\n", changes[0].first * 1e3, changes[0].second,
+                changes[1].first * 1e3);
+    CHECK(near(changes[0].first, 7e-3, 1e-12));
+    CHECK(near(changes[0].second, 5.0 * 100.0 / 100.1, 1e-9));
+    CHECK(near(changes[1].first, 17e-3, 1e-12));
+    CHECK(std::fabs(changes[1].second) < 1e-6);
+}
+
 TEST_CASE("analog: a watch fires when a mode event makes its node jump across it")
 {
     // The switch closes when C1 reaches 1 V; node o jumps from 3.3 uV to 3.297 V.

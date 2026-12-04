@@ -5,8 +5,13 @@
 // It reads the decks the simulation session builds (netlist::build_deck) and
 // the reference decks of the prototype into one intermediate form: elements
 // with lowercase node names, values, source waveforms, models and the text
-// of behavioral expressions. Nothing here decides what the engine supports;
-// circuit.cpp does, and refuses with a readable list.
+// of behavioral expressions. Subcircuit instances (X) are flattened (E-14
+// phase 2): each element of the definition becomes an element named
+// "X1.R1" with its internal nodes "x1.node", as ngspice names them; models
+// and subcircuits defined inside a subcircuit are local to it (their keys in
+// `models` are "subckt.model"). Subcircuit parameters and brace expressions
+// are refused with a line error. Nothing here decides what the engine
+// supports; circuit.cpp does, and refuses with a readable list.
 #pragma once
 
 #include <map>
@@ -29,13 +34,14 @@ struct Waveform {
 struct DeckElement {
     char type = 0;                  // first letter, upper case: R C L K V I E G F H S W D B Q M J X A ...
     std::string name;               // as written (designator)
-    std::vector<std::string> nodes; // lowercase; ground is "0"
+    std::vector<std::string> nodes; // lowercase; ground is "0"; Q: c b e [substrate]; M: d g s b
     double value = 0.0;             // R, C, L, K coupling, E/G/F/H gain
     std::optional<double> ic;       // C and L "IC="
     Waveform wave;                  // V and I
     bool external = false;          // V ... external: an input set at run time
-    std::string model;              // S, W, D, Q, M, J: model name (lowercase)
-    double area = 1.0;              // D
+    std::string model;              // S, W, D, Q, M, J: model key (lowercase); X: subcircuit name
+    double area = 1.0;              // D, Q
+    std::map<std::string, double> params; // Q, M: instance parameters (lowercase keys: w, l, m, ad ...)
     std::string control;            // F, H, W: controlling V source; K: second inductor
     std::string expression;         // B: the expression after "V=" or "I="
     bool voltage = false;           // B: V= (true) or I= (false)

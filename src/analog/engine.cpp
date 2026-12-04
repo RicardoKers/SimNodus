@@ -34,8 +34,44 @@ constexpr double kInvFact2[16] = {1.0 / 2.0, 1.0 / 6.0, 1.0 / 24.0, 1.0 / 120.0,
 // |z| < 0.5, phi2 by Horner on its Taylor series with as many terms as the
 // size of z needs (the first one left out is below 1e-20), then phi1 = 1 +
 // z phi2 and e^z = 1 + z phi1, which add small terms to 1 and lose nothing.
+void exp_phi_real(double x, double& e, double& p1, double& p2)
+{
+    const double r2 = x * x;
+    if (r2 < 0.25) {
+        const int n = r2 < 1e-8 ? 3 : r2 < 1e-4 ? 7 : r2 < 0.0225 ? 9 : r2 < 0.0625 ? 11 : 15;
+        double even = kInvFact2[n - 1];
+        double odd = kInvFact2[n];
+        for (int k = n - 3; k >= 0; k -= 2) {
+            even = even * r2 + kInvFact2[k];
+            odd = odd * r2 + kInvFact2[k + 1];
+        }
+        p2 = even + x * odd;
+        p1 = 1.0 + x * p2;
+        e = 1.0 + x * p1;
+        return;
+    }
+    // |x| >= 0.5: (p1 - 1) / x = (e - 1 - x) / x^2 loses no more than the
+    // direct form, with one division instead of two.
+    e = std::exp(x);
+    const double inv = 1.0 / x;
+    p1 = (e - 1.0) * inv;
+    p2 = (p1 - 1.0) * inv;
+}
+
 void exp_phi(cd z, cd& e, cd& p1, cd& p2)
 {
+    if (z.imag() == 0.0) {
+        // A real eigenvalue (the usual case): the same in real arithmetic,
+        // several times cheaper than the complex exponential and divisions.
+        double re = 0.0;
+        double r1 = 0.0;
+        double r2 = 0.0;
+        exp_phi_real(z.real(), re, r1, r2);
+        e = re;
+        p1 = r1;
+        p2 = r2;
+        return;
+    }
     const double r2 = std::norm(z);
     if (r2 < 0.25) {
         // Terms 0..n with n odd; the first term left out is below 3e-17 of
@@ -91,12 +127,10 @@ EventEngine::EventEngine(Circuit circuit, const EngineOptions& options) : c_(std
         }
         return;
     }
-    std::vector<std::pair<int, int>> caps;
+    const auto caps = c_.capacitor_edges();
     std::vector<int> inductors;
     for (const auto& it : c_.items()) {
-        if (it.type == 'C' && it.value > 0.0) {
-            caps.emplace_back(it.a, it.b);
-        } else if (it.type == 'L' && it.value > 0.0) {
+        if (it.type == 'L' && it.value > 0.0) {
             inductors.push_back(it.branch);
         }
     }
@@ -144,7 +178,7 @@ std::shared_ptr<const Topology> EventEngine::topology_for(const std::vector<int>
     }
     stats_.cache_bytes += topo->bytes();
     lru_.push_front(topo_key_);
-    cache_.emplace(topo_key_, Entry{topo, lru_.begin()});
+    cache_.emplace(topo_key_, Entry{topo, lru_.begin(), {}});
     while (cache_.size() > std::max<std::size_t>(o_.cache_capacity, 2)) {
         auto victim = cache_.find(lru_.back());
         if (victim->second.topo == topo_) {
@@ -153,6 +187,13 @@ std::shared_ptr<const Topology> EventEngine::topology_for(const std::vector<int>
             continue;
         }
         stats_.cache_bytes -= victim->second.topo->bytes();
+        // Its trials go with it: a remembered trial holds its topology, so
+        // otherwise every topology ever built would stay in memory until the
+        // trials are cleared (thousands, tens of megabytes, with two
+        // transistors switching independently).
+        for (const auto& key : victim->second.trials) {
+            memo_.erase(key);
+        }
         cache_.erase(victim);
         lru_.pop_back();
     }
@@ -209,8 +250,14 @@ EventEngine::TrialPtr EventEngine::trial_for(const std::vector<int>& modes)
     }
     if (memo_.size() >= std::max<std::size_t>(o_.trial_capacity, 4)) {
         memo_.clear();
+        for (auto& [key, entry] : cache_) {
+            entry.trials.clear();
+        }
     }
     memo_.emplace(memo_key_, t);
+    if (const auto it = cache_.find(topo_key_); it != cache_.end()) {
+        it->second.trials.push_back(memo_key_);
+    }
     return t;
 }
 
@@ -288,6 +335,7 @@ void EventEngine::load_b()
 
 void EventEngine::refresh_forcing()
 {
+    clear_until_ = -1.0;
     const auto& T = *topo_;
     const auto& tr = *cur_;
     xb0_ = tr.xb_stat;
@@ -395,6 +443,10 @@ void EventEngine::make_guard(GuardState& g, const Topology& T) const
             for (const auto& [j, h] : g.terms) {
                 g.gamma += h * T.Wx.row(j).transpose();
             }
+            g.gamma_weight.resize(T.m);
+            for (int i = 0; i < T.m; ++i) {
+                g.gamma_weight(i) = T.weight[static_cast<std::size_t>(i)] * std::abs(g.gamma(i));
+            }
         } else {
             g.gamma_real.setZero(T.m);
             for (const auto& [j, h] : g.terms) {
@@ -406,6 +458,7 @@ void EventEngine::make_guard(GuardState& g, const Topology& T) const
 
 void EventEngine::refresh_watches()
 {
+    clear_until_ = -1.0;
     std::size_t count = 0;
     for (const auto& w : watches_) {
         count += w.enabled ? 1 : 0;
@@ -477,11 +530,12 @@ void EventEngine::load(TrialPtr trial, const Eigen::VectorXd& y1)
     sy_ = y1;
     if (T.k > 0) {
         b_now(sb_, sbd_);
-        const Eigen::VectorXd violation = T.N * sy_ - T.Wb * sb_;
-        if (violation.size() > 0 && violation.cwiseAbs().maxCoeff() > 1e-15 * (1.0 + sy_.cwiseAbs().maxCoeff())) {
+        sviol_.noalias() = T.N * sy_;
+        sviol_.noalias() -= T.Wb * sb_;
+        if (sviol_.size() > 0 && sviol_.cwiseAbs().maxCoeff() > 1e-15 * (1.0 + sy_.cwiseAbs().maxCoeff())) {
             ++stats_.jumps;
         }
-        sy_ -= T.Jp * violation;
+        sy_.noalias() -= T.Jp * sviol_;
     }
     seta_.resize(T.m);
     for (int i = 0; i < T.m; ++i) {
@@ -992,7 +1046,7 @@ double EventEngine::guard_bound(const GuardState& g, double ta, double tb) const
     auto exp_max = [&](cd s) { return std::exp(std::max(s.real() * ta, s.real() * tb)); };
     if (T.m > 0 && T.modal) {
         for (int i = 0; i < T.m; ++i) {
-            const double w = T.weight[static_cast<std::size_t>(i)] * std::abs(g.gamma(i));
+            const double w = g.gamma_weight(i);
             if (w == 0.0) {
                 continue;
             }
@@ -1088,9 +1142,61 @@ double EventEngine::find_root(const GuardState& g, double limit, double tol) con
         }
         return sigma * v + tol;
     };
+    // Without sine sources the second derivative of mode i over [ta, ta +
+    // dt] is its value at ta times e^{lambda (tau - ta)} (v'' = lambda v' +
+    // c1, so v''' = lambda v''): the bound is sum f |gamma| |v''(ta)|
+    // max(1, e^{Re lambda dt}), from the evaluation at ta that the search
+    // makes anyway. guard_bound gives the same number with a second
+    // evaluation per bound; it stays for sines and the fallback.
+    const auto& T = *topo_;
+    const bool quick = sines_.empty() && (T.m == 0 || T.modal);
+    if (quick) {
+        bound_w_.assign(static_cast<std::size_t>(T.m), 0.0);
+    }
+    auto G_at = [&](double tau, double* d1) {
+        if (!quick) {
+            return G(tau, d1);
+        }
+        double v = g.c;
+        double s1 = 0.0;
+        for (int i = 0; i < T.m; ++i) {
+            const double gw = g.gamma_weight(i);
+            if (gw == 0.0) {
+                continue;
+            }
+            const double f = T.weight[static_cast<std::size_t>(i)];
+            const cd w = g.gamma(i);
+            cd a1;
+            cd a2;
+            const cd q = mode_value(i, tau, &a1, &a2);
+            v += f * (w * q).real();
+            s1 += f * (w * a1).real();
+            bound_w_[static_cast<std::size_t>(i)] = gw * std::sqrt(std::norm(a2));
+        }
+        for (const auto& [j, h] : g.terms) {
+            v += h * (xb0_(j) + xb1_(j) * tau);
+            s1 += h * xb1_(j);
+        }
+        *d1 = sigma * s1;
+        return sigma * v + tol;
+    };
+    auto bound = [&](double ta, double dt) {
+        if (!quick) {
+            return guard_bound(g, ta, ta + dt);
+        }
+        double b = 0.0;
+        for (int i = 0; i < T.m; ++i) {
+            const double w = bound_w_[static_cast<std::size_t>(i)];
+            if (w != 0.0) {
+                const double re = T.lambda(i).real();
+                b += re > 0.0 ? w * std::exp(re * dt) : w;
+            }
+        }
+        return b;
+    };
     double ta = 0.0;
     double ga1 = 0.0;
-    double ga = G(0.0, &ga1);
+    double ga = G_at(0.0, &ga1);
     if (ga < 0.0) {
         return 0.0;
     }
@@ -1128,33 +1234,92 @@ double EventEngine::find_root(const GuardState& g, double limit, double tol) con
         }
         return hi;
     };
+    // With a tolerance, any G in [-tol, 0) is an acceptable event instant
+    // (the guard is past its boundary by tol to 2 tol). Newton aimed at the
+    // middle of that band, from whichever end of the bracket is nearer,
+    // lands in it after two or three evaluations where the bracketing
+    // search above needs about seven; regula falsi and bisection take over
+    // when a Newton step leaves the bracket.
+    auto refine_newton = [&](double lo, double hi, double glo, double ghi, double g1lo, double g1hi) {
+        const double aim = -0.5 * tol;
+        for (int it = 0; it < 200; ++it) {
+            if (hi - lo <= std::max(4.0 * std::numeric_limits<double>::epsilon() * hi, 1e-19)) {
+                break;
+            }
+            const bool from_lo = std::fabs(glo - aim) <= std::fabs(ghi - aim);
+            const double gp = from_lo ? glo : ghi;
+            const double g1p = from_lo ? g1lo : g1hi;
+            double mid = g1p != 0.0 ? (from_lo ? lo : hi) - (gp - aim) / g1p : lo;
+            if (!(mid > lo && mid < hi)) {
+                mid = lo + (hi - lo) * glo / (glo - ghi);
+            }
+            if (!(mid > lo && mid < hi) || it % 8 == 7) {
+                mid = 0.5 * (lo + hi);
+            }
+            double gm1 = 0.0;
+            const double gm = G_at(mid, &gm1);
+            if (gm < 0.0) {
+                if (gm >= -tol) {
+                    return mid;
+                }
+                hi = mid;
+                ghi = gm;
+                g1hi = gm1;
+            } else {
+                lo = mid;
+                glo = gm;
+                g1lo = gm1;
+            }
+        }
+        return hi;
+    };
     while (ta < limit) {
         const double dt = std::min(step, limit - ta);
         if (dt <= 0.0) {
             break;
         }
-        const double m2 = guard_bound(g, ta, ta + dt);
+        const double m2 = bound(ta, dt);
         const double lower = ga + ga1 * dt - 0.5 * m2 * dt * dt;
         if (lower > 0.0 && ga >= 0.0) {
             ta += dt;
             if (ta >= limit) {
                 break;
             }
-            ga = G(ta, &ga1);
+            ga = G_at(ta, &ga1);
             step = 2.0 * dt;
             continue;
         }
         if (std::fabs(ga1) > m2 * dt || dt <= min_step) {
             double gb1 = 0.0;
-            const double gb = G(ta + dt, &gb1);
+            const double gb = G_at(ta + dt, &gb1);
             if (gb < 0.0) {
-                return refine(ta, ta + dt, ga, gb);
+                if (tol > 0.0 && gb >= -tol) {
+                    return ta + dt;
+                }
+                return tol > 0.0 ? refine_newton(ta, ta + dt, ga, gb, ga1, gb1) : refine(ta, ta + dt, ga, gb);
             }
             ta += dt;
             ga = gb;
             ga1 = gb1;
             step = 2.0 * dt;
             continue;
+        }
+        // The longest stretch this bound clears: the positive root of
+        // ga + ga1 x - m2 x^2 / 2. The bound over a shorter stretch is no
+        // larger (every term grows with the interval), so it holds there;
+        // halving towards it would cost a bound per halving (a stiff mode
+        // just after an event: from the output step down to nanoseconds).
+        if (ga > 0.0 && m2 > 0.0) {
+            const double x = 0.999 * (ga1 + std::sqrt(ga1 * ga1 + 2.0 * m2 * ga)) / m2;
+            if (x > min_step && x < dt) {
+                ta += x;
+                if (ta >= limit) {
+                    break;
+                }
+                ga = G_at(ta, &ga1);
+                step = dt;
+                continue;
+            }
         }
         step = 0.5 * dt;
     }
@@ -1305,15 +1470,24 @@ EventEngine::Stop EventEngine::advance(double t_end)
         const double H = std::max(0.0, target - t_);
         double best = H;
         const GuardState* hit = nullptr;
-        auto consider = [&](const GuardState& g) {
-            const double tol = g.slot >= 0 ? guard_tolerance(g) : 0.0;
-            const double tau = find_root(g, best, tol);
-            if (tau < best || (tau == 0.0 && best == 0.0 && !hit && tau <= H)) {
-                best = tau;
-                hit = &g;
+        if (t_ + H >= clear_until_) {
+            // Without sines the search reaches past the output samples to
+            // the next breakpoint (at most 1000 samples ahead): a guard that
+            // does not fire there needs no new search at each sample.
+            double reach = H;
+            if (sines_.empty() && (topo_->m == 0 || topo_->modal)) {
+                const double ahead = o_.output_step > 0.0 ? 1000.0 * o_.output_step : 0.0;
+                reach = std::max(H, std::min(next_break_, t_ + std::max(H, ahead)) - t_);
             }
-        };
-        {
+            best = reach;
+            auto consider = [&](const GuardState& g) {
+                const double tol = g.slot >= 0 ? guard_tolerance(g) : 0.0;
+                const double tau = find_root(g, best, tol);
+                if (tau < best || (tau == 0.0 && best == 0.0 && !hit && tau <= H)) {
+                    best = tau;
+                    hit = &g;
+                }
+            };
             const auto& tr = *cur_;
             if (tr.constants_hold) {
                 for (const int k : tr.active) {
@@ -1326,6 +1500,14 @@ EventEngine::Stop EventEngine::advance(double t_end)
             }
             for (const auto& g : watch_guards_) {
                 consider(g);
+            }
+            if (hit && (best < H || best == 0.0)) {
+                clear_until_ = -1.0;
+            } else {
+                // Nothing fires before t_ + best (a later root, or the reach).
+                clear_until_ = t_ + best;
+                hit = nullptr;
+                best = H;
             }
         }
         if (!hit) {

@@ -1,0 +1,286 @@
+{
+ "engine": "ngspice",
+ "seconds": 2.0,
+ "results": [
+  {
+   "example": "04_Transistor_switch",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.25966729992069304,
+     "ratio": 7.70216735265024,
+     "reported": 39.598870429367004,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.08943940000608563,
+     "ratio": 22.36152076002205,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.09097949997521937,
+     "ratio": 21.982985183967294,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 21.982985183967294,
+   "spread": 14.65935340737181
+  },
+  {
+   "example": "04_Transistor_switch",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.09101889992598444,
+     "ratio": 21.97346926436574,
+     "reported": 39.58182083635649,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.0893545999424532,
+     "ratio": 22.382742480947318,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.08929809997789562,
+     "ratio": 22.39690430697932,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 22.382742480947318,
+   "spread": 0.4234350426135798
+  },
+  {
+   "example": "74_Optocoupler_PC817_and_4N25",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.9687696000328287,
+     "ratio": 2.064474359984279,
+     "reported": 2.125849596563158,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.9654615999897942,
+     "ratio": 2.0715479517995763,
+     "reported": 2.1377544183582806,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.964773099985905,
+     "ratio": 2.0730262898387397,
+     "reported": 2.13775093497407,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.0715479517995763,
+   "spread": 0.008551929854460738
+  },
+  {
+   "example": "74_Optocoupler_PC817_and_4N25",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 1.0077856000280008,
+     "ratio": 1.9845490945141815,
+     "reported": 2.0406543053718758,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.9593046999070793,
+     "ratio": 2.0848433247473146,
+     "reported": 2.1471224606127657,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 1.0075317999580875,
+     "ratio": 1.9850490079650076,
+     "reported": 2.0483283413294484,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.9850490079650076,
+   "spread": 0.10029423023313311
+  },
+  {
+   "example": "80_MOSFET_low-side_PWM_switch",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.9102797999512404,
+     "ratio": 2.1971266418381807,
+     "reported": 2.256811606199534,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.9035275999922305,
+     "ratio": 2.2135461053067975,
+     "reported": 2.2829775995566095,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.9095708000240847,
+     "ratio": 2.1988392766643803,
+     "reported": 2.2646465264455813,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.1988392766643803,
+   "spread": 0.01641946346861678
+  },
+  {
+   "example": "80_MOSFET_low-side_PWM_switch",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.902642700006254,
+     "ratio": 2.215716141044671,
+     "reported": 2.278737544563178,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.9022120999870822,
+     "ratio": 2.216773638957664,
+     "reported": 2.2826599564286787,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.9009747999953106,
+     "ratio": 2.2198179127878044,
+     "reported": 2.287017215971475,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.216773638957664,
+   "spread": 0.004101771743133309
+  },
+  {
+   "example": "81_Common-emitter_amplifier",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.4280092000262812,
+     "ratio": 4.6727967526800676,
+     "reported": 4.968972652545532,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.4244786000344902,
+     "ratio": 4.711662731260171,
+     "reported": 5.02420894863761,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.42775789997540414,
+     "ratio": 4.675541936490241,
+     "reported": 4.981981583335999,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.675541936490241,
+   "spread": 0.038865978580103544
+  },
+  {
+   "example": "81_Common-emitter_amplifier",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.4271811000071466,
+     "ratio": 4.681855072629713,
+     "reported": 4.963045174343932,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.4353028000332415,
+     "ratio": 4.5945029525361925,
+     "reported": 4.882435278337126,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 0.4209149000234902,
+     "ratio": 4.751554292538432,
+     "reported": 5.043526521047276,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.681855072629713,
+   "spread": 0.15705134000223975
+  }
+ ]
+}

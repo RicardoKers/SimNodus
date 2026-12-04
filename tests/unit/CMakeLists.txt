@@ -4,9 +4,10 @@ target_link_libraries(sim_tests PRIVATE simnodus::sim simnodus::warnings)
 add_test(NAME sim-unit COMMAND sim_tests)
 
 add_executable(engine_tests engine_tests.cpp library_engine_tests.cpp session_engine_tests.cpp session_mcu_tests.cpp
-    remote_session_tests.cpp device_tests.cpp automation_engine_tests.cpp session_events_tests.cpp logic_events_tests.cpp)
+    remote_session_tests.cpp device_tests.cpp automation_engine_tests.cpp session_events_tests.cpp logic_events_tests.cpp
+    transistor_events_tests.cpp)
 target_include_directories(engine_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
-target_link_libraries(engine_tests PRIVATE simnodus::session simnodus::engine_link simnodus::emu simnodus::netlist simnodus::editing simnodus::io simnodus::automation simnodus::warnings)
+target_link_libraries(engine_tests PRIVATE simnodus::session simnodus::analog simnodus::engine_link simnodus::emu simnodus::netlist simnodus::editing simnodus::io simnodus::automation simnodus::warnings)
 target_compile_definitions(engine_tests PRIVATE SIMNODUS_TEST_LIBRARY_DIR="${PROJECT_SOURCE_DIR}/resources/library"
     SIMNODUS_TEST_EXAMPLES_DIR="${PROJECT_SOURCE_DIR}/examples"
     SIMNODUS_SOURCE_ROM_DIR="${PROJECT_SOURCE_DIR}/third_party/esp-rom-elfs")
@@ -83,7 +84,7 @@ add_test(NAME emu-esp32c3 COMMAND esp32c3_tests "${PROJECT_SOURCE_DIR}")
 # Analog engine of experiment E-13 (SN-312): unit cases, the analytic and
 # structural cases of gate G13a and the prototype's golden data
 # (docs/experiments/E-13-plan.md).
-add_executable(analog_tests analog_tests.cpp test_main.cpp)
+add_executable(analog_tests analog_tests.cpp transistor_tests.cpp test_main.cpp)
 target_include_directories(analog_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(analog_tests PRIVATE simnodus::analog simnodus::warnings)
 target_compile_definitions(analog_tests PRIVATE

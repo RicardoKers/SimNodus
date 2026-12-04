@@ -1,5 +1,5 @@
 {
-  "comment": "Scripted runs for tools/compare_engines.py (E-14). Per example number: optional seconds, signals, events (as sim.run takes them), from (where the compared points and the measurements start: after a start-up) and settings (as settings.set takes them), the same on both engines, and why (a note); or skip with the reason. Examples not listed run with their inputs at rest.",
+  "comment": "Scripted runs for tools/compare_engines.py (E-14). Per example number: optional seconds, points (up to 10000: the resolution of the switching instants), switching (true: measure the switching instants and levels), signals, events (as sim.run takes them), from (where the compared points and the measurements start: after a start-up) and settings (as settings.set takes them), the same on both engines, gain (an amplifier's in and out signals and frequency) and why (a note); or skip with the reason. Examples not listed run with their inputs at rest.",
   "examples": {
     "01": {
       "seconds": 0.5,
@@ -15,6 +15,39 @@
           "value": "0"
         }
       ]
+    },
+    "04": {
+      "seconds": 0.5,
+      "from": 0.01,
+      "points": 10000,
+      "switching": true,
+      "signals": [
+        "V(Q1.B)",
+        "I(LED1.A)"
+      ],
+      "events": [
+        {
+          "at": "0.1",
+          "component": "SW1",
+          "value": "1"
+        },
+        {
+          "at": "0.25",
+          "component": "SW1",
+          "value": "0"
+        },
+        {
+          "at": "0.35",
+          "component": "SW1",
+          "value": "1"
+        },
+        {
+          "at": "0.45",
+          "component": "SW1",
+          "value": "0"
+        }
+      ],
+      "why": "SW1 on and off twice (G14b.3), after the start-up, where the floating base settles from the uncharged junction capacitances on the engine and from ngspice's point at t = 0"
     },
     "17": {
       "events": [
@@ -74,6 +107,32 @@
           "value": "0"
         }
       ]
+    },
+    "74": {
+      "seconds": 0.05,
+      "points": 10000,
+      "switching": true,
+      "signals": [
+        "V(U1.C)",
+        "V(U2.C)",
+        "I(R2.1)",
+        "I(R4.1)",
+        "I(R1.1)",
+        "I(R3.1)"
+      ],
+      "events": [
+        {
+          "at": "0.015",
+          "component": "IN1",
+          "value": "1"
+        },
+        {
+          "at": "0.035",
+          "component": "IN1",
+          "value": "0"
+        }
+      ],
+      "why": "IN1 on and off and ten periods of the 200 Hz pulse, with the load and LED currents (G14b.3)"
     },
     "76": {
       "seconds": 0.002,
@@ -189,6 +248,24 @@
           "value": "1"
         }
       ]
+    },
+    "80": {
+      "seconds": 0.05,
+      "from": 0.005,
+      "points": 10000,
+      "switching": true,
+      "why": "forty-five periods of the 1 kHz PWM after the start-up (G14b.3)"
+    },
+    "81": {
+      "seconds": 0.2,
+      "from": 0.1,
+      "points": 10000,
+      "gain": {
+        "in": "V(V2.+)",
+        "out": "V(Q1.C)",
+        "frequency": 1000
+      },
+      "why": "a hundred periods of the 1 kHz sine after C1 has charged (G14b.4)"
     }
   }
 }
