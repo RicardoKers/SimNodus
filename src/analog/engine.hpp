@@ -52,7 +52,7 @@ struct EngineOptions {
     TopologyOptions topology;
     double output_step = 0.0;          // fixed output grid (s); 0: no grid samples
     bool event_samples = true;         // a sample on both sides of every mode event
-    std::size_t cache_capacity = 256;  // topologies kept (LRU)
+    std::size_t cache_capacity = 256;  // topologies kept (LRU), each with its trials
     std::size_t trial_capacity = 4096; // modes + inputs remembered (cleared when full)
     int max_events_per_instant = 1000; // Zeno diagnostic
     int max_consistency_steps = 200;
@@ -143,6 +143,7 @@ private:
         int direction = -1; // -1: fires when g goes below 0
         bool constant = false; // no terms: the value is c (a switch driven by an input)
         Eigen::VectorXcd gamma;
+        Eigen::VectorXd gamma_weight; // modal: weight_i |gamma_i|, for the bounds
         Eigen::VectorXd gamma_real; // fallback: sum h_j Px(j, :)
     };
     struct Watch {
@@ -197,6 +198,7 @@ private:
     struct Entry {
         std::shared_ptr<const Topology> topo;
         std::list<std::string>::iterator lru;
+        std::vector<std::string> trials; // memo keys of the trials on this topology
     };
     std::unordered_map<std::string, Entry> cache_;
     std::list<std::string> lru_;
@@ -222,9 +224,15 @@ private:
     std::vector<Watch> watches_;
     int events_here_ = 0;
     double events_here_t_ = -1.0;
+    // No guard or watch fires before this time while the trajectory, the
+    // forcing and the watches stay as they are (refresh_forcing and
+    // refresh_watches reset it): output samples in a quiet stretch need no
+    // search.
+    double clear_until_ = -1.0;
 
     // Scratch, so that the hot paths do not allocate.
     mutable Eigen::VectorXd sb_, sbd_, seta_;
+    Eigen::VectorXd sviol_; // load() scratch
     Eigen::VectorXd sy_, y1_, xout_;
     Eigen::VectorXcd qtmp_;
     std::vector<int> next_;
@@ -252,6 +260,7 @@ private:
     Stop fire_watch(int watch);
     std::vector<double> watch_before_;
     mutable Eigen::VectorXd xw_;
+    mutable std::vector<double> bound_w_; // find_root scratch
     bool settle();
     void update_pieces(bool initial);
     void emit(bool event);

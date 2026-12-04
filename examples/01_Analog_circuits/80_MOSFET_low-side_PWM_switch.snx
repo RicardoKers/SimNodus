@@ -1,0 +1,292 @@
+{
+  "buses": [],
+  "components": [
+    {
+      "at": [
+        0,
+        0
+      ],
+      "designator": "V1",
+      "id": 1,
+      "mirrored": false,
+      "parameters": {
+        "V": "12"
+      },
+      "rotation": 0,
+      "type": "vdc"
+    },
+    {
+      "at": [
+        10,
+        0
+      ],
+      "designator": "V2",
+      "id": 2,
+      "mirrored": false,
+      "parameters": {
+        "Vhigh": "5",
+        "Vlow": "0",
+        "duty": "30",
+        "f": "1k",
+        "rise": "1u"
+      },
+      "rotation": 0,
+      "type": "vpulse"
+    },
+    {
+      "at": [
+        16,
+        -3
+      ],
+      "designator": "R1",
+      "id": 3,
+      "mirrored": false,
+      "parameters": {
+        "R": "100"
+      },
+      "rotation": 90,
+      "type": "resistor"
+    },
+    {
+      "at": [
+        25,
+        -3
+      ],
+      "designator": "Q1",
+      "id": 4,
+      "mirrored": false,
+      "parameters": {},
+      "rotation": 0,
+      "type": "irlz44n"
+    },
+    {
+      "at": [
+        21,
+        2
+      ],
+      "designator": "R2",
+      "id": 5,
+      "mirrored": false,
+      "parameters": {
+        "R": "10k"
+      },
+      "rotation": 0,
+      "type": "resistor"
+    },
+    {
+      "at": [
+        27,
+        -12
+      ],
+      "designator": "RL",
+      "id": 6,
+      "mirrored": false,
+      "parameters": {
+        "R": "24"
+      },
+      "rotation": 0,
+      "type": "resistor"
+    },
+    {
+      "at": [
+        0,
+        8
+      ],
+      "designator": "GND1",
+      "id": 7,
+      "mirrored": false,
+      "parameters": {},
+      "rotation": 0,
+      "type": "ground"
+    }
+  ],
+  "format": "simnodus-project",
+  "labels": [],
+  "next_id": 20,
+  "notes": [
+    {
+      "at": [
+        0,
+        12
+      ],
+      "id": 19,
+      "text": "A low-side switch: the IRLZ44N connects the 24 ohm load to ground while its gate is high.\nV2 drives the gate through R1 (100 ohm) with 5 V pulses at 1 kHz, 30 % duty; R2 holds the gate\nlow when nothing drives it. Run (F5): the load draws 0.5 A while the MOSFET conducts, 0.15 A\non average. Change V2's duty cycle and watch the mean of I(RL) on the scope."
+    }
+  ],
+  "probes": [
+    {
+      "color": "",
+      "id": 16,
+      "kind": "voltage",
+      "target": {
+        "at": [
+          22,
+          -3
+        ],
+        "item": 4,
+        "pin": "G"
+      }
+    },
+    {
+      "color": "",
+      "id": 17,
+      "kind": "current",
+      "target": {
+        "at": [
+          27,
+          -15
+        ],
+        "item": 6,
+        "pin": "1"
+      }
+    },
+    {
+      "color": "",
+      "id": 18,
+      "kind": "voltage",
+      "target": {
+        "at": [
+          27,
+          -6
+        ],
+        "item": 4,
+        "pin": "D"
+      }
+    }
+  ],
+  "settings": {
+    "cortex_m3_timing": true,
+    "exact_edges": false,
+    "max_step": 9.999999999999999e-06,
+    "mcu_quantum": 0.001,
+    "mode": "interactive",
+    "segment": 1.0,
+    "speed": 1.0,
+    "transient_max_step": 1e-06,
+    "transient_stop": 0.01
+  },
+  "splitters": [],
+  "version": 1,
+  "wires": [
+    {
+      "id": 8,
+      "points": [
+        [
+          10,
+          -3
+        ],
+        [
+          13,
+          -3
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "points": [
+        [
+          19,
+          -3
+        ],
+        [
+          22,
+          -3
+        ]
+      ]
+    },
+    {
+      "id": 10,
+      "points": [
+        [
+          21,
+          -1
+        ],
+        [
+          21,
+          -3
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "points": [
+        [
+          27,
+          -9
+        ],
+        [
+          27,
+          -6
+        ]
+      ]
+    },
+    {
+      "id": 12,
+      "points": [
+        [
+          0,
+          -3
+        ],
+        [
+          0,
+          -18
+        ],
+        [
+          27,
+          -18
+        ],
+        [
+          27,
+          -15
+        ]
+      ]
+    },
+    {
+      "id": 13,
+      "points": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          27,
+          8
+        ],
+        [
+          27,
+          0
+        ]
+      ]
+    },
+    {
+      "id": 14,
+      "points": [
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          8
+        ]
+      ]
+    },
+    {
+      "id": 15,
+      "points": [
+        [
+          21,
+          5
+        ],
+        [
+          21,
+          8
+        ]
+      ]
+    }
+  ]
+}

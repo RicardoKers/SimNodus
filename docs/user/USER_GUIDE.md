@@ -449,9 +449,10 @@ runs and projects until it is turned off, and it changes only while no
 simulation runs.
 
 - It solves circuits of resistors, capacitors, inductors, sources,
-  switches, diodes and LEDs, with or without a microcontroller board, in
-  both modes. A circuit with parts it cannot solve yet (transistors and most
-  integrated circuits) runs on ngspice as before.
+  switches, diodes, LEDs, bipolar transistors and MOSFETs, and subcircuits
+  made of these (a vendor's Darlington array), with or without a
+  microcontroller board, in both modes. A circuit with parts it cannot solve
+  yet (most integrated circuits, the sensors) runs on ngspice as before.
 - In interactive runs, the logic parts run on it as digital elements: the
   gates, the logic chips, the flip-flops, latches, counters and shift
   register, the 7-segment decoders, the 555, the A/D and D/A converters and
@@ -473,7 +474,12 @@ simulation runs.
   *Exact microcontroller edges* shows on and locked in the settings while
   the option is on; the project keeps its own setting for ngspice.
 - Diodes and LEDs are straight segments, an approximation listed in
-  Messages.
+  Messages. A transistor's currents are its ngspice model's at the points of
+  a grid of its two control voltages and straight in between (within a few
+  percent of ngspice in switches and DC); its capacitances keep their
+  zero-bias values and its transit times are left out. In an amplifier this
+  is a teaching approximation: the gain agrees within about 1 %, the
+  distortion only in its order of magnitude.
 - It is experimental: it was measured against ngspice on a set of test
   circuits (experiment E-13), not on every circuit. Where a result matters,
   turn the option off and compare with ngspice.

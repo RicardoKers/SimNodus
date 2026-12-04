@@ -16,15 +16,20 @@
 // Element scope of slice 1 (docs/experiments/E-13-plan.md): R, C, L, K, V
 // and I (DC, PULSE, SIN, PWL, external), E/G/F/H with constant gain, S with
 // an SW model, D as a piecewise-linear fit (approximate, labeled), and B
-// sources that are affine or piecewise affine in the unknowns. Anything else
-// is listed in `unsupported` with the element and the reason.
+// sources that are affine or piecewise affine in the unknowns. E-14 phase 2
+// (SN-322) adds Q (Gummel-Poon) and M (LEVEL 1) as piecewise-linear meshes
+// (transistor.hpp; approximate, labeled) and subcircuits, flattened by the
+// deck reader. Anything else is listed in `unsupported` with the element and
+// the reason.
 #pragma once
 
 #include "analog/deck.hpp"
 #include "analog/expression.hpp"
+#include "analog/transistor.hpp"
 
 #include <Eigen/Core>
 
+#include <array>
 #include <complex>
 #include <map>
 #include <string>
@@ -167,8 +172,13 @@ public:
     // continued run does.
     Eigen::VectorXd initial_charge(const std::vector<double>* node_voltages = nullptr) const;
 
+    // Every capacitor (a, b), -1 for ground: C elements and the transistors'
+    // capacitances.
+    std::vector<std::pair<int, int>> capacitor_edges() const;
+
     const Deck& deck() const { return deck_; }
     const std::vector<DiodeFit>& diode_fits() const { return fits_; }
+    const std::vector<Mesh>& meshes() const { return meshes_; }
     int fit_of(int element) const; // index in diode_fits(), -1 if not a diode
     const Expression* expression_of(int element) const;
 
@@ -178,12 +188,19 @@ public:
         int a = -1, b = -1;      // node unknowns (-1 ground)
         int c = -1, d = -1;      // control nodes (E, G, S)
         int branch = -1;         // own branch unknown (V, L, E, H, B voltage)
-        int control_branch = -1; // F, H
+        int control_branch = -1; // F, H, W
         int first_slot = -1;
         int fit = -1;            // D
         int expr = -1;           // B
         double value = 0.0;
-        double vt = 0.0, vh = 0.0, ron = 1.0, roff = 1e12; // S
+        double vt = 0.0, vh = 0.0, ron = 1.0, roff = 1e12; // S, W (IT, IH)
+        // Q, M: the mesh (meshes()), its control voltages u = V(ctl[0]) -
+        // V(ctl[1]) and w = V(ctl[2]) - V(ctl[3]), and the nodes its currents
+        // enter (Q: collector, base, emitter; M: drain, source), internal
+        // nodes behind the series resistances.
+        int mesh = -1;
+        std::array<int, 4> ctl{-1, -1, -1, -1};
+        std::array<int, 3> term{-1, -1, -1};
     };
     const std::vector<Item>& items() const { return items_; }
 
@@ -192,6 +209,24 @@ private:
     CircuitOptions options_;
     std::vector<Item> items_;
     std::vector<DiodeFit> fits_;
+    std::vector<Mesh> meshes_;
+    // A piecewise-linear junction from a to b: a D element, or a MOSFET's
+    // bulk junction.
+    struct Junction {
+        int a = -1;
+        int b = -1;
+        int fit = 0;
+        int slot = 0;
+    };
+    std::vector<Junction> junctions_;
+    // The transistors' series resistances and capacitances.
+    struct Passive {
+        int a = -1;
+        int b = -1;
+        double value = 0.0;
+    };
+    std::vector<Passive> resistors_;
+    std::vector<Passive> capacitors_;
     std::vector<Expression> exprs_;
     Eigen::MatrixXd E_;
     Eigen::MatrixXd A_static_;

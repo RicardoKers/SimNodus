@@ -6,7 +6,8 @@ add_library(simnodus_analog STATIC
     engine.cpp
     expression.cpp
     pwl_export.cpp
-    topology.cpp)
+    topology.cpp
+    transistor.cpp)
 add_library(simnodus::analog ALIAS simnodus_analog)
 target_include_directories(simnodus_analog PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_include_directories(simnodus_analog SYSTEM PUBLIC "${PROJECT_SOURCE_DIR}/third_party/eigen")
