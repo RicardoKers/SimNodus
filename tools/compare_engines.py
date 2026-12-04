@@ -18,8 +18,10 @@ maximum; the relative difference of the frequency and the difference of the
 duty cycle when both runs measure them. For each run: the engine that ran
 (`status.engine`, with the reason of a fallback) and the wall time.
 
-The full scale has a floor of 1 mV (1 uA for a current), so a signal at rest
-does not turn a few microvolts into a large percentage. The summary line
+The full scale is the signal's span over all its samples on ngspice, with a
+floor of 1 mV (1 uA for a current), so a signal at rest does not turn a few
+microvolts into a large percentage. An example the script marks "skip" is
+listed with the reason and not run. The summary line
 gives, over the example's signals, the worst 95th percentile of the point
 differences, the worst mean difference, and the worst duty and frequency
 differences. The largest and the RMS point differences are in the JSON only:
@@ -139,7 +141,10 @@ def compare(a, b):
              if x[1] is not None and y[1] is not None]
     if not pairs:
         return None
-    lo, hi = min(x for x, _ in pairs), max(x for x, _ in pairs)
+    # The full scale from every sample (min, max), not only the points: a
+    # clock line in bursts can be at rest at every point.
+    lo = min([x for x, _ in pairs] + ([a["min"]] if a.get("min") is not None else []))
+    hi = max([x for x, _ in pairs] + ([a["max"]] if a.get("max") is not None else []))
     floor = 1e-6 if a.get("unit") == "A" else 1e-3  # a signal at rest: 1 mV or 1 uA
     scale = max(hi - lo, abs(hi), abs(lo), floor)
     diffs = sorted(abs(x - y) for x, y in pairs)
@@ -175,6 +180,10 @@ for path in sorted(glob.glob(os.path.join(ROOT, "examples", "[0-9]*", "[0-9][0-9
     if wanted is not None and number not in wanted:
         continue
     script = scripts.get(f"{number:02d}", {})
+    if script.get("skip"):
+        report.append({"example": name, "skipped": script["skip"]})
+        print(f"{name:45} skipped: {script['skip']}", flush=True)
+        continue
     ref = run(path, "ngspice", script)
     ev = run(path, "events", script)
     row = {"example": name, "ngspice": {k: v for k, v in ref.items() if k != "values"},
@@ -210,6 +219,9 @@ if options.markdown:
     lines = ["| Example | Engine | Wall, ngspice | Wall, events | P95 | Mean | Duty (points) | Frequency |",
              "|---|---|---|---|---|---|---|---|"]
     for row in report:
+        if "skipped" in row:
+            lines.append(f"| {row['example']} | skipped: {row['skipped']} | | | | | | |")
+            continue
         ev, ref = row["events"], row["ngspice"]
         engine = ev.get("engine", "error") + (" (fallback)" if ev.get("fallback") else "")
         cell = lambda v: "—" if v is None else f"{v:.3f} %"
