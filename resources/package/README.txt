@@ -1,7 +1,7 @@
 SimNodus - interactive circuit and STM32 simulator for teaching
 ================================================================
 
-Release 0.20 (analog and digital circuits, the Blue Pill / STM32F103
+Release 0.21 (analog and digital circuits, the Blue Pill / STM32F103
 microcontroller, AVR chips and the Arduino UNO, and an experimental
 ESP32-C3 board with Wi-Fi).
 Run simnodus.exe; no installation, account or network access is needed.
@@ -19,6 +19,20 @@ from STM32CubeIDE) in SimNodus's own STM32 emulator: GPIO, EXTI, USART
 watchdogs and CRC. Simulate >
 Debug Firmware with GDB lets STM32CubeIDE debug the firmware while it drives
 the circuit.
+
+New in 0.21: SimNodus's own analog engine, experimental. Simulate >
+Event-Driven Analog Engine (Experimental) solves the circuit without
+ngspice, from one switching instant to the next: microcontroller edges are
+exact, logic parts switch as digital elements, and diodes, transistors,
+motors, regulators and sensors are straight segments and tables; the
+Messages panel names each approximation, and a circuit it cannot solve
+runs on ngspice as before. 79 of the 81 examples run on it, a median of
+three times as fast as on ngspice. ngspice stays the default. Six new
+examples compare the two engines (76 to 81: a gate chain, a flip-flop and a
+counter, 555 timers, a 74HC245 bus, a MOSFET PWM switch and a
+common-emitter amplifier). The Signal Analyzer's Logic tab decodes 1-Wire
+(resets, ROM commands, bytes and searches), and at a 1 us step its plot
+keeps the whole window instead of the last 0.2 s.
 
 New in 0.20: tools for the classroom. File > Examples groups the examples
 in submenus by subject. View > Highlight Net (H) marks every wire, pin and

@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-12-06 (SN-326 merged, E-14 complete: `tanh` and `pwl` of an unknown as segments, tables of one voltage and settled latch nodes, 79 of the 81 examples on the event engine, G14c met with 36's LED at rest accepted by the owner; E-14 phase 4 merged: the report, speed and agreement on all examples, DE14 decided by the owner with ADR 0112; phase 3 merged: the motors on the event engine as sampled sources, 75 of the 81 examples); 2026-12-03 (E-14 phase 2 built: transistors as PWL tables, flattened subcircuits and W switches, examples 80-81; phase 1 merged: logic parts as events, examples 76-79; freeze moved to 2027-01-29 and experiment E-14 approved by the owner; SN-319: Simulate > Event-Driven Analog Engine; SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
+Updated: 2026-12-06 (release 0.21.0 prepared at the owner's request, not published; SN-326 merged, E-14 complete: `tanh` and `pwl` of an unknown as segments, tables of one voltage and settled latch nodes, 79 of the 81 examples on the event engine, G14c met with 36's LED at rest accepted by the owner; E-14 phase 4 merged: the report, speed and agreement on all examples, DE14 decided by the owner with ADR 0112; phase 3 merged: the motors on the event engine as sampled sources, 75 of the 81 examples); 2026-12-03 (E-14 phase 2 built: transistors as PWL tables, flattened subcircuits and W switches, examples 80-81; phase 1 merged: logic parts as events, examples 76-79; freeze moved to 2027-01-29 and experiment E-14 approved by the owner; SN-319: Simulate > Event-Driven Analog Engine; SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
 steps. Replace it, do not append. History of the first development line
 (2026-08-31 → 2026-10-06) is in
 [archive/2026-10-legacy/CURRENT.md](../archive/2026-10-legacy/CURRENT.md);
@@ -8,6 +8,14 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
 
 ## Where we are
 
+- **Release 0.21.0 prepared on 2026-12-06** (the owner's request; branch
+  `release/0.21.0`): E-13's own event-driven analog engine and E-14's
+  logic, transistors, motors, regulators and sensors on it (experimental,
+  Simulate > Event-Driven Analog Engine, SN-319; 79 of the 81 examples;
+  ngspice stays the default), the comparison examples 76-81, the 1-Wire
+  decoder (SN-318) and the analyzer's envelope at a 1 µs step (SN-317).
+  Not published: the owner tests the package, then the tag and the GitHub
+  release at the owner's word.
 - **Freeze moved to 2027-01-29 (owner, 2026-12-03)**: classes start in
   mid-February with theory and simulate from March; rehearsal by
   2027-02-12, go/no-go and 1.0 by 2027-02-26
@@ -382,7 +390,7 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
 **E-14 is complete** (SN-320..SN-326 in `main`,
 [ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md)): the
 event engine, still experimental, runs 79 of the 81 examples. Not released
-since 0.20.0: E-13, SN-317..SN-319 and E-14; a release when the owner asks.
+since 0.20.0: E-13, SN-317..SN-319 and E-14, prepared as 0.21.0 (above).
 SN-325 (the ngspice segment restart) is in the backlog.
 
 0. **AVR track** (experiment E-10, [plan](../experiments/E-10-plan.md),
