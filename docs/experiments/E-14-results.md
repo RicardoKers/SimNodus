@@ -43,10 +43,10 @@ Updated 2026-12-06. Branch `experiment/e14-phase3` (phases 0 to 2 are in
   a pin's drive builds a topology of the whole circuit (phase 3's faster
   topology build fixed it without splitting the circuit); a small-signal
   amplifier (81) runs slower than on ngspice.
-- Waiting for the owner: the reading of G14c (G14c.1 names quantities,
-  not the points of a motor's waveforms, which drift apart on both
-  engines after a load step) and whether phase 3 merges with 65 below
-  ngspice's speed.
+- The owner's reading of 2026-12-06: 65 below ngspice's speed does not
+  hold phase 3 back. G14c.1 is read on the quantities it names, not on
+  the points of a motor's waveforms, which drift apart on both engines
+  after a load step.
 
 ## Environment
 
@@ -645,7 +645,7 @@ window, the differences are in percent of the reference's full scale.
 | ID | Measured | Met |
 |---|---|---|
 | G14c.1 | **41** (windows 0.05-0.7, 0.7-1.4, 1.4-2.0 s): the DC motor's current, mean −0.01/−0.02/−0.02 %, RMS within 0.02 %; the stepper's coil currents, mean within 0.01 %, RMS 0.00 %; the ADC pin PA0 0.00 %. **64** (0.05-0.6, 0.6-1.3, 1.3-2.0 s): the speed (Hall frequency) 0.000/0.000/+0.552 %; the phase currents' mean within 0.21 % and RMS within 0.09 %. **65** (0.05-0.5, 0.5-1.0 s): the speed +0.262/+0.489 %; the phase currents' mean within 0.17 % and RMS within 0.63 %; the current-sense ADC pin PA6, mean −0.04/−0.03 % | yes |
-| G14c.2 | Speed 0, 2 s, median of 3 per round, the event engine's slower configuration against ngspice's faster one (table below): 41 at 3.3 and 3.6 times; 64 at 0.94 to 1.06 times in five rounds alternated with ngspice's, median 1.01; 65 at 0.83 and 0.84 times | 41 yes; 64 a tie within the machine's noise; 65 no |
+| G14c.2 | Speed 0, 2 s, median of 3 per round, the event engine's slower configuration against ngspice's faster one (table below): 41 at 3.3 and 3.6 times; 64 at 0.94 to 1.06 times in five rounds alternated with ngspice's, median 1.01; 65 at 0.83 and 0.84 times | 41 yes; 64 a tie within the machine's noise; 65 no, accepted by the owner on 2026-12-06 |
 | G14c.3 | 41 and 64 meet G14c.1 and G14c.2 with way 1 before the checkpoint | not reached |
 
 For comparison, ngspice at its default step against the same references:
@@ -749,7 +749,8 @@ analog side computes for about 1.13 s and waits for the firmware about
 - The sampled sources: second order in the 20 µs interval; over seconds
   the rotor's angle drifts from ngspice's as ngspice's own runs do at two
   time-step settings.
-- G14c.2 is not met on 65, and on 64 only as a tie.
+- G14c.2 is not met on 65 (the owner's reading of 2026-12-06: it does not
+  hold the phase back), and on 64 only as a tie.
 - Way 2 is not built. The fallbacks need it: 62 (the panel's `exp`, products
   and a division), 22, 36 and 43 (`tanh` of an unknown in the regulators',
   sensors' and comparators' outputs; 43 also products), 63 (the LM317's

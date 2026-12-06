@@ -111,6 +111,10 @@ jobs:
           QT_QPA_PLATFORM: offscreen
           SIMNODUS_ENGINE: build/ci/apps/simnodus/Release/simnodus-engine.exe
         run: |
+          foreach ($log in "build/ci/tests/gui/gui-smoke.txt", "build/ci/tests/gui/gui-editor.txt") {
+            if (Test-Path $log) { Write-Host "== $log (the run under ctest)"; Get-Content $log }
+          }
+          Write-Host "== editor_tests again"
           build/ci/tests/gui/Release/editor_tests.exe -o editor-log.txt,txt -o -,txt
           Write-Host "exit code $LASTEXITCODE"
           Get-Content editor-log.txt

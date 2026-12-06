@@ -57,13 +57,13 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
     65 run on the engine: 74 of 81 ([results](../experiments/E-14-results.md#phase-3-sn-323)).
     G14c.1 met on all three against ngspice converged (speed within
     0.55 %, phase currents' mean within 0.21 % and RMS within 0.63 %).
-    G14c.2: 41 at 3.3x the faster ngspice configuration, 64 a tie (0.94x to
-    1.06x in five alternating rounds), 65 not met (0.83x). Found and fixed: switching instants inside a
-    step drawn as ramps in the history (64's floating phase), the topology
-    build's speed (example 28 now faster than ngspice without splitting).
-    Way 2 (PWL of the functions) not built: 22, 36, 42, 43, 62 and 63 stay
-    on ngspice. Waiting for the owner: the reading of G14c and whether the
-    phase merges with 65 below ngspice's speed.
+    G14c.2: 41 at 3.3x the faster ngspice configuration, 64 a tie (0.94x
+    to 1.06x in five alternating rounds), 65 not met (0.83x), which the
+    owner accepted on 2026-12-06. Found and fixed: switching instants
+    inside a step drawn as ramps in the history (64's floating phase), the
+    topology build's speed (example 28 now faster than ngspice without
+    splitting). Way 2 (PWL of the functions) not built: 22, 36, 42, 43, 62
+    and 63 stay on ngspice. To merge at the owner's word once CI passes.
 - **SN-319 (owner's request of 2026-12-03)**: Simulate > Event-Driven
   Analog Engine (Experimental) turns the E-13 engine on and off without the
   environment variable: an application setting, never the project's; the

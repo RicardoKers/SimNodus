@@ -12,6 +12,7 @@ All entries describe actual repository changes, not promised simulator capabilit
 ### Changed (2026-12-06, SN-323)
 
 - **The event engine builds a topology faster**: products with the structure's mostly unit columns cost a few columns instead of n³, a clearly regular block is factored with partial pivoting (the full-pivoting rank decision stays for the others), and only the columns of the sources' vector that can be nonzero are solved (56 of 173 on example 65). The session reads only the unknowns it records and watches. The unit and engine tests pass unchanged; the last two changes leave examples 64 and 65 the same to the last bit.
+- **The GUI tests keep each run's log in a file under ctest** (`tests/gui/gui-smoke.txt` and `gui-editor.txt` in the build tree), and Windows CI prints them after a failure: a test process that ctest starts on Windows has no console, so QtTest's output did not reach ctest's log and a failing case went unnamed.
 
 ### Fixed (2026-12-06, SN-323)
 
