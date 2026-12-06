@@ -44,8 +44,10 @@ Updated 2026-12-06. Branch `experiment/e14-phase4` (phases 0 to 3 are in
   on all 75 a median of 3.0 times the faster ngspice configuration (five
   below 1: 68, 44, 65, 38 and 64, where ngspice's averaged edges pay) and
   faster than ngspice with exact edges on all 75; the proposal for DE14
-  with [ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md)
-  (proposed). Waiting for the owner's decision.
+  with [ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md).
+- **DE14 decided** by the owner on 2026-12-06: (A), (B) and (C) as
+  proposed, with (C1); ADR 0112 accepted. SN-326 (way 2 in one dimension
+  for 22, 36 and 63) is next, under G14c, checkpoint 2027-01-15.
 - Findings for the owner: ngspice draws and measures a fast exact edge as a
   ramp up to its next time point (example 68, a 20 kHz PWM: 59.6 % against
   the firmware's 68.8 %; examples 38 and 40, a 30 µs ramp on a 1-Wire
@@ -58,7 +60,7 @@ Updated 2026-12-06. Branch `experiment/e14-phase4` (phases 0 to 3 are in
   hold phase 3 back. G14c.1 is read on the quantities it names, not on
   the points of a motor's waveforms, which drift apart on both engines
   after a load step.
-- Next: DE14, the owner's decision on (A), (B) and (C).
+- Next: SN-326, `tanh` and `pwl` of an unknown as segments (DE14 (C1)).
 
 ## Environment
 
@@ -931,8 +933,9 @@ staged by `python tools/fetch_backends.py` and a Release build in
 
 ### Decision DE14: the proposal
 
-With [ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md)
-(proposed).
+The owner accepted (A), (B) and (C), with (C1), on 2026-12-06;
+[ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md) records
+the decision.
 
 - **(A) Keep phases 1, 2 and 3 in the experimental option: yes.** Their
   gates are met (G14c.2 on 65 by the owner's reading), and they are in

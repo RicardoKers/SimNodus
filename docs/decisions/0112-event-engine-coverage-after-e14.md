@@ -1,7 +1,7 @@
 # ADR 0112: The event engine after E-14: logic, transistors and motors in the experimental option
 
-Date: 2026-12-06. Status: **proposed** (decision DE14, waiting for the
-owner).
+Date: 2026-12-06. Status: **accepted** (decision DE14, the owner,
+2026-12-06: A, B and C as proposed, with (C1)).
 
 ## Context
 
@@ -41,7 +41,7 @@ gate was met:
 
 ## Decision
 
-Proposed for the owner:
+The owner accepted all three on 2026-12-06, with (C1).
 
 - **(A) Keep phases 1, 2 and 3 in the experimental option.** They are in
   `main` already. The option stays experimental through 1.0, ngspice stays
@@ -103,4 +103,4 @@ Proposed for the owner:
 - (C2) After 1.0, or earlier if students' circuits often need products of
   unknowns (the fallback notes name them).
 
-Tasks SN-320..SN-324 (and SN-326 if (C1) is accepted); experiment E-14.
+Tasks SN-320..SN-324 and SN-326; experiment E-14.

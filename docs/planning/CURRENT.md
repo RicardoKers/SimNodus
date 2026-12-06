@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-12-06 (E-14 phase 4: the report, speed and agreement on all examples, DE14 proposed with ADR 0112; phase 3 merged: the motors on the event engine as sampled sources, 75 of the 81 examples); 2026-12-03 (E-14 phase 2 built: transistors as PWL tables, flattened subcircuits and W switches, examples 80-81; phase 1 merged: logic parts as events, examples 76-79; freeze moved to 2027-01-29 and experiment E-14 approved by the owner; SN-319: Simulate > Event-Driven Analog Engine; SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
+Updated: 2026-12-06 (E-14 phase 4: the report, speed and agreement on all examples, DE14 decided by the owner with ADR 0112; phase 3 merged: the motors on the event engine as sampled sources, 75 of the 81 examples); 2026-12-03 (E-14 phase 2 built: transistors as PWL tables, flattened subcircuits and W switches, examples 80-81; phase 1 merged: logic parts as events, examples 76-79; freeze moved to 2027-01-29 and experiment E-14 approved by the owner; SN-319: Simulate > Event-Driven Analog Engine; SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
 steps. Replace it, do not append. History of the first development line
 (2026-08-31 → 2026-10-06) is in
 [archive/2026-10-legacy/CURRENT.md](../archive/2026-10-legacy/CURRENT.md);
@@ -71,12 +71,12 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
     compared within 1 % at every point and the rest by named cause; speed a
     median of 3.0 times the faster ngspice configuration (five below 1: 68,
     44, 65, 38, 64, where ngspice's averaged edges pay) and faster than
-    ngspice with exact edges on all 75. DE14 proposed with
-    [ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md):
-    (A) keep phases 1-3 in the option; (B) the default decided after the
-    first term on six recorded points; (C) way 2 in one dimension (`tanh`
-    and `pwl` of an unknown: 22, 36, 63) before the freeze as SN-326,
-    products, `exp` and `ddt` after 1.0. Waiting for the owner.
+    ngspice with exact edges on all 75. DE14 decided by the owner on
+    2026-12-06 ([ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md)):
+    (A) phases 1-3 stay in the option; (B) the default decided after the
+    first term on six recorded points; (C1) way 2 in one dimension (`tanh`
+    and `pwl` of an unknown: 22, 36, 63) before the freeze as SN-326;
+    (C2) products, `exp` and `ddt` after 1.0.
 - **SN-319 (owner's request of 2026-12-03)**: Simulate > Event-Driven
   Analog Engine (Experimental) turns the E-13 engine on and off without the
   environment variable: an application setting, never the project's; the
@@ -365,10 +365,10 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
 
 ## Next steps
 
-**First: DE14**, the owner's decision on E-14's proposal
-([ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md)); with
-(C1), SN-326: `tanh` and `pwl` of an unknown as segments for 22, 36 and 63
-under G14c, checkpoint 2027-01-15. SN-325 (the ngspice segment restart) is
+**First: SN-326** (DE14 (C1),
+[ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md)): `tanh`
+and `pwl` of an unknown as segments for 22, 36 and 63 under G14c,
+checkpoint 2027-01-15, end 01-22, merged at the owner's word. SN-325 (the ngspice segment restart) is
 in the backlog.
 
 0. **AVR track** (experiment E-10, [plan](../experiments/E-10-plan.md),
