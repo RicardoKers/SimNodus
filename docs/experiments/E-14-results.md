@@ -5,8 +5,8 @@ work; a gate is marked met only with its numbers here.
 
 ## Status
 
-Updated 2026-12-06. Branch `experiment/e14-phase3` (phases 0 to 2 are in
-`main`: pull requests #356 to #359).
+Updated 2026-12-06. Branch `experiment/e14-phase4` (phases 0 to 3 are in
+`main`: pull requests #356 to #360).
 
 - Done: phase 0 (SN-320): `tools/compare_engines.py` and its reports on the
   75 examples; `sim.run` and `sim.start` take `"engine"` and report
@@ -25,7 +25,7 @@ Updated 2026-12-06. Branch `experiment/e14-phase3` (phases 0 to 2 are in
   72 of the 81 examples run on the event engine. Gate G14b:
   met, the speed on example 80 by 3 %. Found and fixed: memory held by
   remembered trials, the root search's speed.
-- Built: phase 3 (SN-323, research), the plan's way 1 as sampled sources
+- Done: phase 3 (SN-323, research), the plan's way 1 as sampled sources
   (the motors' back-EMF, torque, load and Hall sensors held as straight
   lines between exact evaluations at every event and at least every 20 µs)
   and nodes the inputs alone decide solved exactly; examples 41, 64 and 65
@@ -35,18 +35,30 @@ Updated 2026-12-06. Branch `experiment/e14-phase3` (phases 0 to 2 are in
   on 65 (0.83); G14c.3 not reached. Found and fixed: switching instants
   inside a step drawn as ramps in the history, the topology build's
   speed (example 28 now faster than ngspice). Way 2 (PWL of the
-  functions) not built: 22, 36, 42, 43, 62 and 63 stay on ngspice.
+  functions) not built: 22, 36, 42, 43, 62 and 63 stay on ngspice. In
+  `main` since 2026-12-06 (pull request #360), 65's speed accepted by the
+  owner.
+- Built: phase 4 (SN-324), the [conclusions](#phase-4-sn-324-conclusions):
+  the gates, 75 of the 81 examples on the event engine, 57 of the 74
+  compared within 1 % at every point and the rest by named cause; speed
+  on all 75 a median of 3.0 times the faster ngspice configuration (five
+  below 1: 68, 44, 65, 38 and 64, where ngspice's averaged edges pay) and
+  faster than ngspice with exact edges on all 75; the proposal for DE14
+  with [ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md)
+  (proposed). Waiting for the owner's decision.
 - Findings for the owner: ngspice draws and measures a fast exact edge as a
   ramp up to its next time point (example 68, a 20 kHz PWM: 59.6 % against
   the firmware's 68.8 %; examples 38 and 40, a 30 µs ramp on a 1-Wire
   line); example 28 is slower on the event engine because every change of
   a pin's drive builds a topology of the whole circuit (phase 3's faster
   topology build fixed it without splitting the circuit); a small-signal
-  amplifier (81) runs slower than on ngspice.
+  amplifier (81) runs slower than on ngspice at rest (2.5 times faster on
+  its scripted run, phase 4).
 - The owner's reading of 2026-12-06: 65 below ngspice's speed does not
   hold phase 3 back. G14c.1 is read on the quantities it names, not on
   the points of a motor's waveforms, which drift apart on both engines
   after a load step.
+- Next: DE14, the owner's decision on (A), (B) and (C).
 
 ## Environment
 
@@ -728,7 +740,9 @@ analog side computes for about 1.13 s and waits for the firmware about
   variation only on 64 (the worst mean from 2.05 % to 0.54 %), 80 (from
   0.033 % to 0.003 %) and 38, whose 95th percentile went from 0.001 % to
   1.19 % with its mean unchanged: about 5 % of its points fall on I2C
-  traffic, which ngspice draws as ramps between its sparse points.
+  traffic, which ngspice draws as ramps between its sparse points. (Phase
+  4 found that 38's 95th percentile varies from run to run, 0.0002 % to
+  0.31 % on the merged build: the 1.19 % was most likely such a run.)
 - **Building a topology.** 65's circuit has 173 unknowns and 5 states; its
   regular block A22 is 168 × 168. Products with the structure's mostly unit
   columns now cost a few columns instead of n³; a clearly regular block is
@@ -759,3 +773,209 @@ analog side computes for about 1.13 s and waits for the firmware about
   windows and publishes its time at each window's end, so the analog side
   waits up to a window each time (on 65 about 0.28 s per simulated second,
   over 1.13 s of its own work). ngspice's path shares it.
+
+## Phase 4 (SN-324): conclusions
+
+Measured on `main` at the merge of phase 3 (ee36af3), Release build, on the
+owner's laptop (Environment above).
+
+### The gates
+
+| Phase | Gate | Result | In `main` |
+|---|---|---|---|
+| 0 (SN-320) | none (tools and inventory) | `sim.run` and `sim.start` choose the engine; `tools/compare_engines.py` and its reports; the 21 fallback examples assigned to phases | pull requests #356, #357 |
+| 1 (SN-321) | G14a | **met** (G14a.2 with an LED load by the owner's reading of 2026-12-03): 39 parts with the same settled levels as their SPICE models in every case compared; a gate's 50 % crossing about 0.6 ns after ngspice's, four in a chain within ngspice's spread; the 555's period within 0.09 %; 5.8x to 88x the faster ngspice configuration | #358, 2026-12-03 |
+| 2 (SN-322) | G14b | **met** (80's speed by 3 %): Ic within 1.73 %, Vce(sat) within 5.5 mV, Id within 1.90 % of full scale, RDS(on) within 0.7 %; switching currents within 0.22 % and instants within 0.66 output steps; an amplifier's gain within 0.72 %; ten minutes of 74 flat; 1.03x to 3.7x the faster ngspice configuration | #359, 2026-12-04 |
+| 3 (SN-323) | G14c | G14c.1 **met** (the motors' speed within 0.55 %, their phase currents within 0.63 % of full scale, against ngspice converged); G14c.2 met on 41 (3.3x), a tie on 64 (median 1.01), not met on 65 (0.83x), which the owner accepted on 2026-12-06; G14c.3 not reached (41 and 64 met way 1 before the checkpoint). Way 1 only; way 2 not built | #360, 2026-12-06 |
+
+### Coverage of the 81 examples
+
+`tools/compare_engines.py` on all 81 examples with their scripts
+([evidence](evidence/E-14-compare-final.json),
+[table](evidence/E-14-compare-final.md)) and `tools/examples_pass.py` on
+each engine ([events](evidence/E-14-examples-pass-events.json),
+[ngspice](evidence/E-14-examples-pass-ngspice.json)):
+
+- **75 of the 81 run on the event engine** (54 of 75 before E-14): the
+  comparison ran 74 of them; 44 is skipped there (its serial port) and runs
+  on the engine in the examples pass.
+- **6 fall back to ngspice**, each with the Info note naming why:
+
+| Example | What the engine refuses |
+|---|---|
+| 22 Regulators and reference | `tanh` of an unknown (two regulators' outputs) |
+| 36 Sensors (LM35, NTC, LDR, Hall) | `tanh` of an unknown (a sensor's state and output) |
+| 63 Li-ion charger (LM317) | `tanh` of an unknown (the regulator) and `pwl` of an unknown (the cell) |
+| 43 Automation (inductive, 4-20 mA) | `tanh` of an unknown and products of two unknowns (the sensors' gated outputs) |
+| 42 Buzzers | `tanh` of an unknown and `ddt` (the buzzer's drive) |
+| 62 Solar panel (MPPT) | `exp` of unknowns, products of two unknowns and a division by an unknown (the panel) |
+
+- **Agreement** on the 74 compared: 57 within 1 % of full scale at the
+  95th percentile and in the mean (58 at the 95th percentile, 66 in the
+  mean). The others, by cause, all named in the phases above:
+  - the diodes' and LEDs' PWL fit (E-13 G13a.4): 07, 10, 19, 24, 45, 60
+    (1.6 % to 3.8 % at the 95th percentile);
+  - ngspice drawing a fast exact edge as a ramp to its next point: the
+    PWMs 13, 14, 16, 52 and 68 (36 % to 85 % at the 95th percentile, the
+    points inside an edge on ngspice; 68's duty 21 points) and 40's 1-Wire
+    line (1.05 % in the mean);
+  - 04's floating base (the transistors' capacitances at zero bias, 7.2 %);
+  - 78's capacitor phase (ngspice's step makes each period 0.05 % shorter,
+    1.24 %);
+  - the motors: 41's L298 outputs (1.62 % at the 95th percentile, the
+    flyback diodes' leakage setting the floating pair's common mode), and
+    the points of 64's and 65's waveforms, which drift apart with the
+    rotor's angle after a load step while the quantities G14c.1 names
+    agree (above).
+- **Against phase 3's report** nothing changed beyond run-to-run
+  variation except 38 (its I2C lines): 1.19 % at the 95th percentile
+  there, 0.0002 % here, its mean 0.46 % in both. In four runs of the merged
+  build its 95th percentile read 0.0005 %, 0.0003 %, 0.31 % and 0.0002 %:
+  about 5 % of its points fall on I2C traffic, which starts at slightly
+  different instants from run to run. Phase 3's 1.19 %, from the build
+  before the engine's samples were batched, was most likely such a run;
+  the settle samples it was attributed to are still there.
+- **The examples pass**: on both engines every example opens, checks and
+  runs 3 s, and the messages are the same on both apart from the engine's
+  own note: 75 without a message on each engine, and the same notes on
+  six (the 5 V parts driven from 3.3 V in 26, 40, 48 and 69, 57's BODS,
+  59's differential ADC).
+
+### Speed on all 75 examples
+
+`tests/experiments/analog-engine/baseline.py --script` on the 75 examples
+the event engine runs, speed 0, 2 s of each example's scripted run (at rest
+where it has no script), median of 3, the averaged and exact edge
+configurations on each engine
+([events](evidence/E-14-speed-final-events.json),
+[ngspice](evidence/E-14-speed-final-ngspice.json)). The engines' runs were
+not alternated, so a factor within about 5 % of 1 is a tie.
+
+- **Against ngspice's faster configuration** (the gates' measure): a median
+  of 3.0 times; 70 of the 75 at 1.02 or more (24 and 39 the closest), from
+  1.02 to 40 (23); the logic examples of phase 1 from 5.8 (75) to 40.
+- **Against ngspice with exact edges**, the edges the event engine always
+  takes (DE13 (B)): all 75 faster, from 1.02 (24) to 40 (23), a median of
+  3.5.
+**The five below 1** are those where ngspice's averaged edges pay most:
+
+| Example | ngspice, averaged | ngspice, exact | Event engine, slower configuration | Factor | Against exact edges |
+|---|---|---|---|---|---|
+| 68 STM32F407 PWM, ADC, DAC (a 20 kHz PWM) | 1.39x | 0.21x | 0.69x | 0.50 | 3.2 |
+| 44 Blue Pill and the computer's serial port | 0.77x | 0.22x | 0.45x | 0.58 | 2.0 |
+| 65 PMSM, field-oriented control | 0.83x | 0.08x | 0.68x | 0.81 | 8.9 |
+| 38 I2C OLED, BMP280, DS3231 | 3.91x | 1.39x | 3.25x | 0.83 | 2.3 |
+| 64 BLDC, six-step | 1.06x | 0.05x | 1.03x | 0.97 | 23 |
+
+On the event engine every edge of a PWM or a bus is an event, and a
+bridge's or an output's change a new mode. With averaged edges ngspice
+gives a step that contains edges the pin's average drive over it
+([ADR 0091](../decisions/0091-step-averaged-pin-drive.md)), so it takes no
+time point at an edge and draws it as a ramp (the comparisons of 68 and
+the PWMs above). With exact edges ngspice is 2.0 to 23 times slower than
+the event engine on these five.
+
+81, the amplifier, slower than ngspice in phase 2's table (0.78x, at
+rest), runs its scripted run at 2.5 times; the two runs differ in their
+inputs, so they are not compared.
+
+### Errors, by source
+
+| Source | Where it shows | Size |
+|---|---|---|
+| Logic outputs as steps (phase 1) | an output steps after the SPICE model's delay instead of following its RC ramp (G14a.3) | the 50 % crossing about 0.6 ns after ngspice's per gate and within ngspice's own spread over four gates; the edge's shape is not ngspice's |
+| Logic levels (phase 1) | settled outputs against the SPICE models (G14a.1, G14a.2) | 1.8 × 10⁻¹² mV unloaded; 1.8 mV with an LED, all of it the LED's fit |
+| Transistor tables (phase 2) | DC curves against the same models in ngspice (G14b.1, G14b.2) | Ic within 1.73 %, Vce(sat) within 5.5 mV, Id within 1.90 % of full scale, RDS(on) within 0.7 % |
+| Transistor charges (phase 2) | capacitances at zero bias, at the terminals, no transit times | a saturated transistor turns off faster than on ngspice; 04's floating base 7.2 % at the 95th percentile; an amplifier's gain within 0.72 %, its distortion 0.04 % against 0.08 % |
+| Sampled sources (phase 3) | the motors' functions held as straight lines between exact evaluations (at least every 20 µs) | second order in the interval (a `tanh` discharge 63 µV off at 20 µs); the motors' speed within 0.55 % and phase currents within 0.63 % of full scale; over seconds the rotor's angle drifts from ngspice's as ngspice's own runs do at two time-step settings |
+| Diodes and LEDs (E-13) | the PWL fit against the exponential diodes | currents tens of percent off between the fit's knots; on the examples 1.6 % to 3.8 % at the 95th percentile |
+| Recording | points on the output step, on both sides of every mode event and where a fast step has settled | an edge is a step at its instant on the event engine; ngspice's points inside an edge are where the comparisons of the PWMs differ (above) |
+
+### Reproduction
+
+From a developer shell at the repository root, with the ngspice runtime
+staged by `python tools/fetch_backends.py` and a Release build in
+`build/release`:
+
+| What | Command |
+|---|---|
+| The unit tests of the phases | `ctest --test-dir build/dev` (`sim-unit`: `logic_events_tests.cpp`, `transistor_events_tests.cpp`, `session_events_tests.cpp`; `analog-unit`: `transistor_tests.cpp`, `held_events_tests.cpp`) |
+| The comparison | `python tools/compare_engines.py --build-dir build/release --examples all --seconds 1 --points 2000 --script tools/compare_engines.json --json out.json --markdown out.md` |
+| The speed | `python tests/experiments/analog-engine/baseline.py --build-dir build/release --examples <list> --configs averaged,exact --seconds 2 --repeat 3 --script --json out.json`, with `SIMNODUS_ANALOG_ENGINE=events` or `ngspice` |
+| The examples pass | `python tools/examples_pass.py --build-dir build/release --json out.json`, once with `SIMNODUS_ANALOG_ENGINE=events` |
+| A finer hold step | `SIMNODUS_EVENTS_HOLD_STEP=<seconds>` (phase 3's measurements) |
+
+### Limitations and what was not tested
+
+- **Linux.** The pull requests' CI (Ubuntu 24.04, GCC, its ngspice
+  package) built every phase with warnings as errors and passed `ctest`;
+  the comparisons, the speeds, the examples pass and the soak ran only on
+  Windows, on the owner's laptop.
+- **The examples, not students' circuits.** Every measurement is on the 81
+  examples and the unit tests' circuits. A student's circuit can combine
+  parts in ways the examples do not (two transistors switching
+  independently multiply the topologies, bounded by the cache; a
+  transistor at the edge of saturation in a feedback loop).
+- **Speed** on this laptop varies by about 5 % between runs; the gates'
+  speeds are medians of three runs, 64's of five alternating rounds.
+- **The references.** Phases 1 and 2 compare the examples with ngspice at
+  their own step settings, with exact edges, and the unit tests with ngspice's reference
+  settings; phase 3 with ngspice converged (1 µs; 0.5 µs on 65).
+- **Not built:** way 2 (PWL of the functions) and way 3 (a local implicit
+  step) of phase 3; `pwl` and `ddt` of an unknown; splitting a circuit at
+  its fixed nodes (no longer needed by example 28). SN-325, the ngspice
+  segment restart that adds a clock edge to example 37 on ngspice, is in
+  the backlog.
+- **No manual test** of the phases in the application was recorded here;
+  the GUI tests and the offscreen smoke test ran on every phase.
+
+### Decision DE14: the proposal
+
+With [ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md)
+(proposed).
+
+- **(A) Keep phases 1, 2 and 3 in the experimental option: yes.** Their
+  gates are met (G14c.2 on 65 by the owner's reading), and they are in
+  `main` already, each merged at the owner's word. The option stays
+  experimental through 1.0, ngspice stays the default and the fallback, and
+  the run's note names every approximation.
+- **(B) The event engine as the default after the classroom release: not
+  yet; decide after the first term.** No change before 1.0, as the plan
+  says. The evidence that would justify it, recorded now so
+  that it is not chosen after the fact:
+  1. **Agreement.** Every example runs on the engine or falls back with its
+     note; on each, the quantities a lesson reads (levels, currents,
+     frequencies, duty cycles, speeds, codes) within 1 % of ngspice
+     converged, the rest explained by a named approximation. Today 75 of
+     81 run on it and 57 of the 74 compared are within 1 % at every point.
+  2. **Speed.** At least ngspice with exact edges on every example it runs
+     (met today on all 75), and the examples where ngspice's averaged edges
+     are faster (today 68, 44, 38 and the motors) either caught up or
+     accepted as the price of exact edges.
+  3. **Students' circuits.** The circuits of the first term's lab sessions
+     (about twenty, chosen by the owner) through `tools/compare_engines.py`:
+     no difference beyond the named approximations, and no run stopped by
+     the chattering or Zeno diagnostics.
+  4. **Use.** A term with the option offered, and no difference reported
+     that matters to a lesson.
+  5. **Linux.** The comparison and the examples pass run on Linux too.
+  6. **The LEDs' fit.** Whether an LED's current off by up to 2.4 % (24, a
+     meter's reading) is acceptable by default, or the fit needs more
+     segments.
+- **(C) Phase 3's remaining ways.** Recommended:
+  - **(C1) Way 2 in one dimension, before the freeze.** `tanh` of an
+    unknown and `pwl` of an unknown as linear segments with events at
+    their boundaries, as the diodes are, the count chosen for a stated
+    error, under G14c as recorded (G14c.1 and G14c.2) on 22, 36 and 63,
+    whose only refusals they are; the plan's checkpoint (2027-01-15) and
+    end (01-22) for phase 3 kept; merged at the owner's word (SN-326). It
+    would bring the coverage to 78 of the 81. `tanh` also appears in 42 and
+    43, which need more.
+  - **(C2) Products of two unknowns, `exp` and `ddt` after 1.0, as
+    research** (43 and 62; 42's buzzer): a product is a two-dimensional
+    table like a transistor's (phase 2: about 2000 triangles each) and the
+    panel has several, so the topologies would multiply as 74's did.
+  - **(C3) Way 3, a local implicit step: not built**, as the plan said: it
+    would make the engine a stepping solver for those elements.
+  - The alternative to (C1) is to stop here: the six stay on ngspice, as
+    they run today, until after 1.0.

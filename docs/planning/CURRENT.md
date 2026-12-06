@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-12-06 (E-14 phase 3 built: the motors on the event engine as sampled sources and solved nodes, 74 of the 81 examples; switching instants inside a step drawn as steps; phase 2 merged); 2026-12-03 (E-14 phase 2 built: transistors as PWL tables, flattened subcircuits and W switches, examples 80-81; phase 1 merged: logic parts as events, examples 76-79; freeze moved to 2027-01-29 and experiment E-14 approved by the owner; SN-319: Simulate > Event-Driven Analog Engine; SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
+Updated: 2026-12-06 (E-14 phase 4: the report, speed and agreement on all examples, DE14 proposed with ADR 0112; phase 3 merged: the motors on the event engine as sampled sources, 75 of the 81 examples); 2026-12-03 (E-14 phase 2 built: transistors as PWL tables, flattened subcircuits and W switches, examples 80-81; phase 1 merged: logic parts as events, examples 76-79; freeze moved to 2027-01-29 and experiment E-14 approved by the owner; SN-319: Simulate > Event-Driven Analog Engine; SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
 steps. Replace it, do not append. History of the first development line
 (2026-08-31 → 2026-10-06) is in
 [archive/2026-10-legacy/CURRENT.md](../archive/2026-10-legacy/CURRENT.md);
@@ -48,7 +48,8 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
     ([results](../experiments/E-14-results.md#phase-2-sn-322)). Found and
     fixed: memory held by remembered trials (74 grew 40 MB in three
     minutes), the root search's speed (example 80 from 0.68x to 2.29x).
-  - Phase 3 (SN-323, research), branch `experiment/e14-phase3`: way 1 as
+  - Phase 3 (SN-323, research), pull request #360, in `main` since
+    2026-12-06: way 1 as
     *sampled* sources (a part's file lists them: the motors' back-EMF,
     torque, load and Hall sensors, the steppers' angle), evaluated exactly
     at every event and input change and at least every 20 µs and held as
@@ -63,7 +64,19 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
     inside a step drawn as ramps in the history (64's floating phase), the
     topology build's speed (example 28 now faster than ngspice without
     splitting). Way 2 (PWL of the functions) not built: 22, 36, 42, 43, 62
-    and 63 stay on ngspice. To merge at the owner's word once CI passes.
+    and 63 stay on ngspice.
+  - Phase 4 (SN-324), branch `experiment/e14-phase4`: the
+    [conclusions](../experiments/E-14-results.md#phase-4-sn-324-conclusions)
+    measured on `main`: 75 of 81 examples on the engine, 57 of the 74
+    compared within 1 % at every point and the rest by named cause; speed a
+    median of 3.0 times the faster ngspice configuration (five below 1: 68,
+    44, 65, 38, 64, where ngspice's averaged edges pay) and faster than
+    ngspice with exact edges on all 75. DE14 proposed with
+    [ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md):
+    (A) keep phases 1-3 in the option; (B) the default decided after the
+    first term on six recorded points; (C) way 2 in one dimension (`tanh`
+    and `pwl` of an unknown: 22, 36, 63) before the freeze as SN-326,
+    products, `exp` and `ddt` after 1.0. Waiting for the owner.
 - **SN-319 (owner's request of 2026-12-03)**: Simulate > Event-Driven
   Analog Engine (Experimental) turns the E-13 engine on and off without the
   environment variable: an application setting, never the project's; the
@@ -352,12 +365,11 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
 
 ## Next steps
 
-**First: E-14 phase 2 (SN-322)**: G14b met; to be merged at the owner's word. Then phase 3 (SN-323,
-research, stopping criterion on 2027-01-15): products and smooth functions
-of unknowns (`tanh` in the sensors and the LM317, examples 43 and 63),
-`pwl` of an unknown and, if the owner agrees, splitting a circuit at its
-fixed nodes (example 28), with comparison examples (gate G14c). SN-325 (the ngspice segment
-restart) is in the backlog.
+**First: DE14**, the owner's decision on E-14's proposal
+([ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md)); with
+(C1), SN-326: `tanh` and `pwl` of an unknown as segments for 22, 36 and 63
+under G14c, checkpoint 2027-01-15. SN-325 (the ngspice segment restart) is
+in the backlog.
 
 0. **AVR track** (experiment E-10, [plan](../experiments/E-10-plan.md),
    [results](../experiments/E-10-results.md); tasks SN-255..SN-263 in the
