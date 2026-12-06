@@ -1031,10 +1031,14 @@ double advance_to(Context& cx, double target, double timeout_s)
     if (session.status().sim_time >= target) {
         session.pause();
     } else {
+        // Resume also while it still shows "Running": a pause asked for
+        // (sim.pause, a timed-out advance) is taken at the run's next point and
+        // would stop it there, short of the target. Resume first, then the
+        // target: the other order lets a fast run reach the target and pause
+        // before the resume arrives (the engine process takes them as
+        // messages), and the resume would then undo that pause.
+        session.resume();
         session.pause_at(target);
-        if (session.status().state == sim::RunState::Paused) {
-            session.resume();
-        }
         for (;;) {
             const auto st = session.status();
             if (!session.active() || (st.state == sim::RunState::Paused && st.sim_time >= target)) {

@@ -1,11 +1,11 @@
-<!-- source: USER_GUIDE.md sha256 641008d47007eeb79c445d75e32ac2e266df347dfc1082c94d4b31fdf0effe44 -->
+<!-- source: USER_GUIDE.md sha256 9bca514fcb0b7d2ecf06ff3673bec3cf06712d39ccec2519b8a37cd20b967712 -->
 # Guia do usuário do SimNodus
 
 O SimNodus é um simulador para sala de aula: você desenha um circuito, aperta
 F5 e ele continua rodando enquanto você pressiona botões, gira
 potenciômetros e observa LEDs, medidores e o Analisador de sinais. Uma placa
 Blue Pill (STM32F103C8) pode executar o seu próprio firmware dentro do
-circuito. Este guia descreve a versão 0.20. Para
+circuito. Este guia descreve a versão 0.21. Para
 montar um primeiro circuito em cinco minutos, veja o
 [início rápido](QUICK_START.md); para todos os detalhes do microcontrolador
 simulado, veja [MICROCONTROLLER.md](MICROCONTROLLER.md).
