@@ -450,6 +450,17 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
     // branch, a switch, a junction, a transistor) leaves it to the solution.
     std::vector<std::vector<int>> touching(static_cast<std::size_t>(c.node_count));
     std::vector<char> solvable(static_cast<std::size_t>(c.node_count), 1);
+    // Internal nodes whose fast settling is left out (SN-326): their
+    // capacitors to ground do not keep them from being solved.
+    std::vector<char> settled(static_cast<std::size_t>(c.node_count), 0);
+    for (const auto& name : c.deck_.settled) {
+        const auto found = c.node_map_.find(name);
+        if (found == c.node_map_.end()) {
+            c.errors.push_back("settled node " + name + " is not a node of the deck");
+        } else {
+            settled[static_cast<std::size_t>(found->second)] = 1;
+        }
+    }
     auto block = [&](int node) {
         if (node >= 0) {
             solvable[static_cast<std::size_t>(node)] = 0;
@@ -487,6 +498,14 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
             for (const int node : it.ctl) {
                 block(node);
             }
+            break;
+        case 'C':
+            if ((it.a >= 0 && it.b < 0 && settled[static_cast<std::size_t>(it.a)])
+                || (it.b >= 0 && it.a < 0 && settled[static_cast<std::size_t>(it.b)])) {
+                break; // a settled node's capacitor to ground
+            }
+            block(it.a);
+            block(it.b);
             break;
         default: // E, G, S: the control nodes carry no current
             block(it.a);
@@ -574,7 +593,9 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
         }
         std::sort(s.depends.begin(), s.depends.end());
         s.depends.erase(std::unique(s.depends.begin(), s.depends.end()), s.depends.end());
-        return conductance > 0.0;
+        // Newton needs a conductance to fall back on; a settled node's root
+        // is found by following its current's sign instead.
+        return conductance > 0.0 || settled[static_cast<std::size_t>(node)];
     };
     for (bool changed = true; changed;) {
         changed = false;
@@ -590,6 +611,21 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
             if (!make_solve(node, s)) {
                 c.solve_programs_.resize(programs);
                 continue;
+            }
+            if (settled[static_cast<std::size_t>(node)]) {
+                // It starts where the deck starts it: .ic, or its capacitor's IC.
+                s.settled = true;
+                for (const auto& [name, v] : c.deck_.node_ic) {
+                    if (c.node_index(name) == node) {
+                        s.start = v;
+                    }
+                }
+                for (std::size_t i = 0; i < els.size(); ++i) {
+                    const auto& it = c.items_[i];
+                    if (els[i].type == 'C' && els[i].ic && (it.a == node || it.b == node)) {
+                        s.start = it.a == node ? *els[i].ic : -*els[i].ic;
+                    }
+                }
             }
             Param p;
             p.node = node;
@@ -624,7 +660,7 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
                     continue;
                 }
                 bind(x, nullptr);
-                classify(x, {options.tanh_ramp});
+                classify(x, {options.tanh_ramp, options.tanh_error, options.table_error});
                 if (x.kind[static_cast<std::size_t>(x.root)] != Expression::Kind::constant) {
                     continue;
                 }
@@ -651,6 +687,24 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
         }
     }
 
+    // The settled nodes that were solved, with their note.
+    {
+        std::string names;
+        for (std::size_t k = 0; k < c.params_.size(); ++k) {
+            const auto& p = c.params_[k];
+            if (p.from != Param::From::solved || !c.solves_[static_cast<std::size_t>(p.solve)].settled) {
+                continue;
+            }
+            c.settled_.emplace_back(p.node, static_cast<int>(k));
+            c.history_params_.push_back(static_cast<int>(k));
+            names += (names.empty() ? "" : ", ") + c.names[static_cast<std::size_t>(p.node)];
+        }
+        if (!names.empty()) {
+            c.approximations.push_back(names + ": a part's fast internal state, solved at each input change from"
+                                               " where it was (its settling left out)");
+        }
+    }
+
     // Behavioral sources: bind and classify with the final parameters.
     std::vector<char> sampled(els.size(), 0);
     for (const auto& name : c.deck_.sampled) {
@@ -666,6 +720,7 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
         }
     }
     std::vector<std::string> held_names;
+    std::vector<std::pair<std::string, std::string>> noted; // (note, source)
     for (std::size_t i = 0; i < els.size(); ++i) {
         auto& it = c.items_[i];
         if (it.type != 'B') {
@@ -678,7 +733,7 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
             c.unsupported.push_back({els[i].name, "refers to an unknown node or source: " + missing});
             continue;
         }
-        classify(x, {options.tanh_ramp});
+        classify(x, {options.tanh_ramp, options.tanh_error, options.table_error});
         const auto kind = x.kind[static_cast<std::size_t>(x.root)];
         const bool exact = kind == Expression::Kind::constant
                         || (kind == Expression::Kind::affine && x.slots == 0);
@@ -728,9 +783,37 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
         if (x.uses_tanh_ramp) {
             c.approximations.push_back(els[i].name + ": tanh of an unknown as a saturated ramp (optional)");
         }
+        for (const auto& note : x.notes) {
+            noted.emplace_back(note, els[i].name);
+        }
         it.first_slot = static_cast<int>(c.slots.size());
         for (int s = 0; s < x.slots; ++s) {
-            c.slots.push_back({static_cast<int>(i), 2, s});
+            c.slots.push_back({static_cast<int>(i), x.slot_states[static_cast<std::size_t>(s)], s});
+        }
+    }
+    // The functions as segments and the tables (SN-326), one note per kind
+    // with the sources that have it.
+    {
+        std::vector<std::string> order;
+        std::map<std::string, std::vector<std::string>> by_note;
+        for (const auto& [note, name] : noted) {
+            auto& names = by_note[note];
+            if (names.empty()) {
+                order.push_back(note);
+            }
+            names.push_back(name);
+        }
+        for (const auto& note : order) {
+            const auto& names = by_note[note];
+            std::string who;
+            const std::size_t shown = std::min<std::size_t>(names.size(), 3);
+            for (std::size_t k = 0; k < shown; ++k) {
+                who += (k ? ", " : "") + names[k];
+            }
+            if (names.size() > shown) {
+                who += " and " + std::to_string(names.size() - shown) + " more";
+            }
+            c.approximations.push_back(who + ": " + note);
         }
     }
     // Sampled sources in an order in which a voltage source comes before the
@@ -1027,14 +1110,48 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
                                    + (note.count > 1 ? " and " + std::to_string(note.count - 1) + " more" : std::string())
                                    + ": " + note.text);
     }
+    // A settled node's row says V = its value (b, from the parameters); its
+    // capacitor to ground leaves E.
+    for (const auto& [node, p] : c.settled_) {
+        E.row(node).setZero();
+        E.col(node).setZero();
+        A.row(node).setZero();
+        A(node, node) = 1.0;
+    }
     return c;
+}
+
+bool Circuit::settled_node(int node) const
+{
+    return std::any_of(settled_.begin(), settled_.end(), [&](const auto& s) { return s.first == node; });
+}
+
+void Circuit::reset_solves(const std::vector<double>* node_voltages) const
+{
+    solve_seen_.assign(solves_.size(), {});
+    solve_root_.assign(solves_.size(), std::numeric_limits<double>::quiet_NaN());
+    solve_x_ = Eigen::VectorXd::Zero(std::max(node_count, 1));
+    solve_dx_ = Eigen::VectorXd::Zero(std::max(node_count, 1));
+    for (std::size_t k = 0; k < solves_.size(); ++k) {
+        const auto& s = solves_[k];
+        if (!s.settled) {
+            continue;
+        }
+        // Not yet solved for any parameters (even with none to read).
+        solve_seen_[k].assign(s.depends.size() + 1, 0.0);
+        double v = s.start;
+        if (node_voltages && s.node < static_cast<int>(node_voltages->size())) {
+            v = (*node_voltages)[static_cast<std::size_t>(s.node)];
+        }
+        solve_root_[k] = v;
+    }
 }
 
 std::vector<std::pair<int, int>> Circuit::capacitor_edges() const
 {
     std::vector<std::pair<int, int>> out;
     for (const auto& it : items_) {
-        if (it.type == 'C' && it.value > 0.0) {
+        if (it.type == 'C' && it.value > 0.0 && !settled_node(it.a) && !settled_node(it.b)) {
             out.emplace_back(it.a, it.b);
         }
     }
@@ -1156,11 +1273,55 @@ double Circuit::solve_node(int k, const std::vector<double>& params) const
         }
         return sum;
     };
+    double slope = 0.0;
+    if (s.settled) {
+        // The state the node's own dynamics reach from where it was (SN-326):
+        // C v' is the current into it, so v moves the way that current's
+        // sign says until the first root; steps of 1e-3 of its scale find
+        // it, bisection makes it exact. A latch keeps its state until the
+        // inputs take the root it sits on away.
+        double v = std::isfinite(root) ? root : s.start;
+        double fv = f(v, slope);
+        if (fv != 0.0 && std::isfinite(fv)) {
+            const bool up = fv > 0.0;
+            const double h = (up ? 1e-3 : -1e-3) * std::max(1.0, std::fabs(v));
+            double a = v;
+            for (int step = 0; step < 100000; ++step) {
+                const double b = a + h;
+                const double fb = f(b, slope);
+                if (!std::isfinite(fb)) {
+                    break;
+                }
+                if (fb != 0.0 && (fb > 0.0) == up) {
+                    a = b;
+                    continue;
+                }
+                double lo = a; // the current's sign at lo is the start's
+                double hi = b;
+                if (fb == 0.0) {
+                    lo = b;
+                }
+                for (int j = 0; j < 200 && std::fabs(hi - lo) > 4e-16 * (1.0 + std::fabs(lo)); ++j) {
+                    const double mid = 0.5 * (lo + hi);
+                    const double fm = f(mid, slope);
+                    if (fm == 0.0) {
+                        lo = hi = mid;
+                        break;
+                    }
+                    ((fm > 0.0) == up ? lo : hi) = mid;
+                }
+                a = 0.5 * (lo + hi);
+                break;
+            }
+            v = a;
+        }
+        root = std::isfinite(v) ? v : s.start;
+        return root;
+    }
     // Newton, kept inside the bracket once there is one (bisection when a
     // step leaves it). Every element is passive in the usual case (the
     // current falls as v rises), but nothing here needs it.
     double v = std::isfinite(root) ? root : 0.0;
-    double slope = 0.0;
     double fv = f(v, slope);
     double pos = std::numeric_limits<double>::quiet_NaN(); // a voltage with f > 0
     double neg = std::numeric_limits<double>::quiet_NaN(); // one with f < 0
@@ -1214,7 +1375,13 @@ std::vector<int> Circuit::initial_modes() const
         if (it.first_slot < 0) {
             continue;
         }
-        if (it.type == 'S' || it.type == 'W') {
+        if (it.type == 'B' && it.expr >= 0) {
+            // A function as segments starts in the one holding 0 (SN-326).
+            const auto& x = exprs_[static_cast<std::size_t>(it.expr)];
+            for (int s = 0; s < x.slots && s < static_cast<int>(x.slot_start.size()); ++s) {
+                modes[static_cast<std::size_t>(it.first_slot + s)] = x.slot_start[static_cast<std::size_t>(s)];
+            }
+        } else if (it.type == 'S' || it.type == 'W') {
             modes[static_cast<std::size_t>(it.first_slot)] = it.value > 0.5 ? 1 : 0;
         } else if (it.mesh >= 0) {
             modes[static_cast<std::size_t>(it.first_slot)] = meshes_[static_cast<std::size_t>(it.mesh)].locate(0.0, 0.0);
@@ -1232,6 +1399,10 @@ bool Circuit::linearize(const std::vector<int>& modes, const std::vector<double>
     out.guards.clear();
     out.key.assign(modes.begin(), modes.end());
     out.error.clear();
+    out.settled.clear();
+    for (const auto& [node, p] : settled_) {
+        out.settled.push_back(params[static_cast<std::size_t>(p)]);
+    }
     auto node_lin = [&](int node) {
         Lin l;
         if (node < 0) {
@@ -1376,6 +1547,10 @@ Eigen::MatrixXd Circuit::matrix(const std::vector<int>& modes, const Linear& lin
         add(A, j.a, j.b, -g);
         add(A, j.b, j.a, -g);
     }
+    for (const auto& [node, p] : settled_) {
+        A.row(node).setZero();
+        A(node, node) = 1.0;
+    }
     return A;
 }
 
@@ -1432,6 +1607,9 @@ void Circuit::rhs_static(const std::vector<int>& modes, const Linear& lin, const
     for (std::size_t k = 0; k < inputs.size(); ++k) {
         add(b, inputs[k].branch, input_values[k]);
     }
+    for (std::size_t k = 0; k < settled_.size() && k < lin.settled.size(); ++k) {
+        b(settled_[k].first) = lin.settled[k];
+    }
 }
 
 std::vector<int> Circuit::b_support() const
@@ -1480,6 +1658,9 @@ std::vector<int> Circuit::b_support() const
     }
     for (const auto& input : inputs) {
         rows.push_back(input.branch);
+    }
+    for (const auto& [node, p] : settled_) {
+        rows.push_back(node);
     }
     for (const auto& source : time_sources) {
         for (const auto& [row, weight] : source.column) {
@@ -1631,7 +1812,7 @@ Eigen::VectorXd Circuit::initial_charge(const std::vector<double>* node_voltages
     for (std::size_t i = 0; i < items_.size(); ++i) {
         const auto& e = deck_.elements[i];
         const auto& it = items_[i];
-        if (e.type != 'C' || it.value <= 0.0) {
+        if (e.type != 'C' || it.value <= 0.0 || settled_node(it.a) || settled_node(it.b)) {
             continue;
         }
         double v = (it.a >= 0 ? x(it.a) : 0.0) - (it.b >= 0 ? x(it.b) : 0.0);

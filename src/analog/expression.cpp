@@ -7,9 +7,12 @@
 #include <algorithm>
 #include <cctype>
 #include <cmath>
+#include <cstdio>
 #include <cstdlib>
 #include <functional>
 #include <limits>
+#include <map>
+#include <mutex>
 
 namespace simnodus::analog {
 
@@ -364,8 +367,8 @@ double apply_function(const std::string& f, const std::vector<double>& a, bool& 
     return 0.0;
 }
 
-// Functions that are piecewise affine in their argument, with the number of
-// mode slots they need.
+// Functions that are piecewise affine in their argument with two-state mode
+// slots, with the number of slots they need.
 int pwl_slots(const std::string& f, bool tanh_ramp)
 {
     if (f == "abs" || f == "max" || f == "min" || f == "u" || f == "uramp") return 1;
@@ -374,56 +377,380 @@ int pwl_slots(const std::string& f, bool tanh_ramp)
     return 0;
 }
 
-} // namespace
-
-Expression parse_expression(std::string_view text)
+bool jumps(const ExprNode& n)
 {
-    Expression e;
-    Parser p(text, e);
-    p.run();
-    return e;
+    switch (n.op) {
+    case Op::lt: case Op::gt: case Op::le: case Op::ge: case Op::eq: case Op::ne:
+    case Op::land: case Op::lor: case Op::lnot: case Op::ternary:
+        return true;
+    case Op::call:
+        return n.name == "floor" || n.name == "ceil" || n.name == "u" || n.name == "sgn" || n.name == "sign";
+    default:
+        return false;
+    }
 }
 
-std::vector<std::string> referenced_nodes(const Expression& e)
+bool known_function(const std::string& name, std::size_t count)
 {
-    std::vector<std::string> out;
-    for (const auto& n : e.nodes) {
-        if (n.op == Op::voltage) {
-            out.push_back(n.node_a);
-            out.push_back(n.node_b);
+    bool known = false;
+    const std::vector<double> args(std::max<std::size_t>(count, 3) | 1, 0.0);
+    apply_function(name, args, known);
+    return known;
+}
+
+// The exact value of node `root` with every reference given (the ramp in
+// place of tanh where the classification chose it, when `ramp` is set).
+double eval_node(const Expression& e, int root, const std::vector<double>& parameters, const double* x, bool ramp)
+{
+    std::function<double(int)> ev = [&](int i) -> double {
+        const auto& n = e.nodes[static_cast<std::size_t>(i)];
+        const auto idx = static_cast<std::size_t>(i);
+        auto ref = [&](const Ref& r) {
+            if (r.kind == Ref::Kind::parameter) return parameters[static_cast<std::size_t>(r.index)];
+            if (r.kind == Ref::Kind::unknown) return x[static_cast<std::size_t>(r.index)];
+            return 0.0;
+        };
+        auto k = [&](std::size_t j) { return ev(n.kids[j]); };
+        switch (n.op) {
+        case Op::number: return n.value;
+        case Op::voltage: return ref(e.ref_a[idx]) - ref(e.ref_b[idx]);
+        case Op::current: return ref(e.ref_a[idx]);
+        case Op::time: return 0.0;
+        case Op::add: return k(0) + k(1);
+        case Op::sub: return k(0) - k(1);
+        case Op::neg: return -k(0);
+        case Op::mul: return k(0) * k(1);
+        case Op::div: return k(0) / k(1);
+        case Op::pow: return std::pow(k(0), k(1));
+        case Op::lt: return k(0) < k(1) ? 1.0 : 0.0;
+        case Op::gt: return k(0) > k(1) ? 1.0 : 0.0;
+        case Op::le: return k(0) <= k(1) ? 1.0 : 0.0;
+        case Op::ge: return k(0) >= k(1) ? 1.0 : 0.0;
+        case Op::eq: return k(0) == k(1) ? 1.0 : 0.0;
+        case Op::ne: return k(0) != k(1) ? 1.0 : 0.0;
+        case Op::land: return (k(0) != 0.0 && k(1) != 0.0) ? 1.0 : 0.0;
+        case Op::lor: return (k(0) != 0.0 || k(1) != 0.0) ? 1.0 : 0.0;
+        case Op::lnot: return k(0) == 0.0 ? 1.0 : 0.0;
+        case Op::ternary: return k(0) != 0.0 ? k(1) : k(2);
+        case Op::call: {
+            std::vector<double> args;
+            for (std::size_t j = 0; j < n.kids.size(); ++j) {
+                args.push_back(k(j));
+            }
+            if (ramp && n.name == "tanh" && idx < e.slot.size() && e.slot[idx] >= 0) {
+                return std::max(-1.0, std::min(1.0, args[0]));
+            }
+            bool known = false;
+            const double v = apply_function(n.name, args, known);
+            return known ? v : std::numeric_limits<double>::quiet_NaN();
         }
+        }
+        return 0.0;
+    };
+    return ev(root);
+}
+
+// What a node's subtree reads (SN-326): one direction of the unknowns (a
+// voltage or current node, `leaf`), several, parameters, or something a
+// table cannot hold (the time, ddt, a jump, an unknown function).
+struct Reads {
+    int leaf = -1;
+    bool several = false;
+    bool parameter = false;
+    bool other = false;
+};
+
+bool same_ref(const Ref& p, const Ref& q)
+{
+    return p.kind == q.kind && (p.kind == Ref::Kind::ground || p.index == q.index);
+}
+
+// Whether two voltage or current nodes read the same unknowns (V(a,b) and
+// V(b,a) do, with opposite signs).
+bool same_direction(const Expression& e, int a, int b)
+{
+    const auto ia = static_cast<std::size_t>(a);
+    const auto ib = static_cast<std::size_t>(b);
+    if (e.nodes[ia].op != e.nodes[ib].op) {
+        return false;
+    }
+    if (same_ref(e.ref_a[ia], e.ref_a[ib]) && same_ref(e.ref_b[ia], e.ref_b[ib])) {
+        return true;
+    }
+    return e.nodes[ia].op == Op::voltage && same_ref(e.ref_a[ia], e.ref_b[ib]) && same_ref(e.ref_b[ia], e.ref_a[ib]);
+}
+
+std::vector<Reads> what_it_reads(const Expression& e)
+{
+    std::vector<Reads> out(e.nodes.size());
+    for (std::size_t i = 0; i < e.nodes.size(); ++i) {
+        const auto& n = e.nodes[i];
+        Reads r;
+        if (n.op == Op::voltage || n.op == Op::current) {
+            for (const Ref& ref : {e.ref_a[i], e.ref_b[i]}) {
+                r.parameter = r.parameter || ref.kind == Ref::Kind::parameter;
+                if (ref.kind == Ref::Kind::unknown) {
+                    r.leaf = static_cast<int>(i);
+                }
+            }
+        }
+        r.other = n.op == Op::time || jumps(n)
+               || (n.op == Op::call && (n.name == "ddt" || !known_function(n.name, n.kids.size())));
+        for (const int j : n.kids) {
+            const auto& kid = out[static_cast<std::size_t>(j)];
+            r.other = r.other || kid.other;
+            r.parameter = r.parameter || kid.parameter;
+            r.several = r.several || kid.several;
+            if (kid.leaf >= 0) {
+                if (r.leaf < 0) {
+                    r.leaf = kid.leaf;
+                } else if (!same_direction(e, r.leaf, kid.leaf)) {
+                    r.several = true;
+                }
+            }
+        }
+        out[i] = r;
     }
     return out;
 }
 
-std::vector<std::string> referenced_currents(const Expression& e)
+void subtree(const Expression& e, int node, std::vector<int>& out)
 {
-    std::vector<std::string> out;
-    for (const auto& n : e.nodes) {
-        if (n.op == Op::current) {
-            out.push_back(n.name);
-        }
+    out.push_back(node);
+    for (const int j : e.nodes[static_cast<std::size_t>(node)].kids) {
+        subtree(e, j, out);
     }
-    return out;
 }
 
-void classify(Expression& e, const ClassifyOptions& options)
+// A table spans -1000..1000 (volts or amperes) of its argument and is
+// extended by its end segments' lines beyond.
+constexpr double kTableRange = 1e3;
+constexpr std::size_t kTableMaxPieces = 200;
+
+// Node `node` as segments of its one argument `leaf` (SN-326), within
+// `error` of its largest value on each segment (and never finer than 1e-6
+// of its largest value on the range): knots at the kinks of its max, min,
+// abs, uramp, limit and pwl, then halving where a chord is too far.
+bool build_table(const Expression& e, int node, int leaf, double error, Segments& out, std::string& why)
 {
-    e.kind.assign(e.nodes.size(), Kind::constant);
-    e.slot.assign(e.nodes.size(), -1);
+    const auto li = static_cast<std::size_t>(leaf);
+    int size = 0;
+    for (std::size_t k = 0; k < e.nodes.size(); ++k) {
+        for (const Ref& r : {e.ref_a[k], e.ref_b[k]}) {
+            if (r.kind == Ref::Kind::unknown) {
+                size = std::max(size, r.index + 1);
+            }
+        }
+    }
+    std::vector<double> x(static_cast<std::size_t>(std::max(size, 1)), 0.0);
+    const Ref ra = e.ref_a[li];
+    const Ref rb = e.ref_b[li];
+    const std::vector<double> none;
+    // Node i with the argument at s.
+    auto at = [&](int i, double s) {
+        if (ra.kind == Ref::Kind::unknown) {
+            x[static_cast<std::size_t>(ra.index)] = s;
+            if (e.nodes[li].op == Op::voltage && rb.kind == Ref::Kind::unknown) {
+                x[static_cast<std::size_t>(rb.index)] = 0.0;
+            }
+        } else {
+            x[static_cast<std::size_t>(rb.index)] = -s; // V(0, b)
+        }
+        return eval_node(e, i, none, x.data(), false);
+    };
+    auto f = [&](double s) { return at(node, s); };
+
+    // The kinks: where the arguments of a max (min, ...) cross, found on a
+    // grid dense near 0 and refined by bisection.
+    std::vector<int> nodes;
+    subtree(e, node, nodes);
+    std::vector<std::pair<int, int>> switches; // a kink where node first - node second = 0 (-1: 0)
+    for (const int j : nodes) {
+        const auto& n = e.nodes[static_cast<std::size_t>(j)];
+        if (n.op != Op::call || n.kids.empty()) {
+            continue;
+        }
+        if ((n.name == "max" || n.name == "min") && n.kids.size() == 2) {
+            switches.emplace_back(n.kids[0], n.kids[1]);
+        } else if (n.name == "abs" || n.name == "uramp") {
+            switches.emplace_back(n.kids[0], -1);
+        } else if (n.name == "limit" && n.kids.size() == 3) {
+            switches.emplace_back(n.kids[0], n.kids[1]);
+            switches.emplace_back(n.kids[0], n.kids[2]);
+        } else if (n.name == "pwl") {
+            for (std::size_t k = 1; k < n.kids.size(); k += 2) {
+                switches.emplace_back(n.kids[0], n.kids[k]);
+            }
+        }
+    }
+    std::vector<double> grid{0.0};
+    for (int k = -240; k <= 120; ++k) {
+        const double v = std::pow(10.0, k / 40.0);
+        grid.push_back(v);
+        grid.push_back(-v);
+    }
+    std::sort(grid.begin(), grid.end());
+    std::vector<double> knots{-kTableRange, 0.0, kTableRange};
+    for (const auto& [p, q] : switches) {
+        auto d = [&](double s) { return at(p, s) - (q < 0 ? 0.0 : at(q, s)); };
+        double ps = grid.front();
+        double pv = d(ps);
+        for (std::size_t g = 1; g < grid.size(); ++g) {
+            const double s = grid[g];
+            const double v = d(s);
+            if (v == 0.0) {
+                knots.push_back(s);
+            } else if (pv != 0.0 && std::isfinite(v) && std::isfinite(pv) && (v > 0.0) != (pv > 0.0)) {
+                double lo = ps;
+                double hi = s;
+                for (int k = 0; k < 200 && hi - lo > 4e-16 * (std::fabs(lo) + std::fabs(hi)); ++k) {
+                    const double mid = 0.5 * (lo + hi);
+                    const double dm = d(mid);
+                    if (dm == 0.0) {
+                        lo = hi = mid;
+                        break;
+                    }
+                    ((dm > 0.0) == (pv > 0.0) ? lo : hi) = mid;
+                }
+                knots.push_back(0.5 * (lo + hi));
+            }
+            ps = s;
+            pv = v;
+        }
+    }
+    std::sort(knots.begin(), knots.end());
+    knots.erase(std::unique(knots.begin(), knots.end()), knots.end());
+    double largest = 0.0;
+    for (const double s : grid) {
+        const double v = f(s);
+        if (!std::isfinite(v)) {
+            why = "a function of an unknown that is not finite within \xC2\xB1" "1000";
+            return false;
+        }
+        largest = std::max(largest, std::fabs(v));
+    }
+    const double floor = 1e-6 * largest;
+    out = Segments{};
+    out.extrapolate = true;
+    out.x.push_back(knots.front());
+    out.y.push_back(f(knots.front()));
+    bool finite = true;
+    std::function<bool(double, double, double, double, int)> refine = [&](double a, double fa, double b, double fb,
+                                                                          int depth) {
+        constexpr int kSamples = 16;
+        double m = std::max(std::fabs(fa), std::fabs(fb));
+        double worst = 0.0;
+        for (int k = 1; k < kSamples; ++k) {
+            const double u = a + (b - a) * k / kSamples;
+            const double v = f(u);
+            if (!std::isfinite(v)) {
+                finite = false;
+                return false;
+            }
+            m = std::max(m, std::fabs(v));
+            worst = std::max(worst, std::fabs(fa + (fb - fa) * (u - a) / (b - a) - v));
+        }
+        if (worst <= error * std::max(m, floor) || b - a <= 1e-9 * (1.0 + std::fabs(a)) || depth > 60) {
+            out.x.push_back(b);
+            out.y.push_back(fb);
+            return out.x.size() <= kTableMaxPieces + 1;
+        }
+        const double mid = 0.5 * (a + b);
+        const double fm = f(mid);
+        if (!std::isfinite(fm)) {
+            finite = false;
+            return false;
+        }
+        return refine(a, fa, mid, fm, depth + 1) && refine(mid, fm, b, fb, depth + 1);
+    };
+    for (std::size_t k = 1; k < knots.size(); ++k) {
+        if (!refine(out.x.back(), out.y.back(), knots[k], f(knots[k]), 0)) {
+            why = finite ? "a function of an unknown that would need more than " + std::to_string(kTableMaxPieces)
+                               + " linear segments"
+                         : "a function of an unknown that is not finite within \xC2\xB1" "1000";
+            return false;
+        }
+    }
+    return true;
+}
+
+std::string percent(double fraction)
+{
+    char text[32];
+    std::snprintf(text, sizeof text, "%g", fraction * 100.0);
+    return text;
+}
+
+std::string leaf_text(const Expression& e, int leaf)
+{
+    const auto& n = e.nodes[static_cast<std::size_t>(leaf)];
+    if (n.op == Op::current) {
+        return "I(" + n.name + ")";
+    }
+    return n.node_b.empty() || n.node_b == "0" ? "V(" + n.node_a + ")" : "V(" + n.node_a + "," + n.node_b + ")";
+}
+
+using Tables = std::map<int, std::pair<Segments, int>>; // node -> (segments, its argument)
+
+// One classification with the tables chosen so far; nodes `inside` a table
+// are left to it.
+void classify_pass(Expression& e, const ClassifyOptions& options, const Tables& tables, const std::vector<char>& inside)
+{
+    const std::size_t count = e.nodes.size();
+    e.kind.assign(count, Kind::constant);
+    e.slot.assign(count, -1);
     e.slots = 0;
+    e.slot_states.clear();
+    e.slot_start.clear();
     e.problems.clear();
     e.uses_tanh_ramp = false;
+    e.segments.clear();
+    e.segment_of.assign(count, -1);
+    e.table_leaf.assign(count, -1);
     auto problem = [&](const std::string& why) {
         if (std::find(e.problems.begin(), e.problems.end(), why) == e.problems.end()) {
             e.problems.push_back(why);
         }
     };
+    // `states` states for one slot, or `slots` two-state slots.
+    auto new_slot = [&](std::size_t i, int states, int start) {
+        e.slot[i] = e.slots++;
+        e.slot_states.push_back(states);
+        e.slot_start.push_back(start);
+    };
+    auto two_state_slots = [&](std::size_t i, int slots) {
+        e.slot[i] = e.slots;
+        for (int s = 0; s < slots; ++s) {
+            ++e.slots;
+            e.slot_states.push_back(2);
+            e.slot_start.push_back(0);
+        }
+    };
     // Children always precede their parent in `nodes` (the parser builds
     // bottom-up), so one forward pass suffices.
-    for (std::size_t i = 0; i < e.nodes.size(); ++i) {
+    for (std::size_t i = 0; i < count; ++i) {
         const auto& n = e.nodes[i];
-        auto k = [&](std::size_t j) { return e.kind[static_cast<std::size_t>(n.kids[j])]; };
+        if (inside[i]) {
+            continue;
+        }
+        if (const auto t = tables.find(static_cast<int>(i)); t != tables.end()) {
+            e.kind[i] = Kind::affine;
+            e.segment_of[i] = static_cast<int>(e.segments.size());
+            e.table_leaf[i] = t->second.second;
+            e.segments.push_back(t->second.first);
+            new_slot(i, t->second.first.states(), t->second.first.state_of(0.0));
+            continue;
+        }
+        // A kid that is not supported leaves its parent unsupported, but the
+        // parent's own obstacle is named too: it reads as an unknown here.
+        bool kid_unsupported = false;
+        for (const int j : n.kids) {
+            kid_unsupported = kid_unsupported || e.kind[static_cast<std::size_t>(j)] == Kind::unsupported;
+        }
+        auto k = [&](std::size_t j) {
+            const Kind kind = e.kind[static_cast<std::size_t>(n.kids[j])];
+            return kind == Kind::unsupported ? Kind::affine : kind;
+        };
         Kind out = Kind::constant;
         switch (n.op) {
         case Op::number:
@@ -476,7 +803,7 @@ void classify(Expression& e, const ClassifyOptions& options)
         case Op::ge:
             if (k(0) == Kind::affine || k(1) == Kind::affine) {
                 out = Kind::piecewise_constant;
-                e.slot[i] = e.slots++;
+                two_state_slots(i, 1);
             } else {
                 out = join(k(0), k(1));
             }
@@ -518,9 +845,7 @@ void classify(Expression& e, const ClassifyOptions& options)
             for (std::size_t j = 0; j < n.kids.size(); ++j) {
                 arg = join(arg, k(j));
             }
-            if (arg == Kind::unsupported) {
-                out = Kind::unsupported;
-            } else if (arg != Kind::affine) {
+            if (arg != Kind::affine) {
                 out = arg; // a function of parameters and mode constants: a number per mode
             } else if (n.name == "ddt") {
                 out = Kind::unsupported;
@@ -534,15 +859,51 @@ void classify(Expression& e, const ClassifyOptions& options)
                     problem("wrong number of arguments to " + n.name);
                 } else {
                     out = n.name == "u" ? Kind::piecewise_constant : Kind::affine;
-                    e.slot[i] = e.slots;
-                    e.slots += s;
+                    two_state_slots(i, s);
                     if (n.name == "tanh") {
                         e.uses_tanh_ramp = true;
                     }
                 }
+            } else if (n.name == "tanh" && options.tanh_error > 0.0) {
+                if (n.kids.size() != 1) {
+                    out = Kind::unsupported;
+                    problem("wrong number of arguments to tanh");
+                } else {
+                    Segments g = tanh_segments(options.tanh_error);
+                    out = Kind::affine;
+                    e.segment_of[i] = static_cast<int>(e.segments.size());
+                    new_slot(i, g.states(), g.state_of(0.0));
+                    e.segments.push_back(std::move(g));
+                }
+            } else if (n.name == "pwl") {
+                bool knots_ok = n.kids.size() >= 3 && n.kids.size() % 2 == 1;
+                if (!knots_ok) {
+                    out = Kind::unsupported;
+                    problem("wrong number of arguments to pwl");
+                    break;
+                }
+                for (std::size_t j = 1; j < n.kids.size(); ++j) {
+                    knots_ok = knots_ok && k(j) == Kind::constant;
+                }
+                if (!knots_ok) {
+                    out = Kind::unsupported;
+                    problem("pwl with points that depend on an unknown");
+                    break;
+                }
+                // Its segments come from its arguments (parameters may move
+                // them); it starts in the one holding 0 when they are numbers.
+                Segments g;
+                bool numbers = true;
+                for (std::size_t j = 1; j < n.kids.size(); j += 2) {
+                    const auto& knot = e.nodes[static_cast<std::size_t>(n.kids[j])];
+                    numbers = numbers && knot.op == Op::number;
+                    g.x.push_back(knot.value);
+                }
+                out = Kind::affine;
+                new_slot(i, static_cast<int>(n.kids.size() - 1) / 2 + 1, numbers ? g.state_of(0.0) : 0);
             } else if (n.name == "tanh") {
                 out = Kind::unsupported;
-                problem("tanh of an unknown (the optional ramp is off)");
+                problem("tanh of an unknown (its segments are off)");
             } else {
                 out = Kind::unsupported;
                 problem("nonlinear function of an unknown: " + n.name);
@@ -550,10 +911,220 @@ void classify(Expression& e, const ClassifyOptions& options)
             break;
         }
         }
-        e.kind[i] = out;
+        e.kind[i] = kid_unsupported ? Kind::unsupported : out;
+    }
+}
+
+} // namespace
+
+int Segments::state_of(double u) const
+{
+    return static_cast<int>(std::lower_bound(x.begin(), x.end(), u) - x.begin());
+}
+
+double Segments::value(double u) const
+{
+    const int count = static_cast<int>(x.size());
+    if (count == 0) {
+        return 0.0;
+    }
+    int k = state_of(u);
+    if (k == 0 || k == count) {
+        if (!extrapolate || count < 2) {
+            return k == 0 ? y.front() : y.back();
+        }
+        k = k == 0 ? 1 : count - 1;
+    }
+    const auto i = static_cast<std::size_t>(k);
+    const double dx = x[i] - x[i - 1];
+    if (dx <= 0.0) {
+        return y[i];
+    }
+    return y[i - 1] + (y[i] - y[i - 1]) * (u - x[i - 1]) / dx;
+}
+
+Segments tanh_segments(double error)
+{
+    static std::mutex lock;
+    static std::map<double, Segments> made;
+    const std::lock_guard<std::mutex> guard(lock);
+    if (const auto found = made.find(error); found != made.end()) {
+        return found->second;
+    }
+    const double eps = std::clamp(error, 1e-9, 0.5);
+    const double end = std::atanh(1.0 - eps);
+    // The chord's largest distance below tanh on [a, b], 0 <= a < b (tanh is
+    // concave there; the distance is largest where its slope is the chord's).
+    auto gap = [](double a, double b) {
+        const double fa = std::tanh(a);
+        const double fb = std::tanh(b);
+        const double m = (fb - fa) / (b - a);
+        if (!(m > 0.0) || m >= 1.0) {
+            return 0.0;
+        }
+        const double u = std::atanh(std::sqrt(1.0 - m));
+        if (u <= a || u >= b) {
+            return 0.0;
+        }
+        return std::tanh(u) - (fa + m * (u - a));
+    };
+    std::vector<double> half{0.0};
+    while (half.back() < end) {
+        const double a = half.back();
+        if (gap(a, end) <= eps) {
+            half.push_back(end);
+            break;
+        }
+        double lo = 0.0;
+        double hi = end - a;
+        for (int k = 0; k < 100; ++k) {
+            const double mid = 0.5 * (lo + hi);
+            (gap(a, a + mid) <= eps ? lo : hi) = mid;
+        }
+        half.push_back(a + lo);
+    }
+    Segments s;
+    for (auto it = half.rbegin(); it != half.rend(); ++it) {
+        if (*it > 0.0) {
+            s.x.push_back(-*it);
+        }
+    }
+    s.x.insert(s.x.end(), half.begin(), half.end());
+    for (const double v : s.x) {
+        s.y.push_back(std::tanh(v));
+    }
+    // Saturated at exactly -1 and 1 beyond the end knots (an output at rest
+    // is 0, not the error): the last chords rise by up to the error at most,
+    // so they stay within it of tanh, and so does the flat part.
+    s.y.front() = -1.0;
+    s.y.back() = 1.0;
+    made.emplace(error, s);
+    return s;
+}
+
+Expression parse_expression(std::string_view text)
+{
+    Expression e;
+    Parser p(text, e);
+    p.run();
+    return e;
+}
+
+std::vector<std::string> referenced_nodes(const Expression& e)
+{
+    std::vector<std::string> out;
+    for (const auto& n : e.nodes) {
+        if (n.op == Op::voltage) {
+            out.push_back(n.node_a);
+            out.push_back(n.node_b);
+        }
+    }
+    return out;
+}
+
+std::vector<std::string> referenced_currents(const Expression& e)
+{
+    std::vector<std::string> out;
+    for (const auto& n : e.nodes) {
+        if (n.op == Op::current) {
+            out.push_back(n.name);
+        }
+    }
+    return out;
+}
+
+void classify(Expression& e, const ClassifyOptions& options)
+{
+    const std::size_t count = e.nodes.size();
+    // A part that has an obstacle of its own and reads one unknown and no
+    // parameter becomes a table of that unknown (SN-326), and the
+    // classification runs again: its parent may then be supported, or be a
+    // larger such part (whose table replaces the smaller).
+    Tables tables;
+    std::vector<std::string> refused;
+    std::vector<char> inside(count, 0);
+    for (int round = 0;; ++round) {
+        std::fill(inside.begin(), inside.end(), 0);
+        for (const auto& t : tables) {
+            std::vector<int> below;
+            subtree(e, t.first, below);
+            for (std::size_t k = 1; k < below.size(); ++k) {
+                inside[static_cast<std::size_t>(below[k])] = 1;
+            }
+        }
+        classify_pass(e, options, tables, inside);
+        if (e.root < 0 || !e.error.empty() || options.table_error <= 0.0 || round >= 8
+            || e.kind[static_cast<std::size_t>(e.root)] != Kind::unsupported) {
+            break;
+        }
+        const auto reads = what_it_reads(e);
+        bool added = false;
+        for (std::size_t i = 0; i < count; ++i) {
+            const auto& n = e.nodes[i];
+            if (inside[i] || tables.count(static_cast<int>(i)) || e.kind[i] != Kind::unsupported) {
+                continue;
+            }
+            const bool origin = std::none_of(n.kids.begin(), n.kids.end(), [&](int j) {
+                return e.kind[static_cast<std::size_t>(j)] == Kind::unsupported;
+            });
+            const bool shape = n.op == Op::mul || n.op == Op::div || n.op == Op::pow || n.op == Op::call;
+            const auto& r = reads[i];
+            if (!origin || !shape || r.leaf < 0 || r.several || r.parameter || r.other) {
+                continue;
+            }
+            Segments s;
+            std::string why;
+            if (build_table(e, static_cast<int>(i), r.leaf, options.table_error, s, why)) {
+                tables.emplace(static_cast<int>(i), std::make_pair(std::move(s), r.leaf));
+                added = true;
+            } else {
+                refused.push_back(why);
+            }
+        }
+        if (!added) {
+            break;
+        }
+    }
+    const bool supported = e.root >= 0 && e.error.empty() && e.kind[static_cast<std::size_t>(e.root)] != Kind::unsupported;
+    if (!supported) {
+        for (const auto& why : refused) {
+            if (std::find(e.problems.begin(), e.problems.end(), why) == e.problems.end()) {
+                e.problems.push_back(why);
+            }
+        }
+    }
+    // What is approximate.
+    e.notes.clear();
+    if (supported) {
+        int tanh_pieces = 0;
+        for (std::size_t i = 0; i < count; ++i) {
+            const int s = e.segment_of[i];
+            if (s < 0 || e.slot[i] < 0) {
+                continue;
+            }
+            const auto& g = e.segments[static_cast<std::size_t>(s)];
+            if (e.table_leaf[i] < 0) {
+                tanh_pieces = g.states();
+                continue;
+            }
+            const auto& n = e.nodes[i];
+            const std::string what = n.op == Op::mul ? "a product"
+                                   : n.op == Op::div ? "a quotient"
+                                   : n.op == Op::pow ? "a power"
+                                                     : n.name;
+            e.notes.push_back(what + " of " + leaf_text(e, e.table_leaf[i]) + " as " + std::to_string(g.states())
+                              + " linear pieces (within " + percent(options.table_error) + " %)");
+        }
+        if (tanh_pieces > 0) {
+            e.notes.insert(e.notes.begin(), "tanh of an unknown as " + std::to_string(tanh_pieces)
+                                                + " linear pieces (within " + percent(options.tanh_error) + " %)");
+        }
     }
     if (e.root < 0 || !e.error.empty()) {
-        problem("cannot parse: " + e.error);
+        const std::string why = "cannot parse: " + e.error;
+        if (std::find(e.problems.begin(), e.problems.end(), why) == e.problems.end()) {
+            e.problems.push_back(why);
+        }
     }
 }
 
@@ -645,11 +1216,63 @@ struct Evaluator {
         return number(0.0);
     }
 
+    // A function as segments of the affine argument u, slot s in state k
+    // (SN-326): the segment's line, with guards for the knots on either side.
+    Lin pick_segment(const Lin& u, const Segments& g, int s)
+    {
+        const int count = static_cast<int>(g.x.size());
+        if (count == 0) {
+            bad("a function without points");
+            return {};
+        }
+        if (u.constant()) {
+            return number(g.value(u.c));
+        }
+        const int state = mode(s);
+        if (state < 0 || state > count) {
+            bad("invalid mode");
+            return {};
+        }
+        if (state > 0) {
+            Lin low = u;
+            low.c -= g.x[static_cast<std::size_t>(state - 1)];
+            guard(std::move(low), s, state - 1);
+        }
+        if (state < count) {
+            Lin high = u;
+            high.scale(-1.0);
+            high.c += g.x[static_cast<std::size_t>(state)];
+            guard(std::move(high), s, state + 1);
+        }
+        int k = state; // the segment from x[k - 1] to x[k]
+        if (state == 0 || state == count) {
+            if (!g.extrapolate || count < 2) {
+                return number(state == 0 ? g.y.front() : g.y.back());
+            }
+            k = state == 0 ? 1 : count - 1;
+        }
+        const auto i = static_cast<std::size_t>(k);
+        const double dx = g.x[i] - g.x[i - 1];
+        if (dx <= 0.0) {
+            return number(g.y[i]);
+        }
+        const double m = (g.y[i] - g.y[i - 1]) / dx;
+        Lin l = u;
+        l.scale(m);
+        l.c += g.y[i - 1] - m * g.x[i - 1];
+        return l;
+    }
+
     Lin eval(int i)
     {
         const auto& n = e.nodes[static_cast<std::size_t>(i)];
         const auto idx = static_cast<std::size_t>(i);
         auto kid = [&](std::size_t j) { return eval(n.kids[j]); };
+        if (idx < e.table_leaf.size() && e.table_leaf[idx] >= 0 && e.slot[idx] >= 0) {
+            // A table of one unknown (SN-326).
+            return pick_segment(eval(e.table_leaf[idx]), e.segments[static_cast<std::size_t>(e.segment_of[idx])],
+                                e.slot[idx]);
+        }
         switch (n.op) {
         case Op::number:
             return number(n.value);
@@ -749,6 +1372,28 @@ struct Evaluator {
         case Op::call: {
             if (e.slot[idx] >= 0) {
                 const int s = e.slot[idx];
+                if (idx < e.segment_of.size() && e.segment_of[idx] >= 0) {
+                    return pick_segment(kid(0), e.segments[static_cast<std::size_t>(e.segment_of[idx])], s);
+                }
+                if (n.name == "pwl") {
+                    // Its own points, exact (SN-326).
+                    Segments g;
+                    for (std::size_t j = 1; j + 1 < n.kids.size(); j += 2) {
+                        const Lin px = kid(j);
+                        const Lin py = kid(j + 1);
+                        if (!px.constant() || !py.constant()) {
+                            bad("pwl with points that depend on an unknown");
+                            return {};
+                        }
+                        if (!g.x.empty() && px.c < g.x.back()) {
+                            bad("pwl with points out of order");
+                            return {};
+                        }
+                        g.x.push_back(px.c);
+                        g.y.push_back(py.c);
+                    }
+                    return pick_segment(kid(0), g, s);
+                }
                 if (n.name == "max") {
                     return pick_max(kid(0), kid(1), s);
                 }
@@ -1128,52 +1773,7 @@ double run_program(const Program& p, const std::vector<double>& parameters, cons
 double evaluate(const Expression& e, const std::vector<double>& parameters, const double* x,
                 const ClassifyOptions& options)
 {
-    std::function<double(int)> ev = [&](int i) -> double {
-        const auto& n = e.nodes[static_cast<std::size_t>(i)];
-        const auto idx = static_cast<std::size_t>(i);
-        auto ref = [&](const Ref& r) {
-            if (r.kind == Ref::Kind::parameter) return parameters[static_cast<std::size_t>(r.index)];
-            if (r.kind == Ref::Kind::unknown) return x[static_cast<std::size_t>(r.index)];
-            return 0.0;
-        };
-        auto k = [&](std::size_t j) { return ev(n.kids[j]); };
-        switch (n.op) {
-        case Op::number: return n.value;
-        case Op::voltage: return ref(e.ref_a[idx]) - ref(e.ref_b[idx]);
-        case Op::current: return ref(e.ref_a[idx]);
-        case Op::time: return 0.0;
-        case Op::add: return k(0) + k(1);
-        case Op::sub: return k(0) - k(1);
-        case Op::neg: return -k(0);
-        case Op::mul: return k(0) * k(1);
-        case Op::div: return k(0) / k(1);
-        case Op::pow: return std::pow(k(0), k(1));
-        case Op::lt: return k(0) < k(1) ? 1.0 : 0.0;
-        case Op::gt: return k(0) > k(1) ? 1.0 : 0.0;
-        case Op::le: return k(0) <= k(1) ? 1.0 : 0.0;
-        case Op::ge: return k(0) >= k(1) ? 1.0 : 0.0;
-        case Op::eq: return k(0) == k(1) ? 1.0 : 0.0;
-        case Op::ne: return k(0) != k(1) ? 1.0 : 0.0;
-        case Op::land: return (k(0) != 0.0 && k(1) != 0.0) ? 1.0 : 0.0;
-        case Op::lor: return (k(0) != 0.0 || k(1) != 0.0) ? 1.0 : 0.0;
-        case Op::lnot: return k(0) == 0.0 ? 1.0 : 0.0;
-        case Op::ternary: return k(0) != 0.0 ? k(1) : k(2);
-        case Op::call: {
-            std::vector<double> args;
-            for (std::size_t j = 0; j < n.kids.size(); ++j) {
-                args.push_back(k(j));
-            }
-            if (n.name == "tanh" && options.tanh_ramp && e.slot[idx] >= 0) {
-                return std::max(-1.0, std::min(1.0, args[0]));
-            }
-            bool known = false;
-            const double v = apply_function(n.name, args, known);
-            return known ? v : std::numeric_limits<double>::quiet_NaN();
-        }
-        }
-        return 0.0;
-    };
-    return ev(e.root);
+    return eval_node(e, e.root, parameters, x, options.tanh_ramp);
 }
 
 } // namespace simnodus::analog

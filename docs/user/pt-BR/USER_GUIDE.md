@@ -1,4 +1,4 @@
-<!-- source: USER_GUIDE.md sha256 c9afeb73a0c5f30178f2a906aa20d8739c34f9325e084b9710289dd3d7ebbf8a -->
+<!-- source: USER_GUIDE.md sha256 641008d47007eeb79c445d75e32ac2e266df347dfc1082c94d4b31fdf0effe44 -->
 # Guia do usuário do SimNodus
 
 O SimNodus é um simulador para sala de aula: você desenha um circuito, aperta
@@ -488,11 +488,14 @@ nenhuma simulação está rodando.
 
 - Resolve circuitos de resistores, capacitores, indutores, fontes, chaves,
   diodos, LEDs, transistores bipolares e MOSFETs, subcircuitos feitos
-  deles (um array Darlington de fabricante) e os motores (CC, de passo,
-  BLDC e PMSM) com seus drivers, com ou sem uma placa de
-  microcontrolador, nos dois modos. Um circuito com peças que ele ainda não
-  resolve (a maioria dos circuitos integrados, os sensores) roda no ngspice
-  como antes.
+  deles (um array Darlington de fabricante), os motores (CC, de passo,
+  BLDC e PMSM) com seus drivers, e peças cujos modelos são funções suaves
+  de uma tensão cada, como os reguladores e a referência de tensão, os
+  sensores (temperatura, luz, Hall, indutivo, PIR, o transmissor 4-20 mA)
+  e a célula de íon-lítio dos exemplos, com ou sem uma placa de
+  microcontrolador, nos dois modos. Um circuito com uma peça que ele ainda
+  não resolve (entre os exemplos, o painel solar e o buzzer passivo) roda
+  no ngspice como antes.
 - Nas execuções interativas, as peças lógicas rodam nele como elementos
   digitais: as portas, os chips lógicos, os flip-flops, latches, contadores
   e o registrador de deslocamento, os decodificadores de 7 segmentos, o 555,
@@ -534,8 +537,27 @@ nenhuma simulação está rodando.
   cerca de 0,6 %; ao longo de segundos o ângulo do rotor se afasta um pouco
   do do ngspice, como acontece entre duas execuções do próprio ngspice
   com passos de tempo diferentes.
+- Uma função suave de uma tensão dentro de uma peça (o `tanh` de um
+  regulador ou de um sensor, a curva de tensão de uma célula dada por
+  pontos, o produto de duas funções da tensão de catodo do TL431) vira
+  segmentos de reta com um instante de comutação em cada junção, como um
+  diodo: o `tanh` a 0,001 do seu ±1, uma curva dada por pontos
+  exatamente, um produto a 0,1 % do seu maior valor em cada segmento.
+  Mensagens os lista: *B_U2_out: tanh of an unknown as 40 linear pieces
+  (within 0.1 %)*. O estado de comutação de um sensor (os sensores Hall e
+  indutivos, com sua histerese) é resolvido de novo a cada mudança de
+  entrada, a partir do estado em que estava, e assim mantém a histerese;
+  o microssegundo que ele leva para se acomodar no ngspice fica de fora:
+  *st_u2: a part's fast internal state, solved at each input change from
+  where it was (its settling left out)*. Nos exemplos com essas peças, as
+  saídas conferem com o ngspice a 0,1 % do fundo de escala. Resta uma
+  diferença no exemplo de sensores: com o sensor Hall desligado, o catodo
+  do seu LED fica perto de 5 V em vez dos 3,75 V do ngspice, porque os
+  segmentos de reta do LED não são ajustados nos nanoampères que então
+  passam; o LED fica apagado nos dois.
 - É experimental: foi medido contra o ngspice num conjunto de circuitos de
-  teste (experimento E-13), não em todo circuito. Quando um resultado
+  teste e nos exemplos (experimentos E-13 e E-14), não em todo circuito.
+  Quando um resultado
   importa, desligue a opção e compare com o ngspice.
 
 ## Registrador gráfico

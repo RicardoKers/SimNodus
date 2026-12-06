@@ -845,6 +845,23 @@ Netlist generate_circuit(const model::Schematic& schematic, const library::Compo
             }
             out.lines.push_back(line);
         }
+        // The internal nodes whose settling the event engine leaves out
+        // (E-14 SN-326), likewise.
+        if (subcircuit_name.empty() && &template_lines == &d->spice && !d->settled.empty()) {
+            std::string line = "* settled";
+            for (const auto& name : d->settled) {
+                std::string error;
+                const auto tokens = library::tokenize_template(name, error);
+                if (!tokens) {
+                    continue;
+                }
+                line += ' ';
+                for (const auto& t : *tokens) {
+                    line += t.kind == library::TemplateToken::Kind::Ref ? ref : t.text;
+                }
+            }
+            out.lines.push_back(line);
+        }
         for (const auto& m : d->models) {
             if (model_lines.insert(m).second) {
                 out.models.push_back(m);

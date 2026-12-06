@@ -153,5 +153,6 @@
     "B_{ref}_out {node:BN} {node:BK} I=V(st_{ref})*0.5*(1+tanh(5*(V({node:BN},{node:BU})-9)))*max(V({node:BN},{node:BK})-0.8,0)/5",
     "R_{ref}_l {node:BK} {node:BU} 100Meg",
     "R_{ref}_q {node:BN} {node:BU} 2.4k"
-  ]
+  ],
+  "settled": ["st_{ref}"]
 }

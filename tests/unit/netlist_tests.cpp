@@ -323,6 +323,20 @@ TEST_CASE("a motor names the sources the event engine samples in a comment line 
     CHECK(std::none_of(p.lines.begin(), p.lines.end(), [](const std::string& l) { return l.rfind("* sampled", 0) == 0; }));
 }
 
+TEST_CASE("a Hall sensor names its settled latch state in a comment line (E-14 SN-326)")
+{
+    const auto lib = load();
+    test::CircuitBuilder b(lib);
+    b.add("vdc", {{"+", "VCC"}, {"-", "0"}}, {{"V", "5"}});
+    b.add("a3144", {{"VCC", "VCC"}, {"GND", "0"}, {"OUT", "OUT"}});
+    const auto n = netlist::generate_netlist(b.schematic, lib);
+    if (!n.ok()) {
+        dump(n);
+    }
+    CHECK(n.ok());
+    CHECK(std::find(n.lines.begin(), n.lines.end(), "* settled st_U1") != n.lines.end());
+}
+
 TEST_CASE("interactive parts get external control sources")
 {
     const auto lib = load();

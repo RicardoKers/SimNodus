@@ -155,5 +155,6 @@
     "R_{ref}_l {node:OUT} {node:GND} 100Meg",
     "B_{ref}_icc {node:VCC} {node:GND} I=0.004*tanh(max(V({node:VCC},{node:GND}),0))",
     "R_{ref}_icc {node:VCC} {node:GND} 1Meg"
-  ]
+  ],
+  "settled": ["st_{ref}"]
 }

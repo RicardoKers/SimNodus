@@ -185,7 +185,7 @@ TEST_CASE("analog: unsupported elements are listed with the reason")
         "V1 a 0 DC 1",
         "R1 a b 1k",
         "B1 b 0 I=V(b)*V(c)",
-        "B2 c 0 V=tanh(V(b))",
+        "B2 c 0 V=ddt(V(b))",
         "Q1 a b 0 qmod",
         "R2 c 0 1k",
     }));

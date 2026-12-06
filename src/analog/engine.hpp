@@ -220,6 +220,7 @@ private:
     // Trials by modes and inputs.
     std::unordered_map<std::string, TrialPtr> memo_;
     std::string memo_key_;
+    std::vector<double> input_key_; // the inputs and the settled nodes' values
 
     // State at the origin t_.
     double t_ = 0.0;

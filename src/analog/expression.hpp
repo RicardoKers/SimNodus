@@ -13,6 +13,13 @@
 // limit, and optionally tanh as a saturated ramp) get mode slots with two
 // states each; a mode selects one affine piece and gives the guards (affine
 // functions >= 0) that keep it valid.
+//
+// E-14 (SN-326, way 2 in one dimension): tanh and pwl of an unknown are
+// linear segments between knots in their argument, one slot with a state per
+// segment, as a diode's fit is (tanh within a stated error, pwl exactly); a
+// part of an expression that reads one unknown and no parameter (a product
+// of two functions of the same voltage) becomes a table of segments in that
+// unknown.
 #pragma once
 
 #include <string>
@@ -53,6 +60,25 @@ struct Ref {
     int index = 0;
 };
 
+// A function of one argument as linear segments (SN-326): the knots x
+// (increasing) with the values y. State 0 is u <= x[0], state k (0 < k <
+// x.size()) the segment from x[k-1] to x[k], the last state u >= x.back();
+// outside the knots the end values (flat) or the end segments' lines
+// (extrapolate).
+struct Segments {
+    std::vector<double> x;
+    std::vector<double> y;
+    bool extrapolate = false;
+    int states() const { return static_cast<int>(x.size()) + 1; }
+    int state_of(double u) const;
+    double value(double u) const;
+};
+
+// tanh as segments within `error` of it everywhere: knots chosen so that each
+// chord is within the error, odd, exact at the knots but the last two, which
+// are at -1 and 1 at +-atanh(1 - error), flat beyond.
+Segments tanh_segments(double error);
+
 struct Expression {
     std::vector<ExprNode> nodes;
     int root = -1;
@@ -67,8 +93,17 @@ struct Expression {
     std::vector<Kind> kind;
     std::vector<int> slot;   // first mode slot of a node, -1 if none
     int slots = 0;           // number of mode slots
+    std::vector<int> slot_states; // each slot's number of states
+    std::vector<int> slot_start;  // each slot's state at the start (the segment holding 0)
     std::vector<std::string> problems; // why it is not supported (one per obstacle)
     bool uses_tanh_ramp = false;
+    // SN-326: the segments of tanh and of the tables, by node (-1: none; a
+    // pwl's come from its arguments), and a table's argument: the voltage or
+    // current node it reads (-1 if the node is not a table).
+    std::vector<Segments> segments;
+    std::vector<int> segment_of;
+    std::vector<int> table_leaf;
+    std::vector<std::string> notes; // what is approximate, for the run's note
 };
 
 Expression parse_expression(std::string_view text);
@@ -79,6 +114,11 @@ std::vector<std::string> referenced_currents(const Expression& e);
 
 struct ClassifyOptions {
     bool tanh_ramp = false; // replace tanh of an unknown by max(-1, min(1, x))
+    // SN-326: tanh of an unknown as segments within this error (0: refused);
+    // a part that reads one unknown and no parameter as a table within this
+    // fraction of its largest value on each segment (0: refused).
+    double tanh_error = 1e-3;
+    double table_error = 1e-3;
 };
 
 // Classifies after the references are bound (ref_a/ref_b sized like nodes).

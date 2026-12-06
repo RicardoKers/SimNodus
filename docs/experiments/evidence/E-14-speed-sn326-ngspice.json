@@ -1,0 +1,869 @@
+{
+ "engine": "ngspice",
+ "seconds": 2.0,
+ "script": "tools/compare_engines.json",
+ "note": "SN-326: three rounds on examples 22, 36, 43 and 63, alternated with the other engine's",
+ "rounds": [
+  {
+   "engine": "ngspice",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "22_Regulators_and_reference",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.27740920009091496,
+       "ratio": 3.604783564035624,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.2778443999122828,
+       "ratio": 3.5991372340623244,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.30613770009949803,
+       "ratio": 3.2665043366922437,
+       "reported": 5.036646806493748,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 3.5991372340623244,
+     "spread": 0.3382792273433801
+    },
+    {
+     "example": "22_Regulators_and_reference",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.2853079999331385,
+       "ratio": 3.5049845263166417,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.2791802000720054,
+       "ratio": 3.5819163563249923,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.27881600009277463,
+       "ratio": 3.5865951906176647,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 3.5819163563249923,
+     "spread": 0.08161066430102304
+    },
+    {
+     "example": "36_Sensors_LM35_NTC_LDR_Hall",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.30731519986875355,
+       "ratio": 3.253991343178192,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.31158620002679527,
+       "ratio": 3.209387963632547,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.3095690000336617,
+       "ratio": 3.230300837264915,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 3.230300837264915,
+     "spread": 0.04460337954564508
+    },
+    {
+     "example": "36_Sensors_LM35_NTC_LDR_Hall",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.31197769986465573,
+       "ratio": 3.2053605127348113,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.32023860001936555,
+       "ratio": 3.122674780427867,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.3076644001994282,
+       "ratio": 3.2502980499264744,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 3.2053605127348113,
+     "spread": 0.12762326949860725
+    },
+    {
+     "example": "43_Automation_inductive_4_20mA_PIR",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.36931529990397394,
+       "ratio": 4.061623082887297,
+       "reported": 6.895721748583299,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.3993724000174552,
+       "ratio": 3.7559419401237153,
+       "reported": 5.32827786361431,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.3936090001370758,
+       "ratio": 3.8109381300504763,
+       "reported": 5.742483997303109,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 3.8109381300504763,
+     "spread": 0.3056811427635817
+    },
+    {
+     "example": "43_Automation_inductive_4_20mA_PIR",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.3780023001600057,
+       "ratio": 3.9682815324628384,
+       "reported": 7.142575448196088,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.3654250998515636,
+       "ratio": 4.104861837795861,
+       "reported": 6.919747697705752,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.36660290020518005,
+       "ratio": 4.091673977794216,
+       "reported": 7.122047311413696,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 4.091673977794216,
+     "spread": 0.13658030533302234
+    },
+    {
+     "example": "63_Li-ion_CC_CV_charger_LM317",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.3192108999937773,
+       "ratio": 6.265450600336606,
+       "reported": 13.150730135026878,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.31660409993492067,
+       "ratio": 6.3170379834345445,
+       "reported": 13.17332478307094,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.3195688999257982,
+       "ratio": 6.258431672995674,
+       "reported": 13.062512373621807,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 6.265450600336606,
+     "spread": 0.058606310438870324
+    },
+    {
+     "example": "63_Li-ion_CC_CV_charger_LM317",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.3197695999406278,
+       "ratio": 6.2545036344022185,
+       "reported": 13.039297316070517,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.31787899998016655,
+       "ratio": 6.291702582192552,
+       "reported": 13.122997332998553,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.32190550002269447,
+       "ratio": 6.213003893561928,
+       "reported": 12.80557396239792,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 6.2545036344022185,
+     "spread": 0.07869868863062379
+    }
+   ]
+  },
+  {
+   "engine": "ngspice",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "22_Regulators_and_reference",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.28187339985743165,
+       "ratio": 3.5476924232857323,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.2860940999817103,
+       "ratio": 3.495353889031367,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.28166720014996827,
+       "ratio": 3.550289577443057,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 3.5476924232857323,
+     "spread": 0.054935688411690276
+    },
+    {
+     "example": "22_Regulators_and_reference",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.2793546000029892,
+       "ratio": 3.5796801806352914,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.27966940007172525,
+       "ratio": 3.5756508389674933,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.284807899966836,
+       "ratio": 3.5111389997132925,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 3.5756508389674933,
+     "spread": 0.0685411809219989
+    },
+    {
+     "example": "36_Sensors_LM35_NTC_LDR_Hall",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.3094103999901563,
+       "ratio": 3.231956650558011,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.31179530010558665,
+       "ratio": 3.207235643582051,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.3094835998490453,
+       "ratio": 3.231192219838995,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 3.231192219838995,
+     "spread": 0.024721006975959803
+    },
+    {
+     "example": "36_Sensors_LM35_NTC_LDR_Hall",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.3100161999464035,
+       "ratio": 3.2256411122156936,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.313101900042966,
+       "ratio": 3.1938515858983063,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.30898139998316765,
+       "ratio": 3.2364440061909128,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 3.2256411122156936,
+     "spread": 0.04259242029260646
+    },
+    {
+     "example": "43_Automation_inductive_4_20mA_PIR",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.37094719987362623,
+       "ratio": 4.0437548725652865,
+       "reported": 7.1146956956702985,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.3685246999375522,
+       "ratio": 4.0703365261747955,
+       "reported": 6.255392528735478,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.3654870002064854,
+       "ratio": 4.104166621811377,
+       "reported": 6.937219280972729,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 4.0703365261747955,
+     "spread": 0.060411749246090274
+    },
+    {
+     "example": "43_Automation_inductive_4_20mA_PIR",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.366925299866125,
+       "ratio": 4.088078820132372,
+       "reported": 6.183500954438561,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.4058851001318544,
+       "ratio": 3.69567531911404,
+       "reported": 7.071765647547737,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.37534729996696115,
+       "ratio": 3.996350971714623,
+       "reported": 7.1570015502856155,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 3.996350971714623,
+     "spread": 0.392403501018332
+    },
+    {
+     "example": "63_Li-ion_CC_CV_charger_LM317",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.32047019992023706,
+       "ratio": 6.240830272199371,
+       "reported": 13.108577157487375,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.3226654001045972,
+       "ratio": 6.198371825276797,
+       "reported": 12.764159735063107,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.3198153998237103,
+       "ratio": 6.253607944152929,
+       "reported": 12.918481829483552,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 6.240830272199371,
+     "spread": 0.05523611887613189
+    },
+    {
+     "example": "63_Li-ion_CC_CV_charger_LM317",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.3279792000539601,
+       "ratio": 6.097948054849071,
+       "reported": 12.364648795162937,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.3221992999315262,
+       "ratio": 6.207338518193678,
+       "reported": 12.81007023325704,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.3151112000923604,
+       "ratio": 6.346966164369251,
+       "reported": 13.264684413839378,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 6.207338518193678,
+     "spread": 0.24901810952018
+    }
+   ]
+  },
+  {
+   "engine": "ngspice",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "22_Regulators_and_reference",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.2768935998901725,
+       "ratio": 3.611495987616332,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.30530250002630055,
+       "ratio": 3.275440341673763,
+       "reported": 4.256921904320994,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.27964680013246834,
+       "ratio": 3.5759398088099026,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 3.5759398088099026,
+     "spread": 0.33605564594256876
+    },
+    {
+     "example": "22_Regulators_and_reference",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.2815574000123888,
+       "ratio": 3.5516740989794577,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.27872460009530187,
+       "ratio": 3.5877713149757096,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000000125,
+       "wall": 0.27994100004434586,
+       "ratio": 3.5721817270124365,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 3.5721817270124365,
+     "spread": 0.03609721599625182
+    },
+    {
+     "example": "36_Sensors_LM35_NTC_LDR_Hall",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.31229680008254945,
+       "ratio": 3.2020853231146447,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.3083786000497639,
+       "ratio": 3.242770412209625,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.310914299916476,
+       "ratio": 3.216323598717203,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 3.216323598717203,
+     "spread": 0.04068508909498014
+    },
+    {
+     "example": "36_Sensors_LM35_NTC_LDR_Hall",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.3119200000073761,
+       "ratio": 3.2059534495266497,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.3075258999597281,
+       "ratio": 3.251761884546812,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 0.31066690012812614,
+       "ratio": 3.2188849201108214,
+       "reported": 0.0,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 3.2188849201108214,
+     "spread": 0.045808435020162186
+    },
+    {
+     "example": "43_Automation_inductive_4_20mA_PIR",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.3751236000098288,
+       "ratio": 3.9987341423310143,
+       "reported": 7.118751777682971,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.36525300005450845,
+       "ratio": 4.106795965343393,
+       "reported": 7.236015632111462,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.3715049000456929,
+       "ratio": 4.037684420229535,
+       "reported": 7.245116982767773,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 4.037684420229535,
+     "spread": 0.10806182301237843
+    },
+    {
+     "example": "43_Automation_inductive_4_20mA_PIR",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.3679552001412958,
+       "ratio": 4.076636357843057,
+       "reported": 7.050934970384572,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.3709165998734534,
+       "ratio": 4.044088475590446,
+       "reported": 7.19778637336676,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5000195469534252,
+       "wall": 0.37110619992017746,
+       "ratio": 4.0420223302010845,
+       "reported": 6.783187196095406,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 4.044088475590446,
+     "spread": 0.03461402764197263
+    },
+    {
+     "example": "63_Li-ion_CC_CV_charger_LM317",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.3158040998969227,
+       "ratio": 6.333040405912377,
+       "reported": 13.243979963654512,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.3221720999572426,
+       "ratio": 6.2078625842071125,
+       "reported": 12.944247201227054,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.31649859994649887,
+       "ratio": 6.319143671845883,
+       "reported": 13.244333198904853,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 6.319143671845883,
+     "spread": 0.1251778217052646
+    },
+    {
+     "example": "63_Li-ion_CC_CV_charger_LM317",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.3201512999366969,
+       "ratio": 6.247046710088192,
+       "reported": 13.099250574301339,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.31902850000187755,
+       "ratio": 6.269032782300734,
+       "reported": 13.278547548971607,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000000125,
+       "wall": 0.31545619992539287,
+       "ratio": 6.340024781484755,
+       "reported": 13.293585583879308,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 6.269032782300734,
+     "spread": 0.09297807139656289
+    }
+   ]
+  }
+ ]
+}

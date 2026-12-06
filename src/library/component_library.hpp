@@ -430,6 +430,11 @@ struct ComponentDefinition {
     // torque, products and smooth functions of its slow speed and angle. The
     // netlist names them in a "* sampled" comment line; ngspice ignores it.
     std::vector<std::string> sampled;
+    // Internal nodes of the template (names, "st_{ref}") whose settling the
+    // event engine leaves out (E-14 SN-326): a latch's state behind a small
+    // capacitor, solved from the inputs at each change. The netlist names
+    // them in a "* settled" comment line; ngspice ignores it.
+    std::vector<std::string> settled;
     std::vector<std::string> models; // .model lines, emitted once per netlist
     // Kept in each placed component (`Component::models`): a vendor
     // subcircuit part (SN-214) brings its subcircuit text this way.

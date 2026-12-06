@@ -4,8 +4,9 @@
 // The "equivalent PWL netlist" of experiment E-13 (SN-312): the circuit as
 // the event engine models it, written for ngspice. Every approximation is
 // spelled out as a behavioral source: a diode becomes its piecewise-linear
-// fit as a sum of max() terms, tanh of an unknown (when the optional ramp is
-// on) becomes max(-1, min(1, x)). ngspice then solves the same model with
+// fit as a sum of max() terms, tanh of an unknown becomes its segments as a
+// pwl() (or max(-1, min(1, x)) when the optional ramp is on), and a table of
+// one unknown its segments with the end lines (SN-326). ngspice then solves the same model with
 // its own integrator, so the difference measures the numerical error alone.
 #pragma once
 
@@ -34,7 +35,7 @@ struct ExportOptions {
 std::vector<std::string> export_pwl_deck(const Circuit& circuit, const ExportOptions& options);
 
 // The text of an expression as the engine models it (tanh of an unknown
-// written as the ramp when `tanh_ramp` is set).
+// written as the ramp when `tanh_ramp` is set, as its segments otherwise).
 std::string expression_text(const Expression& e, bool tanh_ramp);
 
 } // namespace simnodus::analog

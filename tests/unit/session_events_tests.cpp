@@ -342,22 +342,53 @@ TEST_CASE("session-events: lesson 2's input reaches the firmware at the threshol
 TEST_CASE("session-events: a circuit the engine cannot run goes to ngspice with an Info note")
 {
     REQUIRE(test::engine() != nullptr);
-    // The regulators' behavioral sources (tanh of an unknown) are left for
-    // phase 3 of E-14.
-    auto s = example("01_Analog_circuits/22_Regulators_and_reference.snx");
+    // A solar panel's model (exp of unknowns with parameters, products and
+    // divisions) is left for after 1.0 (DE14 (C2)).
+    test::CircuitBuilder b(events_library());
+    b.add("solar_1w_6v", {{"+", "P"}, {"-", "0"}});
+    b.add("resistor", {{"1", "P"}, {"2", "0"}}, {{"R", "100"}});
     sim::RunRequest request;
-    request.schematic = s;
+    request.schematic = b.schematic;
     request.library = &events_library();
     request.analog_engine = sim::AnalogEngine::Events;
     sim::SimulationSession session;
     std::string error;
     REQUIRE(session.start(request, error));
     CHECK(!session.status().events_engine);
-    CHECK(has_note(session, "tanh of an unknown"));
+    CHECK(has_note(session, "nonlinear function of an unknown: exp"));
     const auto begin = std::chrono::steady_clock::now();
     run_until(session, 0.05, begin);
     session.stop();
     CHECK(session.status().state == sim::RunState::Stopped);
+}
+
+TEST_CASE("session-events: the regulators run on the engine with tanh and the TL431 as segments (E-14 SN-326)")
+{
+    REQUIRE(test::engine() != nullptr);
+    auto s = example("01_Analog_circuits/22_Regulators_and_reference.snx");
+    sim::RunRequest request;
+    request.schematic = s;
+    request.library = &events_library();
+    request.vectors = {"n001", "n002", "n004"};
+    request.analog_engine = sim::AnalogEngine::Events;
+    sim::SimulationSession session;
+    std::string error;
+    REQUIRE(session.start(request, error));
+    CHECK(session.status().events_engine);
+    CHECK(has_note(session, "tanh of an unknown as 40 linear pieces (within 0.1 %)"));
+    CHECK(has_note(session, "a product of V(n004) as"));
+    const auto begin = std::chrono::steady_clock::now();
+    run_until(session, 0.05, begin);
+    session.stop();
+    // The 7805's, the LM317's and the TL431's outputs settle where ngspice's
+    // do (4.9995 V, 6.5082 V and 2.4963 V after 0.1 s there).
+    const std::pair<const char*, double> expected[] = {{"n001", 4.9995}, {"n002", 6.5082}, {"n004", 2.4963}};
+    for (const auto& [name, v] : expected) {
+        const auto samples = session.samples(name);
+        REQUIRE(!samples.empty());
+        std::printf("  %s: %.5f V at %.3f s\n", name, samples.back().value, samples.back().time);
+        CHECK(std::fabs(samples.back().value - v) < 1e-3);
+    }
 }
 
 TEST_CASE("session-events: transient mode keeps the complete result")
