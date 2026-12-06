@@ -68,6 +68,10 @@ struct Deck {
     std::map<std::string, double> options;   // lowercase name -> value (method is in `method`)
     std::string method;                      // "trap", "gear" or empty
     std::map<std::string, double> node_ic;   // .ic v(node)=value
+    // Behavioral sources the event engine samples instead of solving (E-14
+    // phase 3, "slow states as inputs"): named by comment lines
+    // "* sampled B_M1_eu B_M1_t ...", which ngspice ignores. Lowercase.
+    std::vector<std::string> sampled;
     std::vector<std::string> errors;         // "line N: ..." for lines that could not be read
 
     const DeckElement* find(std::string_view name) const;

@@ -1,0 +1,680 @@
+{
+ "engine": "ngspice",
+ "seconds": 2.0,
+ "script": "tools/compare_engines.json",
+ "note": "rounds alternated with the event engine's: 1-2 on examples 41, 64 and 65, 3-5 on 64 alone; \"configurations\" is one run of every configuration (averaged, exact, board) just before the rounds",
+ "rounds": [
+  {
+   "engine": "ngspice",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "41_Motion_encoder_servo_stepper_L298",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 4.122303199954331,
+       "ratio": 0.4851659140507077,
+       "reported": 0.38482643374729575,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 4.009041600162163,
+       "ratio": 0.4988725983584459,
+       "reported": 0.39460249176028267,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 4.282642199890688,
+       "ratio": 0.467001656139065,
+       "reported": 0.3863083846839961,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 0.4851659140507077,
+     "spread": 0.03187094221938086
+    },
+    {
+     "example": "64_BLDC_six_step_Hall_sensors",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 1.9354970001149923,
+       "ratio": 1.0333268405382057,
+       "reported": 2.475586301105321,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 2.0483101999852806,
+       "ratio": 0.9764150957283582,
+       "reported": 2.519846858583119,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 2.052028600126505,
+       "ratio": 0.9746457724208633,
+       "reported": 2.5713535270601238,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 0.9764150957283582,
+     "spread": 0.058681068117342416
+    },
+    {
+     "example": "65_PMSM_field_oriented_control",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 1.2710144999437034,
+       "ratio": 0.786773872402158,
+       "reported": 0.6787178541583735,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 1.1989786999765784,
+       "ratio": 0.834044007637112,
+       "reported": 0.7458372648604468,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 1.1939616000745445,
+       "ratio": 0.8375487117320735,
+       "reported": 0.7442938919546424,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 0.834044007637112,
+     "spread": 0.050774839329915444
+    }
+   ]
+  },
+  {
+   "engine": "ngspice",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "41_Motion_encoder_servo_stepper_L298",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 4.030465999851003,
+       "ratio": 0.49622078441399464,
+       "reported": 0.39288927501925874,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 4.075805799802765,
+       "ratio": 0.4907007591227196,
+       "reported": 0.40644983828202197,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 3.9470957000739872,
+       "ratio": 0.5067019276888854,
+       "reported": 0.4080023635726998,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 0.49622078441399464,
+     "spread": 0.016001168566165846
+    },
+    {
+     "example": "64_BLDC_six_step_Hall_sensors",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 2.063226900063455,
+       "ratio": 0.9693558182759684,
+       "reported": 2.577366236356122,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 2.12229620013386,
+       "ratio": 0.9423759981636181,
+       "reported": 2.5534204842780035,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 1.8654483000282198,
+       "ratio": 1.0721288818187804,
+       "reported": 2.6136083732427298,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 0.9693558182759684,
+     "spread": 0.12975288365516235
+    },
+    {
+     "example": "65_PMSM_field_oriented_control",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 1.2800576000008732,
+       "ratio": 0.7812156265462724,
+       "reported": 0.657885455340684,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 1.2283638999797404,
+       "ratio": 0.8140918175928917,
+       "reported": 0.740651009968114,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.000001,
+       "wall": 1.2023618000093848,
+       "ratio": 0.8316972478601654,
+       "reported": 0.7414178429542223,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 0.8140918175928917,
+     "spread": 0.050481621313893
+    }
+   ]
+  },
+  {
+   "engine": "ngspice",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "64_BLDC_six_step_Hall_sensors",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 2.0318231000564992,
+       "ratio": 0.9843381542145011,
+       "reported": 2.574250377085507,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 1.9303250999655575,
+       "ratio": 1.036095422494214,
+       "reported": 2.4092082870107365,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 1.978738799924031,
+       "ratio": 1.0107453293364368,
+       "reported": 2.30467526686009,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 1.0107453293364368,
+     "spread": 0.05175726827971294
+    }
+   ]
+  },
+  {
+   "engine": "ngspice",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "64_BLDC_six_step_Hall_sensors",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 1.8917520998511463,
+       "ratio": 1.0572215038943904,
+       "reported": 2.5470189720591745,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 1.899208600167185,
+       "ratio": 1.0530707368447796,
+       "reported": 2.45060307055044,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 1.9504904998466372,
+       "ratio": 1.0253836151251472,
+       "reported": 1.954978342179254,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 1.0530707368447796,
+     "spread": 0.031837888769243206
+    }
+   ]
+  },
+  {
+   "engine": "ngspice",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "64_BLDC_six_step_Hall_sensors",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 1.8827419001609087,
+       "ratio": 1.0622810273830257,
+       "reported": 2.5752020022626074,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 1.8803815999999642,
+       "ratio": 1.0636144280501565,
+       "reported": 2.4963603606150513,
+       "messages": [],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.000001,
+       "wall": 1.902927199844271,
+       "ratio": 1.0510128817138529,
+       "reported": 2.571015182792616,
+       "messages": [],
+       "stderr": []
+      }
+     ],
+     "median": 1.0622810273830257,
+     "spread": 0.012601546336303615
+    }
+   ]
+  }
+ ],
+ "configurations": {
+  "engine": "ngspice",
+  "seconds": 2.0,
+  "script": "tools/compare_engines.json",
+  "results": [
+   {
+    "example": "41_Motion_encoder_servo_stepper_L298",
+    "config": "averaged",
+    "runs": [
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 4.056916299974546,
+      "ratio": 0.49298552203617035,
+      "reported": 0.3866689978153067,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 4.133020499954,
+      "ratio": 0.48390783448140645,
+      "reported": 0.3674354852334407,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 4.060328399995342,
+      "ratio": 0.49257124128242796,
+      "reported": 0.3905140999033699,
+      "messages": [],
+      "stderr": []
+     }
+    ],
+    "median": 0.49257124128242796,
+    "spread": 0.009077687554763902
+   },
+   {
+    "example": "41_Motion_encoder_servo_stepper_L298",
+    "config": "exact",
+    "runs": [
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 5.039971300167963,
+      "ratio": 0.39682785493904454,
+      "reported": 0.30317528378726794,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 5.3470944000873715,
+      "ratio": 0.3740351021233738,
+      "reported": 0.29458861206739295,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 5.689919300144538,
+      "ratio": 0.3514990098276429,
+      "reported": 0.3022923434619864,
+      "messages": [],
+      "stderr": []
+     }
+    ],
+    "median": 0.3740351021233738,
+    "spread": 0.04532884511140162
+   },
+   {
+    "example": "41_Motion_encoder_servo_stepper_L298",
+    "config": "board",
+    "runs": [
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 0.389238900039345,
+      "ratio": 5.138235155319358,
+      "reported": 9.979188110677049,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 0.39124300004914403,
+      "ratio": 5.111915100714339,
+      "reported": 9.833446764090226,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 0.3812824001070112,
+      "ratio": 5.245458482842841,
+      "reported": 10.420153559946932,
+      "messages": [],
+      "stderr": []
+     }
+    ],
+    "median": 5.138235155319358,
+    "spread": 0.13354338212850259
+   },
+   {
+    "example": "64_BLDC_six_step_Hall_sensors",
+    "config": "averaged",
+    "runs": [
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 1.894009100040421,
+      "ratio": 1.05596166351963,
+      "reported": 2.5473231062146264,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 1.862361100036651,
+      "ratio": 1.073906129139317,
+      "reported": 2.591074007805399,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 1.8600590999703854,
+      "ratio": 1.0752351901247883,
+      "reported": 2.574041301452975,
+      "messages": [],
+      "stderr": []
+     }
+    ],
+    "median": 1.073906129139317,
+    "spread": 0.019273526605158242
+   },
+   {
+    "example": "64_BLDC_six_step_Hall_sensors",
+    "config": "exact",
+    "runs": [
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 28.49447109992616,
+      "ratio": 0.07018909012159846,
+      "reported": 0.07241594198757396,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 29.450770899886265,
+      "ratio": 0.0679099710767749,
+      "reported": 0.06455178741123062,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 30.883022699970752,
+      "ratio": 0.06476053265349231,
+      "reported": 0.07145009971502059,
+      "messages": [],
+      "stderr": []
+     }
+    ],
+    "median": 0.0679099710767749,
+    "spread": 0.005428557468106152
+   },
+   {
+    "example": "64_BLDC_six_step_Hall_sensors",
+    "config": "board",
+    "runs": [
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 0.3795003001578152,
+      "ratio": 5.2700906933889105,
+      "reported": 10.279715805755437,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 0.43289959989488125,
+      "ratio": 4.6200112000234,
+      "reported": 8.03312543492668,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 2.000001,
+      "wall": 0.3917660000734031,
+      "ratio": 5.105090793037861,
+      "reported": 9.79912761995181,
+      "messages": [],
+      "stderr": []
+     }
+    ],
+    "median": 5.105090793037861,
+    "spread": 0.6500794933655101
+   },
+   {
+    "example": "65_PMSM_field_oriented_control",
+    "config": "averaged",
+    "runs": [
+     {
+      "mode": "interactive",
+      "sim_time": 1.000001,
+      "wall": 1.2218509998638183,
+      "ratio": 0.8184312163360796,
+      "reported": 0.7380509263581648,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 1.000001,
+      "wall": 1.2164307001512498,
+      "ratio": 0.8220780681346342,
+      "reported": 0.7330666303201113,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 1.000001,
+      "wall": 1.243768900167197,
+      "ratio": 0.804008686714688,
+      "reported": 0.7091441137553246,
+      "messages": [],
+      "stderr": []
+     }
+    ],
+    "median": 0.8184312163360796,
+    "spread": 0.018069381419946295
+   },
+   {
+    "example": "65_PMSM_field_oriented_control",
+    "config": "exact",
+    "runs": [
+     {
+      "mode": "interactive",
+      "sim_time": 1.000001,
+      "wall": 9.164718100102618,
+      "ratio": 0.10911421268798249,
+      "reported": 0.10576279872059191,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 1.000001,
+      "wall": 8.805453500011936,
+      "ratio": 0.11356609855456558,
+      "reported": 0.10932541449331015,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 1.000001,
+      "wall": 9.162455399986356,
+      "ratio": 0.10914115882097379,
+      "reported": 0.10127471278743948,
+      "messages": [],
+      "stderr": []
+     }
+    ],
+    "median": 0.10914115882097379,
+    "spread": 0.004451885866583086
+   },
+   {
+    "example": "65_PMSM_field_oriented_control",
+    "config": "board",
+    "runs": [
+     {
+      "mode": "interactive",
+      "sim_time": 1.000001,
+      "wall": 0.5080824999604374,
+      "ratio": 1.9681862691154812,
+      "reported": 3.1315591735542547,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 1.000001,
+      "wall": 0.5378747000358999,
+      "ratio": 1.859170918307286,
+      "reported": 2.864662646274323,
+      "messages": [],
+      "stderr": []
+     },
+     {
+      "mode": "interactive",
+      "sim_time": 1.000001,
+      "wall": 0.5636754999868572,
+      "ratio": 1.7740721390646148,
+      "reported": 2.699318541263386,
+      "messages": [],
+      "stderr": []
+     }
+    ],
+    "median": 1.859170918307286,
+    "spread": 0.19411413005086642
+   }
+  ]
+ }
+}

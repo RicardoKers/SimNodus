@@ -147,6 +147,19 @@ Structure make_structure(const Eigen::MatrixXd& E, int node_count, const std::ve
     for (int k = 0; k < n - s.r; ++k) {
         s.V2.col(k) = v2[static_cast<std::size_t>(k)];
     }
+    auto nonzeros = [n](const Eigen::MatrixXd& V) {
+        std::vector<std::vector<std::pair<int, double>>> c(static_cast<std::size_t>(V.cols()));
+        for (Eigen::Index k = 0; k < V.cols(); ++k) {
+            for (int i = 0; i < n; ++i) {
+                if (V(i, k) != 0.0) {
+                    c[static_cast<std::size_t>(k)].emplace_back(i, V(i, k));
+                }
+            }
+        }
+        return c;
+    };
+    s.V1c = nonzeros(s.V1);
+    s.V2c = nonzeros(s.V2);
     s.E11 = s.V1.transpose() * E * s.V1;
     if (s.r > 0) {
         Eigen::VectorXd dr;
@@ -175,6 +188,44 @@ std::size_t Topology::bytes() const
 }
 
 namespace {
+
+using Columns = std::vector<std::vector<std::pair<int, double>>>;
+
+// M V, V given by its columns' nonzeros.
+Eigen::MatrixXd times(const Eigen::MatrixXd& M, const Columns& V)
+{
+    Eigen::MatrixXd out = Eigen::MatrixXd::Zero(M.rows(), static_cast<Eigen::Index>(V.size()));
+    for (std::size_t k = 0; k < V.size(); ++k) {
+        for (const auto& [i, v] : V[k]) {
+            out.col(static_cast<Eigen::Index>(k)) += v * M.col(i);
+        }
+    }
+    return out;
+}
+
+// V' M.
+Eigen::MatrixXd transposed_times(const Columns& V, const Eigen::MatrixXd& M)
+{
+    Eigen::MatrixXd out = Eigen::MatrixXd::Zero(static_cast<Eigen::Index>(V.size()), M.cols());
+    for (std::size_t k = 0; k < V.size(); ++k) {
+        for (const auto& [i, v] : V[k]) {
+            out.row(static_cast<Eigen::Index>(k)) += v * M.row(i);
+        }
+    }
+    return out;
+}
+
+// V M, V with `rows` rows.
+Eigen::MatrixXd times(const Columns& V, Eigen::Index rows, const Eigen::MatrixXd& M)
+{
+    Eigen::MatrixXd out = Eigen::MatrixXd::Zero(rows, M.cols());
+    for (std::size_t k = 0; k < V.size(); ++k) {
+        for (const auto& [i, v] : V[k]) {
+            out.row(i) += v * M.row(static_cast<Eigen::Index>(k));
+        }
+    }
+    return out;
+}
 
 Eigen::MatrixXd pick(const Eigen::MatrixXd& M, const std::vector<int>& rows, const std::vector<int>& cols)
 {
@@ -332,12 +383,12 @@ Topology build_topology(const Structure& s, const Eigen::MatrixXd& A, const Topo
     }
     const Eigen::MatrixXd& V1 = s.V1;
     const Eigen::MatrixXd& V2 = s.V2;
-    const Eigen::MatrixXd AV1 = A * V1;
-    const Eigen::MatrixXd AV2 = A * V2;
-    const Eigen::MatrixXd A11 = V1.transpose() * AV1;
-    const Eigen::MatrixXd A12 = V1.transpose() * AV2;
-    const Eigen::MatrixXd A21 = V2.transpose() * AV1;
-    const Eigen::MatrixXd A22 = V2.transpose() * AV2;
+    const Eigen::MatrixXd AV1 = times(A, s.V1c);
+    const Eigen::MatrixXd AV2 = times(A, s.V2c);
+    const Eigen::MatrixXd A11 = transposed_times(s.V1c, AV1);
+    const Eigen::MatrixXd A12 = transposed_times(s.V1c, AV2);
+    const Eigen::MatrixXd A21 = transposed_times(s.V2c, AV1);
+    const Eigen::MatrixXd A22 = transposed_times(s.V2c, AV2);
     const Eigen::MatrixXd V2t = V2.transpose();
     t.Pd = Eigen::MatrixXd::Zero(0, 0);
 
@@ -355,11 +406,41 @@ Topology build_topology(const Structure& s, const Eigen::MatrixXd& A, const Topo
         Eigen::VectorXd dc;
         equilibrate(A22, dr, dc);
         const Eigen::MatrixXd As = dr.asDiagonal() * A22 * dc.asDiagonal();
-        Eigen::FullPivLU<Eigen::MatrixXd> lu(As);
-        lu.setThreshold(options.rank_tolerance);
-        if (lu.rank() == n2) {
-            const Eigen::MatrixXd T21 = dc.asDiagonal() * lu.solve(dr.asDiagonal() * A21);
-            const Eigen::MatrixXd T2b = dc.asDiagonal() * lu.solve(dr.asDiagonal() * V2t);
+        // A clearly regular A22 (every pivot finite and above 1e-12 of the
+        // largest, estimated condition below 1e12) is factored with partial
+        // pivoting, several times faster; any other goes through the
+        // full-pivoting rank decision. The estimate alone is not enough: an
+        // exactly zero pivot can leave it finite.
+        const Eigen::PartialPivLU<Eigen::MatrixXd> plu(As);
+        const Eigen::VectorXd pivots = plu.matrixLU().diagonal().cwiseAbs();
+        const bool clear = pivots.allFinite() && pivots.minCoeff() > 1e-12 * pivots.maxCoeff() && plu.rcond() > 1e-12;
+        Eigen::FullPivLU<Eigen::MatrixXd> lu;
+        if (!clear) {
+            lu.compute(As);
+            lu.setThreshold(options.rank_tolerance);
+        }
+        if (clear || lu.rank() == n2) {
+            auto solve22 = [&](const Eigen::MatrixXd& rhs) -> Eigen::MatrixXd {
+                return clear ? Eigen::MatrixXd(plu.solve(rhs)) : Eigen::MatrixXd(lu.solve(rhs));
+            };
+            const Eigen::MatrixXd T21 = dc.asDiagonal() * solve22(dr.asDiagonal() * A21);
+            // Only the columns b can use (most of b is always zero: one
+            // solve of a few dozen columns instead of n).
+            Eigen::MatrixXd T2b;
+            if (s.b_columns.empty()) {
+                T2b = dc.asDiagonal() * solve22(dr.asDiagonal() * V2t);
+            } else {
+                const auto used = static_cast<Eigen::Index>(s.b_columns.size());
+                Eigen::MatrixXd rhs(n2, used);
+                for (Eigen::Index k = 0; k < used; ++k) {
+                    rhs.col(k) = dr.cwiseProduct(V2t.col(s.b_columns[static_cast<std::size_t>(k)]));
+                }
+                const Eigen::MatrixXd part = dc.asDiagonal() * solve22(rhs);
+                T2b = Eigen::MatrixXd::Zero(n2, n);
+                for (Eigen::Index k = 0; k < used; ++k) {
+                    T2b.col(s.b_columns[static_cast<std::size_t>(k)]) = part.col(k);
+                }
+            }
             t.m = r;
             if (r > 0) {
                 const Eigen::MatrixXd S = A11 - A12 * T21;
@@ -370,8 +451,8 @@ Topology build_topology(const Structure& s, const Eigen::MatrixXd& A, const Topo
                 t.Gb.resize(0, n);
             }
             t.Gd = Eigen::MatrixXd::Zero(r, n);
-            t.Px = V1 - V2 * T21;
-            t.Pb = V2 * T2b;
+            t.Px = V1 - times(s.V2c, n, T21);
+            t.Pb = times(s.V2c, n, T2b);
             t.Z = Eigen::MatrixXd::Identity(r, r);
             t.Ycon = Eigen::MatrixXd::Zero(r, n);
         } else {
@@ -487,6 +568,14 @@ Topology build_topology(const Structure& s, const Eigen::MatrixXd& A, const Topo
             t.modal = false;
         } else {
             t.lambda = es.eigenvalues();
+            double slowest = 0.0;
+            for (int i = 0; i < m; ++i) {
+                const double rate = -t.lambda(i).real();
+                if (rate > options.settle_rate && rate <= options.fast_rate && (slowest == 0.0 || rate < slowest)) {
+                    slowest = rate;
+                }
+            }
+            t.settle = slowest > 0.0 ? 10.0 / slowest : 0.0;
             t.X = D.cast<std::complex<double>>().asDiagonal() * es.eigenvectors();
             Eigen::JacobiSVD<Eigen::MatrixXcd> xs(t.X);
             const auto sv = xs.singularValues();

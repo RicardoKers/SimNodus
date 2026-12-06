@@ -1,0 +1,781 @@
+{
+ "engine": "events",
+ "seconds": 2.0,
+ "script": "tools/compare_engines.json",
+ "note": "rounds alternated with the other engine's: 1-2 on examples 41, 64 and 65, 3-5 on 64 alone",
+ "rounds": [
+  {
+   "engine": "events",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "41_Motion_encoder_servo_stepper_L298",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.243221300188452,
+       "ratio": 1.6087240459094714,
+       "reported": 2.411596044922533,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_th, B_M1_ang, B_M2_load: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between; D_U3_d1: diode model dfly_u3 as 6 linear segments; D_U3_d2: diode model dfly_u3 as 6 linear segments; D_U3_d3: diode model dfly_u3 as 6 linear segments; D_U3_d4: diode model dfly_u3 as 6 linear segments; D_U3_d5: diode model dfly_u3 as 6 linear segments; and 6 more. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.2025349999312311,
+       "ratio": 1.6631532555097133,
+       "reported": 2.369277535231886,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_th, B_M1_ang, B_M2_load: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between; D_U3_d1: diode model dfly_u3 as 6 linear segments; D_U3_d2: diode model dfly_u3 as 6 linear segments; D_U3_d3: diode model dfly_u3 as 6 linear segments; D_U3_d4: diode model dfly_u3 as 6 linear segments; D_U3_d5: diode model dfly_u3 as 6 linear segments; and 6 more. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.2785197999328375,
+       "ratio": 1.5643089767597365,
+       "reported": 2.4220502495491134,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_th, B_M1_ang, B_M2_load: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between; D_U3_d1: diode model dfly_u3 as 6 linear segments; D_U3_d2: diode model dfly_u3 as 6 linear segments; D_U3_d3: diode model dfly_u3 as 6 linear segments; D_U3_d4: diode model dfly_u3 as 6 linear segments; D_U3_d5: diode model dfly_u3 as 6 linear segments; and 6 more. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 1.6087240459094714,
+     "spread": 0.09884427874997681
+    },
+    {
+     "example": "41_Motion_encoder_servo_stepper_L298",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.21795399999246,
+       "ratio": 1.6420981416476987,
+       "reported": 2.3881564998316276,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_th, B_M1_ang, B_M2_load: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between; D_U3_d1: diode model dfly_u3 as 6 linear segments; D_U3_d2: diode model dfly_u3 as 6 linear segments; D_U3_d3: diode model dfly_u3 as 6 linear segments; D_U3_d4: diode model dfly_u3 as 6 linear segments; D_U3_d5: diode model dfly_u3 as 6 linear segments; and 6 more. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.206846399931237,
+       "ratio": 1.6572117214866404,
+       "reported": 2.443921226887431,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_th, B_M1_ang, B_M2_load: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between; D_U3_d1: diode model dfly_u3 as 6 linear segments; D_U3_d2: diode model dfly_u3 as 6 linear segments; D_U3_d3: diode model dfly_u3 as 6 linear segments; D_U3_d4: diode model dfly_u3 as 6 linear segments; D_U3_d5: diode model dfly_u3 as 6 linear segments; and 6 more. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.2000295999459922,
+       "ratio": 1.6666255566446118,
+       "reported": 2.482508012684377,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_th, B_M1_ang, B_M2_load: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between; D_U3_d1: diode model dfly_u3 as 6 linear segments; D_U3_d2: diode model dfly_u3 as 6 linear segments; D_U3_d3: diode model dfly_u3 as 6 linear segments; D_U3_d4: diode model dfly_u3 as 6 linear segments; D_U3_d5: diode model dfly_u3 as 6 linear segments; and 6 more. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 1.6572117214866404,
+     "spread": 0.024527414996913022
+    },
+    {
+     "example": "64_BLDC_six_step_Hall_sensors",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 2.104728000005707,
+       "ratio": 0.9502415513997898,
+       "reported": 1.1421213153451473,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.9587640000972897,
+       "ratio": 1.021052051140751,
+       "reported": 1.1075933039252734,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 2.0353399000596255,
+       "ratio": 0.9826368558595101,
+       "reported": 1.1094148764992684,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 0.9826368558595101,
+     "spread": 0.07081049974096121
+    },
+    {
+     "example": "64_BLDC_six_step_Hall_sensors",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 2.0493727000430226,
+       "ratio": 0.9759083840425969,
+       "reported": 0.9721865816122139,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 2.188621000153944,
+       "ratio": 0.9138174219562561,
+       "reported": 1.0079350193495047,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 2.181748000206426,
+       "ratio": 0.9166961536395452,
+       "reported": 1.068746794874442,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 0.9166961536395452,
+     "spread": 0.062090962086340795
+    },
+    {
+     "example": "65_PMSM_field_oriented_control",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 1.6373658999800682,
+       "ratio": 0.6107370380757123,
+       "reported": 0.586872093926466,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 1.4418812999501824,
+       "ratio": 0.6935383654913552,
+       "reported": 0.7644192971927986,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 1.4155157001223415,
+       "ratio": 0.7064563112324159,
+       "reported": 0.7615560269607118,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 0.6935383654913552,
+     "spread": 0.09571927315670359
+    },
+    {
+     "example": "65_PMSM_field_oriented_control",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 1.4089828000869602,
+       "ratio": 0.709731871771807,
+       "reported": 0.7677095385916121,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 1.4446489000692964,
+       "ratio": 0.6922097126520032,
+       "reported": 0.747784126158755,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 1.41846919991076,
+       "ratio": 0.7049853462189472,
+       "reported": 0.7605839491212518,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 0.7049853462189472,
+     "spread": 0.017522159119803815
+    }
+   ]
+  },
+  {
+   "engine": "events",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "41_Motion_encoder_servo_stepper_L298",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.1329956999979913,
+       "ratio": 1.7652317656664944,
+       "reported": 2.6348794858810756,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_th, B_M1_ang, B_M2_load: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between; D_U3_d1: diode model dfly_u3 as 6 linear segments; D_U3_d2: diode model dfly_u3 as 6 linear segments; D_U3_d3: diode model dfly_u3 as 6 linear segments; D_U3_d4: diode model dfly_u3 as 6 linear segments; D_U3_d5: diode model dfly_u3 as 6 linear segments; and 6 more. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.1310574000235647,
+       "ratio": 1.7682568541245842,
+       "reported": 2.592940783689862,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_th, B_M1_ang, B_M2_load: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between; D_U3_d1: diode model dfly_u3 as 6 linear segments; D_U3_d2: diode model dfly_u3 as 6 linear segments; D_U3_d3: diode model dfly_u3 as 6 linear segments; D_U3_d4: diode model dfly_u3 as 6 linear segments; D_U3_d5: diode model dfly_u3 as 6 linear segments; and 6 more. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.1355569001752883,
+       "ratio": 1.7612503606743735,
+       "reported": 2.579126852686107,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_th, B_M1_ang, B_M2_load: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between; D_U3_d1: diode model dfly_u3 as 6 linear segments; D_U3_d2: diode model dfly_u3 as 6 linear segments; D_U3_d3: diode model dfly_u3 as 6 linear segments; D_U3_d4: diode model dfly_u3 as 6 linear segments; D_U3_d5: diode model dfly_u3 as 6 linear segments; and 6 more. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 1.7652317656664944,
+     "spread": 0.00700649345021076
+    },
+    {
+     "example": "41_Motion_encoder_servo_stepper_L298",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.1289807001594454,
+       "ratio": 1.771509468423633,
+       "reported": 2.6443005824959283,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_th, B_M1_ang, B_M2_load: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between; D_U3_d1: diode model dfly_u3 as 6 linear segments; D_U3_d2: diode model dfly_u3 as 6 linear segments; D_U3_d3: diode model dfly_u3 as 6 linear segments; D_U3_d4: diode model dfly_u3 as 6 linear segments; D_U3_d5: diode model dfly_u3 as 6 linear segments; and 6 more. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.133493000175804,
+       "ratio": 1.7644573011829818,
+       "reported": 2.632788917098134,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_th, B_M1_ang, B_M2_load: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between; D_U3_d1: diode model dfly_u3 as 6 linear segments; D_U3_d2: diode model dfly_u3 as 6 linear segments; D_U3_d3: diode model dfly_u3 as 6 linear segments; D_U3_d4: diode model dfly_u3 as 6 linear segments; D_U3_d5: diode model dfly_u3 as 6 linear segments; and 6 more. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.1265767000149935,
+       "ratio": 1.7752896895288017,
+       "reported": 2.62239203936337,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_th, B_M1_ang, B_M2_load: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between; D_U3_d1: diode model dfly_u3 as 6 linear segments; D_U3_d2: diode model dfly_u3 as 6 linear segments; D_U3_d3: diode model dfly_u3 as 6 linear segments; D_U3_d4: diode model dfly_u3 as 6 linear segments; D_U3_d5: diode model dfly_u3 as 6 linear segments; and 6 more. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 1.771509468423633,
+     "spread": 0.010832388345819899
+    },
+    {
+     "example": "64_BLDC_six_step_Hall_sensors",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.835192599799484,
+       "ratio": 1.0898038713857734,
+       "reported": 1.1996984360627578,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.8244052999652922,
+       "ratio": 1.096247637538681,
+       "reported": 1.1780059236869307,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.842840800061822,
+       "ratio": 1.085280942300011,
+       "reported": 1.1691184297631634,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 1.0898038713857734,
+     "spread": 0.010966695238669999
+    },
+    {
+     "example": "64_BLDC_six_step_Hall_sensors",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.8335891999304295,
+       "ratio": 1.0907568609565788,
+       "reported": 1.1733389153703095,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.9795643999241292,
+       "ratio": 1.0103232812616019,
+       "reported": 1.1524338014016053,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.9526064998935908,
+       "ratio": 1.024271915569774,
+       "reported": 1.0827987390703502,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 1.024271915569774,
+     "spread": 0.08043357969497689
+    },
+    {
+     "example": "65_PMSM_field_oriented_control",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 1.4160334998741746,
+       "ratio": 0.7061979819607782,
+       "reported": 0.7631826461808122,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 1.397613599896431,
+       "ratio": 0.7155053443055392,
+       "reported": 0.7665931737606205,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 1.481983299832791,
+       "ratio": 0.6747714364344239,
+       "reported": 0.7617761151504767,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 0.7061979819607782,
+     "spread": 0.040733907871115305
+    },
+    {
+     "example": "65_PMSM_field_oriented_control",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 1.4694109000265598,
+       "ratio": 0.680544836016886,
+       "reported": 0.7627389823526382,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 1.4422807001974434,
+       "ratio": 0.6933463089834755,
+       "reported": 0.755056301070573,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 1.4765387000516057,
+       "ratio": 0.6772595936463092,
+       "reported": 0.7062959261620707,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 0.680544836016886,
+     "spread": 0.016086715337166324
+    }
+   ]
+  },
+  {
+   "engine": "events",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "64_BLDC_six_step_Hall_sensors",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.865829800022766,
+       "ratio": 1.0719091312485185,
+       "reported": 1.1842012263559705,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.829026099992916,
+       "ratio": 1.0934781083811467,
+       "reported": 1.170187197521473,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.9015433001331985,
+       "ratio": 1.0517772589558727,
+       "reported": 1.178419748677141,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 1.0719091312485185,
+     "spread": 0.04170084942527397
+    },
+    {
+     "example": "64_BLDC_six_step_Hall_sensors",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.8391744999680668,
+       "ratio": 1.0874443942294358,
+       "reported": 1.1847805933083395,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.8210714999586344,
+       "ratio": 1.0982545166652875,
+       "reported": 1.1904332912800493,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.8262191999237984,
+       "ratio": 1.0951587849275994,
+       "reported": 1.1918979080279772,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 1.0951587849275994,
+     "spread": 0.010810122435851666
+    }
+   ]
+  },
+  {
+   "engine": "events",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "64_BLDC_six_step_Hall_sensors",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.8295016000047326,
+       "ratio": 1.0931939059221518,
+       "reported": 1.194854252523489,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.8205151001457125,
+       "ratio": 1.0985901736491621,
+       "reported": 1.1945938290426845,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.895540399942547,
+       "ratio": 1.055108084249019,
+       "reported": 1.1840915856747183,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 1.0931939059221518,
+     "spread": 0.04348208940014309
+    },
+    {
+     "example": "64_BLDC_six_step_Hall_sensors",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.928258600179106,
+       "ratio": 1.0372052793200197,
+       "reported": 1.0386998630638726,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.8922347000334412,
+       "ratio": 1.0569513390514689,
+       "reported": 1.1347248532779202,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.8926581998821348,
+       "ratio": 1.0567148363738101,
+       "reported": 1.1716141488847631,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 1.0567148363738101,
+     "spread": 0.01974605973144916
+    }
+   ]
+  },
+  {
+   "engine": "events",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "64_BLDC_six_step_Hall_sensors",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.8561535000335425,
+       "ratio": 1.077497092758685,
+       "reported": 1.1768106031736523,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.8629886999260634,
+       "ratio": 1.0735438170287206,
+       "reported": 1.1767147763690962,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.8607459999620914,
+       "ratio": 1.0748377263961582,
+       "reported": 1.1757863793195849,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 1.0748377263961582,
+     "spread": 0.003953275729964512
+    },
+    {
+     "example": "64_BLDC_six_step_Hall_sensors",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.8519317999016494,
+       "ratio": 1.0799533763101936,
+       "reported": 1.161419481488324,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.8454728000797331,
+       "ratio": 1.0837331224353945,
+       "reported": 1.1694973246041536,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 1.850467200158164,
+       "ratio": 1.0808081331185202,
+       "reported": 1.170415273207954,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 \u00b5s, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 1.0808081331185202,
+     "spread": 0.0037797461252009334
+    }
+   ]
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-<!-- source: USER_GUIDE.md sha256 a3e844e22711b6332ffc52ba98ab74fdc7d678a82fb29aebbcf6b94bbb7da9c9 -->
+<!-- source: USER_GUIDE.md sha256 c9afeb73a0c5f30178f2a906aa20d8739c34f9325e084b9710289dd3d7ebbf8a -->
 # Guia do usuário do SimNodus
 
 O SimNodus é um simulador para sala de aula: você desenha um circuito, aperta
@@ -487,8 +487,9 @@ nas próximas execuções e projetos até ser desligada, e só muda enquanto
 nenhuma simulação está rodando.
 
 - Resolve circuitos de resistores, capacitores, indutores, fontes, chaves,
-  diodos, LEDs, transistores bipolares e MOSFETs, e subcircuitos feitos
-  deles (um array Darlington de fabricante), com ou sem uma placa de
+  diodos, LEDs, transistores bipolares e MOSFETs, subcircuitos feitos
+  deles (um array Darlington de fabricante) e os motores (CC, de passo,
+  BLDC e PMSM) com seus drivers, com ou sem uma placa de
   microcontrolador, nos dois modos. Um circuito com peças que ele ainda não
   resolve (a maioria dos circuitos integrados, os sensores) roda no ngspice
   como antes.
@@ -509,8 +510,10 @@ nenhuma simulação está rodando.
   rodar. Durante a execução, a barra de status mostra *Interativo, motor
   por eventos, experimental*.
 - O circuito é uma solução contínua, sem segmentos, com pontos no passo de
-  tempo máximo e dos dois lados de cada mudança de entrada (uma borda do
-  firmware, uma chave, um botão). As bordas do microcontrolador são sempre
+  tempo máximo, dos dois lados de cada mudança de entrada (uma borda do
+  firmware, uma chave, um botão) e de cada instante de comutação (um diodo
+  que começa a conduzir), e onde um degrau rápido já se acomodou, de modo
+  que um degrau aparece como degrau. As bordas do microcontrolador são sempre
   exatas, então *Bordas exatas do microcontrolador* aparece ligada e
   travada nas configurações enquanto a opção está ligada; o projeto mantém
   a própria configuração para o ngspice.
@@ -521,6 +524,16 @@ nenhuma simulação está rodando.
   ficam nos valores de polarização zero e os tempos de trânsito ficam de
   fora. Num amplificador isso é uma aproximação didática: o ganho confere a
   cerca de 1 %; a distorção, só na ordem de grandeza.
+- A força contraeletromotriz, o torque, a carga e os sensores Hall de um
+  motor dependem da sua velocidade e do seu ângulo, que mudam devagar
+  perto das suas correntes: são calculados exatamente em cada instante de
+  comutação e pelo menos a cada 20 µs, e seguem uma reta entre eles.
+  Mensagens os lista: *B_M1_eu, ...: sampled at every event and at least
+  every 20 µs, a straight line (value and slope) in between*. Nos exemplos
+  de motores, a velocidade e as correntes de fase conferem com o ngspice a
+  cerca de 0,6 %; ao longo de segundos o ângulo do rotor se afasta um pouco
+  do do ngspice, como acontece entre duas execuções do próprio ngspice
+  com passos de tempo diferentes.
 - É experimental: foi medido contra o ngspice num conjunto de circuitos de
   teste (experimento E-13), não em todo circuito. Quando um resultado
   importa, desligue a opção e compare com o ngspice.

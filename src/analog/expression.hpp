@@ -100,5 +100,43 @@ bool linearize(const Expression& e, const std::vector<double>& parameters, const
 // exact expression, for tests and for the equivalent-netlist checks.
 double evaluate(const Expression& e, const std::vector<double>& parameters, const std::vector<double>& x,
                 const ClassifyOptions& options);
+// The same with the unknowns at x[0 ...].
+double evaluate(const Expression& e, const std::vector<double>& parameters, const double* x,
+                const ClassifyOptions& options);
+
+// Whether the expression jumps (comparisons, logic, floor, ceil, u, sgn):
+// a sampled source of it is held flat between its instants.
+bool discontinuous(const Expression& e);
+// Whether it reads the time.
+bool reads_time(const Expression& e);
+// Whether every function it calls is one evaluate() knows.
+bool evaluable(const Expression& e);
+
+// A bound expression compiled for repeated evaluation (E-14 phase 3, the
+// sampled sources and the solved parameter nodes): postfix steps that give
+// the value and the derivative along a direction of the unknowns at once
+// (dual numbers). Parameters have no derivative; the time reads as 0 (the
+// callers refuse it); jumps (comparisons, floor, u, sgn) have derivative 0.
+struct Program {
+    enum class Op : unsigned char {
+        constant, parameter, unknown,
+        add, sub, mul, div, pow, neg,
+        lt, gt, le, ge, eq, ne, land, lor, lnot, select, call
+    };
+    struct Step {
+        Op op = Op::constant;
+        int fn = 0;      // call: the function
+        int count = 0;   // call: its arguments
+        int index = 0;   // parameter or unknown
+        double value = 0.0;
+    };
+    std::vector<Step> steps;
+    int depth = 0;   // largest stack
+    bool ok = false; // parsed, bound, every function known
+};
+Program compile_program(const Expression& e);
+// The value; with `derivative`, also the derivative along dx (null: none).
+double run_program(const Program& p, const std::vector<double>& parameters, const double* x, const double* dx,
+                   double* derivative);
 
 } // namespace simnodus::analog

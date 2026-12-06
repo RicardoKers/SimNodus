@@ -997,6 +997,15 @@ ComponentDefinition parse_definition(const json& j)
         }
     }
     validate_templates(d, d.spice);
+    d.sampled = strings(j, "sampled");
+    for (const auto& name : d.sampled) {
+        const bool found = !name.empty() && (name[0] == 'B' || name[0] == 'b')
+            && std::any_of(d.spice.begin(), d.spice.end(),
+                           [&](const std::string& line) { return line.rfind(name + " ", 0) == 0; });
+        if (!found) {
+            invalid("sampled names \"" + name + "\", which is not a behavioral source (B) of the spice template");
+        }
+    }
     if (j.contains("events") && !j["events"].is_null()) {
         d.events = parse_event_model(j["events"], d);
     }

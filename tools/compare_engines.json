@@ -81,8 +81,84 @@
       },
       "why": "seven clock periods after the start-up edge; one ngspice segment, whose restarts add a clock edge (SN-325)"
     },
+    "41": {
+      "seconds": 2.0,
+      "from": 0.05,
+      "points": 10000,
+      "signals": [
+        "I(M2.+)",
+        "V(U4.OUT1)",
+        "V(U4.OUT2)",
+        "I(M1.A)",
+        "I(M1.B)",
+        "V(U1.PA0)"
+      ],
+      "events": [
+        {
+          "at": "0.1",
+          "component": "SW1",
+          "value": "0.75"
+        },
+        {
+          "at": "0.8",
+          "component": "M2",
+          "value": "0.5"
+        },
+        {
+          "at": "1.4",
+          "component": "M2",
+          "value": "1"
+        }
+      ],
+      "why": "the encoder to detent 15 (the DC motor forward at 50 %, the stepper towards 1025 half steps, the servo to 135 degrees), then the DC motor's load at 50 % and 100 % (E-14 phase 3, G14c); the encoder is not turned back, because the firmware polls it every millisecond and the knob's contacts close up to one output step apart on the two engines, which can shift the stepper by two half steps"
+    },
     "44": {
       "skip": "depends on the computer's serial port, not only on the engine"
+    },
+    "64": {
+      "seconds": 2.0,
+      "from": 0.05,
+      "points": 10000,
+      "signals": [
+        "I(M1.U)",
+        "I(M1.V)",
+        "I(M1.W)",
+        "V(U1.PB5)",
+        "V(U2.OUT1)"
+      ],
+      "events": [
+        {
+          "at": "0.6",
+          "component": "RV1",
+          "value": "0.5"
+        },
+        {
+          "at": "1.3",
+          "component": "M1",
+          "value": "0.3"
+        }
+      ],
+      "why": "the duty from 20 % to 50 %, then the motor's load at 30 % (E-14 phase 3, G14c)"
+    },
+    "65": {
+      "seconds": 1.0,
+      "from": 0.05,
+      "points": 10000,
+      "signals": [
+        "I(M1.U)",
+        "I(M1.V)",
+        "I(M1.W)",
+        "V(U1.PA6)",
+        "V(U1.PB5)"
+      ],
+      "events": [
+        {
+          "at": "0.5",
+          "component": "RV1",
+          "value": "0.3"
+        }
+      ],
+      "why": "the torque setpoint from 60 % to 30 % of 2 A (E-14 phase 3, G14c); a load step instead nearly stalls the motor, where ngspice at 1 us and at 0.5 us already differ by 4 % in speed"
     },
     "72": {
       "events": [

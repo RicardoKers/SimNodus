@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-12-03 (E-14 phase 2 built: transistors as PWL tables, flattened subcircuits and W switches, examples 80-81; phase 1 merged: logic parts as events, examples 76-79; freeze moved to 2027-01-29 and experiment E-14 approved by the owner; SN-319: Simulate > Event-Driven Analog Engine; SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
+Updated: 2026-12-06 (E-14 phase 3 built: the motors on the event engine as sampled sources and solved nodes, 74 of the 81 examples; switching instants inside a step drawn as steps; phase 2 merged); 2026-12-03 (E-14 phase 2 built: transistors as PWL tables, flattened subcircuits and W switches, examples 80-81; phase 1 merged: logic parts as events, examples 76-79; freeze moved to 2027-01-29 and experiment E-14 approved by the owner; SN-319: Simulate > Event-Driven Analog Engine; SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
 steps. Replace it, do not append. History of the first development line
 (2026-08-31 → 2026-10-06) is in
 [archive/2026-10-legacy/CURRENT.md](../archive/2026-10-legacy/CURRENT.md);
@@ -36,8 +36,8 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
     In `main` since 2026-12-03. Found on the way: the 4511's latch leaked
     in its SPICE model (fixed); SN-325, an ngspice segment restart adds a
     clock edge to a 74HC14 oscillator (example 37 on ngspice).
-  - Phase 2 (SN-322), branch `experiment/e14-phase2`: bipolar
-    transistors (Gummel-Poon DC) and LEVEL 1 MOSFETs tabulated exactly as
+  - Phase 2 (SN-322), pull request #359, in `main` since 2026-12-04:
+    bipolar transistors (Gummel-Poon DC) and LEVEL 1 MOSFETs tabulated exactly as
     ngspice computes them on a grid of their junction voltages and
     interpolated over its triangles (`src/analog/transistor.cpp`), vendor
     subcircuits flattened, current-controlled switches (W). Examples 04, 35
@@ -48,8 +48,22 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
     ([results](../experiments/E-14-results.md#phase-2-sn-322)). Found and
     fixed: memory held by remembered trials (74 grew 40 MB in three
     minutes), the root search's speed (example 80 from 0.68x to 2.29x).
-    Not built: splitting a circuit at its fixed nodes (example 28 stays
-    slow), proposed for phase 3.
+  - Phase 3 (SN-323, research), branch `experiment/e14-phase3`: way 1 as
+    *sampled* sources (a part's file lists them: the motors' back-EMF,
+    torque, load and Hall sensors, the steppers' angle), evaluated exactly
+    at every event and input change and at least every 20 µs and held as
+    straight lines in between, and nodes the inputs alone decide solved
+    exactly (the L298's and the bridge's logic inputs). Examples 41, 64 and
+    65 run on the engine: 74 of 81 ([results](../experiments/E-14-results.md#phase-3-sn-323)).
+    G14c.1 met on all three against ngspice converged (speed within
+    0.55 %, phase currents' mean within 0.21 % and RMS within 0.63 %).
+    G14c.2: 41 at 3.3x the faster ngspice configuration, 64 a tie (0.94x
+    to 1.06x in five alternating rounds), 65 not met (0.83x), which the
+    owner accepted on 2026-12-06. Found and fixed: switching instants
+    inside a step drawn as ramps in the history (64's floating phase), the
+    topology build's speed (example 28 now faster than ngspice without
+    splitting). Way 2 (PWL of the functions) not built: 22, 36, 42, 43, 62
+    and 63 stay on ngspice. To merge at the owner's word once CI passes.
 - **SN-319 (owner's request of 2026-12-03)**: Simulate > Event-Driven
   Analog Engine (Experimental) turns the E-13 engine on and off without the
   environment variable: an application setting, never the project's; the

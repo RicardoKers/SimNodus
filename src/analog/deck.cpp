@@ -282,7 +282,16 @@ Deck read_deck(const std::vector<std::string>& input)
             continue;
         }
         const auto t = trim(line);
-        if (t.empty() || t[0] == '*') {
+        if (!t.empty() && t[0] == '*') {
+            const auto words = tokens(t.substr(1));
+            if (!words.empty() && lower(words[0]) == "sampled") {
+                for (std::size_t k = 1; k < words.size(); ++k) {
+                    deck.sampled.push_back(lower(words[k]));
+                }
+            }
+            continue;
+        }
+        if (t.empty()) {
             continue;
         }
         const auto head = lower(t.substr(0, std::min<std::size_t>(t.size(), 8)));

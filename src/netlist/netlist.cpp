@@ -828,6 +828,23 @@ Netlist generate_circuit(const model::Schematic& schematic, const library::Compo
                 out.elements.push_back(e);
             }
         }
+        // The sources the event engine samples (E-14 phase 3), as a comment
+        // that ngspice ignores.
+        if (subcircuit_name.empty() && &template_lines == &d->spice && !d->sampled.empty()) {
+            std::string line = "* sampled";
+            for (const auto& name : d->sampled) {
+                std::string error;
+                const auto tokens = library::tokenize_template(name, error);
+                if (!tokens) {
+                    continue;
+                }
+                line += ' ';
+                for (const auto& t : *tokens) {
+                    line += t.kind == library::TemplateToken::Kind::Ref ? ref : t.text;
+                }
+            }
+            out.lines.push_back(line);
+        }
         for (const auto& m : d->models) {
             if (model_lines.insert(m).second) {
                 out.models.push_back(m);

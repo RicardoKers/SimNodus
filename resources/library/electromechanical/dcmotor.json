@@ -155,5 +155,6 @@
     "C_{ref}_j w_{ref} 0 {= tm * (V * 60 / (6.2831853 * rpm)) * (V * 60 / (6.2831853 * rpm)) * Istall / V}",
     "R_{ref}_b w_{ref} 0 {= (rpm * 6.2831853 / 60) / ((V * 60 / (6.2831853 * rpm)) * Inoload)}",
     "B_{ref}_load w_{ref} 0 I={= (V * 60 / (6.2831853 * rpm)) * Istall}*V({control})*tanh(V(w_{ref})/{= rpm * 6.2831853 / 6000})"
-  ]
+  ],
+  "sampled": ["B_{ref}_load"]
 }

@@ -84,7 +84,7 @@ add_test(NAME emu-esp32c3 COMMAND esp32c3_tests "${PROJECT_SOURCE_DIR}")
 # Analog engine of experiment E-13 (SN-312): unit cases, the analytic and
 # structural cases of gate G13a and the prototype's golden data
 # (docs/experiments/E-13-plan.md).
-add_executable(analog_tests analog_tests.cpp transistor_tests.cpp test_main.cpp)
+add_executable(analog_tests analog_tests.cpp transistor_tests.cpp held_events_tests.cpp test_main.cpp)
 target_include_directories(analog_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(analog_tests PRIVATE simnodus::analog simnodus::warnings)
 target_compile_definitions(analog_tests PRIVATE

@@ -820,6 +820,314 @@ bool linearize(const Expression& e, const std::vector<double>& parameters, const
 double evaluate(const Expression& e, const std::vector<double>& parameters, const std::vector<double>& x,
                 const ClassifyOptions& options)
 {
+    return evaluate(e, parameters, x.data(), options);
+}
+
+bool discontinuous(const Expression& e)
+{
+    for (const auto& n : e.nodes) {
+        switch (n.op) {
+        case Op::lt: case Op::gt: case Op::le: case Op::ge: case Op::eq: case Op::ne:
+        case Op::land: case Op::lor: case Op::lnot: case Op::ternary:
+            return true;
+        case Op::call:
+            if (n.name == "floor" || n.name == "ceil" || n.name == "u" || n.name == "sgn" || n.name == "sign") {
+                return true;
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    return false;
+}
+
+bool reads_time(const Expression& e)
+{
+    return std::any_of(e.nodes.begin(), e.nodes.end(), [](const ExprNode& n) { return n.op == Op::time; });
+}
+
+bool evaluable(const Expression& e)
+{
+    if (!e.error.empty() || e.root < 0) {
+        return false;
+    }
+    for (const auto& n : e.nodes) {
+        if (n.op == Op::call) {
+            bool known = false;
+            const std::vector<double> args(std::max<std::size_t>(n.kids.size(), 3) | 1, 0.0);
+            apply_function(n.name, args, known);
+            if (!known) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+namespace {
+
+enum Fn {
+    f_abs, f_sqrt, f_exp, f_ln, f_log10, f_sin, f_cos, f_tan, f_asin, f_acos, f_atan, f_sinh, f_cosh, f_tanh,
+    f_floor, f_ceil, f_min, f_max, f_pow, f_u, f_uramp, f_sgn, f_limit, f_pwl
+};
+
+int function_id(const std::string& f, std::size_t count)
+{
+    static const std::pair<const char*, int> names[] = {
+        {"abs", f_abs}, {"sqrt", f_sqrt}, {"exp", f_exp}, {"ln", f_ln}, {"log", f_ln}, {"log10", f_log10},
+        {"sin", f_sin}, {"cos", f_cos}, {"tan", f_tan}, {"asin", f_asin}, {"acos", f_acos}, {"atan", f_atan},
+        {"sinh", f_sinh}, {"cosh", f_cosh}, {"tanh", f_tanh}, {"floor", f_floor}, {"ceil", f_ceil},
+        {"min", f_min}, {"max", f_max}, {"pow", f_pow}, {"pwr", f_pow}, {"u", f_u}, {"uramp", f_uramp},
+        {"sgn", f_sgn}, {"sign", f_sgn}, {"limit", f_limit}};
+    for (const auto& [name, id] : names) {
+        if (f == name) {
+            return id;
+        }
+    }
+    if (f == "pwl" && count >= 3 && count % 2 == 1) {
+        return f_pwl;
+    }
+    return -1;
+}
+
+// One function on dual numbers (v[i], d[i]), i < count; the result in v[0], d[0].
+void apply_dual(int fn, double* v, double* d, int count)
+{
+    auto arg = [&](int i) { return i < count ? v[i] : 0.0; };
+    auto der = [&](int i) { return i < count ? d[i] : 0.0; };
+    const double a = arg(0);
+    const double da = der(0);
+    double r = 0.0;
+    double dr = 0.0;
+    switch (fn) {
+    case f_abs: r = std::fabs(a); dr = a > 0.0 ? da : (a < 0.0 ? -da : 0.0); break;
+    case f_sqrt: r = std::sqrt(a); dr = r > 0.0 ? da / (2.0 * r) : 0.0; break;
+    case f_exp: r = std::exp(a); dr = r * da; break;
+    case f_ln: r = std::log(a); dr = da / a; break;
+    case f_log10: r = std::log10(a); dr = da / (a * 2.302585092994046); break;
+    case f_sin: r = std::sin(a); dr = std::cos(a) * da; break;
+    case f_cos: r = std::cos(a); dr = -std::sin(a) * da; break;
+    case f_tan: { r = std::tan(a); const double c = std::cos(a); dr = da / (c * c); break; }
+    case f_asin: { r = std::asin(a); const double q = 1.0 - a * a; dr = q > 0.0 ? da / std::sqrt(q) : 0.0; break; }
+    case f_acos: { r = std::acos(a); const double q = 1.0 - a * a; dr = q > 0.0 ? -da / std::sqrt(q) : 0.0; break; }
+    case f_atan: r = std::atan(a); dr = da / (1.0 + a * a); break;
+    case f_sinh: r = std::sinh(a); dr = std::cosh(a) * da; break;
+    case f_cosh: r = std::cosh(a); dr = std::sinh(a) * da; break;
+    case f_tanh: r = std::tanh(a); dr = (1.0 - r * r) * da; break;
+    case f_floor: r = std::floor(a); break;
+    case f_ceil: r = std::ceil(a); break;
+    case f_min: { const double b = arg(1); r = std::min(a, b); dr = b < a ? der(1) : da; break; }
+    case f_max: { const double b = arg(1); r = std::max(a, b); dr = a < b ? der(1) : da; break; }
+    case f_pow: {
+        const double b = arg(1);
+        r = std::pow(a, b);
+        dr = (b != 0.0 ? b * std::pow(a, b - 1.0) * da : 0.0) + (a > 0.0 && der(1) != 0.0 ? r * std::log(a) * der(1) : 0.0);
+        break;
+    }
+    case f_u: r = a > 0.0 ? 1.0 : 0.0; break;
+    case f_uramp: r = a > 0.0 ? a : 0.0; dr = a > 0.0 ? da : 0.0; break;
+    case f_sgn: r = a > 0.0 ? 1.0 : (a < 0.0 ? -1.0 : 0.0); break;
+    case f_limit: {
+        // max(lo, min(hi, x)), as apply_function
+        const double lo = arg(1);
+        const double hi = arg(2);
+        const double inner = std::min(hi, a);
+        const double dinner = a < hi ? da : der(2);
+        r = std::max(lo, inner);
+        dr = lo < inner ? dinner : der(1);
+        break;
+    }
+    case f_pwl: {
+        const int n = (count - 1) / 2;
+        if (a <= v[1]) {
+            r = v[2];
+            break;
+        }
+        r = v[count - 1];
+        for (int k = 1; k < n; ++k) {
+            const double x0 = v[1 + 2 * (k - 1)];
+            const double y0 = v[2 + 2 * (k - 1)];
+            const double x1 = v[1 + 2 * k];
+            const double y1 = v[2 + 2 * k];
+            if (a <= x1) {
+                if (x1 == x0) {
+                    r = y1;
+                } else {
+                    const double s = (y1 - y0) / (x1 - x0);
+                    r = y0 + s * (a - x0);
+                    dr = s * da;
+                }
+                break;
+            }
+        }
+        break;
+    }
+    default:
+        r = std::numeric_limits<double>::quiet_NaN();
+        break;
+    }
+    v[0] = r;
+    d[0] = dr;
+}
+
+} // namespace
+
+Program compile_program(const Expression& e)
+{
+    using P = Program::Op;
+    Program p;
+    if (!e.error.empty() || e.root < 0 || e.ref_a.size() != e.nodes.size()) {
+        return p;
+    }
+    p.ok = true;
+    int depth = 0;
+    auto push = [&](Program::Step s, int pops, int pushes) {
+        depth += pushes - pops;
+        p.depth = std::max(p.depth, depth);
+        p.steps.push_back(s);
+    };
+    auto ref = [&](const Ref& r) {
+        Program::Step s;
+        if (r.kind == Ref::Kind::parameter) {
+            s.op = P::parameter;
+            s.index = r.index;
+        } else if (r.kind == Ref::Kind::unknown) {
+            s.op = P::unknown;
+            s.index = r.index;
+        }
+        push(s, 0, 1);
+    };
+    std::function<void(int)> emit = [&](int i) {
+        const auto& n = e.nodes[static_cast<std::size_t>(i)];
+        const auto idx = static_cast<std::size_t>(i);
+        for (const int k : n.kids) {
+            emit(k);
+        }
+        Program::Step s;
+        switch (n.op) {
+        case Op::number: s.value = n.value; push(s, 0, 1); return;
+        case Op::time: push(s, 0, 1); return;
+        case Op::voltage:
+            ref(e.ref_a[idx]);
+            ref(e.ref_b[idx]);
+            s.op = P::sub;
+            push(s, 2, 1);
+            return;
+        case Op::current: ref(e.ref_a[idx]); return;
+        case Op::add: s.op = P::add; break;
+        case Op::sub: s.op = P::sub; break;
+        case Op::mul: s.op = P::mul; break;
+        case Op::div: s.op = P::div; break;
+        case Op::pow: s.op = P::pow; break;
+        case Op::neg: s.op = P::neg; push(s, 1, 1); return;
+        case Op::lnot: s.op = P::lnot; push(s, 1, 1); return;
+        case Op::lt: s.op = P::lt; break;
+        case Op::gt: s.op = P::gt; break;
+        case Op::le: s.op = P::le; break;
+        case Op::ge: s.op = P::ge; break;
+        case Op::eq: s.op = P::eq; break;
+        case Op::ne: s.op = P::ne; break;
+        case Op::land: s.op = P::land; break;
+        case Op::lor: s.op = P::lor; break;
+        case Op::ternary: s.op = P::select; push(s, 3, 1); return;
+        case Op::call: {
+            s.op = P::call;
+            s.count = static_cast<int>(n.kids.size());
+            s.fn = function_id(n.name, n.kids.size());
+            if (s.fn < 0 || s.count == 0) {
+                p.ok = false;
+            }
+            push(s, s.count, 1);
+            return;
+        }
+        }
+        push(s, 2, 1); // binary
+    };
+    emit(e.root);
+    return p;
+}
+
+double run_program(const Program& p, const std::vector<double>& parameters, const double* x, const double* dx,
+                   double* derivative)
+{
+    using P = Program::Op;
+    constexpr int kStack = 64;
+    double vs[kStack];
+    double ds[kStack];
+    std::vector<double> heap;
+    double* v = vs;
+    double* d = ds;
+    if (p.depth > kStack) {
+        heap.assign(2 * static_cast<std::size_t>(p.depth), 0.0);
+        v = heap.data();
+        d = heap.data() + p.depth;
+    }
+    int top = -1;
+    for (const auto& s : p.steps) {
+        switch (s.op) {
+        case P::constant: ++top; v[top] = s.value; d[top] = 0.0; break;
+        case P::parameter: ++top; v[top] = parameters[static_cast<std::size_t>(s.index)]; d[top] = 0.0; break;
+        case P::unknown:
+            ++top;
+            v[top] = x[s.index];
+            d[top] = dx ? dx[s.index] : 0.0;
+            break;
+        case P::neg: v[top] = -v[top]; d[top] = -d[top]; break;
+        case P::lnot: v[top] = v[top] == 0.0 ? 1.0 : 0.0; d[top] = 0.0; break;
+        case P::select: {
+            top -= 2;
+            const bool c = v[top] != 0.0;
+            v[top] = c ? v[top + 1] : v[top + 2];
+            d[top] = c ? d[top + 1] : d[top + 2];
+            break;
+        }
+        case P::call:
+            top -= s.count - 1;
+            apply_dual(s.fn, v + top, d + top, s.count);
+            break;
+        default: {
+            --top;
+            const double a = v[top];
+            const double b = v[top + 1];
+            const double da = d[top];
+            const double db = d[top + 1];
+            double r = 0.0;
+            double dr = 0.0;
+            switch (s.op) {
+            case P::add: r = a + b; dr = da + db; break;
+            case P::sub: r = a - b; dr = da - db; break;
+            case P::mul: r = a * b; dr = da * b + a * db; break;
+            case P::div: r = a / b; dr = (da * b - a * db) / (b * b); break;
+            case P::pow:
+                r = std::pow(a, b);
+                dr = (b != 0.0 ? b * std::pow(a, b - 1.0) * da : 0.0) + (a > 0.0 && db != 0.0 ? r * std::log(a) * db : 0.0);
+                break;
+            case P::lt: r = a < b ? 1.0 : 0.0; break;
+            case P::gt: r = a > b ? 1.0 : 0.0; break;
+            case P::le: r = a <= b ? 1.0 : 0.0; break;
+            case P::ge: r = a >= b ? 1.0 : 0.0; break;
+            case P::eq: r = a == b ? 1.0 : 0.0; break;
+            case P::ne: r = a != b ? 1.0 : 0.0; break;
+            case P::land: r = (a != 0.0 && b != 0.0) ? 1.0 : 0.0; break;
+            case P::lor: r = (a != 0.0 || b != 0.0) ? 1.0 : 0.0; break;
+            default: break;
+            }
+            v[top] = r;
+            d[top] = dr;
+            break;
+        }
+        }
+    }
+    if (derivative) {
+        *derivative = top >= 0 ? d[top] : 0.0;
+    }
+    return top >= 0 ? v[top] : 0.0;
+}
+
+double evaluate(const Expression& e, const std::vector<double>& parameters, const double* x,
+                const ClassifyOptions& options)
+{
     std::function<double(int)> ev = [&](int i) -> double {
         const auto& n = e.nodes[static_cast<std::size_t>(i)];
         const auto idx = static_cast<std::size_t>(i);

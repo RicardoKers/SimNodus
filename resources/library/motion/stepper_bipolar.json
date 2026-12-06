@@ -193,5 +193,6 @@
     "C_{ref}_th th_{ref} 0 1",
     "R_{ref}_th th_{ref} 0 1G",
     "B_{ref}_ang ang_{ref} 0 V=floor(V(th_{ref})*5729.578/{= steps / 4}+0.5)/100"
-  ]
+  ],
+  "sampled": ["B_{ref}_th", "B_{ref}_ang"]
 }

@@ -34,6 +34,7 @@
 #include <Eigen/Core>
 
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace simnodus::analog {
@@ -43,6 +44,12 @@ struct Structure {
     int r = 0;                // dimension of y1
     Eigen::MatrixXd V1;       // n x r
     Eigen::MatrixXd V2;       // n x (n - r)
+    // Their columns' nonzeros (row, value): nearly every column is a unit
+    // vector, so a product with them costs a few columns instead of n^3.
+    std::vector<std::vector<std::pair<int, double>>> V1c, V2c;
+    // The columns of b that can be nonzero (sorted; empty: all of them). A
+    // regular topology's Pb and Gb are right only in these columns.
+    std::vector<int> b_columns;
     Eigen::MatrixXd E11;      // r x r
     Eigen::MatrixXd E11inv;
     std::string error;
@@ -62,6 +69,9 @@ struct TopologyOptions {
     // pivot tolerance is 1e-13).
     double rank_tolerance = 1e-14;
     double max_condition = 1e10; // eigenvector conditioning above which expm is used
+    // Exact modes faster than this (1/s) settle within Topology::settle; a
+    // sample there shows where a step goes (EngineOptions::settle_samples).
+    double settle_rate = 1e8;
 };
 
 struct Topology {
@@ -97,6 +107,10 @@ struct Topology {
     double condition = 0.0;
     Eigen::VectorXcd lambda;
     std::vector<char> fast;
+    // Ten time constants of the slowest exact mode faster than settle_rate
+    // (0: none): a step through such a mode (a node held by a 10 Mohm
+    // resistor and a coil) is over a few picoseconds to nanoseconds later.
+    double settle = 0.0;
     // A complex-conjugate pair is evaluated once: weight 2 for its first
     // mode, 0 for its partner; 1 for a real mode. Sums over modes take
     // weight * Re(...).
