@@ -1032,9 +1032,10 @@ double advance_to(Context& cx, double target, double timeout_s)
         session.pause();
     } else {
         session.pause_at(target);
-        if (session.status().state == sim::RunState::Paused) {
-            session.resume();
-        }
+        // Also while it still shows "Running": a pause asked for (sim.pause, a
+        // timed-out advance) is taken at the run's next point, and would stop
+        // it there, short of the target.
+        session.resume();
         for (;;) {
             const auto st = session.status();
             if (!session.active() || (st.state == sim::RunState::Paused && st.sim_time >= target)) {

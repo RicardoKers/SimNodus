@@ -183,6 +183,32 @@ TEST_CASE("automation: interactive runs stop at the asked time and apply timed b
     f.ok("sim.stop");
 }
 
+TEST_CASE("automation: an advance right after a pause that has not taken effect yet reaches its time")
+{
+    // A run paces each accepted point against the wall clock and takes a pause
+    // at its next point. A timed-out advance (or sim.pause) asks for a pause
+    // while the run sleeps towards that point; an advance asked before it
+    // comes saw "Running", did not resume, and the run then paused short of
+    // the advance's time until the advance timed out (example 76 at speed
+    // 0.001 in tools/examples_gui_pass.py).
+    Fixture f;
+    f.rc();
+    REQUIRE(f.ok("circuit.check")["ok"] == true);
+    // 5 ms points at a hundredth of real time: 0.5 s of wall time each.
+    REQUIRE(f.ok("settings.set", {{"max_step", "5m"}, {"segment", "1"}}).is_object());
+    REQUIRE(f.ok("sim.start", {{"speed", "0.01"}}).is_object());
+    REQUIRE(f.ok("sim.advance", {{"to", "5m"}}).is_object());
+    const auto timed_out = f.automation.execute(
+        {{"command", "sim.advance"}, {"args", {{"by", "50m"}, {"timeout", "0.2"}}}});
+    REQUIRE(timed_out.value("ok", true) == false);
+    CHECK(timed_out["error"]["code"] == "timeout");
+    const auto at = f.ok("sim.advance", {{"to", "20m"}, {"timeout", "10"}});
+    REQUIRE(at.is_object());
+    CHECK(at["status"]["state"] == "Paused");
+    CHECK(at["status"]["time"].get<double>() >= 0.02 - 1e-9);
+    f.ok("sim.stop");
+}
+
 
 TEST_CASE("automation: the HC-SR501 PIR holds its output for the delay after the movement (SN-229)")
 {

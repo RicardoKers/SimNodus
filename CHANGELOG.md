@@ -6,6 +6,10 @@ All entries describe actual repository changes, not promised simulator capabilit
 
 ## 0.21.0 — 2026-12-06
 
+### Fixed (2026-12-06, found while preparing 0.21.0)
+
+- **`sim.advance` right after a pause could wait until its timeout**: a run takes a pause (`sim.pause`, or an advance that timed out) at its next time point, and an advance asked before that point saw the run still running, did not resume it, and the run then stopped short of the advance's time. An advance now always resumes the run towards its time. `tools/examples_gui_pass.py` found it on example 76, which runs at a thousandth of real time, where the next point is up to a second away; the pass now limits each advance to about 20 s of wall time at the project's speed.
+
 ### Added (2026-12-06, SN-326: experiment E-14, way 2 in one dimension)
 
 - **Regulators, sensors and the Li-ion cell run on the event-driven analog engine (experimental)**: `tanh` of a circuit voltage is 40 straight segments within 0.001 of it, with a switching instant at each joint as a diode's segments have; `pwl` of a circuit voltage with numbers as its points is exact; a part of an expression that reads one voltage and nothing else (the TL431's product of two functions of its cathode voltage) is a table of segments in that voltage, within 0.1 % of its largest value on each. Messages lists each one (*B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %)*). Examples 22, 36, 43 and 63 now run on the engine: 79 of the 81 ([results](docs/experiments/E-14-results.md#sn-326-de14-c1-way-2-in-one-dimension)). Their outputs agree with ngspice converged within 0.09 % of full scale, except example 36's LED cathode with the Hall sensor off, which rests near 5 V instead of 3.75 V because the LED's segments are not fitted at nanoamperes; on the four examples the engine runs 3.2 to 13.5 times faster than ngspice

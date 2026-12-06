@@ -14,8 +14,10 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
   Simulate > Event-Driven Analog Engine, SN-319; 79 of the 81 examples;
   ngspice stays the default), the comparison examples 76-81, the 1-Wire
   decoder (SN-318) and the analyzer's envelope at a 1 µs step (SN-317).
-  Not published: the owner tests the package, then the tag and the GitHub
-  release at the owner's word.
+  The GUI pass found that `sim.advance` right after a pause could wait
+  until its timeout (example 76 at a thousandth of real time); fixed in
+  the release, with a test. Not published: the owner tests the package,
+  then the tag and the GitHub release at the owner's word.
 - **Freeze moved to 2027-01-29 (owner, 2026-12-03)**: classes start in
   mid-February with theory and simulate from March; rehearsal by
   2027-02-12, go/no-go and 1.0 by 2027-02-26

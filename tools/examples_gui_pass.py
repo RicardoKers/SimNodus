@@ -86,11 +86,18 @@ for path in sorted(glob.glob(os.path.join(EXAMPLES, "[0-9]*", "*.snx"))):
     controls = [(x["designator"], kinds[x["type"]]) for x in info.get("components", []) if x["type"] in kinds]
     row["controls"] = len(controls)
     mode = (info.get("settings") or {}).get("mode", "interactive")
+    speed = float((info.get("settings") or {}).get("speed", 1) or 0)
+
+    def span(seconds):
+        # At most about 20 s of wall time per advance: example 76 runs at a
+        # thousandth of real time, where 0.5 s would take 500 s.
+        return "%g" % (min(seconds, 20 * speed) if speed > 0 else seconds)
+
     if mode == "transient":
         step("sim.run")
     else:
         step("sim.start")
-        step("sim.advance", by="0.5")
+        step("sim.advance", by=span(0.5))
         for designator, kind in controls:
             if kind in ("toggle",):
                 step("sim.control", component=designator, value="1")
@@ -100,11 +107,11 @@ for path in sorted(glob.glob(os.path.join(EXAMPLES, "[0-9]*", "*.snx"))):
                 step("sim.control", component=designator, value="80%")
             else:
                 continue
-            step("sim.advance", by="0.2")
+            step("sim.advance", by=span(0.2))
             step("sim.control", component=designator, value="0" if kind != "potentiometer" else "20%")
-            step("sim.advance", by="0.2")
+            step("sim.advance", by=span(0.2))
         step("sim.pause")
-        step("sim.advance", by="0.2")  # resumes
+        step("sim.advance", by=span(0.2))  # resumes
         status = step("sim.status") or {}
         # A gateway that stays off without "allow_network" is expected here.
         row["messages"] = [m for m in status.get("messages", []) if '"allow_network": true' not in m]
