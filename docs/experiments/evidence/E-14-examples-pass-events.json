@@ -1,0 +1,1061 @@
+[
+ {
+  "example": "01_LED_and_push_button",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.01,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "02_RC_filter_with_pulse",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.01,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "03_Potentiometer_and_meters",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.01,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "04_Transistor_switch",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.03,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "05_RC_charging_transient",
+  "open_warnings": [],
+  "check": [],
+  "mode": "transient",
+  "wall": 0.01,
+  "sim_time": 0.05,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "06_Half_wave_rectifier",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.03,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "19_Diode_types",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.02,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model bm_d_1n4148 as 8 linear segments (CJO and TT left out); D_D2: diode model bm_d_1n5819 as 8 linear segments (CJO and TT left out); D_D3: diode model bm_d_1n34a as 8 linear segments (CJO and TT left out)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "20_Blocks_two_RC_stages",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.02,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "22_Regulators_and_reference",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.5,
+  "sim_time": 3.000000125,
+  "rtf": 9.03,
+  "messages": [
+   "Analog engine: ngspice. SimNodus events (experimental) cannot run this circuit: B_U2_a: tanh of an unknown (the optional ramp is off); B_U3_c: tanh of an unknown (the optional ramp is off)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "29_Adjustable_and_controlled_sources",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.01,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "34_Timer_555_astable_and_monostable",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.05,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (Timer 555, 3 ns); U2 (Timer 555, 3 ns)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "35_Vendor_subcircuit_Darlington_driver",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.06,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: X_U1.X1.D1: diode model ux_u1_model.dfly as 6 linear segments; X_U1.X1.D2: diode model ux_u1_model.dfly as 6 linear segments; X_U1.X1.D3: diode model ux_u1_model.dfly as 6 linear segments; X_U1.X1.D4: diode model ux_u1_model.dfly as 6 linear segments; D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_yellow as 8 linear segments; and 3 more."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "36_Sensors_LM35_NTC_LDR_Hall",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.57,
+  "sim_time": 3.000001,
+  "rtf": 7.46,
+  "messages": [
+   "Analog engine: ngspice. SimNodus events (experimental) cannot run this circuit: B_U2_st: tanh of an unknown (the optional ramp is off); B_U2_out: tanh of an unknown (the optional ramp is off)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "43_Automation_inductive_4_20mA_PIR",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.58,
+  "sim_time": 3.000001,
+  "rtf": 7.25,
+  "messages": [
+   "Analog engine: ngspice. SimNodus events (experimental) cannot run this circuit: B_B1_st: tanh of an unknown (the optional ramp is off); B_B1_out: product of two unknowns; B_B2_st: tanh of an unknown (the optional ramp is off); B_B2_out: product of two unknowns; B_TT1_c: tanh of an unknown (the optional ramp is off); B_U1_o: tanh of an unknown (the optional ramp is off); and 1 more."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "63_Li-ion_CC_CV_charger_LM317",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.41,
+  "sim_time": 3.000000125,
+  "rtf": 12.48,
+  "messages": [
+   "Analog engine: ngspice. SimNodus events (experimental) cannot run this circuit: B_U1_a: tanh of an unknown (the optional ramp is off); B_BT1_e: nonlinear function of an unknown: pwl."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "66_Capacitor_charge_on_a_chart_recorder",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.0,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "74_Optocoupler_PC817_and_4N25",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.61,
+  "sim_time": 3.0,
+  "rtf": 5.1,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_U1: diode model opto_irled as 8 linear segments (CJO and TT left out); D_U2: diode model opto_irled as 8 linear segments (CJO and TT left out); Q_U1 and 1 more: bipolar model opto_photo_npn as a piecewise-linear table (2030 triangles, exact at the grid points), capacitances at zero bias, at the terminals. Digital elements (outputs step after their delay): OUT1 (Digital output)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "80_MOSFET_low-side_PWM_switch",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 1.47,
+  "sim_time": 3.0,
+  "rtf": 2.07,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "81_Common-emitter_amplifier",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.82,
+  "sim_time": 3.0,
+  "rtf": 3.74,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: Q_Q1: bipolar model bm_npn_bc547b as a piecewise-linear table (2030 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "17_Logic_gates_half_adder",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.03,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (XOR gate, 7 ns); U2 (AND gate, 7 ns)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "18_Bus_with_splitters",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.03,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_yellow as 8 linear segments; D_LED3: diode model led_green as 8 linear segments; D_LED4: diode model led_blue as 8 linear segments."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "21_Counter_with_push_button",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.03,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_D4: diode model led_green as 8 linear segments; D_D3: diode model led_green as 8 linear segments; D_D2: diode model led_green as 8 linear segments; D_D1: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (4-bit counter, 8 ns)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "23_Seven_segment_counter",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.06,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_DS1_a: diode model led_red as 8 linear segments; D_DS1_b: diode model led_red as 8 linear segments; D_DS1_c: diode model led_red as 8 linear segments; D_DS1_d: diode model led_red as 8 linear segments; D_DS1_e: diode model led_red as 8 linear segments; D_DS1_f: diode model led_red as 8 linear segments; and 2 more. Digital elements (outputs step after their delay): U1 (Decade counter, 8 ns); U2 (BCD to 7-segment decoder (4511), 8 ns)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "31_AD_and_DA_converters",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.1,
+  "sim_time": 3.0,
+  "rtf": 36.43,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (A/D converter 4-bit, 7 ns); U2 (D/A converter 4-bit); U3 (A/D converter 8-bit, 7 ns); U4 (D/A converter 8-bit)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "32_ROM_lookup_seven_segment",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.13,
+  "sim_time": 3.0,
+  "rtf": 29.83,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_DS1_a: diode model led_red as 8 linear segments; D_DS1_b: diode model led_red as 8 linear segments; D_DS1_c: diode model led_red as 8 linear segments; D_DS1_d: diode model led_red as 8 linear segments; D_DS1_e: diode model led_red as 8 linear segments; D_DS1_f: diode model led_red as 8 linear segments; and 2 more. Digital elements (outputs step after their delay): U1 (4-bit counter, 8 ns). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "37_Logic_chips_74HC14_CD4017_chaser",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.12,
+  "sim_time": 3.0,
+  "rtf": 30.78,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_yellow as 8 linear segments; D_LED3: diode model led_green as 8 linear segments; D_LED4: diode model led_blue as 8 linear segments; D_LED5: diode model led_white as 8 linear segments. Digital elements (outputs step after their delay): U1 (74HC14 hex Schmitt inverter, 8 ns). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "72_Digital_inputs_and_keys",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.02,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (XOR gate, 7 ns); U2 (AND gate, 7 ns)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "75_RAM_16x4_with_digital_inputs_and_outputs",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.1,
+  "sim_time": 3.0,
+  "rtf": 34.79,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): OUT1 (Digital output); OUT2 (Digital output); OUT3 (Digital output); OUT4 (Digital output). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "76_Gate_chain_with_a_fast_edge",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 1.8,
+  "sim_time": 3.0,
+  "rtf": 1.68,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (74HC04 hex inverter, 7 ns)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "77_Flip-flop_and_counter_with_a_button",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.03,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model led_red as 8 linear segments; D_D2: diode model led_green as 8 linear segments; D_D3: diode model led_green as 8 linear segments; D_D4: diode model led_green as 8 linear segments; D_D5: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (D flip-flop, 8 ns); U2 (4-bit counter, 8 ns)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "78_Timer_555_control_voltage_and_one_shot",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.04,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_D1: diode model led_red as 8 linear segments; D_D2: diode model led_green as 8 linear segments. Digital elements (outputs step after their delay): U1 (Timer 555, 3 ns); U2 (Timer 555, 3 ns)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "79_Bus_transceiver_74HC245",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.07,
+  "sim_time": 3.0,
+  "rtf": 0,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Digital elements (outputs step after their delay): U1 (74HC245 octal bus transceiver, 7 ns); OUT1 (Digital output); OUT5 (Digital output); OUT2 (Digital output); OUT6 (Digital output); OUT3 (Digital output); and 3 more."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "07_Blue_Pill_blink",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.08,
+  "sim_time": 3.0,
+  "rtf": 54.5,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "08_Blue_Pill_button_interrupt",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.09,
+  "sim_time": 3.0,
+  "rtf": 50.49,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "09_Blue_Pill_serial_terminal",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.09,
+  "sim_time": 3.0,
+  "rtf": 48.33,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_yellow as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "10_Lesson1_GPIO_output",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.13,
+  "sim_time": 3.0,
+  "rtf": 30.92,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "11_Lesson2_button_and_EXTI",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.09,
+  "sim_time": 3.0,
+  "rtf": 47.35,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "12_Blue_Pill_HAL_72MHz",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.97,
+  "sim_time": 3.0,
+  "rtf": 3.16,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_yellow as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "13_Blue_Pill_timer_PWM",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.14,
+  "sim_time": 3.0,
+  "rtf": 25.86,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "14_Blue_Pill_ADC_to_PWM",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.19,
+  "sim_time": 3.0,
+  "rtf": 18.56,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "15_Blue_Pill_HAL_ADC_DMA",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 1.27,
+  "sim_time": 3.0,
+  "rtf": 2.41,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "16_Lesson3_ADC_and_UART",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.14,
+  "sim_time": 3.0,
+  "rtf": 26.39,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "24_Blue_Pill_RTC_and_watchdog",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 2.21,
+  "sim_time": 3.0,
+  "rtf": 1.38,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "25_Shift_register_74HC595",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.19,
+  "sim_time": 3.0,
+  "rtf": 20.02,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_red as 8 linear segments; D_LED3: diode model led_red as 8 linear segments; D_LED4: diode model led_red as 8 linear segments; D_LED5: diode model led_red as 8 linear segments; D_LED6: diode model led_red as 8 linear segments; and 2 more. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "26_LED_matrix_MAX7219_SPI",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 1.39,
+  "sim_time": 3.0,
+  "rtf": 2.25,
+  "messages": [
+   "U2 runs on 5 V and needs 3.5 V as a high input; the board drives DIN, CLK, LOAD with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe.",
+   "Analog engine: SimNodus events (experimental). Approximate: D_DS1_r1c1: diode model mled_red as 8 linear segments; D_DS1_r1c2: diode model mled_red as 8 linear segments; D_DS1_r1c3: diode model mled_red as 8 linear segments; D_DS1_r1c4: diode model mled_red as 8 linear segments; D_DS1_r1c5: diode model mled_red as 8 linear segments; D_DS1_r1c6: diode model mled_red as 8 linear segments; and 58 more. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "27_I2C_EEPROM_sensor_expander",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.43,
+  "sim_time": 3.0,
+  "rtf": 7.62,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments; D_LED2: diode model led_green as 8 linear segments; D_LED3: diode model led_green as 8 linear segments; D_LED4: diode model led_green as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "28_LCD_16x2_I2C_backpack",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.23,
+  "sim_time": 3.0,
+  "rtf": 13.99,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LCD1_bl: diode model lcdbl as 6 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "30_Keypad_4x4_scanned_by_Blue_Pill",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.12,
+  "sim_time": 3.0,
+  "rtf": 29.9,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "33_Parallel_RAM_on_Blue_Pill",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 1.13,
+  "sim_time": 3.0,
+  "rtf": 2.76,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "38_I2C_OLED_BMP280_DS3231",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 1.06,
+  "sim_time": 3.0,
+  "rtf": 2.52,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "39_SPI_ADC_digital_pot_flash_HX711",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.78,
+  "sim_time": 3.0,
+  "rtf": 3.6,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "40_OneWire_DS18B20_DHT22_HCSR04_WS2812",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 1.07,
+  "sim_time": 3.0,
+  "rtf": 2.72,
+  "messages": [
+   "U5 runs on 5 V and needs 3.5 V as a high input; the board drives DIN with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe.",
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "42_Buzzers_melody_and_beep",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 1.48,
+  "sim_time": 3.000001,
+  "rtf": 2.32,
+  "messages": [
+   "Analog engine: ngspice. SimNodus events (experimental) cannot run this circuit: B_BZ1_lv: tanh of an unknown (the optional ramp is off); B_BZ1_f: time derivative (ddt); B_BZ2_f: tanh of an unknown (the optional ramp is off). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "44_Blue_Pill_and_the_computer_serial_port",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 6.94,
+  "sim_time": 3.0,
+  "rtf": 0.36,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_yellow as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "61_Joystick_on_a_Blue_Pill",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.09,
+  "sim_time": 3.0,
+  "rtf": 48.49,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "41_Motion_encoder_servo_stepper_L298",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.87,
+  "sim_time": 3.0,
+  "rtf": 3.62,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: B_M1_th, B_M1_ang, B_M2_load: sampled at every event and at least every 20 µs, a straight line (value and slope) in between; D_U3_d1: diode model dfly_u3 as 6 linear segments; D_U3_d2: diode model dfly_u3 as 6 linear segments; D_U3_d3: diode model dfly_u3 as 6 linear segments; D_U3_d4: diode model dfly_u3 as 6 linear segments; D_U3_d5: diode model dfly_u3 as 6 linear segments; and 6 more. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "62_Solar_panel_MPPT_Perturb_and_Observe",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 5.18,
+  "sim_time": 3.0,
+  "rtf": 0.4,
+  "messages": [
+   "Analog engine: ngspice. SimNodus events (experimental) cannot run this circuit: B_PV1_d: nonlinear function of an unknown: exp; B_PV1_im: nonlinear function of an unknown: exp; B_PV1_gm: nonlinear function of an unknown: exp; B_PV1_m: product of two unknowns; B_PV1_m: division by an unknown; B_PV1_r: product of two unknowns. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "64_BLDC_six_step_Hall_sensors",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 2.57,
+  "sim_time": 3.0,
+  "rtf": 1.26,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 µs, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "65_PMSM_field_oriented_control",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 4.22,
+  "sim_time": 3.0,
+  "rtf": 0.66,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: B_M1_fu, B_M1_eu, B_M1_fv, B_M1_ev and 7 more: sampled at every event and at least every 20 µs, a straight line (value and slope) in between. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "45_ESP32-C3_blink",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.72,
+  "sim_time": 3.0,
+  "rtf": 3.12,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "46_ESP32-C3_I2C_sensor_and_EEPROM",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.69,
+  "sim_time": 3.0,
+  "rtf": 1.28,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "47_ESP32-C3_SPI_ADC_and_flash",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 1.25,
+  "sim_time": 3.0,
+  "rtf": 1.47,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "48_ESP32-C3_WS2812_strip",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.71,
+  "sim_time": 3.0,
+  "rtf": 3.76,
+  "messages": [
+   "LED1 runs on 5 V and needs 3.5 V as a high input; the board drives DIN with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe.",
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "49_ESP32-C3_ADC_with_DMA_and_temperature",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 1.48,
+  "sim_time": 3.0,
+  "rtf": 2.06,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "60_ESP32-C3_Wi-Fi_web_server",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 1.29,
+  "sim_time": 3.0,
+  "rtf": 1.23,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "73_ESP32-C3_SuperMini_blink",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.69,
+  "sim_time": 3.0,
+  "rtf": 3.74,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "50_ATmega8_serial_and_EEPROM",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.09,
+  "sim_time": 3.0,
+  "rtf": 41.54,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "51_ATmega8_crystal_16_MHz",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.51,
+  "sim_time": 3.0,
+  "rtf": 6.17,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "52_ATmega8_ADC_PWM_station",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.26,
+  "sim_time": 3.0,
+  "rtf": 12.7,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_yellow as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "53_ATmega8_TWI_and_SPI_chips",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.31,
+  "sim_time": 3.0,
+  "rtf": 10.61,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "54_ATmega8_RTC_and_power_save",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.08,
+  "sim_time": 3.0,
+  "rtf": 48.72,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "55_ATmega328P_serial_CLKPR_and_temperature",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.23,
+  "sim_time": 3.0,
+  "rtf": 15.75,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "56_ATmega328P_PWM_and_ADC_auto_trigger",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.15,
+  "sim_time": 3.0,
+  "rtf": 23.17,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "57_ATmega328P_wake_on_pin_change_and_watchdog",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.09,
+  "sim_time": 3.0,
+  "rtf": 45.7,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_yellow as 8 linear segments; D_LED2: diode model led_green as 8 linear segments; D_LED3: diode model led_red as 8 linear segments. Microcontroller edges are exact on this engine (DE13).",
+   "U1: BODS (the brown-out detector off in sleep) is accepted; the detector's current is not simulated"
+  ],
+  "stderr": []
+ },
+ {
+  "example": "58_Arduino_UNO_serial_and_upload",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.32,
+  "sim_time": 3.0,
+  "rtf": 10.15,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "59_ATmega32_JTAG_INT2_and_differential_ADC",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.14,
+  "sim_time": 3.0,
+  "rtf": 26.69,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_yellow as 8 linear segments; D_LED2: diode model led_red as 8 linear segments. Microcontroller edges are exact on this engine (DE13).",
+   "U1: The differential ADC channels and their gain are simulated from the datasheet's ideal values (offset and gain errors are not)"
+  ],
+  "stderr": []
+ },
+ {
+  "example": "67_STM32F407_clock_and_serial",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.2,
+  "sim_time": 3.0,
+  "rtf": 19.76,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "68_STM32F407_PWM_ADC_DAC",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 5.22,
+  "sim_time": 3.0,
+  "rtf": 0.41,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "69_STM32F407_SPI_I2C_DMA",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.47,
+  "sim_time": 3.0,
+  "rtf": 7.48,
+  "messages": [
+   "U3 runs on 5 V and needs 3.5 V as a high input; the board drives DIN, CLK, LOAD with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe.",
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_red as 8 linear segments; D_LED2: diode model led_red as 8 linear segments; D_LED3: diode model led_red as 8 linear segments; D_LED4: diode model led_red as 8 linear segments; D_LED5: diode model led_red as 8 linear segments; D_LED6: diode model led_red as 8 linear segments; and 2 more. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "70_STM32F407_RTC_and_watchdog",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.19,
+  "sim_time": 3.0,
+  "rtf": 22.34,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Approximate: D_LED1: diode model led_green as 8 linear segments. Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ },
+ {
+  "example": "71_STM32F407_station",
+  "open_warnings": [],
+  "check": [],
+  "mode": "interactive",
+  "wall": 0.25,
+  "sim_time": 3.0,
+  "rtf": 15.79,
+  "messages": [
+   "Analog engine: SimNodus events (experimental). Microcontroller edges are exact on this engine (DE13)."
+  ],
+  "stderr": []
+ }
+]

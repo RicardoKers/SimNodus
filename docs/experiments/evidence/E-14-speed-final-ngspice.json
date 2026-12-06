@@ -1,0 +1,5341 @@
+{
+ "engine": "ngspice",
+ "seconds": 2.0,
+ "script": "tools/compare_engines.json",
+ "results": [
+  {
+   "example": "01_LED_and_push_button",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 0.5000959999999612,
+     "wall": 0.031075699953362346,
+     "ratio": 16.092831400434847,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.5000959999999612,
+     "wall": 0.031007800018414855,
+     "ratio": 16.12807099191059,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.5000959999999612,
+     "wall": 0.0305759001057595,
+     "ratio": 16.355888077543774,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 16.12807099191059,
+   "spread": 0.26305667710892777
+  },
+  {
+   "example": "01_LED_and_push_button",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 0.5000959999999612,
+     "wall": 0.031932600075379014,
+     "ratio": 15.660985914690679,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.5000959999999612,
+     "wall": 0.03163670003414154,
+     "ratio": 15.807464098982196,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.5000959999999612,
+     "wall": 0.03176850010640919,
+     "ratio": 15.741882629802484,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 15.741882629802484,
+   "spread": 0.14647818429151727
+  },
+  {
+   "example": "02_RC_filter_with_pulse",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.04885459993965924,
+     "ratio": 40.9378237150692,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.04776400001719594,
+     "ratio": 41.87256090947078,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.04910639999434352,
+     "ratio": 40.727909197790446,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 40.9378237150692,
+   "spread": 1.144651711680332
+  },
+  {
+   "example": "02_RC_filter_with_pulse",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.046737900003790855,
+     "ratio": 42.79184558651079,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.04857140011154115,
+     "ratio": 41.17651530339097,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.047635499853640795,
+     "ratio": 41.985515133565656,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 41.985515133565656,
+   "spread": 1.6153302831198175
+  },
+  {
+   "example": "03_Potentiometer_and_meters",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.10714210011065006,
+     "ratio": 18.666807892831265,
+     "reported": 32.40040958115823,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.10290469997562468,
+     "ratio": 19.435467966708476,
+     "reported": 32.303124725005574,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.10505879996344447,
+     "ratio": 19.03696787604567,
+     "reported": 32.640659654932044,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 19.03696787604567,
+   "spread": 0.7686600738772107
+  },
+  {
+   "example": "03_Potentiometer_and_meters",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.10505639994516969,
+     "ratio": 19.03740277644986,
+     "reported": 31.86624295536534,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.10386710008606315,
+     "ratio": 19.255384990462055,
+     "reported": 32.00629968501475,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.10456579993478954,
+     "ratio": 19.126722133309958,
+     "reported": 32.23061077556795,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 19.126722133309958,
+   "spread": 0.21798221401219564
+  },
+  {
+   "example": "04_Transistor_switch",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 0.5000599342062383,
+     "wall": 0.040947800036519766,
+     "ratio": 12.212131879130359,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.5000599342062383,
+     "wall": 0.04162430018186569,
+     "ratio": 12.013653851749263,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.5000599342062383,
+     "wall": 0.04112680000253022,
+     "ratio": 12.158979890861273,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 12.158979890861273,
+   "spread": 0.1984780273810962
+  },
+  {
+   "example": "04_Transistor_switch",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 0.5000599342062383,
+     "wall": 0.044684800086542964,
+     "ratio": 11.1908284973358,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.5000599342062383,
+     "wall": 0.03999190009199083,
+     "ratio": 12.504030392554046,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.5000599342062383,
+     "wall": 0.04068019986152649,
+     "ratio": 12.29246502987741,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 12.29246502987741,
+   "spread": 1.3132018952182456
+  },
+  {
+   "example": "05_RC_charging_transient",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "transient",
+     "sim_time": 0.04999999999999989,
+     "wall": 0.01930509996600449,
+     "ratio": 2.5899891784061153,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "transient",
+     "sim_time": 0.04999999999999989,
+     "wall": 0.019663600018247962,
+     "ratio": 2.542769378628508,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "transient",
+     "sim_time": 0.04999999999999989,
+     "wall": 0.016949400072917342,
+     "ratio": 2.9499569179379135,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.5899891784061153,
+   "spread": 0.40718753930940554
+  },
+  {
+   "example": "05_RC_charging_transient",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "transient",
+     "sim_time": 0.04999999999999989,
+     "wall": 0.01708730007521808,
+     "ratio": 2.9261498176950433,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "transient",
+     "sim_time": 0.04999999999999989,
+     "wall": 0.017963399877771735,
+     "ratio": 2.783437452832683,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "transient",
+     "sim_time": 0.04999999999999989,
+     "wall": 0.01643819990567863,
+     "ratio": 3.0416955802275667,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.9261498176950433,
+   "spread": 0.25825812739488363
+  },
+  {
+   "example": "06_Half_wave_rectifier",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.06842659995891154,
+     "ratio": 29.228414113823437,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.06799319991841912,
+     "ratio": 29.414720919146017,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.0737817999906838,
+     "ratio": 27.106969472858268,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 29.228414113823437,
+   "spread": 2.3077514462877495
+  },
+  {
+   "example": "06_Half_wave_rectifier",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.07052069995552301,
+     "ratio": 28.36048140845722,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.06801229994744062,
+     "ratio": 29.406460324758687,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.06882989988662302,
+     "ratio": 29.057153988229132,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 29.057153988229132,
+   "spread": 1.0459789163014683
+  },
+  {
+   "example": "19_Diode_types",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.08944740006700158,
+     "ratio": 22.359520774241364,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.08729109982959926,
+     "ratio": 22.911854746981046,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.08925609989091754,
+     "ratio": 22.407443328178793,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 22.407443328178793,
+   "spread": 0.5523339727396817
+  },
+  {
+   "example": "19_Diode_types",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.08944369992241263,
+     "ratio": 22.3604457522988,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.0897562000900507,
+     "ratio": 22.282594383378942,
+     "reported": 39.51742714247745,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.08655439992435277,
+     "ratio": 23.10686691546554,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 22.3604457522988,
+   "spread": 0.8242725320865993
+  },
+  {
+   "example": "20_Blocks_two_RC_stages",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.06459329999051988,
+     "ratio": 30.962963810387958,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.06340680015273392,
+     "ratio": 31.542358314603668,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.0640249999705702,
+     "ratio": 31.237797905807447,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 31.237797905807447,
+   "spread": 0.5793945042157098
+  },
+  {
+   "example": "20_Blocks_two_RC_stages",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.0671080001629889,
+     "ratio": 29.802706162342634,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.06687130010686815,
+     "ratio": 29.90819689169743,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.06409480003640056,
+     "ratio": 31.203779540058864,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 29.90819689169743,
+   "spread": 1.40107337771623
+  },
+  {
+   "example": "29_Adjustable_and_controlled_sources",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.08107830001972616,
+     "ratio": 24.667525090109248,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.0801921000238508,
+     "ratio": 24.940125017366526,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.07997489999979734,
+     "ratio": 25.007858715735413,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 24.940125017366526,
+   "spread": 0.3403336256261653
+  },
+  {
+   "example": "29_Adjustable_and_controlled_sources",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.07998779998160899,
+     "ratio": 25.00382558915042,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.07853489997796714,
+     "ratio": 25.466397748785543,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.0825122999958694,
+     "ratio": 24.23882257675669,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 25.00382558915042,
+   "spread": 1.2275751720288532
+  },
+  {
+   "example": "34_Timer_555_astable_and_monostable",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.574512799968943,
+     "ratio": 1.2702348307612679,
+     "reported": 1.4241035385146783,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.5822151999454945,
+     "ratio": 1.264051186001056,
+     "reported": 1.4182098048613971,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.582605800125748,
+     "ratio": 1.2637392077301168,
+     "reported": 1.4158470837632735,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.264051186001056,
+   "spread": 0.006495623031151032
+  },
+  {
+   "example": "34_Timer_555_astable_and_monostable",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.5830902000889182,
+     "ratio": 1.2633525239987369,
+     "reported": 1.4184372727085637,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.6447372999973595,
+     "ratio": 1.2160002694674772,
+     "reported": 1.3615319278120717,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.5930538999382406,
+     "ratio": 1.2554509298634127,
+     "reported": 1.406593622949673,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.2554509298634127,
+   "spread": 0.047352254531259685
+  },
+  {
+   "example": "35_Vendor_subcircuit_Darlington_driver",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3444268999155611,
+     "ratio": 5.806750287188126,
+     "reported": 11.556163382688675,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.34512119996361434,
+     "ratio": 5.795068515671763,
+     "reported": 11.508387001297473,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3435509998816997,
+     "ratio": 5.8215548803196375,
+     "reported": 11.528892645792757,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 5.806750287188126,
+   "spread": 0.026486364647874794
+  },
+  {
+   "example": "35_Vendor_subcircuit_Darlington_driver",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.34685029997490346,
+     "ratio": 5.766179242585955,
+     "reported": 11.2843474631972,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.34248270001262426,
+     "ratio": 5.83971394737976,
+     "reported": 11.62214553354323,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.34468699991703033,
+     "ratio": 5.802368527044596,
+     "reported": 11.43622499485007,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 5.802368527044596,
+   "spread": 0.07353470479380508
+  },
+  {
+   "example": "66_Capacitor_charge_on_a_chart_recorder",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0001,
+     "wall": 0.012195999966934323,
+     "ratio": 163.99639270438274,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0001,
+     "wall": 0.011470200028270483,
+     "ratio": 174.37359375341097,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0001,
+     "wall": 0.010496800066903234,
+     "ratio": 190.5437835580372,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 174.37359375341097,
+   "spread": 26.547390853654463
+  },
+  {
+   "example": "66_Capacitor_charge_on_a_chart_recorder",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0001,
+     "wall": 0.010383199900388718,
+     "ratio": 192.6284786181495,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0001,
+     "wall": 0.011569999856874347,
+     "ratio": 172.86949219896795,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0001,
+     "wall": 0.010630200151354074,
+     "ratio": 188.1526190967559,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 188.1526190967559,
+   "spread": 19.758986419181554
+  },
+  {
+   "example": "74_Optocoupler_PC817_and_4N25",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 0.0500000960758749,
+     "wall": 0.16463520005345345,
+     "ratio": 0.30370234348208014,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.0500000960758749,
+     "wall": 0.16537369997240603,
+     "ratio": 0.30234611721342525,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.0500000960758749,
+     "wall": 0.1642354999203235,
+     "ratio": 0.30444146423965424,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.30370234348208014,
+   "spread": 0.0020953470262289886
+  },
+  {
+   "example": "74_Optocoupler_PC817_and_4N25",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 0.0500000960758749,
+     "wall": 0.16480939998291433,
+     "ratio": 0.30338133675056383,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.0500000960758749,
+     "wall": 0.16550880018621683,
+     "ratio": 0.30209932051721067,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.0500000960758749,
+     "wall": 0.16506070015020669,
+     "ratio": 0.30291944739343996,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.30291944739343996,
+   "spread": 0.001282016233353167
+  },
+  {
+   "example": "80_MOSFET_low-side_PWM_switch",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 0.05,
+     "wall": 0.1644772000145167,
+     "ratio": 0.30399350180807444,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.05,
+     "wall": 0.16398029983974993,
+     "ratio": 0.30491467602426997,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.05,
+     "wall": 0.16292779985815287,
+     "ratio": 0.3068843993691112,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.30491467602426997,
+   "spread": 0.002890897561036776
+  },
+  {
+   "example": "80_MOSFET_low-side_PWM_switch",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 0.05,
+     "wall": 0.16646589990705252,
+     "ratio": 0.3003618160110742,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.05,
+     "wall": 0.16416039993055165,
+     "ratio": 0.3045801546606404,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.05,
+     "wall": 0.16506290016695857,
+     "ratio": 0.3029148279196947,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.3029148279196947,
+   "spread": 0.004218338649566222
+  },
+  {
+   "example": "81_Common-emitter_amplifier",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 0.2000073710726734,
+     "wall": 0.16246829996816814,
+     "ratio": 1.2310547418287763,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.2000073710726734,
+     "wall": 0.16344150016084313,
+     "ratio": 1.2237245184108425,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.2000073710726734,
+     "wall": 0.16499419999308884,
+     "ratio": 1.2122084963050288,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.2237245184108425,
+   "spread": 0.018846245523747474
+  },
+  {
+   "example": "81_Common-emitter_amplifier",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 0.2000073710726734,
+     "wall": 0.16262020007707179,
+     "ratio": 1.2299048394841627,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.2000073710726734,
+     "wall": 0.16458810004405677,
+     "ratio": 1.2151994647191118,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.2000073710726734,
+     "wall": 0.16572210006415844,
+     "ratio": 1.2068841210390262,
+     "reported": 0.0,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.2151994647191118,
+   "spread": 0.023020718445136534
+  },
+  {
+   "example": "17_Logic_gates_half_adder",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.2868063000496477,
+     "ratio": 6.973351002588818,
+     "reported": 16.98833543785668,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.2882759999483824,
+     "ratio": 6.937799193682834,
+     "reported": 16.882680698611892,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.28402780019678175,
+     "ratio": 7.041567757150349,
+     "reported": 16.823356717727613,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 6.973351002588818,
+   "spread": 0.10376856346751495
+  },
+  {
+   "example": "17_Logic_gates_half_adder",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.2837972000706941,
+     "ratio": 7.047289400676957,
+     "reported": 16.82281839399889,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.28508080006577075,
+     "ratio": 7.015558394457226,
+     "reported": 16.434046665715023,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.28556469990871847,
+     "ratio": 7.003670273809424,
+     "reported": 16.5925630442256,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 7.015558394457226,
+   "spread": 0.043619126867533
+  },
+  {
+   "example": "18_Bus_with_splitters",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.11251419992186129,
+     "ratio": 17.775543010472973,
+     "reported": 31.757836484326067,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.11630029999651015,
+     "ratio": 17.196868796211312,
+     "reported": 30.589349391710112,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.11305229994468391,
+     "ratio": 17.690935973691765,
+     "reported": 31.151152372342167,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 17.690935973691765,
+   "spread": 0.5786742142616603
+  },
+  {
+   "example": "18_Bus_with_splitters",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.11243349988944829,
+     "ratio": 17.78830154683904,
+     "reported": 30.7535924640745,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.11636440013535321,
+     "ratio": 17.18739578147295,
+     "reported": 30.558616538104562,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.11246709991246462,
+     "ratio": 17.782987216320514,
+     "reported": 31.534449415325952,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 17.782987216320514,
+   "spread": 0.6009057653660896
+  },
+  {
+   "example": "21_Counter_with_push_button",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5066673001274467,
+     "ratio": 3.9473654595371,
+     "reported": 5.9110809083144344,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5112517999950796,
+     "ratio": 3.9119686229354076,
+     "reported": 5.813597738809057,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5090250999201089,
+     "ratio": 3.9290812973935836,
+     "reported": 5.869095143601377,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.9290812973935836,
+   "spread": 0.03539683660169235
+  },
+  {
+   "example": "21_Counter_with_push_button",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5148765000049025,
+     "ratio": 3.8844285959467113,
+     "reported": 5.796219249155277,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5071964000817388,
+     "ratio": 3.9432476249391435,
+     "reported": 5.910965025997159,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5135123999789357,
+     "ratio": 3.894747235085346,
+     "reported": 5.852054807303686,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.894747235085346,
+   "spread": 0.05881902899243219
+  },
+  {
+   "example": "23_Seven_segment_counter",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 1.9561199999880046,
+     "ratio": 1.0224321667445067,
+     "reported": 1.1279592016293232,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 1.9605926999356598,
+     "ratio": 1.020099692335707,
+     "reported": 1.122135308567418,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 1.9631093998905271,
+     "ratio": 1.0187919278016446,
+     "reported": 1.1217543195404016,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.020099692335707,
+   "spread": 0.0036402389428620285
+  },
+  {
+   "example": "23_Seven_segment_counter",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 1.967537600081414,
+     "ratio": 1.0164990035856203,
+     "reported": 1.1196787491053675,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 1.9690227000974119,
+     "ratio": 1.0157323274643077,
+     "reported": 1.119001337299855,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 1.9750263998284936,
+     "ratio": 1.012644696887938,
+     "reported": 1.1133638406280009,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.0157323274643077,
+   "spread": 0.003854306697682386
+  },
+  {
+   "example": "31_AD_and_DA_converters",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8844634999986738,
+     "ratio": 2.2612589439846857,
+     "reported": 2.8127664037730105,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8838723001535982,
+     "ratio": 2.262771442947632,
+     "reported": 2.8204982125775584,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8857360000256449,
+     "ratio": 2.2580102874243497,
+     "reported": 2.810227220393049,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.2612589439846857,
+   "spread": 0.00476115552328249
+  },
+  {
+   "example": "31_AD_and_DA_converters",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8799790998455137,
+     "ratio": 2.2727823880716187,
+     "reported": 2.840525923719484,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8809315001126379,
+     "ratio": 2.270325217958803,
+     "reported": 2.826283729029048,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8762556000147015,
+     "ratio": 2.282440192070036,
+     "reported": 2.8487379351007402,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.2727823880716187,
+   "spread": 0.012114974111232968
+  },
+  {
+   "example": "32_ROM_lookup_seven_segment",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.6968280000146478,
+     "ratio": 2.870148745397657,
+     "reported": 3.938157858446297,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.7800583001226187,
+     "ratio": 2.563910940612537,
+     "reported": 3.3394293833076074,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.7057525999844074,
+     "ratio": 2.833854257205977,
+     "reported": 3.8327040635976273,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.833854257205977,
+   "spread": 0.30623780478511975
+  },
+  {
+   "example": "32_ROM_lookup_seven_segment",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.6982279000803828,
+     "ratio": 2.8643942898439776,
+     "reported": 3.919769864479569,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.6991340001113713,
+     "ratio": 2.8606819432060266,
+     "reported": 3.890898085500549,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.00000001,
+     "wall": 0.7099231998436153,
+     "ratio": 2.8172061575682665,
+     "reported": 3.8175783960211906,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.8606819432060266,
+   "spread": 0.04718813227571106
+  },
+  {
+   "example": "37_Logic_chips_74HC14_CD4017_chaser",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 3.000001,
+     "wall": 1.2652094999793917,
+     "ratio": 2.3711496001641352,
+     "reported": 2.7696004657788578,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 3.000001,
+     "wall": 1.2373333000577986,
+     "ratio": 2.424569838910715,
+     "reported": 2.8381019913159684,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 3.000001,
+     "wall": 1.2214851998724043,
+     "ratio": 2.456027302101883,
+     "reported": 2.8771465231402447,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.424569838910715,
+   "spread": 0.08487770193774757
+  },
+  {
+   "example": "37_Logic_chips_74HC14_CD4017_chaser",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 3.000001,
+     "wall": 1.238508200040087,
+     "ratio": 2.4222697919181306,
+     "reported": 2.841679436626126,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 3.000001,
+     "wall": 1.2645860000047833,
+     "ratio": 2.3723186876880282,
+     "reported": 2.761349911771022,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 3.000001,
+     "wall": 1.257982000010088,
+     "ratio": 2.384772596091154,
+     "reported": 2.786867876909445,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.384772596091154,
+   "spread": 0.049951104230102406
+  },
+  {
+   "example": "72_Digital_inputs_and_keys",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.2912028001155704,
+     "ratio": 6.868069260344524,
+     "reported": 15.916380785830173,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.28664230019785464,
+     "ratio": 6.9773407435661134,
+     "reported": 16.59977384957055,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.2889151000417769,
+     "ratio": 6.922452304191791,
+     "reported": 15.417527762952853,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 6.922452304191791,
+   "spread": 0.10927148322158953
+  },
+  {
+   "example": "72_Digital_inputs_and_keys",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.2896698000840843,
+     "ratio": 6.904416682096122,
+     "reported": 16.3778225488181,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.293227800168097,
+     "ratio": 6.820639103296042,
+     "reported": 16.447262547282417,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.29168669995851815,
+     "ratio": 6.856675331046729,
+     "reported": 16.690857581989796,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 6.856675331046729,
+   "spread": 0.0837775788000803
+  },
+  {
+   "example": "75_RAM_16x4_with_digital_inputs_and_outputs",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.36790499999187887,
+     "ratio": 5.436188690135084,
+     "reported": 10.174912381121587,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3584976999554783,
+     "ratio": 5.578839139688705,
+     "reported": 10.531159277788387,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.368540600175038,
+     "ratio": 5.426813216915861,
+     "reported": 10.33897909667757,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 5.436188690135084,
+   "spread": 0.152025922772844
+  },
+  {
+   "example": "75_RAM_16x4_with_digital_inputs_and_outputs",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.36038680002093315,
+     "ratio": 5.549595600848393,
+     "reported": 10.392585328912887,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.34536830009892583,
+     "ratio": 5.790922326765741,
+     "reported": 11.215163411240493,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.35371650010347366,
+     "ratio": 5.654248527888675,
+     "reported": 10.853023796540475,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 5.654248527888675,
+   "spread": 0.2413267259173475
+  },
+  {
+   "example": "76_Gate_chain_with_a_fast_edge",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 0.002,
+     "wall": 0.21714650001376867,
+     "ratio": 0.00921037179909962,
+     "reported": 0.02357183783598267,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.002,
+     "wall": 0.2152422999497503,
+     "ratio": 0.009291853880333526,
+     "reported": 0.023004589600689494,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.002,
+     "wall": 0.21533080004155636,
+     "ratio": 0.009288034965801563,
+     "reported": 0.023277317694126033,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.009288034965801563,
+   "spread": 8.14820812339058e-05
+  },
+  {
+   "example": "76_Gate_chain_with_a_fast_edge",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 0.002,
+     "wall": 0.2152805000077933,
+     "ratio": 0.009290205104166883,
+     "reported": 0.02299156036345947,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.002,
+     "wall": 0.21869369992055,
+     "ratio": 0.009145210862162866,
+     "reported": 0.022902083291716533,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 0.002,
+     "wall": 0.21361760003492236,
+     "ratio": 0.009362524434658187,
+     "reported": 0.022997963089778188,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.009290205104166883,
+   "spread": 0.00021731357249532048
+  },
+  {
+   "example": "77_Flip-flop_and_counter_with_a_button",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6171946998219937,
+     "ratio": 3.240470147551209,
+     "reported": 4.5684589770292785,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6147812998387963,
+     "ratio": 3.253191013657095,
+     "reported": 4.592508257582761,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6145015999209136,
+     "ratio": 3.2546717539179726,
+     "reported": 4.592668526217064,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.253191013657095,
+   "spread": 0.014201606366763375
+  },
+  {
+   "example": "77_Flip-flop_and_counter_with_a_button",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6156885998789221,
+     "ratio": 3.248396998731679,
+     "reported": 4.5516958126301805,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6160069999750704,
+     "ratio": 3.246717975738814,
+     "reported": 4.594026453817987,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6349323999602348,
+     "ratio": 3.149943206749661,
+     "reported": 4.541027676526273,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.246717975738814,
+   "spread": 0.09845379198201831
+  },
+  {
+   "example": "78_Timer_555_control_voltage_and_one_shot",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.6495841001160443,
+     "ratio": 1.2124274232876668,
+     "reported": 1.3571140963303099,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.6311695999465883,
+     "ratio": 1.2261146848650741,
+     "reported": 1.372837183885705,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.6230794000439346,
+     "ratio": 1.2322262237730717,
+     "reported": 1.3612280858189576,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.2261146848650741,
+   "spread": 0.019798800485404833
+  },
+  {
+   "example": "78_Timer_555_control_voltage_and_one_shot",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.641853200038895,
+     "ratio": 1.2181363108179346,
+     "reported": 1.3730707604193542,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.6343404999934137,
+     "ratio": 1.2237358127073643,
+     "reported": 1.3648082519348874,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.6338648998644203,
+     "ratio": 1.2240920287631873,
+     "reported": 1.363618393966248,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.2237358127073643,
+   "spread": 0.0059557179452527365
+  },
+  {
+   "example": "79_Bus_transceiver_74HC245",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.7557490000035614,
+     "ratio": 1.139115556948028,
+     "reported": 1.2652989752737362,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.7598313000053167,
+     "ratio": 1.1364731380751996,
+     "reported": 1.275777581961403,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.790454699890688,
+     "ratio": 1.1170352425683294,
+     "reported": 1.250712769876615,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.1364731380751996,
+   "spread": 0.022080314379698596
+  },
+  {
+   "example": "79_Bus_transceiver_74HC245",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.768707200186327,
+     "ratio": 1.1307699769579198,
+     "reported": 1.2650934217924357,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.9323776999954134,
+     "ratio": 1.0349948666892332,
+     "reported": 1.1794473776931276,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.761365900048986,
+     "ratio": 1.135482979399327,
+     "reported": 1.2701237880955667,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.1307699769579198,
+   "spread": 0.10048811271009384
+  },
+  {
+   "example": "07_Blue_Pill_blink",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.31402790010906756,
+     "ratio": 6.368864038212412,
+     "reported": 15.862633401427201,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3210948999039829,
+     "ratio": 6.2286912703940835,
+     "reported": 15.234639820974984,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3146722000092268,
+     "ratio": 6.355823615627171,
+     "reported": 16.124918005247153,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 6.355823615627171,
+   "spread": 0.14017276781832866
+  },
+  {
+   "example": "07_Blue_Pill_blink",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.31443919986486435,
+     "ratio": 6.360533295020261,
+     "reported": 16.017637611972425,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.31764340004883707,
+     "ratio": 6.296371968353518,
+     "reported": 15.353084168034046,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.31048099999316037,
+     "ratio": 6.441621226561556,
+     "reported": 15.912701071213132,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 6.360533295020261,
+   "spread": 0.1452492582080378
+  },
+  {
+   "example": "08_Blue_Pill_button_interrupt",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.20953619992360473,
+     "ratio": 9.54489487128804,
+     "reported": 15.739627871258346,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.21327029983513057,
+     "ratio": 9.377775534362303,
+     "reported": 15.073407357334741,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.21776259993202984,
+     "ratio": 9.18431815483586,
+     "reported": 14.718507586256191,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 9.377775534362303,
+   "spread": 0.36057671645217937
+  },
+  {
+   "example": "08_Blue_Pill_button_interrupt",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.21768149989657104,
+     "ratio": 9.187739890391597,
+     "reported": 14.83302585331914,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.21183419995941222,
+     "ratio": 9.441350831844922,
+     "reported": 15.492292846821426,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.21365260006859899,
+     "ratio": 9.360995369856699,
+     "reported": 15.224939479175498,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 9.360995369856699,
+   "spread": 0.2536109414533243
+  },
+  {
+   "example": "09_Blue_Pill_serial_terminal",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.19901930005289614,
+     "ratio": 10.049281649912505,
+     "reported": 16.101016141063308,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.20124869979918003,
+     "ratio": 9.93795737311963,
+     "reported": 16.246072712073026,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.20224649994634092,
+     "ratio": 9.888927623126387,
+     "reported": 15.802796395862627,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 9.93795737311963,
+   "spread": 0.1603540267861181
+  },
+  {
+   "example": "09_Blue_Pill_serial_terminal",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.20460620010271668,
+     "ratio": 9.774879739694873,
+     "reported": 15.983110928898391,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.1966632001567632,
+     "ratio": 10.169675864146262,
+     "reported": 16.52550270475599,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.1903914997819811,
+     "ratio": 10.504675903547259,
+     "reported": 17.469976741348315,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 10.169675864146262,
+   "spread": 0.7297961638523862
+  },
+  {
+   "example": "10_Lesson1_GPIO_output",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.340109100099653,
+     "ratio": 5.880468941918913,
+     "reported": 12.858785648573484,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.338853299850598,
+     "ratio": 5.902262131966282,
+     "reported": 12.982478009187691,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3350261999294162,
+     "ratio": 5.969685357208968,
+     "reported": 13.371415143394058,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 5.902262131966282,
+   "spread": 0.0892164152900552
+  },
+  {
+   "example": "10_Lesson1_GPIO_output",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5411255001090467,
+     "ratio": 3.69600212815135,
+     "reported": 5.646991536051727,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5556558000389487,
+     "ratio": 3.599352332612762,
+     "reported": 5.4213644612459095,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5577443998772651,
+     "ratio": 3.5858737451063822,
+     "reported": 5.382960055335294,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.599352332612762,
+   "spread": 0.11012838304496775
+  },
+  {
+   "example": "11_Lesson2_button_and_EXTI",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3286667000502348,
+     "ratio": 6.085195122275277,
+     "reported": 14.048064971906488,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.32767000002786517,
+     "ratio": 6.103704946531325,
+     "reported": 14.083654243260606,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3324319999665022,
+     "ratio": 6.016270997381516,
+     "reported": 14.047418831347102,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 6.085195122275277,
+   "spread": 0.08743394914980929
+  },
+  {
+   "example": "11_Lesson2_button_and_EXTI",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3308596999850124,
+     "ratio": 6.04486131157889,
+     "reported": 13.680977607656766,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.39299240009859204,
+     "ratio": 5.0891594837412875,
+     "reported": 9.184589692621836,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.32969909999519587,
+     "ratio": 6.066140308023718,
+     "reported": 14.234054168632737,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 6.04486131157889,
+   "spread": 0.9769808242824309
+  },
+  {
+   "example": "12_Blue_Pill_HAL_72MHz",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.7919006000738591,
+     "ratio": 2.525570759528991,
+     "reported": 2.794958722415436,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8034640001133084,
+     "ratio": 2.4892229144279647,
+     "reported": 2.749391977660814,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.7926388001069427,
+     "ratio": 2.523218646034184,
+     "reported": 2.8020737769438915,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.523218646034184,
+   "spread": 0.03634784510102618
+  },
+  {
+   "example": "12_Blue_Pill_HAL_72MHz",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.9349066000431776,
+     "ratio": 2.139252198997881,
+     "reported": 2.702788112981027,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.7471328000538051,
+     "ratio": 2.6769016162266857,
+     "reported": 2.9972460509735894,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.7418407001532614,
+     "ratio": 2.695997940780019,
+     "reported": 3.016147129983444,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.6769016162266857,
+   "spread": 0.5567457417821378
+  },
+  {
+   "example": "13_Blue_Pill_timer_PWM",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.34538360009901226,
+     "ratio": 5.79066579717929,
+     "reported": 12.71018150402709,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.34484090004116297,
+     "ratio": 5.79977896984164,
+     "reported": 12.621293531011133,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.34874390019103885,
+     "ratio": 5.734870198172405,
+     "reported": 12.329169380379554,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 5.79066579717929,
+   "spread": 0.06490877166923514
+  },
+  {
+   "example": "13_Blue_Pill_timer_PWM",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4497267999686301,
+     "ratio": 4.44714657907758,
+     "reported": 7.715572390398665,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.44973189989104867,
+     "ratio": 4.44709614880447,
+     "reported": 7.580922790729675,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.34526919992640615,
+     "ratio": 5.79258445417749,
+     "reported": 7.679522361488364,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.44714657907758,
+   "spread": 1.3454883053730198
+  },
+  {
+   "example": "14_Blue_Pill_ADC_to_PWM",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4517971999011934,
+     "ratio": 4.4267671433939695,
+     "reported": 7.504303497351189,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.441243999870494,
+     "ratio": 4.532641804958264,
+     "reported": 7.8730573263688095,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.45930970017798245,
+     "ratio": 4.354362642950933,
+     "reported": 7.346224990750899,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.4267671433939695,
+   "spread": 0.17827916200733185
+  },
+  {
+   "example": "14_Blue_Pill_ADC_to_PWM",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5586826000362635,
+     "ratio": 3.5798519586437494,
+     "reported": 5.41713102167625,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5530010000802577,
+     "ratio": 3.61663179580098,
+     "reported": 5.457593527192846,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5427965000271797,
+     "ratio": 3.6846239795205995,
+     "reported": 5.655909883591225,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.61663179580098,
+   "spread": 0.10477202087685011
+  },
+  {
+   "example": "15_Blue_Pill_HAL_ADC_DMA",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.1631127998698503,
+     "ratio": 1.7195245381392035,
+     "reported": 2.055090842233694,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.167070599971339,
+     "ratio": 1.7136932419076585,
+     "reported": 2.0461645627292286,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.160956900101155,
+     "ratio": 1.7227176993613962,
+     "reported": 2.0573652845148245,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.7195245381392035,
+   "spread": 0.0090244574537377
+  },
+  {
+   "example": "15_Blue_Pill_HAL_ADC_DMA",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.0882651000283659,
+     "ratio": 1.837788421174096,
+     "reported": 2.2202400249952055,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.0877423000056297,
+     "ratio": 1.8386717147891087,
+     "reported": 2.2301800056330774,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.080532900057733,
+     "ratio": 1.850939476153979,
+     "reported": 2.2412411936806937,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.8386717147891087,
+   "spread": 0.013151054979883003
+  },
+  {
+   "example": "16_Lesson3_ADC_and_UART",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3678298001177609,
+     "ratio": 5.437300075631987,
+     "reported": 10.950358269188486,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.37873389991000295,
+     "ratio": 5.280755169989411,
+     "reported": 10.647278142679777,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3732884000055492,
+     "ratio": 5.357790383977291,
+     "reported": 10.691218281386634,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 5.357790383977291,
+   "spread": 0.15654490564257628
+  },
+  {
+   "example": "16_Lesson3_ADC_and_UART",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5574604000430554,
+     "ratio": 3.5877005789927505,
+     "reported": 5.343701157102613,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5653702998533845,
+     "ratio": 3.537506304308262,
+     "reported": 5.258445514045549,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5598220999818295,
+     "ratio": 3.5725652846947544,
+     "reported": 5.3514740200695385,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.5725652846947544,
+   "spread": 0.05019427468448834
+  },
+  {
+   "example": "24_Blue_Pill_RTC_and_watchdog",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.6860559000633657,
+     "ratio": 1.1862008845168395,
+     "reported": 1.2474665455999352,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.7601630000863224,
+     "ratio": 1.1362589714145312,
+     "reported": 1.1913056011594019,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.6856337001081556,
+     "ratio": 1.186497991747361,
+     "reported": 1.2471865648418174,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.1862008845168395,
+   "spread": 0.05023902033282979
+  },
+  {
+   "example": "24_Blue_Pill_RTC_and_watchdog",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.5781232002191246,
+     "ratio": 1.2673288116683776,
+     "reported": 1.3378921251640734,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.5554988998919725,
+     "ratio": 1.2857617579407468,
+     "reported": 1.358733821524824,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.576070599956438,
+     "ratio": 1.2689793211390907,
+     "reported": 1.3402718334527817,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.2689793211390907,
+   "spread": 0.018432946272369133
+  },
+  {
+   "example": "25_Shift_register_74HC595",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4827501999679953,
+     "ratio": 4.142931479122315,
+     "reported": 7.008654857558536,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4904316000174731,
+     "ratio": 4.078042687152998,
+     "reported": 6.867500959876884,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4916344000957906,
+     "ratio": 4.068065618700232,
+     "reported": 6.944310618560523,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.078042687152998,
+   "spread": 0.07486586042208287
+  },
+  {
+   "example": "25_Shift_register_74HC595",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4966784999705851,
+     "ratio": 4.026751711858771,
+     "reported": 6.741309300940651,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.495175699936226,
+     "ratio": 4.038972429902318,
+     "reported": 6.791001797336827,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4911418000701815,
+     "ratio": 4.072145762617254,
+     "reported": 6.933269393367562,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.038972429902318,
+   "spread": 0.045394050758482685
+  },
+  {
+   "example": "26_LED_matrix_MAX7219_SPI",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 2.7667653001844883,
+     "ratio": 0.7228661570486805,
+     "reported": 0.7774788931969767,
+     "messages": [
+      "U2 runs on 5 V and needs 3.5 V as a high input; the board drives DIN, CLK, LOAD with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 2.7430485000368208,
+     "ratio": 0.7291161639953335,
+     "reported": 0.7856824014976569,
+     "messages": [
+      "U2 runs on 5 V and needs 3.5 V as a high input; the board drives DIN, CLK, LOAD with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 2.7486854000017047,
+     "ratio": 0.7276209201674225,
+     "reported": 0.7826204373863396,
+     "messages": [
+      "U2 runs on 5 V and needs 3.5 V as a high input; the board drives DIN, CLK, LOAD with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 0.7276209201674225,
+   "spread": 0.006250006946653008
+  },
+  {
+   "example": "26_LED_matrix_MAX7219_SPI",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 4.253675600048155,
+     "ratio": 0.4701818352056181,
+     "reported": 0.3882599923207844,
+     "messages": [
+      "U2 runs on 5 V and needs 3.5 V as a high input; the board drives DIN, CLK, LOAD with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 4.185955000109971,
+     "ratio": 0.4777884616407624,
+     "reported": 0.40837680946131477,
+     "messages": [
+      "U2 runs on 5 V and needs 3.5 V as a high input; the board drives DIN, CLK, LOAD with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 4.17654459993355,
+     "ratio": 0.47886499285361894,
+     "reported": 0.4136660990421964,
+     "messages": [
+      "U2 runs on 5 V and needs 3.5 V as a high input; the board drives DIN, CLK, LOAD with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 0.4777884616407624,
+   "spread": 0.008683157648000817
+  },
+  {
+   "example": "27_I2C_EEPROM_sensor_expander",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5997376998420805,
+     "ratio": 3.334792861156851,
+     "reported": 4.9837295407001605,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6113458001054823,
+     "ratio": 3.2714725441066537,
+     "reported": 4.833941377845306,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.597707400098443,
+     "ratio": 3.346120525980769,
+     "reported": 4.968067163899173,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.334792861156851,
+   "spread": 0.07464798187411548
+  },
+  {
+   "example": "27_I2C_EEPROM_sensor_expander",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.0020556999370456,
+     "ratio": 1.9958980325401579,
+     "reported": 2.490628426271725,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.0262771002016962,
+     "ratio": 1.9487923871700306,
+     "reported": 2.4020917778987445,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.0015887999907136,
+     "ratio": 1.9968284389946687,
+     "reported": 2.486914752462913,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.9958980325401579,
+   "spread": 0.048036051824638104
+  },
+  {
+   "example": "28_LCD_16x2_I2C_backpack",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5278738001361489,
+     "ratio": 3.788786258162767,
+     "reported": 6.007938166561933,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.525223100092262,
+     "ratio": 3.8079075342434003,
+     "reported": 6.011071654132216,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5151544001419097,
+     "ratio": 3.882333140217883,
+     "reported": 6.199744223616425,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.8079075342434003,
+   "spread": 0.09354688205511597
+  },
+  {
+   "example": "28_LCD_16x2_I2C_backpack",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6674825998488814,
+     "ratio": 2.9963342871451664,
+     "reported": 4.12712281947694,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.7171485999133438,
+     "ratio": 2.7888236834620734,
+     "reported": 3.7230642404333567,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6800236999988556,
+     "ratio": 2.941075436052252,
+     "reported": 3.9458757698337714,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.941075436052252,
+   "spread": 0.20751060368309293
+  },
+  {
+   "example": "30_Keypad_4x4_scanned_by_Blue_Pill",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5026497000362724,
+     "ratio": 3.9789161315637416,
+     "reported": 6.371743088566781,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4940108999144286,
+     "ratio": 4.048495691788249,
+     "reported": 6.513949786633559,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.48892689985223114,
+     "ratio": 4.090593093986979,
+     "reported": 6.645299510912222,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.048495691788249,
+   "spread": 0.11167696242323766
+  },
+  {
+   "example": "30_Keypad_4x4_scanned_by_Blue_Pill",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5043814999517053,
+     "ratio": 3.9652544754149406,
+     "reported": 6.370852111497802,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5054024998098612,
+     "ratio": 3.9572439802977346,
+     "reported": 6.299796061408879,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5050346998032182,
+     "ratio": 3.9601259097231947,
+     "reported": 6.284477661881126,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.9601259097231947,
+   "spread": 0.008010495117205974
+  },
+  {
+   "example": "33_Parallel_RAM_on_Blue_Pill",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.1726780000608414,
+     "ratio": 1.7054988666080844,
+     "reported": 2.0429395048262045,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.1870772000402212,
+     "ratio": 1.6848112321020359,
+     "reported": 2.016169591849186,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.2792842001654208,
+     "ratio": 1.5633750496890257,
+     "reported": 1.8460599498712953,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.6848112321020359,
+   "spread": 0.14212381691905862
+  },
+  {
+   "example": "33_Parallel_RAM_on_Blue_Pill",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.0329924998804927,
+     "ratio": 1.936123447393259,
+     "reported": 2.3662139407397764,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.02682949998416,
+     "ratio": 1.9477440023205919,
+     "reported": 2.3935192636228746,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.02465740009211,
+     "ratio": 1.951872889241041,
+     "reported": 2.397233742465923,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.9477440023205919,
+   "spread": 0.015749441847782153
+  },
+  {
+   "example": "38_I2C_OLED_BMP280_DS3231",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5118658000137657,
+     "ratio": 3.9072760867129896,
+     "reported": 5.6504273310661155,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5097912000492215,
+     "ratio": 3.9231767825864696,
+     "reported": 5.762162324188549,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5164693999104202,
+     "ratio": 3.872448203798508,
+     "reported": 5.617038411463992,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.9072760867129896,
+   "spread": 0.05072857878796144
+  },
+  {
+   "example": "38_I2C_OLED_BMP280_DS3231",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.4407694998662919,
+     "ratio": 1.3881477919858844,
+     "reported": 1.2718556088984527,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.4373552999459207,
+     "ratio": 1.3914451076050915,
+     "reported": 1.2719310429859862,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.4346620999276638,
+     "ratio": 1.394057179109172,
+     "reported": 1.2722194761936616,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.3914451076050915,
+   "spread": 0.0059093871232875905
+  },
+  {
+   "example": "39_SPI_ADC_digital_pot_flash_HX711",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.7431846999097615,
+     "ratio": 2.6911224090631074,
+     "reported": 3.555578243619992,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.7383754998445511,
+     "ratio": 2.7086502740422143,
+     "reported": 3.6258991109919054,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.7346785999834538,
+     "ratio": 2.722280191698851,
+     "reported": 3.641644052900973,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.7086502740422143,
+   "spread": 0.031157782635743647
+  },
+  {
+   "example": "39_SPI_ADC_digital_pot_flash_HX711",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 2.2650153001304716,
+     "ratio": 0.8829962428442731,
+     "reported": 0.9925113339964003,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 2.259859099984169,
+     "ratio": 0.8850109283423956,
+     "reported": 1.0048388535817405,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 2.2808069000020623,
+     "ratio": 0.8768826506085156,
+     "reported": 0.941499287906203,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.8829962428442731,
+   "spread": 0.00812827773388003
+  },
+  {
+   "example": "40_OneWire_DS18B20_DHT22_HCSR04_WS2812",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.9634251000825316,
+     "ratio": 2.075927853476799,
+     "reported": 2.380263799537953,
+     "messages": [
+      "U5 runs on 5 V and needs 3.5 V as a high input; the board drives DIN with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.9702981000300497,
+     "ratio": 2.06122324668889,
+     "reported": 2.3713769269906106,
+     "messages": [
+      "U5 runs on 5 V and needs 3.5 V as a high input; the board drives DIN with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.9606715000700206,
+     "ratio": 2.0818781444585643,
+     "reported": 2.3836058312219652,
+     "messages": [
+      "U5 runs on 5 V and needs 3.5 V as a high input; the board drives DIN with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 2.075927853476799,
+   "spread": 0.02065489776967455
+  },
+  {
+   "example": "40_OneWire_DS18B20_DHT22_HCSR04_WS2812",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.9252711997833103,
+     "ratio": 2.1615295066661333,
+     "reported": 2.530768716791316,
+     "messages": [
+      "U5 runs on 5 V and needs 3.5 V as a high input; the board drives DIN with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.9288494000211358,
+     "ratio": 2.153202661222035,
+     "reported": 2.5290166123504045,
+     "messages": [
+      "U5 runs on 5 V and needs 3.5 V as a high input; the board drives DIN with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.994591600028798,
+     "ratio": 2.01087662508118,
+     "reported": 2.459529130992145,
+     "messages": [
+      "U5 runs on 5 V and needs 3.5 V as a high input; the board drives DIN with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 2.153202661222035,
+   "spread": 0.1506528815849535
+  },
+  {
+   "example": "44_Blue_Pill_and_the_computer_serial_port",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 2.5898890998214483,
+     "ratio": 0.7722342242908717,
+     "reported": 0.8179621516897537,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 2.5824116999283433,
+     "ratio": 0.7744702365062457,
+     "reported": 0.8194891809817558,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 2.609336399938911,
+     "ratio": 0.7664787874981637,
+     "reported": 0.8088336870241002,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.7722342242908717,
+   "spread": 0.007991449008082019
+  },
+  {
+   "example": "44_Blue_Pill_and_the_computer_serial_port",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 9.03227710002102,
+     "ratio": 0.22142810476832533,
+     "reported": 0.1325916721834556,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 8.801703199977055,
+     "ratio": 0.22722874818196706,
+     "reported": 0.13419370158165558,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 8.904862100025639,
+     "ratio": 0.22459640335073147,
+     "reported": 0.13328303325673496,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.22459640335073147,
+   "spread": 0.005800643413641726
+  },
+  {
+   "example": "61_Joystick_on_a_Blue_Pill",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4012522001285106,
+     "ratio": 4.984398837836782,
+     "reported": 9.326590001384401,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.40154260001145303,
+     "ratio": 4.9807940675359355,
+     "reported": 9.235689966352476,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4001651001162827,
+     "ratio": 4.997939598977587,
+     "reported": 9.310123123733787,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.984398837836782,
+   "spread": 0.017145531441651762
+  },
+  {
+   "example": "61_Joystick_on_a_Blue_Pill",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3908333999570459,
+     "ratio": 5.117272475228084,
+     "reported": 9.71443126977551,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3979553000535816,
+     "ratio": 5.025692583389932,
+     "reported": 9.471746732007748,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.392792500089854,
+     "ratio": 5.091749459428288,
+     "reported": 9.597160047075468,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 5.091749459428288,
+   "spread": 0.09157989183815207
+  },
+  {
+   "example": "41_Motion_encoder_servo_stepper_L298",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 4.452770399861038,
+     "ratio": 0.4491587978716388,
+     "reported": 0.29606715567035985,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 4.327306099934503,
+     "ratio": 0.4621815406195257,
+     "reported": 0.318161166139053,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 4.4220495000481606,
+     "ratio": 0.45227919768383823,
+     "reported": 0.30483049612838375,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.45227919768383823,
+   "spread": 0.013022742747886895
+  },
+  {
+   "example": "41_Motion_encoder_servo_stepper_L298",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 6.389937500003725,
+     "ratio": 0.3129922632261793,
+     "reported": 0.17500383772021028,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 6.129122499842197,
+     "ratio": 0.3263111481376809,
+     "reported": 0.18685763558819463,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 6.046037700027227,
+     "ratio": 0.33079532401708206,
+     "reported": 0.1873043110566351,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.3263111481376809,
+   "spread": 0.01780306079090277
+  },
+  {
+   "example": "64_BLDC_six_step_Hall_sensors",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.8724833000451326,
+     "ratio": 1.0681008476560478,
+     "reported": 2.538894208304341,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.8829463000874966,
+     "ratio": 1.0621657133329103,
+     "reported": 2.5632431332664223,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.8970530999358743,
+     "ratio": 1.0542672738404664,
+     "reported": 2.4535528586268867,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.0621657133329103,
+   "spread": 0.01383357381558148
+  },
+  {
+   "example": "64_BLDC_six_step_Hall_sensors",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 44.61265579983592,
+     "ratio": 0.04483035058422494,
+     "reported": 0.04875694158963322,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 43.7245606998913,
+     "ratio": 0.04574090552280774,
+     "reported": 0.03997052840080128,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 43.74443609989248,
+     "ratio": 0.04572012302165477,
+     "reported": 0.04126515072450214,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.04572012302165477,
+   "spread": 0.0009105549385828027
+  },
+  {
+   "example": "65_PMSM_field_oriented_control",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 1.000001,
+     "wall": 1.218458899995312,
+     "ratio": 0.8207096685853313,
+     "reported": 0.7310437470372396,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 1.000001,
+     "wall": 1.1971901000943035,
+     "ratio": 0.8352900679025237,
+     "reported": 0.7452684446181873,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 1.000001,
+     "wall": 1.2000790000893176,
+     "ratio": 0.833279309050132,
+     "reported": 0.7432410802501666,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.833279309050132,
+   "spread": 0.01458039931719235
+  },
+  {
+   "example": "65_PMSM_field_oriented_control",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 1.000001,
+     "wall": 13.101578400004655,
+     "ratio": 0.07632675769811403,
+     "reported": 0.06468950334322342,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 1.000001,
+     "wall": 12.756682900013402,
+     "ratio": 0.07839036274852841,
+     "reported": 0.06312263053032938,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 1.000001,
+     "wall": 13.249491000082344,
+     "ratio": 0.07547467295111827,
+     "reported": 0.06341811977998735,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.07632675769811403,
+   "spread": 0.002915689797410137
+  },
+  {
+   "example": "45_ESP32-C3_blink",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8614773000590503,
+     "ratio": 2.3215945444678683,
+     "reported": 2.1223063602012364,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8606074000708759,
+     "ratio": 2.3239412069141965,
+     "reported": 2.1314491692851685,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8814866000320762,
+     "ratio": 2.268895522549319,
+     "reported": 1.9530583273456699,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.3215945444678683,
+   "spread": 0.055045684364877445
+  },
+  {
+   "example": "45_ESP32-C3_blink",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8724964999128133,
+     "ratio": 2.292273952044342,
+     "reported": 1.9710656823467196,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8552210999187082,
+     "ratio": 2.338577708372849,
+     "reported": 2.2372550328625915,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8706660999450833,
+     "ratio": 2.297092995955796,
+     "reported": 2.003712008253598,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.297092995955796,
+   "spread": 0.04630375632850736
+  },
+  {
+   "example": "46_ESP32-C3_I2C_sensor_and_EEPROM",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.9715537999290973,
+     "ratio": 2.0585591864762995,
+     "reported": 2.347899126360861,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.0005204998888075,
+     "ratio": 1.9989605412605433,
+     "reported": 1.8648242890472955,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.0261884999927133,
+     "ratio": 1.948960644183989,
+     "reported": 2.1512118868928005,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.9989605412605433,
+   "spread": 0.10959854229231047
+  },
+  {
+   "example": "46_ESP32-C3_I2C_sensor_and_EEPROM",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.9781321999616921,
+     "ratio": 2.044714405760621,
+     "reported": 2.282147593956272,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.9693942999001592,
+     "ratio": 2.063144997041953,
+     "reported": 2.4152744001263855,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.9564738001208752,
+     "ratio": 2.091014933966041,
+     "reported": 2.647141616163901,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.063144997041953,
+   "spread": 0.046300528205419855
+  },
+  {
+   "example": "47_ESP32-C3_SPI_ADC_and_flash",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.3274264000356197,
+     "ratio": 1.5066756243105703,
+     "reported": 1.6875095691026665,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.3345933998934925,
+     "ratio": 1.498584512825862,
+     "reported": 1.6268314932833348,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.327662100084126,
+     "ratio": 1.506408143964697,
+     "reported": 1.6919172836612717,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.506408143964697,
+   "spread": 0.008091111484708424
+  },
+  {
+   "example": "47_ESP32-C3_SPI_ADC_and_flash",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.9893361998256296,
+     "ratio": 1.0053609843199482,
+     "reported": 0.9940308495931344,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.99572250014171,
+     "ratio": 1.0021438350562197,
+     "reported": 0.98703944307185,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.9897646000608802,
+     "ratio": 1.005144528120968,
+     "reported": 1.020218852546475,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.005144528120968,
+   "spread": 0.0032171492637285137
+  },
+  {
+   "example": "48_ESP32-C3_WS2812_strip",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8188767998944968,
+     "ratio": 2.4423710627260147,
+     "reported": 2.1009340443757796,
+     "messages": [
+      "LED1 runs on 5 V and needs 3.5 V as a high input; the board drives DIN with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8182685000356287,
+     "ratio": 2.444186718556216,
+     "reported": 2.0828243725350246,
+     "messages": [
+      "LED1 runs on 5 V and needs 3.5 V as a high input; the board drives DIN with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8262819999363273,
+     "ratio": 2.420482353668746,
+     "reported": 1.9239414652700986,
+     "messages": [
+      "LED1 runs on 5 V and needs 3.5 V as a high input; the board drives DIN with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 2.4423710627260147,
+   "spread": 0.023704364887469964
+  },
+  {
+   "example": "48_ESP32-C3_WS2812_strip",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.844948299927637,
+     "ratio": 2.367009910749905,
+     "reported": 2.538248427010432,
+     "messages": [
+      "LED1 runs on 5 V and needs 3.5 V as a high input; the board drives DIN with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8479683001060039,
+     "ratio": 2.358579913600522,
+     "reported": 2.4522163037991374,
+     "messages": [
+      "LED1 runs on 5 V and needs 3.5 V as a high input; the board drives DIN with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8442448999267071,
+     "ratio": 2.3689820337364544,
+     "reported": 2.4881191383450254,
+     "messages": [
+      "LED1 runs on 5 V and needs 3.5 V as a high input; the board drives DIN with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 2.367009910749905,
+   "spread": 0.010402120135932336
+  },
+  {
+   "example": "49_ESP32-C3_ADC_with_DMA_and_temperature",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.517883300082758,
+     "ratio": 1.3176250110209105,
+     "reported": 1.5148601638629606,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.4872285001911223,
+     "ratio": 1.3447839385427203,
+     "reported": 1.5280755784338869,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.6228066999465227,
+     "ratio": 1.2324332898464785,
+     "reported": 1.3916433062775477,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.3176250110209105,
+   "spread": 0.11235064869624178
+  },
+  {
+   "example": "49_ESP32-C3_ADC_with_DMA_and_temperature",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.577242000028491,
+     "ratio": 1.2680368643263826,
+     "reported": 1.4405067453360174,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.5085831000469625,
+     "ratio": 1.3257479816244393,
+     "reported": 1.5190791414986433,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.5095389999914914,
+     "ratio": 1.3249084654396297,
+     "reported": 1.5304474607515826,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.3249084654396297,
+   "spread": 0.05771111729805667
+  },
+  {
+   "example": "60_ESP32-C3_Wi-Fi_web_server",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.5025004998315126,
+     "ratio": 1.3311150313921867,
+     "reported": 0.9979789264235415,
+     "messages": [
+      "The project's Wi-Fi gateway to this computer stays off in this run: pass \"allow_network\": true to connect the boards to this computer's network."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.4620936000719666,
+     "ratio": 1.3679021643358242,
+     "reported": 1.2656616102393508,
+     "messages": [
+      "The project's Wi-Fi gateway to this computer stays off in this run: pass \"allow_network\": true to connect the boards to this computer's network."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.4926630998961627,
+     "ratio": 1.3398877483734477,
+     "reported": 0.9520072691227377,
+     "messages": [
+      "The project's Wi-Fi gateway to this computer stays off in this run: pass \"allow_network\": true to connect the boards to this computer's network."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 1.3398877483734477,
+   "spread": 0.03678713294363756
+  },
+  {
+   "example": "60_ESP32-C3_Wi-Fi_web_server",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.4785698000341654,
+     "ratio": 1.3526591710136282,
+     "reported": 1.1520824333259836,
+     "messages": [
+      "The project's Wi-Fi gateway to this computer stays off in this run: pass \"allow_network\": true to connect the boards to this computer's network."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.4826401001773775,
+     "ratio": 1.3489457082408114,
+     "reported": 1.141686471369805,
+     "messages": [
+      "The project's Wi-Fi gateway to this computer stays off in this run: pass \"allow_network\": true to connect the boards to this computer's network."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.4162513001356274,
+     "ratio": 1.4121794626479565,
+     "reported": 1.2406998241248046,
+     "messages": [
+      "The project's Wi-Fi gateway to this computer stays off in this run: pass \"allow_network\": true to connect the boards to this computer's network."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 1.3526591710136282,
+   "spread": 0.06323375440714507
+  },
+  {
+   "example": "73_ESP32-C3_SuperMini_blink",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.7807312998920679,
+     "ratio": 2.56170208659047,
+     "reported": 2.3174835848551036,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.7796512001659721,
+     "ratio": 2.5652509732226925,
+     "reported": 2.3346526117793815,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.7764791999943554,
+     "ratio": 2.5757302964645272,
+     "reported": 2.3607470410841045,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.5652509732226925,
+   "spread": 0.014028209874057396
+  },
+  {
+   "example": "73_ESP32-C3_SuperMini_blink",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.7851007001008838,
+     "ratio": 2.547445187277255,
+     "reported": 2.0363029319790003,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.7932891000527889,
+     "ratio": 2.5211502337129192,
+     "reported": 1.8127368271479445,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.7994113999884576,
+     "ratio": 2.501841980273083,
+     "reported": 1.632143588893665,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 2.5211502337129192,
+   "spread": 0.04560320700417231
+  },
+  {
+   "example": "50_ATmega8_serial_and_EEPROM",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.1856473998632282,
+     "ratio": 10.773116140993402,
+     "reported": 16.295412251395174,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.18337460001930594,
+     "ratio": 10.906641376665236,
+     "reported": 16.999355022573603,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.17368529993109405,
+     "ratio": 11.51508504630765,
+     "reported": 17.903712035994793,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 10.906641376665236,
+   "spread": 0.7419689053142484
+  },
+  {
+   "example": "50_ATmega8_serial_and_EEPROM",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.16860620002262294,
+     "ratio": 11.861965928486898,
+     "reported": 19.000412965722994,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.17276540002785623,
+     "ratio": 11.576397818530362,
+     "reported": 18.372126510053242,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.16968019981868565,
+     "ratio": 11.786884987978159,
+     "reported": 18.73694073131822,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 11.786884987978159,
+   "spread": 0.2855681099565359
+  },
+  {
+   "example": "51_ATmega8_crystal_16_MHz",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.43665569997392595,
+     "ratio": 4.580269993313785,
+     "reported": 5.464070102991237,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4545190001372248,
+     "ratio": 4.40025829370428,
+     "reported": 5.144782212470834,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4269495999906212,
+     "ratio": 4.6843960037529815,
+     "reported": 5.588912643057993,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.580269993313785,
+   "spread": 0.2841377100487019
+  },
+  {
+   "example": "51_ATmega8_crystal_16_MHz",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.38198280008509755,
+     "ratio": 5.235840460760126,
+     "reported": 6.342277875174001,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3924284998793155,
+     "ratio": 5.096472352581593,
+     "reported": 6.1717272880278555,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.39247530000284314,
+     "ratio": 5.095864631444353,
+     "reported": 6.125306548795381,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 5.096472352581593,
+   "spread": 0.13997582931577224
+  },
+  {
+   "example": "52_ATmega8_ADC_PWM_station",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.40552829997614026,
+     "ratio": 4.931840762081642,
+     "reported": 8.817852515136877,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.40832579997368157,
+     "ratio": 4.89805199703009,
+     "reported": 8.79419671359051,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.40905850008130074,
+     "ratio": 4.889278671883113,
+     "reported": 8.705422205689612,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.89805199703009,
+   "spread": 0.04256209019852886
+  },
+  {
+   "example": "52_ATmega8_ADC_PWM_station",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5617041999939829,
+     "ratio": 3.56059470451071,
+     "reported": 5.201295324945434,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5702730999328196,
+     "ratio": 3.5070933562105737,
+     "reported": 5.0861791154277345,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.541537799872458,
+     "ratio": 3.6931881772076425,
+     "reported": 5.487444895533646,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.56059470451071,
+   "spread": 0.18609482099706876
+  },
+  {
+   "example": "53_ATmega8_TWI_and_SPI_chips",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.575555199990049,
+     "ratio": 3.4749073590762083,
+     "reported": 5.096004538427325,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5591297000646591,
+     "ratio": 3.576989381477527,
+     "reported": 5.337785451588773,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5591680000070482,
+     "ratio": 3.576744377315566,
+     "reported": 5.331182990446641,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.576744377315566,
+   "spread": 0.1020820224013188
+  },
+  {
+   "example": "53_ATmega8_TWI_and_SPI_chips",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4413260999135673,
+     "ratio": 4.5317985960759986,
+     "reported": 7.7862523062204465,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.44977149995975196,
+     "ratio": 4.446704604847064,
+     "reported": 7.554042888782054,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.44569669989869,
+     "ratio": 4.48735878110521,
+     "reported": 7.697152392097797,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.48735878110521,
+   "spread": 0.08509399122893413
+  },
+  {
+   "example": "54_ATmega8_RTC_and_power_save",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.17896789987571537,
+     "ratio": 11.175193995062271,
+     "reported": 18.044047797609398,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.1845403998158872,
+     "ratio": 10.837740689818418,
+     "reported": 16.940645570290485,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.18345230002887547,
+     "ratio": 10.90202194077261,
+     "reported": 17.07846417361628,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 10.90202194077261,
+   "spread": 0.3374533052438533
+  },
+  {
+   "example": "54_ATmega8_RTC_and_power_save",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.1798834998626262,
+     "ratio": 11.11831269420133,
+     "reported": 18.270327400205808,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.18197589996270835,
+     "ratio": 10.990471817476122,
+     "reported": 17.250713447204244,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.18519549979828298,
+     "ratio": 10.799403884967095,
+     "reported": 16.874416269846208,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 10.990471817476122,
+   "spread": 0.3189088092342356
+  },
+  {
+   "example": "55_ATmega328P_serial_CLKPR_and_temperature",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.2438354000914842,
+     "ratio": 8.202258569713926,
+     "reported": 11.038862780388257,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.2466170999687165,
+     "ratio": 8.109741782924628,
+     "reported": 10.804569275706662,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.24247369985096157,
+     "ratio": 8.248321369407556,
+     "reported": 11.302776107582932,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 8.202258569713926,
+   "spread": 0.138579586482928
+  },
+  {
+   "example": "55_ATmega328P_serial_CLKPR_and_temperature",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.19264060002751648,
+     "ratio": 10.382032654146235,
+     "reported": 15.168443936017873,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.1928898999467492,
+     "ratio": 10.368614430056406,
+     "reported": 15.389497218769325,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.1968779000453651,
+     "ratio": 10.158585598176103,
+     "reported": 14.891217945064136,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 10.368614430056406,
+   "spread": 0.2234470559701318
+  },
+  {
+   "example": "56_ATmega328P_PWM_and_ADC_auto_trigger",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3894618998747319,
+     "ratio": 5.135293081668037,
+     "reported": 9.467585047005171,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3864929999690503,
+     "ratio": 5.1747405519897045,
+     "reported": 9.670630607325684,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3719321999233216,
+     "ratio": 5.377326836483437,
+     "reported": 10.246015832682017,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 5.1747405519897045,
+   "spread": 0.24203375481540057
+  },
+  {
+   "example": "56_ATmega328P_PWM_and_ADC_auto_trigger",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5038173000793904,
+     "ratio": 3.9696949661808842,
+     "reported": 6.170692220471309,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4891418998595327,
+     "ratio": 4.08879509315056,
+     "reported": 6.435451034184389,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.49557460006326437,
+     "ratio": 4.035721362121228,
+     "reported": 6.295094676447562,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.035721362121228,
+   "spread": 0.11910012696967609
+  },
+  {
+   "example": "57_ATmega328P_wake_on_pin_change_and_watchdog",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.33175099990330637,
+     "ratio": 6.028620864994919,
+     "reported": 13.16595748084871,
+     "messages": [
+      "U1: BODS (the brown-out detector off in sleep) is accepted; the detector's current is not simulated"
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.32944670016877353,
+     "ratio": 6.070787775307544,
+     "reported": 13.31699008739297,
+     "messages": [
+      "U1: BODS (the brown-out detector off in sleep) is accepted; the detector's current is not simulated"
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3606093998532742,
+     "ratio": 5.5461699024311795,
+     "reported": 11.167080744927182,
+     "messages": [
+      "U1: BODS (the brown-out detector off in sleep) is accepted; the detector's current is not simulated"
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 6.028620864994919,
+   "spread": 0.5246178728763642
+  },
+  {
+   "example": "57_ATmega328P_wake_on_pin_change_and_watchdog",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.33829780016094446,
+     "ratio": 5.911953902888236,
+     "reported": 12.708369302845277,
+     "messages": [
+      "U1: BODS (the brown-out detector off in sleep) is accepted; the detector's current is not simulated"
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3473072999622673,
+     "ratio": 5.758591887407168,
+     "reported": 12.396450650820135,
+     "messages": [
+      "U1: BODS (the brown-out detector off in sleep) is accepted; the detector's current is not simulated"
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3412506999447942,
+     "ratio": 5.860796770009704,
+     "reported": 12.457555430084652,
+     "messages": [
+      "U1: BODS (the brown-out detector off in sleep) is accepted; the detector's current is not simulated"
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 5.860796770009704,
+   "spread": 0.15336201548106754
+  },
+  {
+   "example": "58_Arduino_UNO_serial_and_upload",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.35449879989027977,
+     "ratio": 5.64177086246559,
+     "reported": 6.988615571050931,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4968109999317676,
+     "ratio": 4.025677773388033,
+     "reported": 6.287910196659499,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4100992998573929,
+     "ratio": 4.876870067067845,
+     "reported": 6.071727897866477,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.876870067067845,
+   "spread": 1.616093089077557
+  },
+  {
+   "example": "58_Arduino_UNO_serial_and_upload",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3324331999756396,
+     "ratio": 6.016249279995375,
+     "reported": 7.928740087569751,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.43269469984807074,
+     "ratio": 4.622198979331726,
+     "reported": 7.962297852801822,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.3262326999101788,
+     "ratio": 6.130596352084441,
+     "reported": 8.169059642670636,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 6.016249279995375,
+   "spread": 1.5083973727527153
+  },
+  {
+   "example": "59_ATmega32_JTAG_INT2_and_differential_ADC",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6032502998132259,
+     "ratio": 3.3153750617599798,
+     "reported": 4.854590221212629,
+     "messages": [
+      "U1: The differential ADC channels and their gain are simulated from the datasheet's ideal values (offset and gain errors are not)"
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6194090999197215,
+     "ratio": 3.2288854010365853,
+     "reported": 4.614569805833518,
+     "messages": [
+      "U1: The differential ADC channels and their gain are simulated from the datasheet's ideal values (offset and gain errors are not)"
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5472934998106211,
+     "ratio": 3.654348170939462,
+     "reported": 5.697246776098374,
+     "messages": [
+      "U1: The differential ADC channels and their gain are simulated from the datasheet's ideal values (offset and gain errors are not)"
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 3.3153750617599798,
+   "spread": 0.42546276990287657
+  },
+  {
+   "example": "59_ATmega32_JTAG_INT2_and_differential_ADC",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6402127000037581,
+     "ratio": 3.1239633327927736,
+     "reported": 4.424402931946108,
+     "messages": [
+      "U1: The differential ADC channels and their gain are simulated from the datasheet's ideal values (offset and gain errors are not)"
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.637752200011164,
+     "ratio": 3.1360158380715735,
+     "reported": 4.439921344882628,
+     "messages": [
+      "U1: The differential ADC channels and their gain are simulated from the datasheet's ideal values (offset and gain errors are not)"
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.6576008000411093,
+     "ratio": 3.0413603509529974,
+     "reported": 4.268624459613875,
+     "messages": [
+      "U1: The differential ADC channels and their gain are simulated from the datasheet's ideal values (offset and gain errors are not)"
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 3.1239633327927736,
+   "spread": 0.09465548711857608
+  },
+  {
+   "example": "67_STM32F407_clock_and_serial",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4541295999661088,
+     "ratio": 4.4040313605394985,
+     "reported": 8.216371096724119,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4584721999708563,
+     "ratio": 4.362316843043339,
+     "reported": 7.947053806148031,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4785141998436302,
+     "ratio": 4.179606374593615,
+     "reported": 7.770561958969598,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.362316843043339,
+   "spread": 0.22442498594588312
+  },
+  {
+   "example": "67_STM32F407_clock_and_serial",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.46949689998291433,
+     "ratio": 4.259881162309662,
+     "reported": 7.771290449980223,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4645871000830084,
+     "ratio": 4.30489998461571,
+     "reported": 7.841044139961915,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.45014630001969635,
+     "ratio": 4.443002197091233,
+     "reported": 8.259549281607173,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.30489998461571,
+   "spread": 0.18312103478157127
+  },
+  {
+   "example": "68_STM32F407_PWM_ADC_DAC",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.4328846998978406,
+     "ratio": 1.3957864161314535,
+     "reported": 1.646996381029369,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.4342056000605226,
+     "ratio": 1.394500899951584,
+     "reported": 1.6442877844031356,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 1.4356136999558657,
+     "ratio": 1.3931331249217564,
+     "reported": 1.641134192667036,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 1.394500899951584,
+   "spread": 0.0026532912096970396
+  },
+  {
+   "example": "68_STM32F407_PWM_ADC_DAC",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 9.577016899827868,
+     "ratio": 0.20883329547387006,
+     "reported": 0.12668851335006603,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 8.363450599834323,
+     "ratio": 0.23913574620021302,
+     "reported": 0.14677319869548597,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.0,
+     "wall": 9.406283400021493,
+     "ratio": 0.21262382972592872,
+     "reported": 0.12957477752579352,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 0.21262382972592872,
+   "spread": 0.030302450726342967
+  },
+  {
+   "example": "69_STM32F407_SPI_I2C_DMA",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8149482000153512,
+     "ratio": 2.454144938245555,
+     "reported": 3.488432755107266,
+     "messages": [
+      "U3 runs on 5 V and needs 3.5 V as a high input; the board drives DIN, CLK, LOAD with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8213313999585807,
+     "ratio": 2.435071884626424,
+     "reported": 3.4472344527315344,
+     "messages": [
+      "U3 runs on 5 V and needs 3.5 V as a high input; the board drives DIN, CLK, LOAD with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8157808999530971,
+     "ratio": 2.451639895117659,
+     "reported": 3.4756484934301617,
+     "messages": [
+      "U3 runs on 5 V and needs 3.5 V as a high input; the board drives DIN, CLK, LOAD with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 2.451639895117659,
+   "spread": 0.01907305361913103
+  },
+  {
+   "example": "69_STM32F407_SPI_I2C_DMA",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8925880000460893,
+     "ratio": 2.2406765494233944,
+     "reported": 3.0728029655431457,
+     "messages": [
+      "U3 runs on 5 V and needs 3.5 V as a high input; the board drives DIN, CLK, LOAD with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8951652999967337,
+     "ratio": 2.234225343640217,
+     "reported": 3.0230266375416956,
+     "messages": [
+      "U3 runs on 5 V and needs 3.5 V as a high input; the board drives DIN, CLK, LOAD with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.8883182001300156,
+     "ratio": 2.2514466096802663,
+     "reported": 3.0294046194405095,
+     "messages": [
+      "U3 runs on 5 V and needs 3.5 V as a high input; the board drives DIN, CLK, LOAD with 3.3 V. Many chips still work like this, but it is outside their datasheet; SimNodus reads the pins as high. A level shifter (a 74HCT buffer on the chip's supply) makes it safe."
+     ],
+     "stderr": []
+    }
+   ],
+   "median": 2.2406765494233944,
+   "spread": 0.017221266040049255
+  },
+  {
+   "example": "70_STM32F407_RTC_and_watchdog",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4606689000502229,
+     "ratio": 4.3415151311103415,
+     "reported": 8.110115327774995,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.46204329980537295,
+     "ratio": 4.328600806120256,
+     "reported": 8.070824907450431,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4583461000584066,
+     "ratio": 4.363517001115842,
+     "reported": 8.196569288366774,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.3415151311103415,
+   "spread": 0.034916194995586736
+  },
+  {
+   "example": "70_STM32F407_RTC_and_watchdog",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.46081730001606047,
+     "ratio": 4.340117005004577,
+     "reported": 8.024528044370388,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4557848998811096,
+     "ratio": 4.388036989645106,
+     "reported": 8.332582537164111,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.454992099897936,
+     "ratio": 4.395682915041033,
+     "reported": 8.274824112387806,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.388036989645106,
+   "spread": 0.05556591003645561
+  },
+  {
+   "example": "71_STM32F407_station",
+   "config": "averaged",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5028981000650674,
+     "ratio": 3.9769507972713165,
+     "reported": 7.0612117680956406,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4959414000622928,
+     "ratio": 4.032736528446283,
+     "reported": 7.216441002285664,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.4988337999675423,
+     "ratio": 4.00935341616814,
+     "reported": 7.134283932645194,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 4.00935341616814,
+   "spread": 0.055785731174966546
+  },
+  {
+   "example": "71_STM32F407_station",
+   "config": "exact",
+   "runs": [
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5219191999640316,
+     "ratio": 3.832012694949394,
+     "reported": 6.5566448678305305,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5221725997980684,
+     "ratio": 3.8301530964539867,
+     "reported": 6.584722010667682,
+     "messages": [],
+     "stderr": []
+    },
+    {
+     "mode": "interactive",
+     "sim_time": 2.000001,
+     "wall": 0.5241332999430597,
+     "ratio": 3.8158250968165435,
+     "reported": 6.559951447735996,
+     "messages": [],
+     "stderr": []
+    }
+   ],
+   "median": 3.8301530964539867,
+   "spread": 0.01618759813285031
+  }
+ ]
+}

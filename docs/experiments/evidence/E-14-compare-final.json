@@ -1,0 +1,5624 @@
+{
+ "seconds": 1.0,
+ "points": 2000,
+ "edges": "exact",
+ "examples": [
+  {
+   "example": "01_LED_and_push_button",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(N003)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.208,
+    "max_step": 0.0001,
+    "sim_time": 0.5000959999999612,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(N003)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.026,
+    "max_step": 0.0001,
+    "sim_time": 0.5,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(N003)": {
+     "full_scale": 1.9390016803641612,
+     "points": 2000,
+     "max_pct": 99.4567,
+     "rms_pct": 2.4652,
+     "p95_pct": 0.2783,
+     "mean_pct": 0.2663,
+     "min_pct": 0.2576,
+     "max_value_pct": 0.2857
+    },
+    "I(LED1.A)": {
+     "full_scale": 0.009275908769329242,
+     "points": 2000,
+     "max_pct": 100.1763,
+     "rms_pct": 2.4667,
+     "p95_pct": 0.1763,
+     "mean_pct": 0.0701,
+     "min_pct": 0.0,
+     "max_value_pct": 0.1763
+    }
+   },
+   "worst_max_pct": 100.1763,
+   "worst_rms_pct": 2.4667,
+   "worst_p95_pct": 0.2783,
+   "worst_mean_pct": 0.2663,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "02_RC_filter_with_pulse",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(N001)",
+     "V(C1.1)"
+    ],
+    "wall": 0.053,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(N001)",
+     "V(C1.1)"
+    ],
+    "wall": 0.016,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(N001)": {
+     "full_scale": 5.0,
+     "points": 2000,
+     "max_pct": 0.1,
+     "rms_pct": 0.0022,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 8e-05
+    },
+    "V(C1.1)": {
+     "full_scale": 4.618734608876759,
+     "points": 2000,
+     "max_pct": 0.0012,
+     "rms_pct": 0.0001,
+     "p95_pct": 0.0001,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0002,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.0001
+    }
+   },
+   "worst_max_pct": 0.1,
+   "worst_rms_pct": 0.0022,
+   "worst_p95_pct": 0.0001,
+   "worst_mean_pct": 0,
+   "worst_duty_diff": 0.0001,
+   "worst_frequency_rel_pct": 0.0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "03_Potentiometer_and_meters",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(VM1.+)"
+    ],
+    "wall": 0.089,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(VM1.+)"
+    ],
+    "wall": 0.014,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(VM1.+)": {
+     "full_scale": 4.4999437504781215,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0,
+   "worst_rms_pct": 0.0,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "04_Transistor_switch",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(Q1.B)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.088,
+    "max_step": 0.0001,
+    "sim_time": 0.5000599342062383,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(Q1.B)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.064,
+    "max_step": 0.0001,
+    "sim_time": 0.5,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(Q1.B)": {
+     "full_scale": 0.714047521405615,
+     "points": 10000,
+     "max_pct": 56.264,
+     "rms_pct": 3.4726,
+     "p95_pct": 7.2066,
+     "mean_pct": 1.2087,
+     "min_pct": 1.507,
+     "max_value_pct": 0.1992,
+     "frequency_rel_pct": 0.0209,
+     "duty_diff": 0.00171,
+     "edges": [
+      4,
+      4
+     ],
+     "edge_shift": 0.00016734471875162749,
+     "edge_shift_steps": 1.673,
+     "high_pct": 0.1972,
+     "low_pct": 2.6274
+    },
+    "I(LED1.A)": {
+     "full_scale": 0.008538543964790818,
+     "points": 10000,
+     "max_pct": 100.2168,
+     "rms_pct": 2.1455,
+     "p95_pct": 0.2187,
+     "mean_pct": 0.0985,
+     "min_pct": 0.0,
+     "max_value_pct": 0.2169,
+     "frequency_rel_pct": 0.0212,
+     "duty_diff": 0.00012,
+     "edges": [
+      4,
+      4
+     ],
+     "edge_shift": 9.480082128016099e-05,
+     "edge_shift_steps": 0.948,
+     "high_pct": 0.2187,
+     "low_pct": 0.0
+    }
+   },
+   "worst_max_pct": 100.2168,
+   "worst_rms_pct": 3.4726,
+   "worst_p95_pct": 7.2066,
+   "worst_mean_pct": 1.2087,
+   "worst_duty_diff": 0.00171,
+   "worst_frequency_rel_pct": 0.0212,
+   "worst_edge_steps": 1.673,
+   "edges_unmatched": [],
+   "worst_level_pct": 2.6274
+  },
+  {
+   "example": "05_RC_charging_transient",
+   "ngspice": {
+    "mode": "transient",
+    "signals": [
+     "V(C1.1)",
+     "I(C1.1)"
+    ],
+    "wall": 0.043,
+    "max_step": 0.0001,
+    "sim_time": 0.04999999999999989,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "transient",
+    "signals": [
+     "V(C1.1)",
+     "I(C1.1)"
+    ],
+    "wall": 0.022,
+    "max_step": 0.0001,
+    "sim_time": 0.05,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(C1.1)": {
+     "full_scale": 4.9663102789628715,
+     "points": 2000,
+     "max_pct": 0.001,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0002,
+     "min_pct": 0.001,
+     "max_value_pct": 0.0
+    },
+    "I(C1.1)": {
+     "full_scale": 0.0049999500004999945,
+     "points": 2000,
+     "max_pct": 0.001,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0002,
+     "min_pct": 0.0,
+     "max_value_pct": 0.001
+    }
+   },
+   "worst_max_pct": 0.001,
+   "worst_rms_pct": 0.0,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0002,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "06_Half_wave_rectifier",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(N001)",
+     "V(C1.1)"
+    ],
+    "wall": 0.077,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(N001)",
+     "V(C1.1)"
+    ],
+    "wall": 0.029,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(N001)": {
+     "full_scale": 9.999997681397534,
+     "points": 2000,
+     "max_pct": 0.0157,
+     "rms_pct": 0.0017,
+     "p95_pct": 0.0036,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0001,
+     "duty_diff": 1e-05
+    },
+    "V(C1.1)": {
+     "full_scale": 4.325563449860649,
+     "points": 2000,
+     "max_pct": 0.675,
+     "rms_pct": 0.3688,
+     "p95_pct": 0.6313,
+     "mean_pct": 0.3575,
+     "min_pct": 0.0,
+     "max_value_pct": 0.3007
+    }
+   },
+   "worst_max_pct": 0.675,
+   "worst_rms_pct": 0.3688,
+   "worst_p95_pct": 0.6313,
+   "worst_mean_pct": 0.3575,
+   "worst_duty_diff": 1e-05,
+   "worst_frequency_rel_pct": 0.0001,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "19_Diode_types",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(N002)",
+     "V(N003)",
+     "V(N004)",
+     "V(N005)"
+    ],
+    "wall": 0.092,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(N002)",
+     "V(N003)",
+     "V(N004)",
+     "V(N005)"
+    ],
+    "wall": 0.043,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(N002)": {
+     "full_scale": 0.5819340876297604,
+     "points": 2000,
+     "max_pct": 1.6181,
+     "rms_pct": 1.618,
+     "p95_pct": 1.6181,
+     "mean_pct": 1.6181,
+     "min_pct": 1.541,
+     "max_value_pct": 1.6235
+    },
+    "V(N003)": {
+     "full_scale": 0.183417876993525,
+     "points": 2000,
+     "max_pct": 0.2681,
+     "rms_pct": 0.268,
+     "p95_pct": 0.2681,
+     "mean_pct": 0.2681,
+     "min_pct": 0.0336,
+     "max_value_pct": 0.2839
+    },
+    "V(N004)": {
+     "full_scale": 0.27328961242622024,
+     "points": 2000,
+     "max_pct": 0.0595,
+     "rms_pct": 0.0595,
+     "p95_pct": 0.0595,
+     "mean_pct": 0.0595,
+     "min_pct": 0.0556,
+     "max_value_pct": 0.0595
+    },
+    "V(N005)": {
+     "full_scale": 0.7000914872751461,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 1.6181,
+   "worst_rms_pct": 1.618,
+   "worst_p95_pct": 1.6181,
+   "worst_mean_pct": 1.6181,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "20_Blocks_two_RC_stages",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(N001)",
+     "V(N002)",
+     "V(OUT)"
+    ],
+    "wall": 0.086,
+    "max_step": 0.0001,
+    "sim_time": 1.00000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(N001)",
+     "V(N002)",
+     "V(OUT)"
+    ],
+    "wall": 0.029,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(N001)": {
+     "full_scale": 5.0,
+     "points": 2000,
+     "max_pct": 74.9875,
+     "rms_pct": 2.091,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0004,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 1e-05
+    },
+    "V(N002)": {
+     "full_scale": 4.533275911311921,
+     "points": 2000,
+     "max_pct": 0.0041,
+     "rms_pct": 0.0011,
+     "p95_pct": 0.0026,
+     "mean_pct": 0.0001,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0003,
+     "frequency_rel_pct": 0.0011,
+     "duty_diff": 0.00085
+    },
+    "V(OUT)": {
+     "full_scale": 4.253485737917153,
+     "points": 2000,
+     "max_pct": 0.0021,
+     "rms_pct": 0.0007,
+     "p95_pct": 0.0016,
+     "mean_pct": 0.0001,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0008,
+     "frequency_rel_pct": 0.0004,
+     "duty_diff": 5e-05
+    }
+   },
+   "worst_max_pct": 74.9875,
+   "worst_rms_pct": 2.091,
+   "worst_p95_pct": 0.0026,
+   "worst_mean_pct": 0.0004,
+   "worst_duty_diff": 0.00085,
+   "worst_frequency_rel_pct": 0.0011,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "22_Regulators_and_reference",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(N001)",
+     "V(N002)",
+     "V(N004)"
+    ],
+    "wall": 0.326,
+    "max_step": 0.0001,
+    "sim_time": 1.000000125,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(N001)",
+     "V(N002)",
+     "V(N004)"
+    ],
+    "wall": 0.379,
+    "max_step": 0.0001,
+    "sim_time": 1.000000125,
+    "engine": "ngspice",
+    "fallback": "Analog engine: ngspice. SimNodus events (experimental) cannot run this circuit: B_U2_a: tanh of an unknown (the optional ramp is off); B_U3_c: tanh of an unknown (the optional ramp is off)."
+   },
+   "signals": {},
+   "worst_max_pct": null,
+   "worst_rms_pct": null,
+   "worst_p95_pct": null,
+   "worst_mean_pct": null,
+   "worst_duty_diff": null,
+   "worst_frequency_rel_pct": null,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "29_Adjustable_and_controlled_sources",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(V1.+)",
+     "V(VM1.+)"
+    ],
+    "wall": 0.083,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(V1.+)",
+     "V(VM1.+)"
+    ],
+    "wall": 0.026,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(V1.+)": {
+     "full_scale": 2.0,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(VM1.+)": {
+     "full_scale": 4.0,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0,
+   "worst_rms_pct": 0.0,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "34_Timer_555_astable_and_monostable",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.OUT)",
+     "V(U1.THR)"
+    ],
+    "wall": 0.933,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.OUT)",
+     "V(U1.THR)"
+    ],
+    "wall": 0.052,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.OUT)": {
+     "full_scale": 7.188710513676977,
+     "points": 2000,
+     "max_pct": 100.0,
+     "rms_pct": 2.2361,
+     "p95_pct": 0.0012,
+     "mean_pct": 0.0013,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0013
+    },
+    "V(U1.THR)": {
+     "full_scale": 5.999831471369135,
+     "points": 2000,
+     "max_pct": 0.007,
+     "rms_pct": 0.0024,
+     "p95_pct": 0.0065,
+     "mean_pct": 0.0008,
+     "min_pct": 0.0002,
+     "max_value_pct": 0.0028
+    }
+   },
+   "worst_max_pct": 100.0,
+   "worst_rms_pct": 2.2361,
+   "worst_p95_pct": 0.0065,
+   "worst_mean_pct": 0.0013,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "35_Vendor_subcircuit_Darlington_driver",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.OUT1)",
+     "V(U1.IN1)"
+    ],
+    "wall": 0.297,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.OUT1)",
+     "V(U1.IN1)"
+    ],
+    "wall": 0.084,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.OUT1)": {
+     "full_scale": 0.7202972167903938,
+     "points": 2000,
+     "max_pct": 0.0124,
+     "rms_pct": 0.0124,
+     "p95_pct": 0.0124,
+     "mean_pct": 0.0124,
+     "min_pct": 0.0124,
+     "max_value_pct": 0.0055
+    },
+    "V(U1.IN1)": {
+     "full_scale": 4.999986152030753,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0124,
+   "worst_rms_pct": 0.0124,
+   "worst_p95_pct": 0.0124,
+   "worst_mean_pct": 0.0124,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "36_Sensors_LM35_NTC_LDR_Hall",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.VOUT)",
+     "V(R1.2)",
+     "V(R2.2)",
+     "V(LED1.K)"
+    ],
+    "wall": 0.331,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.VOUT)",
+     "V(R1.2)",
+     "V(R2.2)",
+     "V(LED1.K)"
+    ],
+    "wall": 0.328,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": "Analog engine: ngspice. SimNodus events (experimental) cannot run this circuit: B_U2_st: tanh of an unknown (the optional ramp is off); B_U2_out: tanh of an unknown (the optional ramp is off)."
+   },
+   "signals": {},
+   "worst_max_pct": null,
+   "worst_rms_pct": null,
+   "worst_p95_pct": null,
+   "worst_mean_pct": null,
+   "worst_duty_diff": null,
+   "worst_frequency_rel_pct": null,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "43_Automation_inductive_4_20mA_PIR",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(B1.BK)",
+     "V(B2.BK)",
+     "V(TT1.-)",
+     "V(U1.OUT)"
+    ],
+    "wall": 0.337,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(B1.BK)",
+     "V(B2.BK)",
+     "V(TT1.-)",
+     "V(U1.OUT)"
+    ],
+    "wall": 0.351,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": "Analog engine: ngspice. SimNodus events (experimental) cannot run this circuit: B_B1_st: tanh of an unknown (the optional ramp is off); B_B1_out: product of two unknowns; B_B2_st: tanh of an unknown (the optional ramp is off); B_B2_out: product of two unknowns; B_TT1_c: tanh of an unknown (the optional ramp is off); B_U1_o: tanh of an unknown (the optional ramp is off); and 1 more."
+   },
+   "signals": {},
+   "worst_max_pct": null,
+   "worst_rms_pct": null,
+   "worst_p95_pct": null,
+   "worst_mean_pct": null,
+   "worst_duty_diff": null,
+   "worst_frequency_rel_pct": null,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "63_Li-ion_CC_CV_charger_LM317",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.OUT)",
+     "I(BT1.+)"
+    ],
+    "wall": 0.28,
+    "max_step": 0.0001,
+    "sim_time": 1.000000125,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.OUT)",
+     "I(BT1.+)"
+    ],
+    "wall": 0.271,
+    "max_step": 0.0001,
+    "sim_time": 1.000000125,
+    "engine": "ngspice",
+    "fallback": "Analog engine: ngspice. SimNodus events (experimental) cannot run this circuit: B_U1_a: tanh of an unknown (the optional ramp is off); B_BT1_e: nonlinear function of an unknown: pwl."
+   },
+   "signals": {},
+   "worst_max_pct": null,
+   "worst_rms_pct": null,
+   "worst_p95_pct": null,
+   "worst_mean_pct": null,
+   "worst_duty_diff": null,
+   "worst_frequency_rel_pct": null,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "66_Capacitor_charge_on_a_chart_recorder",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(R1.2)"
+    ],
+    "wall": 0.019,
+    "max_step": 0.01,
+    "sim_time": 1.0001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(R1.2)"
+    ],
+    "wall": 0.01,
+    "max_step": 0.01,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(R1.2)": {
+     "full_scale": 0.0497507813741574,
+     "points": 2000,
+     "max_pct": 0.0101,
+     "rms_pct": 0.0002,
+     "p95_pct": 0.0,
+     "mean_pct": 0.005,
+     "min_pct": 0.0101,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0101,
+   "worst_rms_pct": 0.0002,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.005,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "74_Optocoupler_PC817_and_4N25",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.C)",
+     "V(U2.C)",
+     "I(R2.1)",
+     "I(R4.1)",
+     "I(R1.1)",
+     "I(R3.1)"
+    ],
+    "wall": 0.298,
+    "max_step": 9.999999999999999e-06,
+    "sim_time": 0.050000096075874904,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.C)",
+     "V(U2.C)",
+     "I(R2.1)",
+     "I(R4.1)",
+     "I(R1.1)",
+     "I(R3.1)"
+    ],
+    "wall": 0.185,
+    "max_step": 9.999999999999999e-06,
+    "sim_time": 0.05,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.C)": {
+     "full_scale": 3.2999202079509553,
+     "points": 10000,
+     "max_pct": 23.0358,
+     "rms_pct": 0.5031,
+     "p95_pct": 0.1296,
+     "mean_pct": 0.0252,
+     "min_pct": 2.5447,
+     "max_value_pct": 0.0004,
+     "frequency_rel_pct": 0.0054,
+     "duty_diff": 9e-05,
+     "edges": [
+      3,
+      3
+     ],
+     "edge_shift": 3.270043570264927e-06,
+     "edge_shift_steps": 0.327,
+     "high_pct": 0.0007,
+     "low_pct": 0.1296
+    },
+    "V(U2.C)": {
+     "full_scale": 3.299920003559857,
+     "points": 10000,
+     "max_pct": 34.3502,
+     "rms_pct": 0.6561,
+     "p95_pct": 0.1312,
+     "mean_pct": 0.0426,
+     "min_pct": 5.3603,
+     "max_value_pct": 0.0006,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.00022,
+     "edges": [
+      19,
+      19
+     ],
+     "edge_shift": 1.380414582315137e-06,
+     "edge_shift_steps": 0.138,
+     "high_pct": 0.0014,
+     "low_pct": 0.1312
+    },
+    "I(R2.1)": {
+     "full_scale": 0.0006842607694432987,
+     "points": 10000,
+     "max_pct": 23.6367,
+     "rms_pct": 0.5162,
+     "p95_pct": 0.133,
+     "mean_pct": 0.0259,
+     "min_pct": 0.0004,
+     "max_value_pct": 2.6111,
+     "edges": [
+      3,
+      3
+     ],
+     "edge_shift": 3.27004357026491e-06,
+     "edge_shift_steps": 0.327,
+     "high_pct": 0.133,
+     "low_pct": 0.0007
+    },
+    "I(R4.1)": {
+     "full_scale": 0.0031231157323327787,
+     "points": 10000,
+     "max_pct": 36.2948,
+     "rms_pct": 0.6933,
+     "p95_pct": 0.1386,
+     "mean_pct": 0.045,
+     "min_pct": 0.0006,
+     "max_value_pct": 5.6637,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.00022,
+     "edges": [
+      19,
+      19
+     ],
+     "edge_shift": 1.380414582315137e-06,
+     "edge_shift_steps": 0.138,
+     "high_pct": 0.1386,
+     "low_pct": 0.0015
+    },
+    "I(R1.1)": {
+     "full_scale": 0.010339893755418416,
+     "points": 10000,
+     "max_pct": 0.0029,
+     "rms_pct": 0.0018,
+     "p95_pct": 0.0029,
+     "mean_pct": 0.0009,
+     "min_pct": 2.9421,
+     "max_value_pct": 0.0213,
+     "edges": [
+      2,
+      2
+     ],
+     "edge_shift": 7.231215626291032e-11,
+     "edge_shift_steps": 0.0,
+     "high_pct": 0.0029,
+     "low_pct": 0.0
+    },
+    "I(R3.1)": {
+     "full_scale": 0.011701414578352574,
+     "points": 10000,
+     "max_pct": 1.1182,
+     "rms_pct": 0.0887,
+     "p95_pct": 0.1237,
+     "mean_pct": 0.0618,
+     "min_pct": 1.4637,
+     "max_value_pct": 0.1234,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 3e-05,
+     "edges": [
+      20,
+      20
+     ],
+     "edge_shift": 4.641829238604539e-08,
+     "edge_shift_steps": 0.005,
+     "high_pct": 0.1237,
+     "low_pct": 0.0
+    }
+   },
+   "worst_max_pct": 36.2948,
+   "worst_rms_pct": 0.6933,
+   "worst_p95_pct": 0.1386,
+   "worst_mean_pct": 0.0618,
+   "worst_duty_diff": 0.00022,
+   "worst_frequency_rel_pct": 0.0054,
+   "worst_edge_steps": 0.327,
+   "edges_unmatched": [],
+   "worst_level_pct": 0.1386
+  },
+  {
+   "example": "80_MOSFET_low-side_PWM_switch",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(Q1.G)",
+     "I(RL.1)",
+     "V(Q1.D)"
+    ],
+    "wall": 0.205,
+    "max_step": 9.999999999999999e-06,
+    "sim_time": 0.05,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(Q1.G)",
+     "I(RL.1)",
+     "V(Q1.D)"
+    ],
+    "wall": 0.087,
+    "max_step": 9.999999999999999e-06,
+    "sim_time": 0.05,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(Q1.G)": {
+     "full_scale": 4.968701538575376,
+     "points": 10000,
+     "max_pct": 6.7347,
+     "rms_pct": 0.553,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0025,
+     "min_pct": 0.0,
+     "max_value_pct": 0.3664,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 2e-05,
+     "edges": [
+      90,
+      90
+     ],
+     "edge_shift": 1.6269074722824461e-07,
+     "edge_shift_steps": 0.016,
+     "high_pct": 0.0,
+     "low_pct": 0.0
+    },
+    "I(RL.1)": {
+     "full_scale": 0.5018012771461466,
+     "points": 10000,
+     "max_pct": 0.0807,
+     "rms_pct": 0.005,
+     "p95_pct": 0.0001,
+     "mean_pct": 0.0008,
+     "min_pct": 0.267,
+     "max_value_pct": 0.0004,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 1e-05,
+     "edges": [
+      90,
+      90
+     ],
+     "edge_shift": 1.83700577666146e-09,
+     "edge_shift_steps": 0.0,
+     "high_pct": 0.0001,
+     "low_pct": 0.0
+    },
+    "V(Q1.D)": {
+     "full_scale": 12.054325076757529,
+     "points": 10000,
+     "max_pct": 0.0806,
+     "rms_pct": 0.005,
+     "p95_pct": 0.0001,
+     "mean_pct": 0.0008,
+     "min_pct": 0.0004,
+     "max_value_pct": 0.2668,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 1e-05,
+     "edges": [
+      90,
+      90
+     ],
+     "edge_shift": 1.83700577666146e-09,
+     "edge_shift_steps": 0.0,
+     "high_pct": 0.0,
+     "low_pct": 0.0001
+    }
+   },
+   "worst_max_pct": 6.7347,
+   "worst_rms_pct": 0.553,
+   "worst_p95_pct": 0.0001,
+   "worst_mean_pct": 0.0025,
+   "worst_duty_diff": 2e-05,
+   "worst_frequency_rel_pct": 0.0,
+   "worst_edge_steps": 0.016,
+   "edges_unmatched": [],
+   "worst_level_pct": 0.0001
+  },
+  {
+   "example": "81_Common-emitter_amplifier",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(V2.+)",
+     "V(Q1.C)",
+     "V(RE.1)"
+    ],
+    "wall": 0.257,
+    "max_step": 9.999999999999999e-06,
+    "sim_time": 0.2000073710726734,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(V2.+)",
+     "V(Q1.C)",
+     "V(RE.1)"
+    ],
+    "wall": 0.109,
+    "max_step": 9.999999999999999e-06,
+    "sim_time": 0.2,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(V2.+)": {
+     "full_scale": 0.09998635803194951,
+     "points": 10000,
+     "max_pct": 0.0191,
+     "rms_pct": 0.0078,
+     "p95_pct": 0.0156,
+     "mean_pct": 0.0,
+     "min_pct": 0.0068,
+     "max_value_pct": 0.0068,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.00015
+    },
+    "V(Q1.C)": {
+     "full_scale": 6.492411701969281,
+     "points": 10000,
+     "max_pct": 0.1507,
+     "rms_pct": 0.1092,
+     "p95_pct": 0.1478,
+     "mean_pct": 0.1024,
+     "min_pct": 0.1467,
+     "max_value_pct": 0.0411,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 5e-05
+    },
+    "V(RE.1)": {
+     "full_scale": 0.6479223974366789,
+     "points": 10000,
+     "max_pct": 0.1534,
+     "rms_pct": 0.1108,
+     "p95_pct": 0.1505,
+     "mean_pct": 0.1038,
+     "min_pct": 0.0415,
+     "max_value_pct": 0.1493,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 5e-05
+    }
+   },
+   "gain": {
+    "ngspice": -9.51661,
+    "events": -9.58532,
+    "diff_pct": 0.722,
+    "thd_ngspice_pct": 0.0806,
+    "thd_events_pct": 0.038
+   },
+   "worst_max_pct": 0.1534,
+   "worst_rms_pct": 0.1108,
+   "worst_p95_pct": 0.1505,
+   "worst_mean_pct": 0.1038,
+   "worst_duty_diff": 0.00015,
+   "worst_frequency_rel_pct": 0.0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "17_Logic_gates_half_adder",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(A)",
+     "V(B)",
+     "V(SUM)",
+     "V(CARRY)"
+    ],
+    "wall": 0.26,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(A)",
+     "V(B)",
+     "V(SUM)",
+     "V(CARRY)"
+    ],
+    "wall": 0.039,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(A)": {
+     "full_scale": 4.999994999905001,
+     "points": 2000,
+     "max_pct": 90.0274,
+     "rms_pct": 2.0131,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0085,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(B)": {
+     "full_scale": 4.999994999905001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0016,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(SUM)": {
+     "full_scale": 4.596201446522499,
+     "points": 2000,
+     "max_pct": 89.9777,
+     "rms_pct": 2.0121,
+     "p95_pct": 0.0391,
+     "mean_pct": 0.0071,
+     "min_pct": 0.0077,
+     "max_value_pct": 0.0465,
+     "frequency_rel_pct": 0.0214,
+     "duty_diff": 9e-05
+    },
+    "V(CARRY)": {
+     "full_scale": 4.621737678797395,
+     "points": 2000,
+     "max_pct": 0.0481,
+     "rms_pct": 0.0215,
+     "p95_pct": 0.0481,
+     "mean_pct": 0.0104,
+     "min_pct": 0.0077,
+     "max_value_pct": 0.0548
+    }
+   },
+   "worst_max_pct": 90.0274,
+   "worst_rms_pct": 2.0131,
+   "worst_p95_pct": 0.0481,
+   "worst_mean_pct": 0.0104,
+   "worst_duty_diff": 9e-05,
+   "worst_frequency_rel_pct": 0.0214,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "18_Bus_with_splitters",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(D0)",
+     "V(D1)",
+     "V(D2)",
+     "V(D3)"
+    ],
+    "wall": 0.113,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(D0)",
+     "V(D1)",
+     "V(D2)",
+     "V(D3)"
+    ],
+    "wall": 0.051,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(D0)": {
+     "full_scale": 4.999907240912306,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(D1)": {
+     "full_scale": 4.999910208362889,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(D2)": {
+     "full_scale": 4.999913117481028,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(D3)": {
+     "full_scale": 4.999940023162236,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0,
+   "worst_rms_pct": 0.0,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "21_Counter_with_push_button",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(N002)",
+     "V(N007)",
+     "V(N006)",
+     "V(N005)",
+     "V(N004)"
+    ],
+    "wall": 0.472,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(N002)",
+     "V(N007)",
+     "V(N006)",
+     "V(N005)",
+     "V(N004)"
+    ],
+    "wall": 0.059,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(N002)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(N007)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(N006)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(N005)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(N004)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0,
+   "worst_rms_pct": 0.0,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "23_Seven_segment_counter",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(N001)"
+    ],
+    "wall": 1.223,
+    "max_step": 0.0001,
+    "sim_time": 1.00000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(N001)"
+    ],
+    "wall": 0.08,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(N001)": {
+     "full_scale": 5.0,
+     "points": 2000,
+     "max_pct": 1.0,
+     "rms_pct": 0.0224,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0061,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.0002
+    }
+   },
+   "worst_max_pct": 1.0,
+   "worst_rms_pct": 0.0224,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0061,
+   "worst_duty_diff": 0.0002,
+   "worst_frequency_rel_pct": 0.0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "31_AD_and_DA_converters",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.VIN)",
+     "V(U2.OUT)"
+    ],
+    "wall": 0.585,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.VIN)",
+     "V(U2.OUT)"
+    ],
+    "wall": 0.114,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.VIN)": {
+     "full_scale": 4.899999993882773,
+     "points": 2000,
+     "max_pct": 0.0062,
+     "rms_pct": 0.0003,
+     "p95_pct": 0.0006,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.00057
+    },
+    "V(U2.OUT)": {
+     "full_scale": 4.687499999999999,
+     "points": 2000,
+     "max_pct": 53.3333,
+     "rms_pct": 1.2438,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0025,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0001,
+     "duty_diff": 0.0008
+    }
+   },
+   "worst_max_pct": 53.3333,
+   "worst_rms_pct": 1.2438,
+   "worst_p95_pct": 0.0006,
+   "worst_mean_pct": 0.0025,
+   "worst_duty_diff": 0.0008,
+   "worst_frequency_rel_pct": 0.0001,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "32_ROM_lookup_seven_segment",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(V2.+)",
+     "V(U1.Q0)"
+    ],
+    "wall": 0.561,
+    "max_step": 0.0001,
+    "sim_time": 1.00000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(V2.+)",
+     "V(U1.Q0)"
+    ],
+    "wall": 0.138,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(V2.+)": {
+     "full_scale": 5.0,
+     "points": 2000,
+     "max_pct": 1.0,
+     "rms_pct": 0.0224,
+     "p95_pct": 0.0,
+     "mean_pct": 0.006,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.0002
+    },
+    "V(U1.Q0)": {
+     "full_scale": 5.0494562685376865,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0002,
+     "max_value_pct": 0.9793
+    }
+   },
+   "worst_max_pct": 1.0,
+   "worst_rms_pct": 0.0224,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.006,
+   "worst_duty_diff": 0.0002,
+   "worst_frequency_rel_pct": 0.0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "37_Logic_chips_74HC14_CD4017_chaser",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.1Y)",
+     "V(U1.1A)",
+     "V(U2.Q0)",
+     "V(U2.Q1)"
+    ],
+    "wall": 1.365,
+    "max_step": 0.0001,
+    "sim_time": 3.0,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.1Y)",
+     "V(U1.1A)",
+     "V(U2.Q0)",
+     "V(U2.Q1)"
+    ],
+    "wall": 0.182,
+    "max_step": 0.0001,
+    "sim_time": 3.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.1Y)": {
+     "full_scale": 4.999738455463486,
+     "points": 2000,
+     "max_pct": 99.9945,
+     "rms_pct": 3.1621,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0066,
+     "min_pct": 0.0001,
+     "max_value_pct": 0.0001,
+     "frequency_rel_pct": 0.0146,
+     "duty_diff": 7e-05
+    },
+    "V(U1.1A)": {
+     "full_scale": 2.6180558074155176,
+     "points": 2000,
+     "max_pct": 0.1191,
+     "rms_pct": 0.0635,
+     "p95_pct": 0.1021,
+     "mean_pct": 0.0022,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0015,
+     "frequency_rel_pct": 0.0175,
+     "duty_diff": 0.0
+    },
+    "V(U2.Q0)": {
+     "full_scale": 3.829400031775976,
+     "points": 2000,
+     "max_pct": 0.2589,
+     "rms_pct": 0.0969,
+     "p95_pct": 0.2589,
+     "mean_pct": 0.0328,
+     "min_pct": 0.0,
+     "max_value_pct": 0.2589
+    },
+    "V(U2.Q1)": {
+     "full_scale": 3.8666726980850283,
+     "points": 2000,
+     "max_pct": 0.2639,
+     "rms_pct": 0.1463,
+     "p95_pct": 0.2639,
+     "mean_pct": 0.0811,
+     "min_pct": 0.0,
+     "max_value_pct": 0.2666
+    }
+   },
+   "worst_max_pct": 99.9945,
+   "worst_rms_pct": 3.1621,
+   "worst_p95_pct": 0.2639,
+   "worst_mean_pct": 0.0811,
+   "worst_duty_diff": 7e-05,
+   "worst_frequency_rel_pct": 0.0175,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "72_Digital_inputs_and_keys",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(IN1.1)",
+     "V(IN2.1)",
+     "V(U1.Y)",
+     "V(U2.Y)"
+    ],
+    "wall": 0.249,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(IN1.1)",
+     "V(IN2.1)",
+     "V(U1.Y)",
+     "V(U2.Y)"
+    ],
+    "wall": 0.043,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(IN1.1)": {
+     "full_scale": 4.999999500000051,
+     "points": 2000,
+     "max_pct": 90.0274,
+     "rms_pct": 2.0131,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0085,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(IN2.1)": {
+     "full_scale": 4.999999500000051,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0016,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(U1.Y)": {
+     "full_scale": 4.596201446522499,
+     "points": 2000,
+     "max_pct": 89.9777,
+     "rms_pct": 2.0121,
+     "p95_pct": 0.0391,
+     "mean_pct": 0.0071,
+     "min_pct": 0.0077,
+     "max_value_pct": 0.0465,
+     "frequency_rel_pct": 0.0214,
+     "duty_diff": 9e-05
+    },
+    "V(U2.Y)": {
+     "full_scale": 4.621737678797395,
+     "points": 2000,
+     "max_pct": 0.0481,
+     "rms_pct": 0.0215,
+     "p95_pct": 0.0481,
+     "mean_pct": 0.0104,
+     "min_pct": 0.0077,
+     "max_value_pct": 0.0548
+    }
+   },
+   "worst_max_pct": 90.0274,
+   "worst_rms_pct": 2.0131,
+   "worst_p95_pct": 0.0481,
+   "worst_mean_pct": 0.0104,
+   "worst_duty_diff": 9e-05,
+   "worst_frequency_rel_pct": 0.0214,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "75_RAM_16x4_with_digital_inputs_and_outputs",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.Q0)"
+    ],
+    "wall": 0.327,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.Q0)"
+    ],
+    "wall": 0.112,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.Q0)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0,
+   "worst_rms_pct": 0.0,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "76_Gate_chain_with_a_fast_edge",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(V2.+)",
+     "V(U1.1Y)",
+     "V(U1.4Y)"
+    ],
+    "wall": 0.291,
+    "max_step": 1e-06,
+    "sim_time": 0.002,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(V2.+)",
+     "V(U1.1Y)",
+     "V(U1.4Y)"
+    ],
+    "wall": 0.035,
+    "max_step": 1e-06,
+    "sim_time": 0.002,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(V2.+)": {
+     "full_scale": 5.0,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.0
+    },
+    "V(U1.1Y)": {
+     "full_scale": 4.999999750000142,
+     "points": 2000,
+     "max_pct": 8.2621,
+     "rms_pct": 0.1851,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0001,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 2e-05
+    },
+    "V(U1.4Y)": {
+     "full_scale": 4.97512437811074,
+     "points": 2000,
+     "max_pct": 23.0054,
+     "rms_pct": 0.5261,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0006,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 1e-05
+    }
+   },
+   "worst_max_pct": 23.0054,
+   "worst_rms_pct": 0.5261,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0006,
+   "worst_duty_diff": 2e-05,
+   "worst_frequency_rel_pct": 0.0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "77_Flip-flop_and_counter_with_a_button",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(SW1.2)",
+     "V(U1.Q)",
+     "V(U2.Q0)",
+     "V(U2.Q1)"
+    ],
+    "wall": 0.464,
+    "max_step": 9.999999999999999e-05,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(SW1.2)",
+     "V(U1.Q)",
+     "V(U2.Q0)",
+     "V(U2.Q1)"
+    ],
+    "wall": 0.069,
+    "max_step": 9.999999999999999e-05,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(SW1.2)": {
+     "full_scale": 4.999994999905001,
+     "points": 2000,
+     "max_pct": 100.0,
+     "rms_pct": 3.1623,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0068,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0035,
+     "duty_diff": 7e-05
+    },
+    "V(U1.Q)": {
+     "full_scale": 4.596168961511073,
+     "points": 2000,
+     "max_pct": 99.9465,
+     "rms_pct": 2.235,
+     "p95_pct": 0.0391,
+     "mean_pct": 0.0163,
+     "min_pct": 0.0077,
+     "max_value_pct": 0.0458,
+     "frequency_rel_pct": 0.0079,
+     "duty_diff": 1e-05
+    },
+    "V(U2.Q0)": {
+     "full_scale": 4.6217376787973965,
+     "points": 2000,
+     "max_pct": 99.9376,
+     "rms_pct": 2.2349,
+     "p95_pct": 0.0481,
+     "mean_pct": 0.0199,
+     "min_pct": 0.0077,
+     "max_value_pct": 0.0548,
+     "frequency_rel_pct": 0.0079,
+     "duty_diff": 1e-05
+    },
+    "V(U2.Q1)": {
+     "full_scale": 4.621737678797396,
+     "points": 2000,
+     "max_pct": 0.0481,
+     "rms_pct": 0.0304,
+     "p95_pct": 0.0481,
+     "mean_pct": 0.0261,
+     "min_pct": 0.0077,
+     "max_value_pct": 0.0548
+    }
+   },
+   "worst_max_pct": 100.0,
+   "worst_rms_pct": 3.1623,
+   "worst_p95_pct": 0.0481,
+   "worst_mean_pct": 0.0261,
+   "worst_duty_diff": 7e-05,
+   "worst_frequency_rel_pct": 0.0079,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "78_Timer_555_control_voltage_and_one_shot",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.TRIG)",
+     "V(U1.OUT)",
+     "V(U1.CTRL)",
+     "V(U2.THR)",
+     "V(U2.OUT)"
+    ],
+    "wall": 1.728,
+    "max_step": 9.999999999999999e-05,
+    "sim_time": 2.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.TRIG)",
+     "V(U1.OUT)",
+     "V(U1.CTRL)",
+     "V(U2.THR)",
+     "V(U2.OUT)"
+    ],
+    "wall": 0.104,
+    "max_step": 9.999999999999999e-05,
+    "sim_time": 2.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.TRIG)": {
+     "full_scale": 3.5997790820551163,
+     "points": 2000,
+     "max_pct": 1.6453,
+     "rms_pct": 0.7321,
+     "p95_pct": 1.2438,
+     "mean_pct": 0.0174,
+     "min_pct": 0.0066,
+     "max_value_pct": 0.0061,
+     "frequency_rel_pct": 0.0904,
+     "duty_diff": 0.00038
+    },
+    "V(U1.OUT)": {
+     "full_scale": 3.258031081901005,
+     "points": 2000,
+     "max_pct": 99.9995,
+     "rms_pct": 11.6799,
+     "p95_pct": 0.0273,
+     "mean_pct": 0.0611,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0279,
+     "frequency_rel_pct": 0.0854,
+     "duty_diff": 0.00048
+    },
+    "V(U1.CTRL)": {
+     "full_scale": 3.6,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(U2.THR)": {
+     "full_scale": 3.333138927927031,
+     "points": 2000,
+     "max_pct": 0.0776,
+     "rms_pct": 0.0134,
+     "p95_pct": 0.0357,
+     "mean_pct": 0.003,
+     "min_pct": 0.0001,
+     "max_value_pct": 0.0058,
+     "frequency_rel_pct": 0.0017,
+     "duty_diff": 5e-05
+    },
+    "V(U2.OUT)": {
+     "full_scale": 3.2636040197271408,
+     "points": 2000,
+     "max_pct": 0.0273,
+     "rms_pct": 0.0091,
+     "p95_pct": 0.0273,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0273,
+     "frequency_rel_pct": 0.0019,
+     "duty_diff": 3e-05
+    }
+   },
+   "worst_max_pct": 99.9995,
+   "worst_rms_pct": 11.6799,
+   "worst_p95_pct": 1.2438,
+   "worst_mean_pct": 0.0611,
+   "worst_duty_diff": 0.00048,
+   "worst_frequency_rel_pct": 0.0904,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "79_Bus_transceiver_74HC245",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.A1)",
+     "V(U1.B1)",
+     "V(U1.DIR)",
+     "V(U1.OEN)"
+    ],
+    "wall": 1.142,
+    "max_step": 9.999999999999999e-05,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.A1)",
+     "V(U1.B1)",
+     "V(U1.DIR)",
+     "V(U1.OEN)"
+    ],
+    "wall": 0.111,
+    "max_step": 9.999999999999999e-05,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.A1)": {
+     "full_scale": 4.99998950002205,
+     "points": 2000,
+     "max_pct": 100.0,
+     "rms_pct": 2.2361,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0145,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0002,
+     "frequency_rel_pct": 0.0069,
+     "duty_diff": 0.00017
+    },
+    "V(U1.B1)": {
+     "full_scale": 4.7727268173183255,
+     "points": 2000,
+     "max_pct": 100.0,
+     "rms_pct": 2.2361,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0162,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0067,
+     "duty_diff": 0.00018
+    },
+    "V(U1.DIR)": {
+     "full_scale": 4.999999750000013,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0046,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(U1.OEN)": {
+     "full_scale": 4.999999750000013,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0015,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 100.0,
+   "worst_rms_pct": 2.2361,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0162,
+   "worst_duty_diff": 0.00018,
+   "worst_frequency_rel_pct": 0.0069,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "07_Blue_Pill_blink",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(PA0)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.334,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(PA0)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.246,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(PA0)": {
+     "full_scale": 3.145075633012237,
+     "points": 2000,
+     "max_pct": 0.1056,
+     "rms_pct": 0.0742,
+     "p95_pct": 0.1049,
+     "mean_pct": 0.048,
+     "min_pct": 0.0,
+     "max_value_pct": 0.1059,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 9e-05
+    },
+    "I(LED1.A)": {
+     "full_scale": 0.0038738402613680296,
+     "points": 2000,
+     "max_pct": 2.1618,
+     "rms_pct": 1.5055,
+     "p95_pct": 2.129,
+     "mean_pct": 1.0689,
+     "min_pct": 0.0,
+     "max_value_pct": 2.129,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 9e-05
+    }
+   },
+   "worst_max_pct": 2.1618,
+   "worst_rms_pct": 1.5055,
+   "worst_p95_pct": 2.129,
+   "worst_mean_pct": 1.0689,
+   "worst_duty_diff": 9e-05,
+   "worst_frequency_rel_pct": 0.0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "08_Blue_Pill_button_interrupt",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(PA0)",
+     "I(LED1.A)",
+     "V(PA1)"
+    ],
+    "wall": 0.392,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(PA0)",
+     "I(LED1.A)",
+     "V(PA1)"
+    ],
+    "wall": 0.136,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(PA0)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "I(LED1.A)": {
+     "full_scale": 1e-06,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(PA1)": {
+     "full_scale": 3.29868052765699,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0047,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0,
+   "worst_rms_pct": 0.0,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0047,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "09_Blue_Pill_serial_terminal",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(PA0)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.256,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(PA0)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.146,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(PA0)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "I(LED1.A)": {
+     "full_scale": 1e-06,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0,
+   "worst_rms_pct": 0.0,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "10_Lesson1_GPIO_output",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(PA1)",
+     "V(RC)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.516,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(PA1)",
+     "V(RC)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.224,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(PA1)": {
+     "full_scale": 3.2950443802277563,
+     "points": 2000,
+     "max_pct": 97.8933,
+     "rms_pct": 7.5278,
+     "p95_pct": 0.0006,
+     "mean_pct": 0.1558,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0005,
+     "frequency_rel_pct": 0.0003,
+     "duty_diff": 0.00312
+    },
+    "V(RC)": {
+     "full_scale": 2.056468941604968,
+     "points": 2000,
+     "max_pct": 0.3547,
+     "rms_pct": 0.0483,
+     "p95_pct": 0.1017,
+     "mean_pct": 0.0306,
+     "min_pct": 0.0,
+     "max_value_pct": 0.1896,
+     "frequency_rel_pct": 0.0057,
+     "duty_diff": 2e-05
+    },
+    "I(LED1.A)": {
+     "full_scale": 0.0038738402613680313,
+     "points": 2000,
+     "max_pct": 2.129,
+     "rms_pct": 1.5055,
+     "p95_pct": 2.129,
+     "mean_pct": 1.0689,
+     "min_pct": 0.0,
+     "max_value_pct": 2.129
+    }
+   },
+   "worst_max_pct": 97.8933,
+   "worst_rms_pct": 7.5278,
+   "worst_p95_pct": 2.129,
+   "worst_mean_pct": 1.0689,
+   "worst_duty_diff": 0.00312,
+   "worst_frequency_rel_pct": 0.0057,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "11_Lesson2_button_and_EXTI",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(BTN)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.389,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(BTN)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.167,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(BTN)": {
+     "full_scale": 3.2996700295983685,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "I(LED1.A)": {
+     "full_scale": 1e-06,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0,
+   "worst_rms_pct": 0.0,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "12_Blue_Pill_HAL_72MHz",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(PA1)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.527,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(PA1)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.568,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(PA1)": {
+     "full_scale": 3.1554730946731127,
+     "points": 2000,
+     "max_pct": 0.1045,
+     "rms_pct": 0.0057,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0002,
+     "min_pct": 0.0,
+     "max_value_pct": 0.1049
+    },
+    "I(LED1.A)": {
+     "full_scale": 0.0036138388394672217,
+     "points": 2000,
+     "max_pct": 2.2938,
+     "rms_pct": 0.1246,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0069,
+     "min_pct": 0.0,
+     "max_value_pct": 2.2713
+    }
+   },
+   "worst_max_pct": 2.2938,
+   "worst_rms_pct": 0.1246,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0069,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "13_Blue_Pill_timer_PWM",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(PA0)",
+     "V(RC)"
+    ],
+    "wall": 0.419,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(PA0)",
+     "V(RC)"
+    ],
+    "wall": 0.159,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(PA0)": {
+     "full_scale": 3.290259601124003,
+     "points": 2000,
+     "max_pct": 99.5279,
+     "rms_pct": 16.1193,
+     "p95_pct": 36.237,
+     "mean_pct": 0.0273,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.002,
+     "duty_diff": 0.00055
+    },
+    "V(RC)": {
+     "full_scale": 0.8558179340449089,
+     "points": 2000,
+     "max_pct": 0.029,
+     "rms_pct": 0.0265,
+     "p95_pct": 0.0284,
+     "mean_pct": 0.0262,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0288
+    }
+   },
+   "worst_max_pct": 99.5279,
+   "worst_rms_pct": 16.1193,
+   "worst_p95_pct": 36.237,
+   "worst_mean_pct": 0.0273,
+   "worst_duty_diff": 0.00055,
+   "worst_frequency_rel_pct": 0.002,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "14_Blue_Pill_ADC_to_PWM",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(POT)",
+     "V(PA0)",
+     "V(RC)"
+    ],
+    "wall": 0.485,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(POT)",
+     "V(PA0)",
+     "V(RC)"
+    ],
+    "wall": 0.177,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(POT)": {
+     "full_scale": 1.6499420861995615,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(PA0)": {
+     "full_scale": 3.1395657645977133,
+     "points": 2000,
+     "max_pct": 99.7897,
+     "rms_pct": 23.5057,
+     "p95_pct": 70.1436,
+     "mean_pct": 0.603,
+     "min_pct": 0.0,
+     "max_value_pct": 0.1049,
+     "frequency_rel_pct": 0.0039,
+     "duty_diff": 0.01103
+    },
+    "V(RC)": {
+     "full_scale": 1.6124425226729104,
+     "points": 2000,
+     "max_pct": 0.1352,
+     "rms_pct": 0.1302,
+     "p95_pct": 0.1351,
+     "mean_pct": 0.1296,
+     "min_pct": 0.0,
+     "max_value_pct": 0.1323
+    }
+   },
+   "worst_max_pct": 99.7897,
+   "worst_rms_pct": 23.5057,
+   "worst_p95_pct": 70.1436,
+   "worst_mean_pct": 0.603,
+   "worst_duty_diff": 0.01103,
+   "worst_frequency_rel_pct": 0.0039,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "15_Blue_Pill_HAL_ADC_DMA",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(POT)",
+     "V(PA0)",
+     "V(RC)"
+    ],
+    "wall": 0.758,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(POT)",
+     "V(PA0)",
+     "V(RC)"
+    ],
+    "wall": 0.576,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(POT)": {
+     "full_scale": 1.6499420861995615,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(PA0)": {
+     "full_scale": 3.1600996134719255,
+     "points": 2000,
+     "max_pct": 98.7137,
+     "rms_pct": 12.5487,
+     "p95_pct": 0.1023,
+     "mean_pct": 0.0474,
+     "min_pct": 0.0,
+     "max_value_pct": 0.1023,
+     "frequency_rel_pct": 0.0013,
+     "duty_diff": 2e-05
+    },
+    "V(RC)": {
+     "full_scale": 1.6225437800600224,
+     "points": 2000,
+     "max_pct": 0.1023,
+     "rms_pct": 0.094,
+     "p95_pct": 0.102,
+     "mean_pct": 0.089,
+     "min_pct": 0.0,
+     "max_value_pct": 0.1022
+    }
+   },
+   "worst_max_pct": 98.7137,
+   "worst_rms_pct": 12.5487,
+   "worst_p95_pct": 0.1023,
+   "worst_mean_pct": 0.089,
+   "worst_duty_diff": 2e-05,
+   "worst_frequency_rel_pct": 0.0013,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "16_Lesson3_ADC_and_UART",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(POT)",
+     "V(PWM)",
+     "V(RC)"
+    ],
+    "wall": 0.482,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(POT)",
+     "V(PWM)",
+     "V(RC)"
+    ],
+    "wall": 0.161,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(POT)": {
+     "full_scale": 1.6499420861995908,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(PWM)": {
+     "full_scale": 3.2935880099608728,
+     "points": 2000,
+     "max_pct": 99.5958,
+     "rms_pct": 22.7401,
+     "p95_pct": 67.1661,
+     "mean_pct": 0.1604,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0038,
+     "duty_diff": 0.00321
+    },
+    "V(RC)": {
+     "full_scale": 1.6909198589800494,
+     "points": 2000,
+     "max_pct": 0.0085,
+     "rms_pct": 0.0025,
+     "p95_pct": 0.0037,
+     "mean_pct": 0.0019,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0005
+    }
+   },
+   "worst_max_pct": 99.5958,
+   "worst_rms_pct": 22.7401,
+   "worst_p95_pct": 67.1661,
+   "worst_mean_pct": 0.1604,
+   "worst_duty_diff": 0.00321,
+   "worst_frequency_rel_pct": 0.0038,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "24_Blue_Pill_RTC_and_watchdog",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(PA0)",
+     "I(LED1.A)",
+     "V(PA1)"
+    ],
+    "wall": 0.95,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(PA0)",
+     "I(LED1.A)",
+     "V(PA1)"
+    ],
+    "wall": 0.873,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(PA0)": {
+     "full_scale": 3.16561992171551,
+     "points": 2000,
+     "max_pct": 0.1024,
+     "rms_pct": 0.1022,
+     "p95_pct": 0.1024,
+     "mean_pct": 0.1001,
+     "min_pct": 0.0,
+     "max_value_pct": 0.1024
+    },
+    "I(LED1.A)": {
+     "full_scale": 0.0033594747309319984,
+     "points": 2000,
+     "max_pct": 2.4119,
+     "rms_pct": 2.4083,
+     "p95_pct": 2.4119,
+     "mean_pct": 2.407,
+     "min_pct": 0.0,
+     "max_value_pct": 2.4119
+    },
+    "V(PA1)": {
+     "full_scale": 3.2986805276584334,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0014,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 2.4119,
+   "worst_rms_pct": 2.4083,
+   "worst_p95_pct": 2.4119,
+   "worst_mean_pct": 2.407,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "25_Shift_register_74HC595",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(SCK)",
+     "V(LATCH)",
+     "V(Q0)",
+     "V(Q1)"
+    ],
+    "wall": 0.467,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(SCK)",
+     "V(LATCH)",
+     "V(Q0)",
+     "V(Q1)"
+    ],
+    "wall": 0.227,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(SCK)": {
+     "full_scale": 3.2735973811220953,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0039,
+     "min_pct": 0.0,
+     "max_value_pct": 0.8065,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 8e-05
+    },
+    "V(LATCH)": {
+     "full_scale": 3.2867973705621023,
+     "points": 2000,
+     "max_pct": 67.1931,
+     "rms_pct": 1.5025,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0373,
+     "min_pct": 0.0,
+     "max_value_pct": 0.4016,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.00075
+    },
+    "V(Q0)": {
+     "full_scale": 3.1111667252987547,
+     "points": 2000,
+     "max_pct": 0.2851,
+     "rms_pct": 0.0412,
+     "p95_pct": 0.1291,
+     "mean_pct": 0.0129,
+     "min_pct": 0.0,
+     "max_value_pct": 0.1291
+    },
+    "V(Q1)": {
+     "full_scale": 3.1111667252987547,
+     "points": 2000,
+     "max_pct": 0.1291,
+     "rms_pct": 0.0408,
+     "p95_pct": 0.1291,
+     "mean_pct": 0.0129,
+     "min_pct": 0.0,
+     "max_value_pct": 0.1291
+    }
+   },
+   "worst_max_pct": 67.1931,
+   "worst_rms_pct": 1.5025,
+   "worst_p95_pct": 0.1291,
+   "worst_mean_pct": 0.0373,
+   "worst_duty_diff": 0.00075,
+   "worst_frequency_rel_pct": 0.0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "26_LED_matrix_MAX7219_SPI",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(DIN)",
+     "V(CLK)",
+     "V(LOAD)"
+    ],
+    "wall": 2.087,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(DIN)",
+     "V(CLK)",
+     "V(LOAD)"
+    ],
+    "wall": 0.633,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(DIN)": {
+     "full_scale": 3.299997360002112,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.0
+    },
+    "V(CLK)": {
+     "full_scale": 3.2705330978592357,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0009,
+     "min_pct": 0.0,
+     "max_value_pct": 0.9009,
+     "frequency_rel_pct": 0.0006,
+     "duty_diff": 2e-05
+    },
+    "V(LOAD)": {
+     "full_scale": 3.2999973600021457,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0023,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 22.0356,
+     "duty_diff": 5e-05
+    }
+   },
+   "worst_max_pct": 0.0,
+   "worst_rms_pct": 0.0,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0023,
+   "worst_duty_diff": 5e-05,
+   "worst_frequency_rel_pct": 22.0356,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "27_I2C_EEPROM_sensor_expander",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(SCL)",
+     "V(SDA)"
+    ],
+    "wall": 0.75,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(SCL)",
+     "V(SDA)"
+    ],
+    "wall": 0.301,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(SCL)": {
+     "full_scale": 3.2993697921139002,
+     "points": 2000,
+     "max_pct": 93.3316,
+     "rms_pct": 8.0978,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0755,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0012,
+     "duty_diff": 0.00036
+    },
+    "V(SDA)": {
+     "full_scale": 3.2993697921139002,
+     "points": 2000,
+     "max_pct": 94.4897,
+     "rms_pct": 6.0801,
+     "p95_pct": 0.0001,
+     "mean_pct": 0.3389,
+     "min_pct": 0.0003,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0021,
+     "duty_diff": 0.00654
+    }
+   },
+   "worst_max_pct": 94.4897,
+   "worst_rms_pct": 8.0978,
+   "worst_p95_pct": 0.0001,
+   "worst_mean_pct": 0.3389,
+   "worst_duty_diff": 0.00654,
+   "worst_frequency_rel_pct": 0.0021,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "28_LCD_16x2_I2C_backpack",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(SCL)",
+     "V(SDA)"
+    ],
+    "wall": 0.61,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(SCL)",
+     "V(SDA)"
+    ],
+    "wall": 0.252,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(SCL)": {
+     "full_scale": 3.2996898159585357,
+     "points": 2000,
+     "max_pct": 95.7641,
+     "rms_pct": 8.1753,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0581,
+     "min_pct": 0.0001,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0304,
+     "duty_diff": 0.00067
+    },
+    "V(SDA)": {
+     "full_scale": 3.2996898159585357,
+     "points": 2000,
+     "max_pct": 94.2126,
+     "rms_pct": 4.0484,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0059,
+     "min_pct": 0.0003,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0086,
+     "duty_diff": 0.00035
+    }
+   },
+   "worst_max_pct": 95.7641,
+   "worst_rms_pct": 8.1753,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0581,
+   "worst_duty_diff": 0.00067,
+   "worst_frequency_rel_pct": 0.0304,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "30_Keypad_4x4_scanned_by_Blue_Pill",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PA0)",
+     "V(U1.PA4)"
+    ],
+    "wall": 0.45,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PA0)",
+     "V(U1.PA4)"
+    ],
+    "wall": 0.151,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PA0)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.1309,
+     "rms_pct": 0.0087,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0038,
+     "duty_diff": 5e-05
+    },
+    "V(U1.PA4)": {
+     "full_scale": 3.2986805272613062,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0001,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.1309,
+   "worst_rms_pct": 0.0087,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0001,
+   "worst_duty_diff": 5e-05,
+   "worst_frequency_rel_pct": 0.0038,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "33_Parallel_RAM_on_Blue_Pill",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PB1)",
+     "V(U1.PA0)"
+    ],
+    "wall": 0.776,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PB1)",
+     "V(U1.PA0)"
+    ],
+    "wall": 0.636,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PB1)": {
+     "full_scale": 3.2999973600024752,
+     "points": 2000,
+     "max_pct": 0.5249,
+     "rms_pct": 0.0117,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0016,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0001,
+     "duty_diff": 4e-05
+    },
+    "V(U1.PA0)": {
+     "full_scale": 3.2999973600021115,
+     "points": 2000,
+     "max_pct": 97.5755,
+     "rms_pct": 2.3695,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0789,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.00108
+    }
+   },
+   "worst_max_pct": 97.5755,
+   "worst_rms_pct": 2.3695,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0789,
+   "worst_duty_diff": 0.00108,
+   "worst_frequency_rel_pct": 0.0001,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "38_I2C_OLED_BMP280_DS3231",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PB6)",
+     "V(U1.PB7)"
+    ],
+    "wall": 0.961,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PB6)",
+     "V(U1.PB7)"
+    ],
+    "wall": 0.407,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PB6)": {
+     "full_scale": 3.2993697921138865,
+     "points": 2000,
+     "max_pct": 99.1534,
+     "rms_pct": 11.9918,
+     "p95_pct": 0.0002,
+     "mean_pct": 0.4574,
+     "min_pct": 0.0005,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0017,
+     "duty_diff": 0.01516
+    },
+    "V(U1.PB7)": {
+     "full_scale": 3.2993697921138865,
+     "points": 2000,
+     "max_pct": 99.156,
+     "rms_pct": 11.0223,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0135,
+     "min_pct": 0.0002,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.6757,
+     "duty_diff": 0.00073
+    }
+   },
+   "worst_max_pct": 99.156,
+   "worst_rms_pct": 11.9918,
+   "worst_p95_pct": 0.0002,
+   "worst_mean_pct": 0.4574,
+   "worst_duty_diff": 0.01516,
+   "worst_frequency_rel_pct": 0.6757,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "39_SPI_ADC_digital_pot_flash_HX711",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U2.CH0)",
+     "V(U2.CH1)"
+    ],
+    "wall": 2.204,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U2.CH0)",
+     "V(U2.CH1)"
+    ],
+    "wall": 0.923,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U2.CH0)": {
+     "full_scale": 2.309666015821596,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(U2.CH1)": {
+     "full_scale": 2.3003216689133246,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0,
+   "worst_rms_pct": 0.0,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "40_OneWire_DS18B20_DHT22_HCSR04_WS2812",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PB5)",
+     "V(U1.PB4)",
+     "V(U1.PB6)"
+    ],
+    "wall": 0.66,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PB5)",
+     "V(U1.PB4)",
+     "V(U1.PB6)"
+    ],
+    "wall": 0.453,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PB5)": {
+     "full_scale": 3.2996832165921455,
+     "points": 2000,
+     "max_pct": 95.9539,
+     "rms_pct": 8.9085,
+     "p95_pct": 0.0188,
+     "mean_pct": 1.0533,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0018,
+     "duty_diff": 0.02111
+    },
+    "V(U1.PB4)": {
+     "full_scale": 3.2996832165921455,
+     "points": 2000,
+     "max_pct": 68.4946,
+     "rms_pct": 2.2108,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0032,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.2154,
+     "duty_diff": 6e-05
+    },
+    "V(U1.PB6)": {
+     "full_scale": 4.999995000005,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0001,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 95.9539,
+   "worst_rms_pct": 8.9085,
+   "worst_p95_pct": 0.0188,
+   "worst_mean_pct": 1.0533,
+   "worst_duty_diff": 0.02111,
+   "worst_frequency_rel_pct": 0.2154,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "42_Buzzers_melody_and_beep",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PA0)",
+     "V(U1.PB0)"
+    ],
+    "wall": 0.702,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PA0)",
+     "V(U1.PB0)"
+    ],
+    "wall": 0.975,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": "Analog engine: ngspice. SimNodus events (experimental) cannot run this circuit: B_BZ1_lv: tanh of an unknown (the optional ramp is off); B_BZ1_f: time derivative (ddt); B_BZ2_f: tanh of an unknown (the optional ramp is off). Microcontroller edges are exact on this engine (DE13)."
+   },
+   "signals": {},
+   "worst_max_pct": null,
+   "worst_rms_pct": null,
+   "worst_p95_pct": null,
+   "worst_mean_pct": null,
+   "worst_duty_diff": null,
+   "worst_frequency_rel_pct": null,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "44_Blue_Pill_and_the_computer_serial_port",
+   "skipped": "depends on the computer's serial port, not only on the engine"
+  },
+  {
+   "example": "61_Joystick_on_a_Blue_Pill",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PA0)",
+     "V(U1.PA1)",
+     "V(U1.PB0)"
+    ],
+    "wall": 0.443,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PA0)",
+     "V(U1.PA1)",
+     "V(U1.PB0)"
+    ],
+    "wall": 0.159,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PA0)": {
+     "full_scale": 1.6499254217045323,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(U1.PA1)": {
+     "full_scale": 1.6499254217045323,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(U1.PB0)": {
+     "full_scale": 3.29868052765699,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0045,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0,
+   "worst_rms_pct": 0.0,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0045,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "41_Motion_encoder_servo_stepper_L298",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "I(M2.+)",
+     "V(U4.OUT1)",
+     "V(U4.OUT2)",
+     "I(M1.A)",
+     "I(M1.B)",
+     "V(U1.PA0)"
+    ],
+    "wall": 7.318,
+    "max_step": 0.0001,
+    "sim_time": 2.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "I(M2.+)",
+     "V(U4.OUT1)",
+     "V(U4.OUT2)",
+     "I(M1.A)",
+     "I(M1.B)",
+     "V(U1.PA0)"
+    ],
+    "wall": 1.41,
+    "max_step": 0.0001,
+    "sim_time": 2.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "I(M2.+)": {
+     "full_scale": 1.3959759666940725,
+     "points": 10000,
+     "max_pct": 5.8913,
+     "rms_pct": 0.3115,
+     "p95_pct": 0.0708,
+     "mean_pct": 0.0253,
+     "min_pct": 0.1122,
+     "max_value_pct": 0.4943,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.00038
+    },
+    "V(U4.OUT1)": {
+     "full_scale": 14.296125861443034,
+     "points": 10000,
+     "max_pct": 43.9177,
+     "rms_pct": 1.2418,
+     "p95_pct": 1.6199,
+     "mean_pct": 0.2791,
+     "min_pct": 0.2467,
+     "max_value_pct": 4.2244,
+     "frequency_rel_pct": 20.082,
+     "duty_diff": 0.00821
+    },
+    "V(U4.OUT2)": {
+     "full_scale": 14.296243035451788,
+     "points": 10000,
+     "max_pct": 55.2312,
+     "rms_pct": 1.2726,
+     "p95_pct": 1.62,
+     "mean_pct": 0.2691,
+     "min_pct": 3.9524,
+     "max_value_pct": 0.2467,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.00021
+    },
+    "I(M1.A)": {
+     "full_scale": 0.08155339829949454,
+     "points": 10000,
+     "max_pct": 0.9146,
+     "rms_pct": 0.1526,
+     "p95_pct": 0.4409,
+     "mean_pct": 0.0128,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0001,
+     "duty_diff": 0.00105
+    },
+    "I(M1.B)": {
+     "full_scale": 0.08155339829992242,
+     "points": 10000,
+     "max_pct": 0.9038,
+     "rms_pct": 0.1559,
+     "p95_pct": 0.4547,
+     "mean_pct": 0.0139,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0001,
+     "duty_diff": 0.00116
+    },
+    "V(U1.PA0)": {
+     "full_scale": 3.299997360002112,
+     "points": 10000,
+     "max_pct": 77.097,
+     "rms_pct": 0.7872,
+     "p95_pct": 0.0,
+     "mean_pct": 0.011,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0001,
+     "duty_diff": 0.00022
+    }
+   },
+   "worst_max_pct": 77.097,
+   "worst_rms_pct": 1.2726,
+   "worst_p95_pct": 1.62,
+   "worst_mean_pct": 0.2791,
+   "worst_duty_diff": 0.00821,
+   "worst_frequency_rel_pct": 20.082,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "62_Solar_panel_MPPT_Perturb_and_Observe",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(PV1.+)",
+     "V(U1.PA2)",
+     "V(U2.IN+)"
+    ],
+    "wall": 1.36,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(PV1.+)",
+     "V(U1.PA2)",
+     "V(U2.IN+)"
+    ],
+    "wall": 1.358,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "ngspice",
+    "fallback": "Analog engine: ngspice. SimNodus events (experimental) cannot run this circuit: B_PV1_d: nonlinear function of an unknown: exp; B_PV1_im: nonlinear function of an unknown: exp; B_PV1_gm: nonlinear function of an unknown: exp; B_PV1_m: product of two unknowns; B_PV1_m: division by an unknown; B_PV1_r: product of two unknowns. Microcontroller edges are exact on this engine (DE13)."
+   },
+   "signals": {},
+   "worst_max_pct": null,
+   "worst_rms_pct": null,
+   "worst_p95_pct": null,
+   "worst_mean_pct": null,
+   "worst_duty_diff": null,
+   "worst_frequency_rel_pct": null,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "64_BLDC_six_step_Hall_sensors",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "I(M1.U)",
+     "I(M1.V)",
+     "I(M1.W)",
+     "V(U1.PB5)",
+     "V(U2.OUT1)"
+    ],
+    "wall": 28.743,
+    "max_step": 0.0001,
+    "sim_time": 2.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "I(M1.U)",
+     "I(M1.V)",
+     "I(M1.W)",
+     "V(U1.PB5)",
+     "V(U2.OUT1)"
+    ],
+    "wall": 2.056,
+    "max_step": 0.0001,
+    "sim_time": 2.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "I(M1.U)": {
+     "full_scale": 7.643637246045933,
+     "points": 10000,
+     "max_pct": 94.5157,
+     "rms_pct": 22.6712,
+     "p95_pct": 48.6137,
+     "mean_pct": 0.4481,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0006,
+     "frequency_rel_pct": 9.2898,
+     "duty_diff": 0.0189
+    },
+    "I(M1.V)": {
+     "full_scale": 7.6435648245488,
+     "points": 10000,
+     "max_pct": 94.0511,
+     "rms_pct": 22.6037,
+     "p95_pct": 48.5771,
+     "mean_pct": 0.1528,
+     "min_pct": 0.0008,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 10.2114,
+     "duty_diff": 0.0218
+    },
+    "I(M1.W)": {
+     "full_scale": 7.643561115677393,
+     "points": 10000,
+     "max_pct": 91.8342,
+     "rms_pct": 22.7836,
+     "p95_pct": 48.6336,
+     "mean_pct": 0.2953,
+     "min_pct": 0.0006,
+     "max_value_pct": 0.0008,
+     "frequency_rel_pct": 6.4348,
+     "duty_diff": 0.04252
+    },
+    "V(U1.PB5)": {
+     "full_scale": 3.2985486385990166,
+     "points": 10000,
+     "max_pct": 99.975,
+     "rms_pct": 52.7839,
+     "p95_pct": 99.975,
+     "mean_pct": 0.535,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.9368,
+     "duty_diff": 0.00567
+    },
+    "V(U2.OUT1)": {
+     "full_scale": 13.943684328898723,
+     "points": 10000,
+     "max_pct": 96.4706,
+     "rms_pct": 25.1019,
+     "p95_pct": 54.9173,
+     "mean_pct": 0.1518,
+     "min_pct": 0.0006,
+     "max_value_pct": 0.0009,
+     "frequency_rel_pct": 0.6992,
+     "duty_diff": 0.00034
+    }
+   },
+   "worst_max_pct": 99.975,
+   "worst_rms_pct": 52.7839,
+   "worst_p95_pct": 99.975,
+   "worst_mean_pct": 0.535,
+   "worst_duty_diff": 0.04252,
+   "worst_frequency_rel_pct": 10.2114,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "65_PMSM_field_oriented_control",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "I(M1.U)",
+     "I(M1.V)",
+     "I(M1.W)",
+     "V(U1.PA6)",
+     "V(U1.PB5)"
+    ],
+    "wall": 9.831,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "I(M1.U)",
+     "I(M1.V)",
+     "I(M1.W)",
+     "V(U1.PA6)",
+     "V(U1.PB5)"
+    ],
+    "wall": 1.684,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "I(M1.U)": {
+     "full_scale": 3.314399973922666,
+     "points": 10000,
+     "max_pct": 66.8134,
+     "rms_pct": 18.5393,
+     "p95_pct": 38.4829,
+     "mean_pct": 0.0584,
+     "min_pct": 0.2559,
+     "max_value_pct": 0.8812,
+     "frequency_rel_pct": 14.53,
+     "duty_diff": 0.00246
+    },
+    "I(M1.V)": {
+     "full_scale": 3.3249414626624487,
+     "points": 10000,
+     "max_pct": 67.5769,
+     "rms_pct": 18.3139,
+     "p95_pct": 38.3217,
+     "mean_pct": 0.0809,
+     "min_pct": 1.6734,
+     "max_value_pct": 0.8914,
+     "frequency_rel_pct": 1.4377,
+     "duty_diff": 0.02409
+    },
+    "I(M1.W)": {
+     "full_scale": 3.3939843775813054,
+     "points": 10000,
+     "max_pct": 65.9112,
+     "rms_pct": 17.8882,
+     "p95_pct": 36.2738,
+     "mean_pct": 0.1363,
+     "min_pct": 3.4285,
+     "max_value_pct": 0.6726,
+     "frequency_rel_pct": 20.6129,
+     "duty_diff": 0.027
+    },
+    "V(U1.PA6)": {
+     "full_scale": 1.9936534952782208,
+     "points": 10000,
+     "max_pct": 22.2151,
+     "rms_pct": 6.1642,
+     "p95_pct": 12.7954,
+     "mean_pct": 0.0194,
+     "min_pct": 0.0851,
+     "max_value_pct": 0.293,
+     "frequency_rel_pct": 14.53,
+     "duty_diff": 0.00246
+    },
+    "V(U1.PB5)": {
+     "full_scale": 3.2985486385990166,
+     "points": 10000,
+     "max_pct": 99.975,
+     "rms_pct": 62.0777,
+     "p95_pct": 99.975,
+     "mean_pct": 0.0587,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.218,
+     "duty_diff": 0.00028
+    }
+   },
+   "worst_max_pct": 99.975,
+   "worst_rms_pct": 62.0777,
+   "worst_p95_pct": 99.975,
+   "worst_mean_pct": 0.1363,
+   "worst_duty_diff": 0.027,
+   "worst_frequency_rel_pct": 20.6129,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "45_ESP32-C3_blink",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(GPIO8)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.879,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(GPIO8)",
+     "I(LED1.A)"
+    ],
+    "wall": 0.737,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(GPIO8)": {
+     "full_scale": 3.169814958153576,
+     "points": 2000,
+     "max_pct": 1.9279,
+     "rms_pct": 0.9739,
+     "p95_pct": 1.9174,
+     "mean_pct": 0.5146,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0874
+    },
+    "I(LED1.A)": {
+     "full_scale": 0.003944970327132863,
+     "points": 2000,
+     "max_pct": 2.129,
+     "rms_pct": 1.0518,
+     "p95_pct": 2.129,
+     "mean_pct": 0.5298,
+     "min_pct": 0.0,
+     "max_value_pct": 2.129
+    }
+   },
+   "worst_max_pct": 2.129,
+   "worst_rms_pct": 1.0518,
+   "worst_p95_pct": 2.129,
+   "worst_mean_pct": 0.5298,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "46_ESP32-C3_I2C_sensor_and_EEPROM",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.GPIO5)",
+     "V(U1.GPIO4)"
+    ],
+    "wall": 0.98,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.GPIO5)",
+     "V(U1.GPIO4)"
+    ],
+    "wall": 0.711,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.GPIO5)": {
+     "full_scale": 3.299572724948136,
+     "points": 2000,
+     "max_pct": 26.5583,
+     "rms_pct": 0.7157,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0252,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.00044
+    },
+    "V(U1.GPIO4)": {
+     "full_scale": 3.299572724948136,
+     "points": 2000,
+     "max_pct": 75.2489,
+     "rms_pct": 1.6879,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0099,
+     "min_pct": 0.0001,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.1214,
+     "duty_diff": 0.00018
+    }
+   },
+   "worst_max_pct": 75.2489,
+   "worst_rms_pct": 1.6879,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0252,
+   "worst_duty_diff": 0.00044,
+   "worst_frequency_rel_pct": 0.1214,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "47_ESP32-C3_SPI_ADC_and_flash",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U2.CH0)",
+     "V(U1.GPIO6)"
+    ],
+    "wall": 2.077,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U2.CH0)",
+     "V(U1.GPIO6)"
+    ],
+    "wall": 1.37,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U2.CH0)": {
+     "full_scale": 1.6499389447518242,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(U1.GPIO6)": {
+     "full_scale": 3.2999967330032343,
+     "points": 2000,
+     "max_pct": 94.2928,
+     "rms_pct": 4.404,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0233,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.00038
+    }
+   },
+   "worst_max_pct": 94.2928,
+   "worst_rms_pct": 4.404,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0233,
+   "worst_duty_diff": 0.00038,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "48_ESP32-C3_WS2812_strip",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.GPIO5)"
+    ],
+    "wall": 0.852,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.GPIO5)"
+    ],
+    "wall": 0.704,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.GPIO5)": {
+     "full_scale": 3.2999978220014374,
+     "points": 2000,
+     "max_pct": 30.5037,
+     "rms_pct": 0.8793,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0216,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.00043
+    }
+   },
+   "worst_max_pct": 30.5037,
+   "worst_rms_pct": 0.8793,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0216,
+   "worst_duty_diff": 0.00043,
+   "worst_frequency_rel_pct": 0.0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "49_ESP32-C3_ADC_with_DMA_and_temperature",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.GPIO0)",
+     "V(U1.GPIO1)"
+    ],
+    "wall": 1.207,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.GPIO0)",
+     "V(U1.GPIO1)"
+    ],
+    "wall": 0.935,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.GPIO0)": {
+     "full_scale": 2.249977500224998,
+     "points": 2000,
+     "max_pct": 0.014,
+     "rms_pct": 0.0003,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.0
+    },
+    "V(U1.GPIO1)": {
+     "full_scale": 2.3099283882932635,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.014,
+   "worst_rms_pct": 0.0003,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0,
+   "worst_duty_diff": 0.0,
+   "worst_frequency_rel_pct": 0.0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "60_ESP32-C3_Wi-Fi_web_server",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(GPIO8)",
+     "I(LED1.A)"
+    ],
+    "wall": 1.275,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(GPIO8)",
+     "I(LED1.A)"
+    ],
+    "wall": 1.083,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(GPIO8)": {
+     "full_scale": 1.6199969793916364,
+     "points": 2000,
+     "max_pct": 3.7723,
+     "rms_pct": 2.0029,
+     "p95_pct": 3.7517,
+     "mean_pct": 1.0699,
+     "min_pct": 0.0,
+     "max_value_pct": 3.7723
+    },
+    "I(LED1.A)": {
+     "full_scale": 3.7324593804986556e-05,
+     "points": 2000,
+     "max_pct": 3.64,
+     "rms_pct": 1.9327,
+     "p95_pct": 3.6202,
+     "mean_pct": 1.0313,
+     "min_pct": 0.0,
+     "max_value_pct": 3.6202
+    }
+   },
+   "worst_max_pct": 3.7723,
+   "worst_rms_pct": 2.0029,
+   "worst_p95_pct": 3.7517,
+   "worst_mean_pct": 1.0699,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "73_ESP32-C3_SuperMini_blink",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.GPIO8)"
+    ],
+    "wall": 0.777,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.GPIO8)"
+    ],
+    "wall": 0.722,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.GPIO8)": {
+     "full_scale": 3.2999989145713475,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0028,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0,
+   "worst_rms_pct": 0.0,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0028,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "50_ATmega8_serial_and_EEPROM",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PD1)",
+     "V(U1.PB0)"
+    ],
+    "wall": 0.189,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PD1)",
+     "V(U1.PB0)"
+    ],
+    "wall": 0.11,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PD1)": {
+     "full_scale": 4.9999982500006235,
+     "points": 2000,
+     "max_pct": 95.4256,
+     "rms_pct": 4.9806,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0095,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.1755,
+     "duty_diff": 0.00019
+    },
+    "V(U1.PB0)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 95.4256,
+   "worst_rms_pct": 4.9806,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0095,
+   "worst_duty_diff": 0.00019,
+   "worst_frequency_rel_pct": 0.1755,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "51_ATmega8_crystal_16_MHz",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PB0)"
+    ],
+    "wall": 0.282,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PB0)"
+    ],
+    "wall": 0.242,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PB0)": {
+     "full_scale": 4.724189148115748,
+     "points": 2000,
+     "max_pct": 0.0304,
+     "rms_pct": 0.0215,
+     "p95_pct": 0.0304,
+     "mean_pct": 0.0152,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0304
+    }
+   },
+   "worst_max_pct": 0.0304,
+   "worst_rms_pct": 0.0215,
+   "worst_p95_pct": 0.0304,
+   "worst_mean_pct": 0.0152,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "52_ATmega8_ADC_PWM_station",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PC0)",
+     "V(U1.PB3)",
+     "V(R2.2)"
+    ],
+    "wall": 0.449,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PC0)",
+     "V(U1.PB3)",
+     "V(R2.2)"
+    ],
+    "wall": 0.157,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PC0)": {
+     "full_scale": 3.499926501543468,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(U1.PB3)": {
+     "full_scale": 4.994869795329535,
+     "points": 2000,
+     "max_pct": 99.7022,
+     "rms_pct": 34.4773,
+     "p95_pct": 85.0489,
+     "mean_pct": 0.5113,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0005,
+     "duty_diff": 0.01025
+    },
+    "V(R2.2)": {
+     "full_scale": 3.5295965193195498,
+     "points": 2000,
+     "max_pct": 0.022,
+     "rms_pct": 0.0168,
+     "p95_pct": 0.0197,
+     "mean_pct": 0.0154,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0194
+    }
+   },
+   "worst_max_pct": 99.7022,
+   "worst_rms_pct": 34.4773,
+   "worst_p95_pct": 85.0489,
+   "worst_mean_pct": 0.5113,
+   "worst_duty_diff": 0.01025,
+   "worst_frequency_rel_pct": 0.0005,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "53_ATmega8_TWI_and_SPI_chips",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PC4)",
+     "V(U1.PC5)",
+     "V(U4.Q0)",
+     "V(U4.Q1)"
+    ],
+    "wall": 0.421,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PC4)",
+     "V(U1.PC5)",
+     "V(U4.Q0)",
+     "V(U4.Q1)"
+    ],
+    "wall": 0.188,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PC4)": {
+     "full_scale": 4.999295099390986,
+     "points": 2000,
+     "max_pct": 21.8971,
+     "rms_pct": 0.5976,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0088,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0022,
+     "duty_diff": 0.00017
+    },
+    "V(U1.PC5)": {
+     "full_scale": 4.999295099390986,
+     "points": 2000,
+     "max_pct": 1.1036,
+     "rms_pct": 0.0302,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0027,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0002,
+     "duty_diff": 2e-05
+    },
+    "V(U4.Q0)": {
+     "full_scale": 4.999997500001251,
+     "points": 2000,
+     "max_pct": 0.2192,
+     "rms_pct": 0.0049,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.0
+    },
+    "V(U4.Q1)": {
+     "full_scale": 4.999997500001251,
+     "points": 2000,
+     "max_pct": 0.0002,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.0
+    }
+   },
+   "worst_max_pct": 21.8971,
+   "worst_rms_pct": 0.5976,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0088,
+   "worst_duty_diff": 0.00017,
+   "worst_frequency_rel_pct": 0.0022,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "54_ATmega8_RTC_and_power_save",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PB0)"
+    ],
+    "wall": 0.186,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PB0)"
+    ],
+    "wall": 0.092,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PB0)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0,
+   "worst_rms_pct": 0.0,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "55_ATmega328P_serial_CLKPR_and_temperature",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PD1)",
+     "V(U1.PB5)"
+    ],
+    "wall": 0.197,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PD1)",
+     "V(U1.PB5)"
+    ],
+    "wall": 0.127,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PD1)": {
+     "full_scale": 4.999998250976205,
+     "points": 2000,
+     "max_pct": 97.7045,
+     "rms_pct": 4.4977,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0227,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.2001,
+     "duty_diff": 0.00045
+    },
+    "V(U1.PB5)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 97.7045,
+   "worst_rms_pct": 4.4977,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0227,
+   "worst_duty_diff": 0.00045,
+   "worst_frequency_rel_pct": 0.2001,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "56_ATmega328P_PWM_and_ADC_auto_trigger",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PC0)",
+     "V(U1.PB3)",
+     "V(R2.2)",
+     "V(U1.PD6)",
+     "V(U1.PD5)",
+     "V(U1.PD3)",
+     "V(U1.PB1)"
+    ],
+    "wall": 0.259,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PC0)",
+     "V(U1.PB3)",
+     "V(R2.2)",
+     "V(U1.PD6)",
+     "V(U1.PD5)",
+     "V(U1.PD3)",
+     "V(U1.PB1)"
+    ],
+    "wall": 0.141,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PC0)": {
+     "full_scale": 3.499926501543468,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(U1.PB3)": {
+     "full_scale": 4.995522891966382,
+     "points": 2000,
+     "max_pct": 98.4338,
+     "rms_pct": 8.6067,
+     "p95_pct": 0.0002,
+     "mean_pct": 0.0383,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0001,
+     "frequency_rel_pct": 0.0039,
+     "duty_diff": 0.00077
+    },
+    "V(R2.2)": {
+     "full_scale": 3.7168487203647804,
+     "points": 2000,
+     "max_pct": 0.0315,
+     "rms_pct": 0.0094,
+     "p95_pct": 0.0173,
+     "mean_pct": 0.0024,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0215
+    },
+    "V(U1.PD6)": {
+     "full_scale": 4.999998250000614,
+     "points": 2000,
+     "max_pct": 98.798,
+     "rms_pct": 11.7503,
+     "p95_pct": 0.002,
+     "mean_pct": 0.0097,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0032,
+     "duty_diff": 0.00019
+    },
+    "V(U1.PD5)": {
+     "full_scale": 4.999998250000614,
+     "points": 2000,
+     "max_pct": 98.7985,
+     "rms_pct": 11.6405,
+     "p95_pct": 0.0018,
+     "mean_pct": 0.019,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0021,
+     "duty_diff": 0.00038
+    },
+    "V(U1.PD3)": {
+     "full_scale": 4.999998250000613,
+     "points": 2000,
+     "max_pct": 99.6686,
+     "rms_pct": 8.672,
+     "p95_pct": 0.0002,
+     "mean_pct": 0.0385,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0022,
+     "duty_diff": 0.00077
+    },
+    "V(U1.PB1)": {
+     "full_scale": 4.999998250000612,
+     "points": 2000,
+     "max_pct": 95.4102,
+     "rms_pct": 4.2736,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0079,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.00016
+    }
+   },
+   "worst_max_pct": 99.6686,
+   "worst_rms_pct": 11.7503,
+   "worst_p95_pct": 0.0173,
+   "worst_mean_pct": 0.0385,
+   "worst_duty_diff": 0.00077,
+   "worst_frequency_rel_pct": 0.0039,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "57_ATmega328P_wake_on_pin_change_and_watchdog",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PB5)",
+     "V(U1.PD4)"
+    ],
+    "wall": 0.321,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PB5)",
+     "V(U1.PD4)"
+    ],
+    "wall": 0.101,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PB5)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(U1.PD4)": {
+     "full_scale": 4.998250612110822,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0019,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0,
+   "worst_rms_pct": 0.0,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0019,
+   "worst_duty_diff": 0,
+   "worst_frequency_rel_pct": 0,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "58_Arduino_UNO_serial_and_upload",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.D1)",
+     "V(U1.D13)"
+    ],
+    "wall": 0.243,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.D1)",
+     "V(U1.D13)"
+    ],
+    "wall": 0.191,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.D1)": {
+     "full_scale": 4.999998250000613,
+     "points": 2000,
+     "max_pct": 84.1011,
+     "rms_pct": 3.9943,
+     "p95_pct": 0.0,
+     "mean_pct": 0.019,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.4899,
+     "duty_diff": 0.00038
+    },
+    "V(U1.D13)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 84.1011,
+   "worst_rms_pct": 3.9943,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.019,
+   "worst_duty_diff": 0.00038,
+   "worst_frequency_rel_pct": 0.4899,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "59_ATmega32_JTAG_INT2_and_differential_ADC",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PB3)",
+     "V(U1.PC2)",
+     "V(U1.PD1)"
+    ],
+    "wall": 0.508,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PB3)",
+     "V(U1.PC2)",
+     "V(U1.PD1)"
+    ],
+    "wall": 0.144,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PB3)": {
+     "full_scale": 4.714994997287758,
+     "points": 2000,
+     "max_pct": 99.7976,
+     "rms_pct": 12.2601,
+     "p95_pct": 0.0272,
+     "mean_pct": 0.0148,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0275,
+     "frequency_rel_pct": 0.0021,
+     "duty_diff": 4e-05
+    },
+    "V(U1.PC2)": {
+     "full_scale": 4.999998250000612,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0044,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0029,
+     "duty_diff": 9e-05
+    },
+    "V(U1.PD1)": {
+     "full_scale": 4.999998250000806,
+     "points": 2000,
+     "max_pct": 95.9891,
+     "rms_pct": 5.5212,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0182,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0052,
+     "duty_diff": 0.00036
+    }
+   },
+   "worst_max_pct": 99.7976,
+   "worst_rms_pct": 12.2601,
+   "worst_p95_pct": 0.0272,
+   "worst_mean_pct": 0.0182,
+   "worst_duty_diff": 0.00036,
+   "worst_frequency_rel_pct": 0.0052,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "67_STM32F407_clock_and_serial",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PC13)",
+     "V(U1.PA9)"
+    ],
+    "wall": 0.556,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PC13)",
+     "V(U1.PA9)"
+    ],
+    "wall": 0.298,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PC13)": {
+     "full_scale": 3.1656339555883988,
+     "points": 2000,
+     "max_pct": 0.1024,
+     "rms_pct": 0.0724,
+     "p95_pct": 0.1024,
+     "mean_pct": 0.0465,
+     "min_pct": 0.0,
+     "max_value_pct": 0.1028
+    },
+    "V(U1.PA9)": {
+     "full_scale": 3.2999986800005288,
+     "points": 2000,
+     "max_pct": 97.3753,
+     "rms_pct": 2.1774,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0515,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.3276,
+     "duty_diff": 0.00103
+    }
+   },
+   "worst_max_pct": 97.3753,
+   "worst_rms_pct": 2.1774,
+   "worst_p95_pct": 0.1024,
+   "worst_mean_pct": 0.0515,
+   "worst_duty_diff": 0.00103,
+   "worst_frequency_rel_pct": 0.3276,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "68_STM32F407_PWM_ADC_DAC",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PA9)",
+     "V(U1.PA1)",
+     "V(U1.PA4)",
+     "V(U1.PA5)",
+     "V(C3.1)",
+     "V(U1.PA8)",
+     "V(U1.PB13)"
+    ],
+    "wall": 2.775,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PA9)",
+     "V(U1.PA1)",
+     "V(U1.PA4)",
+     "V(U1.PA5)",
+     "V(C3.1)",
+     "V(U1.PA8)",
+     "V(U1.PB13)"
+    ],
+    "wall": 1.713,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PA9)": {
+     "full_scale": 3.2999986800005283,
+     "points": 2000,
+     "max_pct": 98.171,
+     "rms_pct": 4.4523,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0322,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0003,
+     "duty_diff": 0.00064
+    },
+    "V(U1.PA1)": {
+     "full_scale": 2.3099514910186887,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(U1.PA4)": {
+     "full_scale": 2.3104026993626605,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0015,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(U1.PA5)": {
+     "full_scale": 2.062197595978043,
+     "points": 2000,
+     "max_pct": 0.0391,
+     "rms_pct": 0.0132,
+     "p95_pct": 0.0334,
+     "mean_pct": 0.0001,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(C3.1)": {
+     "full_scale": 2.287343397090401,
+     "points": 2000,
+     "max_pct": 0.3356,
+     "rms_pct": 0.149,
+     "p95_pct": 0.16,
+     "mean_pct": 0.1485,
+     "min_pct": 0.0,
+     "max_value_pct": 0.1337
+    },
+    "V(U1.PA8)": {
+     "full_scale": 3.2959641984090458,
+     "points": 2000,
+     "max_pct": 99.6801,
+     "rms_pct": 19.4063,
+     "p95_pct": 56.2227,
+     "mean_pct": 4.6474,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0004,
+     "frequency_rel_pct": 0.0005,
+     "duty_diff": 0.09254
+    },
+    "V(U1.PB13)": {
+     "full_scale": 3.299998680000528,
+     "points": 2000,
+     "max_pct": 99.9323,
+     "rms_pct": 27.7442,
+     "p95_pct": 78.729,
+     "mean_pct": 10.5624,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0004,
+     "duty_diff": 0.21144
+    }
+   },
+   "worst_max_pct": 99.9323,
+   "worst_rms_pct": 27.7442,
+   "worst_p95_pct": 78.729,
+   "worst_mean_pct": 10.5624,
+   "worst_duty_diff": 0.21144,
+   "worst_frequency_rel_pct": 0.0005,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "69_STM32F407_SPI_I2C_DMA",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PA9)",
+     "V(U1.PA5)",
+     "V(U1.PA7)",
+     "V(U1.PA4)",
+     "V(U1.PB13)",
+     "V(U1.PB6)",
+     "V(U1.PB7)"
+    ],
+    "wall": 0.915,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PA9)",
+     "V(U1.PA5)",
+     "V(U1.PA7)",
+     "V(U1.PA4)",
+     "V(U1.PB13)",
+     "V(U1.PB6)",
+     "V(U1.PB7)"
+    ],
+    "wall": 0.567,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PA9)": {
+     "full_scale": 3.2999986800005288,
+     "points": 2000,
+     "max_pct": 87.0356,
+     "rms_pct": 1.9462,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0029,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.3637,
+     "duty_diff": 6e-05
+    },
+    "V(U1.PA5)": {
+     "full_scale": 3.293397365282107,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0001,
+     "min_pct": 0.0,
+     "max_value_pct": 0.2004,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.0
+    },
+    "V(U1.PA7)": {
+     "full_scale": 3.2999973600021115,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.0
+    },
+    "V(U1.PA4)": {
+     "full_scale": 3.2999973600021124,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0001,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 0.0
+    },
+    "V(U1.PB13)": {
+     "full_scale": 3.2867973705621027,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0006,
+     "min_pct": 0.0,
+     "max_value_pct": 0.4016,
+     "frequency_rel_pct": 0.0,
+     "duty_diff": 1e-05
+    },
+    "V(U1.PB6)": {
+     "full_scale": 3.299534765598051,
+     "points": 2000,
+     "max_pct": 99.0725,
+     "rms_pct": 5.3213,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0266,
+     "min_pct": 0.0001,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.009,
+     "duty_diff": 0.00039
+    },
+    "V(U1.PB7)": {
+     "full_scale": 3.299534765598051,
+     "points": 2000,
+     "max_pct": 97.8853,
+     "rms_pct": 3.8898,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0002,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 0.1479,
+     "duty_diff": 8e-05
+    }
+   },
+   "worst_max_pct": 99.0725,
+   "worst_rms_pct": 5.3213,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0266,
+   "worst_duty_diff": 0.00039,
+   "worst_frequency_rel_pct": 0.3637,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "70_STM32F407_RTC_and_watchdog",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PC13)",
+     "V(U1.PA9)",
+     "V(U1.PA0)"
+    ],
+    "wall": 0.573,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PC13)",
+     "V(U1.PA9)",
+     "V(U1.PA0)"
+    ],
+    "wall": 0.329,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PC13)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(U1.PA9)": {
+     "full_scale": 3.299998680000528,
+     "points": 2000,
+     "max_pct": 0.0251,
+     "rms_pct": 0.0008,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0121,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 1.3729,
+     "duty_diff": 0.00024
+    },
+    "V(U1.PA0)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0251,
+   "worst_rms_pct": 0.0008,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0121,
+   "worst_duty_diff": 0.00024,
+   "worst_frequency_rel_pct": 1.3729,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  },
+  {
+   "example": "71_STM32F407_station",
+   "ngspice": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PA9)",
+     "V(U1.PA6)",
+     "V(R1.2)",
+     "V(U1.PA4)",
+     "V(U1.PB6)"
+    ],
+    "wall": 0.644,
+    "max_step": 0.0001,
+    "sim_time": 1.000001,
+    "engine": "ngspice",
+    "fallback": ""
+   },
+   "events": {
+    "mode": "interactive",
+    "signals": [
+     "V(U1.PA9)",
+     "V(U1.PA6)",
+     "V(R1.2)",
+     "V(U1.PA4)",
+     "V(U1.PB6)"
+    ],
+    "wall": 0.301,
+    "max_step": 0.0001,
+    "sim_time": 1.0,
+    "engine": "events",
+    "fallback": ""
+   },
+   "signals": {
+    "V(U1.PA9)": {
+     "full_scale": 3.2999986800005283,
+     "points": 2000,
+     "max_pct": 0.0435,
+     "rms_pct": 0.001,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0031,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0,
+     "frequency_rel_pct": 2.6635,
+     "duty_diff": 6e-05
+    },
+    "V(U1.PA6)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(R1.2)": {
+     "full_scale": 0.001,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(U1.PA4)": {
+     "full_scale": 0.19999998000001964,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    },
+    "V(U1.PB6)": {
+     "full_scale": 3.2996898291560597,
+     "points": 2000,
+     "max_pct": 0.0,
+     "rms_pct": 0.0,
+     "p95_pct": 0.0,
+     "mean_pct": 0.0,
+     "min_pct": 0.0,
+     "max_value_pct": 0.0
+    }
+   },
+   "worst_max_pct": 0.0435,
+   "worst_rms_pct": 0.001,
+   "worst_p95_pct": 0.0,
+   "worst_mean_pct": 0.0031,
+   "worst_duty_diff": 6e-05,
+   "worst_frequency_rel_pct": 2.6635,
+   "worst_edge_steps": null,
+   "edges_unmatched": [],
+   "worst_level_pct": null
+  }
+ ]
+}
