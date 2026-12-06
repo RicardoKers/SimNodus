@@ -239,7 +239,13 @@ std::unique_ptr<analog::Circuit> SimulationSession::compile_events_circuit(bool 
     const double length = interactive ? std::max(settings_.segment, settings_.max_step * 10) : settings_.transient_stop;
     const analog::Deck deck = analog::read_deck(segment_deck(0.0, length, interactive));
     reasons = deck.errors;
-    auto circuit = std::make_unique<analog::Circuit>(analog::Circuit::compile(deck));
+    analog::CircuitOptions options;
+    // The sampled sources' longest interval (E-14 phase 3); the environment
+    // may change it for the experiment's measurements.
+    if (const auto hold = analog::parse_number(environment("SIMNODUS_EVENTS_HOLD_STEP")); hold && *hold > 0.0) {
+        options.hold_step = *hold;
+    }
+    auto circuit = std::make_unique<analog::Circuit>(analog::Circuit::compile(deck, options));
     for (const auto& u : circuit->unsupported) {
         reasons.push_back(u.element + ": " + u.reason);
     }
@@ -367,6 +373,7 @@ void SimulationSession::run_events_interactive()
     std::vector<LogicOut> logic_outs;
     std::vector<LogicWatch> logic_watches(logic_inputs_.size());
     std::vector<long long> logic_owner; // engine watch -> logic input, -1 for none
+    std::vector<int> needed; // the unknowns the loop reads (recorded, watched)
 
     auto bind = [&](const analog::Circuit& c) {
         controls.clear();
@@ -440,6 +447,19 @@ void SimulationSession::run_events_interactive()
             }
             slots.push_back(s);
         }
+        needed.clear();
+        for (const auto& s : slots) {
+            needed.push_back(s.unknown);
+        }
+        for (const auto& w : watches) {
+            needed.insert(needed.end(), {w.node, w.ground});
+        }
+        for (const auto& w : logic_watches) {
+            needed.insert(needed.end(), {w.node, w.ground, w.reference});
+        }
+        std::erase(needed, -1);
+        std::sort(needed.begin(), needed.end());
+        needed.erase(std::unique(needed.begin(), needed.end()), needed.end());
     };
 
     analog::Circuit circuit = std::move(*events_circuit_);
@@ -480,7 +500,11 @@ void SimulationSession::run_events_interactive()
         }
     }
     analog::EngineOptions options;
-    options.event_samples = false; // the loop places its own points
+    // Both sides of every mode event go to the history: a switch that turns
+    // inside a step (a diode that conducts picoseconds after an edge) is not
+    // drawn as a ramp to the next point. The loop places the others.
+    options.event_samples = true;
+    options.settle_samples = true;
     analog::EventEngine engine(std::move(circuit), options);
     if (!engine.ok() || !engine.start()) {
         stop_mcus();
@@ -686,9 +710,12 @@ void SimulationSession::run_events_interactive()
         logic_[in.element].device->set_code(in.pin, code, to_ns(at));
         arm_logic(i);
     };
-    // After an input jump: levels the jump moved across a threshold.
-    auto check_levels = [&](double at) {
-        engine.state(x);
+    // After an input jump: levels the jump moved across a threshold (x
+    // read again unless the caller has just read it).
+    auto check_levels = [&](double at, bool fresh) {
+        if (!fresh) {
+            engine.state(x, needed);
+        }
         for (std::size_t i = 0; i < watches.size(); ++i) {
             if (watches[i].id < 0) {
                 continue;
@@ -709,8 +736,25 @@ void SimulationSession::run_events_interactive()
         }
         logic_inputs_at(at, x, -1);
     };
+    // The engine's own samples (both sides of a mode event, a fast step
+    // settled), t and then one value per slot: written with the loop's next
+    // point, under its lock. A side after an event that repeats the side
+    // before (the knee of a diode is continuous) is left out.
+    std::vector<double> engine_samples;
+    auto flush_engine_samples = [&] { // with mutex_ held
+        const std::size_t k = slots.size();
+        for (std::size_t at = 0; k > 0 && at + k < engine_samples.size(); at += k + 1) {
+            for (std::size_t i = 0; i < k; ++i) {
+                if (slots[i].ring) {
+                    slots[i].ring->push(engine_samples[at], engine_samples[at + 1 + i]);
+                }
+            }
+        }
+        engine_samples.clear();
+    };
     auto record = [&](double t, const Eigen::VectorXd& state, bool latest) {
         std::lock_guard lock(mutex_);
+        flush_engine_samples();
         for (const auto& s : slots) {
             const double v = state(s.unknown);
             if (latest) {
@@ -721,6 +765,39 @@ void SimulationSession::run_events_interactive()
             }
         }
     };
+    std::vector<int> recorded; // the slots' unknowns
+    auto record_events = [&] {
+        recorded.clear();
+        for (const auto& s : slots) {
+            recorded.push_back(s.unknown);
+        }
+        std::sort(recorded.begin(), recorded.end());
+        recorded.erase(std::unique(recorded.begin(), recorded.end()), recorded.end());
+        engine.set_sink(
+            [&](double t, const Eigen::VectorXd& state, bool) {
+                const std::size_t k = slots.size();
+                const std::size_t n = engine_samples.size();
+                if (k == 0) {
+                    return;
+                }
+                if (n >= k + 1 && engine_samples[n - k - 1] == t) {
+                    bool same = true;
+                    for (std::size_t i = 0; i < k && same; ++i) {
+                        const double before = engine_samples[n - k + i];
+                        same = std::fabs(state(slots[i].unknown) - before) <= 1e-9 * (1.0 + std::fabs(before));
+                    }
+                    if (same) {
+                        return;
+                    }
+                }
+                engine_samples.push_back(t);
+                for (const auto& s : slots) {
+                    engine_samples.push_back(state(s.unknown));
+                }
+            },
+            recorded);
+    };
+    record_events();
     // Pin voltages for the ADC (ADR 0092: the firmware reads them with its lag).
     auto send_analog = [&](std::uint64_t ns, const Eigen::VectorXd& state) {
         for (auto& [runner, volts] : analog_points_) {
@@ -738,7 +815,7 @@ void SimulationSession::run_events_interactive()
     };
 
     // Input levels at 0, as the ngspice path's first point sends them.
-    engine.state(x);
+    engine.state(x, needed);
     for (std::size_t i = 0; i < watches.size(); ++i) {
         if (watches[i].node < 0) {
             continue;
@@ -836,7 +913,7 @@ void SimulationSession::run_events_interactive()
         const double t = engine.time();
         const bool at_grid = t >= grid;
         if (at_grid) {
-            engine.state(x);
+            engine.state(x, needed);
             record(t, x, true);
             {
                 std::lock_guard lock(mutex_);
@@ -893,12 +970,17 @@ void SimulationSession::run_events_interactive()
                 fail("The analog engine stopped after the value change: " + engine.error(), nullptr);
                 break;
             }
+            {
+                std::lock_guard lock(mutex_);
+                flush_engine_samples(); // with the slots they were taken for
+            }
             bind(engine.circuit());
+            record_events();
             {
                 std::lock_guard lock(mutex_);
                 status_.segments += 1;
             }
-            check_levels(t);
+            check_levels(t, false);
         }
 
         // Inputs that change now: logic outputs, board edges, controls, averaged drives.
@@ -1012,7 +1094,7 @@ void SimulationSession::run_events_interactive()
             if (sharp) {
                 // The value just before (a grid point has recorded it already);
                 // the ADC sees the old value up to 1 ns before the step.
-                engine.state(before);
+                engine.state(before, needed);
                 if (!at_grid) {
                     record(t, before, false);
                 }
@@ -1023,11 +1105,11 @@ void SimulationSession::run_events_interactive()
                 break;
             }
             if (sharp) {
-                engine.state(x);
+                engine.state(x, needed);
                 record(t, x, true);
                 send_analog(ns, x);
             }
-            check_levels(t);
+            check_levels(t, sharp);
         }
 
         // The next instant: the grid, an edge, a bounce boundary, or where the
@@ -1082,7 +1164,7 @@ void SimulationSession::run_events_interactive()
                     logic_step(i, up ? in.code + 1 : in.code - 1, engine.time());
                 } else {
                     // With the inputs that cross at this same instant.
-                    engine.state(x);
+                    engine.state(x, needed);
                     logic_inputs_at(engine.time(), x, static_cast<long long>(i));
                 }
             } else {
@@ -1097,10 +1179,14 @@ void SimulationSession::run_events_interactive()
                 // the same instant (two inputs on one edge) are found from the
                 // state. A logic part may now change an output before the
                 // target, so the next instant is chosen again.
-                check_levels(engine.time());
+                check_levels(engine.time(), false);
                 break;
             }
         }
+    }
+    {
+        std::lock_guard lock(mutex_);
+        flush_engine_samples();
     }
     stop_mcus();
     std::lock_guard lock(mutex_);
@@ -1115,6 +1201,7 @@ void SimulationSession::run_events_transient()
     analog::EngineOptions options;
     options.output_step = settings_.transient_max_step > 0.0 ? settings_.transient_max_step : stop_time / 1000.0;
     options.event_samples = true; // both sides of every switching instant
+    options.settle_samples = true; // and where a step through a fast mode settles
     analog::Circuit circuit = std::move(*events_circuit_);
     events_circuit_.reset();
     struct Slot {

@@ -388,5 +388,6 @@
     "S_{ref}_hb {node:HB} {node:GND} hb_{ref} 0 SW_HALL",
     "B_{ref}_hc hc_{ref} 0 V=-sin({pairs}*V(th_{ref})-0.52359878-2*2.0943951)",
     "S_{ref}_hc {node:HC} {node:GND} hc_{ref} 0 SW_HALL"
-  ]
+  ],
+  "sampled": ["B_{ref}_fu", "B_{ref}_fv", "B_{ref}_fw", "B_{ref}_eu", "B_{ref}_ev", "B_{ref}_ew", "B_{ref}_t", "B_{ref}_load", "B_{ref}_ha", "B_{ref}_hb", "B_{ref}_hc"]
 }

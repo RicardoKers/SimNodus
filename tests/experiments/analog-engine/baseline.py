@@ -11,6 +11,11 @@ the ratio of simulated to wall-clock time. Configurations:
 - board: the example's board alone, every other part deleted: the ceiling of
   the emulator and the session with no circuit to solve.
 
+With --script (E-14 phase 3, G14c.2), an example that tools/compare_engines.json
+scripts runs its scripted inputs ("events") for its "seconds", so the speed
+is that of the run the comparison measures (motors turning, loads changing)
+and not of the example at rest.
+
 The analog engine is whatever the environment selects
 (SIMNODUS_ANALOG_ENGINE); run it once without and once with the variable.
 
@@ -33,7 +38,13 @@ parser.add_argument("--configs", default="averaged,exact,board")
 parser.add_argument("--seconds", type=float, default=2.0)
 parser.add_argument("--repeat", type=int, default=3)
 parser.add_argument("--json")
+parser.add_argument("--script", nargs="?", const=os.path.join(ROOT, "tools", "compare_engines.json"),
+                    help="run the scripted inputs of this file (default tools/compare_engines.json)")
 options = parser.parse_args()
+SCRIPTS = {}
+if options.script:
+    with open(options.script, encoding="utf-8") as f:
+        SCRIPTS = json.load(f).get("examples", {})
 CLI = os.path.join(ROOT, options.build_dir, "apps", "simnodus", "simnodus-cli")
 
 
@@ -63,7 +74,8 @@ def find(number):
     return hits[0]
 
 
-def run_once(path, config):
+def run_once(path, config, number):
+    script = SCRIPTS.get(number, {})
     s = Serve()
     row = {}
     try:
@@ -79,7 +91,9 @@ def run_once(path, config):
             if others:
                 s.call("items.delete", items=others)
         s.call("settings.set", exact_edges=(config == "exact"), speed="0")
-        args = {"duration": str(options.seconds)} if mode == "interactive" else {}
+        args = {"duration": str(script.get("seconds", options.seconds))} if mode == "interactive" else {}
+        if script.get("events") and config != "board":
+            args["events"] = script["events"]
         start = time.perf_counter()
         r = s.call("sim.run", **args)
         wall = time.perf_counter() - start
@@ -97,7 +111,7 @@ results = []
 for number in options.examples.split(","):
     path = find(number)
     for config in options.configs.split(","):
-        runs = [run_once(path, config) for _ in range(options.repeat)]
+        runs = [run_once(path, config, number) for _ in range(options.repeat)]
         ok = [r for r in runs if "ratio" in r]
         ratios = sorted(r["ratio"] for r in ok)
         entry = dict(example=os.path.basename(path)[:-4], config=config, runs=runs,
@@ -113,5 +127,6 @@ for number in options.examples.split(","):
 if options.json:
     with open(options.json, "w", encoding="utf-8", newline="\n") as f:
         json.dump(dict(engine=os.environ.get("SIMNODUS_ANALOG_ENGINE", "ngspice"), seconds=options.seconds,
+                       script=os.path.relpath(options.script, ROOT).replace(os.sep, "/") if options.script else None,
                        results=results), f, indent=1)
         f.write("\n")

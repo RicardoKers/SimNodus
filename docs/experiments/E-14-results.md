@@ -5,8 +5,8 @@ work; a gate is marked met only with its numbers here.
 
 ## Status
 
-Updated 2026-12-03. Branch `experiment/e14-phase2` (phases 0 and 1 are in
-`main`: pull requests #356, #357 and #358).
+Updated 2026-12-06. Branch `experiment/e14-phase3` (phases 0 to 2 are in
+`main`: pull requests #356 to #359).
 
 - Done: phase 0 (SN-320): `tools/compare_engines.py` and its reports on the
   75 examples; `sim.run` and `sim.start` take `"engine"` and report
@@ -19,22 +19,34 @@ Updated 2026-12-03. Branch `experiment/e14-phase2` (phases 0 and 1 are in
   LED's PWL fit, and the output's own law agrees within 1 mV). Found: the
   4511's SPICE latch leaked (fixed); SN-325, an ngspice segment restart
   adds a clock edge to a 74HC14 oscillator.
-- Built: phase 2 (SN-322), bipolar transistors and LEVEL 1 MOSFETs as
+- Done: phase 2 (SN-322), bipolar transistors and LEVEL 1 MOSFETs as
   tables of ngspice's own currents, flattened vendor subcircuits and
   current-controlled switches, with the comparison examples 80 and 81;
   72 of the 81 examples run on the event engine. Gate G14b:
   met, the speed on example 80 by 3 %. Found and fixed: memory held by
   remembered trials, the root search's speed.
+- Built: phase 3 (SN-323, research), the plan's way 1 as sampled sources
+  (the motors' back-EMF, torque, load and Hall sensors held as straight
+  lines between exact evaluations at every event and at least every 20 µs)
+  and nodes the inputs alone decide solved exactly; examples 41, 64 and 65
+  run on the event engine, 74 of the 81. Gate G14c: G14c.1 met against
+  ngspice converged (the speed within 0.55 %, the phase currents within
+  0.63 %); G14c.2 met on 41 (3.3x), a tie on 64 (median 1.01) and not met
+  on 65 (0.83); G14c.3 not reached. Found and fixed: switching instants
+  inside a step drawn as ramps in the history, the topology build's
+  speed (example 28 now faster than ngspice). Way 2 (PWL of the
+  functions) not built: 22, 36, 42, 43, 62 and 63 stay on ngspice.
 - Findings for the owner: ngspice draws and measures a fast exact edge as a
   ramp up to its next time point (example 68, a 20 kHz PWM: 59.6 % against
   the firmware's 68.8 %; examples 38 and 40, a 30 µs ramp on a 1-Wire
   line); example 28 is slower on the event engine because every change of
-  a pin's drive builds a topology of the whole circuit: splitting a circuit
-  at its fixed nodes, left by phase 1 for phase 2, is not built and is
-  proposed for phase 3; a small-signal amplifier (81) runs slower than on
-  ngspice.
-- Next: phase 2's merge at the owner's word; then phase 3 (SN-323,
-  research, gate G14c).
+  a pin's drive builds a topology of the whole circuit (phase 3's faster
+  topology build fixed it without splitting the circuit); a small-signal
+  amplifier (81) runs slower than on ngspice.
+- Waiting for the owner: the reading of G14c (G14c.1 names quantities,
+  not the points of a motor's waveforms, which drift apart on both
+  engines after a load step) and whether phase 3 merges with 65 below
+  ngspice's speed.
 
 ## Environment
 
@@ -568,3 +580,181 @@ needs a mode without sines).
   four minutes). The cache bounds the memory; example 28 is unchanged
   (1.70 s against 0.50 s in this report). It moves to phase 3's list.
 - `pwl` of an unknown (63's cell) is not built.
+
+## Phase 3 (SN-323)
+
+### What runs as events
+
+- **Sampled sources.** A behavioral source that a part's file lists as
+  `sampled` (its products and smooth functions of slow mechanical states)
+  is evaluated exactly, with its time derivative (dual numbers along the
+  state's derivative), at every mode event, every input change and at
+  least every 20 µs, and held in between as a straight line: a time source
+  of the engine, so the circuit stays piecewise linear and its flow exact
+  between those instants. The error is of second order in the interval (a
+  unit test: a `tanh` discharge 63 µV off at 20 µs, 4.0 µV at 5 µs). A
+  source that steps (a comparison, `floor`) is held flat and sampled again
+  where the straight lines of what it reads predict the step. Sampled
+  voltage sources come before the sources that read their nodes, which see
+  their value and slope. The parts: the DC motor's load (`tanh` of the
+  speed), the steppers' angle, and the BLDC and PMSM motors' back-EMF
+  shapes, back-EMF, torque, load and Hall sensors. Messages: *B_M1_fu,
+  B_M1_fv, ...: sampled at every event and at least every 20 µs, a
+  straight line (value and slope) in between*.
+- **Solved nodes.** A node whose current paths are only resistors, DC
+  current sources and behavioral current sources of its own voltage and
+  the inputs is decided by the inputs alone: its voltage becomes a
+  parameter, found by Newton on its current balance whenever an input
+  changes, whatever function of it its loads are. This is what the L298's
+  and the bridge's logic inputs need (`tanh` of a pin's voltage).
+- This is the plan's way 1 in another form: the plan held the speed and
+  angle as piecewise-constant inputs at every output step (an error of the
+  order of the step); holding the sources that read them as straight lines,
+  sampled at events too, makes the error of second order and keeps the
+  instants of the firmware's edges. Way 2 (PWL of the functions) is not
+  built: the remaining fallbacks need it (below).
+- Examples 41, 64 and 65 now run on the engine: 74 of the 81, 44 skipped
+  (its serial port), and 22, 36, 42, 43, 62 and 63 on ngspice.
+
+### The hold interval
+
+An adaptive interval (the next one from the difference between the exact
+value at a sample and the straight line's prediction) was tried first. It
+was slower and no more accurate: the interval collapsed to 4-8 µs, set by
+the torque source and by the start, where the values' scale is near zero.
+Against ngspice at 2 µs on 64 (points, 95th percentile): fixed 20 µs
+1.21 %, fixed 5 µs 0.32 %, adaptive at a tolerance of 1e-4 1.75 % and of
+3e-5 0.71 %. It was replaced by a fixed interval. On 64's scripted run
+against ngspice at 1 µs, 20 µs and 10 µs give the speed within 0, 0 and
++0.55 % and within 0, −0.009 and +0.058 % in the three windows; the
+default stays 20 µs, for the speed, and `SIMNODUS_EVENTS_HOLD_STEP` sets
+another for measurements.
+
+### Gate G14c
+
+`tools/compare_engines.json` scripts the three examples: 41 turns the
+encoder to detent 15 at 0.1 s (the DC motor forward at 50 %, the stepper
+and the servo moving) and loads the DC motor at 50 % and 100 % (0.8 and
+1.4 s); 64 raises the duty from 20 % to 50 % (0.6 s) and loads the motor
+at 30 % (1.3 s); 65 lowers the torque setpoint from 60 % to 30 % of 2 A
+(0.5 s). The reference is ngspice converged: at a 1 µs step (41 and 64;
+on 64, 2 µs agrees within 0.08 %) and 0.5 µs (65; 1 µs agrees within
+0.2 %). Per
+window, the differences are in percent of the reference's full scale.
+
+| ID | Measured | Met |
+|---|---|---|
+| G14c.1 | **41** (windows 0.05-0.7, 0.7-1.4, 1.4-2.0 s): the DC motor's current, mean −0.01/−0.02/−0.02 %, RMS within 0.02 %; the stepper's coil currents, mean within 0.01 %, RMS 0.00 %; the ADC pin PA0 0.00 %. **64** (0.05-0.6, 0.6-1.3, 1.3-2.0 s): the speed (Hall frequency) 0.000/0.000/+0.552 %; the phase currents' mean within 0.21 % and RMS within 0.09 %. **65** (0.05-0.5, 0.5-1.0 s): the speed +0.262/+0.489 %; the phase currents' mean within 0.17 % and RMS within 0.63 %; the current-sense ADC pin PA6, mean −0.04/−0.03 % | yes |
+| G14c.2 | Speed 0, 2 s, median of 3 per round, the event engine's slower configuration against ngspice's faster one (table below): 41 at 3.3 and 3.6 times; 64 at 0.94 to 1.06 times in five rounds alternated with ngspice's, median 1.01; 65 at 0.83 and 0.84 times | 41 yes; 64 a tie within the machine's noise; 65 no |
+| G14c.3 | 41 and 64 meet G14c.1 and G14c.2 with way 1 before the checkpoint | not reached |
+
+For comparison, ngspice at its default step against the same references:
+64's speed +0.146/+0.116/−0.456 %, 65's −1.690/+0.792 %. The event engine
+is as close to the converged run as ngspice's default on 64, and closer on
+65.
+
+**What the points show.** The criterion names quantities, and the points
+of a motor's waveforms are not one of them: after the load step at 1.3 s
+the rotor's angle on two runs drifts apart by a fraction of a turn while
+its speed agrees, so the points of the currents differ at the 95th
+percentile by 32-36 % on the event engine and by 62-70 % on ngspice's own
+default against its converged run (64's third window; 65's second window:
+52-54 % and 63-65 %). Before the drift the points agree too: 64's
+currents within 0.47 % in its first window (ngspice's default: 2.3 %).
+
+**41's L298 outputs.** Their mean is within 0.72 % (first window), but in
+the bridge's off state (enable low, both switches open) both outputs sit
+0.23 V higher than on ngspice, while their difference, the motor's
+back-EMF, agrees within 1 mV. The floating pair's common mode is set by
+the µA leakage of the example's four flyback diodes, 0.25 V forward on
+ngspice, which the diodes' straight segments approximate (E-13's fit). The
+motor's current is not affected.
+
+**The scripts.** 41's encoder is not turned back: the firmware polls it
+every millisecond and its contacts close up to one output step apart on
+the two engines, which can shift the stepper by two half steps. On 65 a
+load step nearly stalls the motor, and there ngspice at 1 µs and at
+0.5 µs already differ by 4 % in speed, so the script steps the setpoint.
+
+### Speed (G14c.2)
+
+`tests/experiments/analog-engine/baseline.py --build-dir build/release
+--script`, a Release build, speed 0, 2 s of each example's scripted run
+(`tools/compare_engines.json`), median of 3, real-time ratio, the averaged
+and exact edge configurations on each engine
+([ngspice](evidence/E-14-speed-phase3-ngspice.json),
+[events](evidence/E-14-speed-phase3-events.json)). The laptop's runs vary
+by about 5 %, so the two engines' runs alternated, one round of each at a
+time: two rounds on the three examples, then three more on 64.
+
+| Example | ngspice, averaged | ngspice, exact | Event engine, slower configuration | Factor per round |
+|---|---|---|---|---|
+| 41 | 0.485x, 0.496x | 0.374x | 1.609x, 1.765x | 3.32, 3.56 |
+| 64 | 0.976x, 0.969x, 1.011x, 1.053x, 1.062x | 0.068x | 0.917x, 1.024x, 1.072x, 1.057x, 1.075x | 0.94, 1.06, 1.06, 1.00, 1.01 |
+| 65 | 0.834x, 0.814x | 0.109x | 0.694x, 0.681x | 0.83, 0.84 |
+
+The factor divides the event engine's slower configuration by ngspice's
+averaged one in the same round; ngspice's exact configuration (one run
+before the rounds) is far slower on the motors, whose bridges switch on
+every PWM edge. 41 meets G14c.2. 64 is a tie: before the recording fix
+below it ran at 1.155x against ngspice's 1.077x in runs that were not
+alternated; the fix costs about 2.5 % of its run (49 ms per 2 simulated
+seconds, measured with timers in the loop), and the rest of that margin
+was the machine's noise. 65 does not meet it: per simulated second its
+analog side computes for about 1.13 s and waits for the firmware about
+0.28 s (below), against ngspice's 1.2 s in all.
+
+### Found and fixed on the way
+
+- **A switching instant inside a step was drawn as a ramp.** In the
+  co-simulation loop the history had points on the output step and on both
+  sides of each input change, not at the engine's own mode events. On 64 a
+  floating phase (the bridge's output with its 10 MΩ and the winding's
+  0.5 mH: a 50 ps mode) swings within picoseconds of a PWM edge until its
+  low diode conducts, 67 ps later; the history drew a 20 µs ramp from
+  +2.9 V to −0.6 V where ngspice shows a step, and the output's mean
+  differed by −1.34/+0.27/−3.05 %. Both sides of every mode event now go
+  to the history, and after an event or an input change a topology with
+  exact modes faster than 1e8/s adds a sample where they have settled (ten
+  time constants), computed on the same flow without cutting the interval
+  (if a guard fires first, its own samples show the step). The mean is now
+  +0.20/−0.06/+0.33 %; the currents did not change. Two unit tests: the
+  settled sample's value (−3 + 6e^−10 V at 0.5 ns) and none when the diode
+  turns within the step. It costs about 2.5 % of 64's run; on 41 and 65 a
+  settle sample is rare (65: 5 of the first 20 000 events and
+  input changes). The full comparison
+  ([evidence](evidence/E-14-compare-phase3.json),
+  [table](evidence/E-14-compare-phase3.md)) changed beyond run-to-run
+  variation only on 64 (the worst mean from 2.05 % to 0.54 %), 80 (from
+  0.033 % to 0.003 %) and 38, whose 95th percentile went from 0.001 % to
+  1.19 % with its mean unchanged: about 5 % of its points fall on I2C
+  traffic, which ngspice draws as ramps between its sparse points.
+- **Building a topology.** 65's circuit has 173 unknowns and 5 states; its
+  regular block A22 is 168 × 168. Products with the structure's mostly unit
+  columns now cost a few columns instead of n³; a clearly regular block is
+  factored with partial pivoting (the full-pivoting rank decision stays for
+  the others) and only the columns of the sources' vector that can be
+  nonzero are solved (56 of 173 on 65). The partial pivoting first trusted
+  its condition estimate, which passed an exactly singular block (the
+  inductors in series and a cut-off transistor's supply step stopped with
+  values that are not finite): it now also needs every pivot finite and
+  nonzero. The session reads only the unknowns it records and watches.
+  The last two changes leave 64 and 65 the same to the last bit.
+- **Example 28** (phase 2's open point) runs in 0.253 s against ngspice's
+  0.595 s (phase 2's report: 1.70 s against 0.50 s): faster than ngspice
+  without splitting the circuit at its fixed nodes.
+
+### Approximations and what phase 3 leaves
+
+- The sampled sources: second order in the 20 µs interval; over seconds
+  the rotor's angle drifts from ngspice's as ngspice's own runs do at two
+  time-step settings.
+- G14c.2 is not met on 65, and on 64 only as a tie.
+- Way 2 is not built. The fallbacks need it: 62 (the panel's `exp`, products
+  and a division), 22, 36 and 43 (`tanh` of an unknown in the regulators',
+  sensors' and comparators' outputs; 43 also products), 63 (the LM317's
+  `tanh` and the cell's `pwl` of an unknown) and 42 (a buzzer's `ddt`).
+- The coupling with the firmware: the board's emulator runs whole 1 ms
+  windows and publishes its time at each window's end, so the analog side
+  waits up to a window each time (on 65 about 0.28 s per simulated second,
+  over 1.13 s of its own work). ngspice's path shares it.

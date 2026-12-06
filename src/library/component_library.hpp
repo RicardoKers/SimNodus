@@ -425,6 +425,11 @@ struct ComponentDefinition {
     std::vector<std::string> more_values;
     std::vector<Parameter> parameters;
     std::vector<std::string> spice;  // template lines
+    // Behavioral sources of the template (names, "B_{ref}_eu") that the event
+    // engine samples instead of solving (E-14 phase 3): a motor's back-EMF and
+    // torque, products and smooth functions of its slow speed and angle. The
+    // netlist names them in a "* sampled" comment line; ngspice ignores it.
+    std::vector<std::string> sampled;
     std::vector<std::string> models; // .model lines, emitted once per netlist
     // Kept in each placed component (`Component::models`): a vendor
     // subcircuit part (SN-214) brings its subcircuit text this way.

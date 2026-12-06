@@ -99,6 +99,24 @@ TEST_CASE("invalid definitions are rejected with a reason")
     CHECK(duplicate->find("duplicate") != std::string::npos);
 }
 
+TEST_CASE("a part's sampled sources are behavioral sources of its template (E-14 phase 3)")
+{
+    const std::string spice = "\"spice\": [\"R_{ref} {node:1} {node:2} {R}\"]";
+    const std::string with_b = "\"spice\": [\"R_{ref} {node:1} {node:2} {R}\", "
+                               "\"B_{ref}_load {node:1} {node:2} I=0.001*tanh(V({node:1},{node:2}))\"]";
+    ComponentLibrary library;
+    // A resistor is not a behavioral source; a name the template lacks is none.
+    CHECK(library.add_from_json(with(spice, spice + ", \"sampled\": [\"R_{ref}\"]")).has_value());
+    CHECK(library.add_from_json(with(spice, with_b + ", \"sampled\": [\"B_{ref}_other\"]")).has_value());
+    // A prefix of a source's name is not its name.
+    CHECK(library.add_from_json(with(spice, with_b + ", \"sampled\": [\"B_{ref}_lo\"]")).has_value());
+    CHECK(library.empty());
+    CHECK(!library.add_from_json(with(spice, with_b + ", \"sampled\": [\"B_{ref}_load\"]")));
+    const auto* d = library.find("t");
+    REQUIRE(d != nullptr);
+    CHECK((d->sampled == std::vector<std::string>{"B_{ref}_load"}));
+}
+
 TEST_CASE("a missing library folder is reported")
 {
     ComponentLibrary library;

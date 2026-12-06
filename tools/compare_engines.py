@@ -16,7 +16,11 @@ of its span and its peak magnitude): the largest and the RMS difference of
 evenly spaced points, and the differences of the mean, the minimum and the
 maximum; the relative difference of the frequency and the difference of the
 duty cycle when both runs measure them. For each run: the engine that ran
-(`status.engine`, with the reason of a fallback) and the wall time.
+(`status.engine`, with the reason of a fallback) and the wall time. Both runs
+keep up to a million samples per net (`sim.run`'s "history"; the default
+100 000 dropped the first quarter second of a one-second run of a motor
+driven at 10 kHz on ngspice); a run that still dropped some reports where its
+samples start ("history_from") and its signals are not compared.
 
 The full scale is the signal's span over all its samples on ngspice, with a
 floor of 1 mV (1 uA for a current), so a signal at rest does not turn a few
@@ -132,7 +136,8 @@ def run(path, engine, script):
         inspect = s.call("circuit.inspect")["result"]
         settings = s.call("settings.get")["result"]
         signals = script.get("signals") or signals_of(inspect)
-        args = {"signals": signals, "points": script.get("points", options.points), "engine": engine}
+        args = {"signals": signals, "points": script.get("points", options.points), "engine": engine,
+                "history": 1000000}
         if "from" in script:
             args["from"] = script["from"]  # points and measurements after a start-up, on both engines
         if settings["mode"] != "transient":
@@ -146,10 +151,15 @@ def run(path, engine, script):
             return {"error": r["error"], "signals": signals}
         result = r["result"]
         messages = result.get("messages", [])
-        return {"mode": settings["mode"], "signals": signals, "wall": round(wall, 3), "max_step": settings["max_step"],
-                "sim_time": result["status"]["time"], "engine": result["status"].get("engine", "?"),
-                "fallback": fallback_reason(messages) if engine == "events" else "",
-                "values": {x["signal"]: x for x in result["signals"]}}
+        out = {"mode": settings["mode"], "signals": signals, "wall": round(wall, 3), "max_step": settings["max_step"],
+               "sim_time": result["status"]["time"], "engine": result["status"].get("engine", "?"),
+               "fallback": fallback_reason(messages) if engine == "events" else ""}
+        dropped = [x["history_from"] for x in result["signals"] if x.get("history_from") is not None]
+        if dropped:
+            out["history_from"] = max(dropped)  # samples before it were dropped: no comparison
+        else:
+            out["values"] = {x["signal"]: x for x in result["signals"]}
+        return out
     finally:
         s.close()
 
@@ -315,6 +325,9 @@ for path in sorted(glob.glob(os.path.join(ROOT, "examples", "[0-9]*", "[0-9][0-9
         worst += ", edges unmatched: " + " ".join(row["edges_unmatched"])
     if row.get("worst_level_pct") is not None:
         worst += f", levels {row['worst_level_pct']:.3f} %"
+    for engine, r in (("ngspice", ref), ("events", ev)):
+        if r.get("history_from") is not None:
+            worst = f"not compared: {engine}'s samples start at {r['history_from']:.4g} s (history)"
     if row.get("gain"):
         g = row["gain"]
         worst += (f", gain {g['events']:.4g} against {g['ngspice']:.4g} ({g['diff_pct']:.2f} %), "

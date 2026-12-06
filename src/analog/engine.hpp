@@ -41,6 +41,7 @@
 #include <string>
 #include <string_view>
 #include <initializer_list>
+#include <limits>
 #include <span>
 #include <unordered_map>
 #include <vector>
@@ -52,6 +53,10 @@ struct EngineOptions {
     TopologyOptions topology;
     double output_step = 0.0;          // fixed output grid (s); 0: no grid samples
     bool event_samples = true;         // a sample on both sides of every mode event
+    // With event_samples: one more sample when the fast modes have settled
+    // after an event or an input change (Topology::settle), so that a step
+    // through a fast mode is not drawn as a ramp to the next sample.
+    bool settle_samples = false;
     std::size_t cache_capacity = 256;  // topologies kept (LRU), each with its trials
     std::size_t trial_capacity = 4096; // modes + inputs remembered (cleared when full)
     int max_events_per_instant = 1000; // Zeno diagnostic
@@ -118,14 +123,22 @@ public:
 
     // The state at the present time.
     void state(Eigen::VectorXd& x) const;
+    // Only these entries of it (the others keep what they held), the same
+    // values as the whole state's; x is resized (zeros) if it has another size.
+    void state(Eigen::VectorXd& x, std::span<const int> unknowns) const;
     double value(int unknown) const;
     // Derivative of an unknown at the present time.
     double slope(int unknown) const;
     const std::vector<int>& modes() const;
 
-    // Samples: on the output grid and on both sides of every event.
+    // Samples: on the output grid and on both sides of every event. With
+    // unknowns, only those entries of x are current (a cheaper read).
     using Sink = std::function<void(double t, const Eigen::VectorXd& x, bool event)>;
-    void set_sink(Sink sink) { sink_ = std::move(sink); }
+    void set_sink(Sink sink, std::vector<int> unknowns = {})
+    {
+        sink_ = std::move(sink);
+        sink_unknowns_ = std::move(unknowns);
+    }
 
     // Changes the circuit while running (a value change): recompiles and
     // continues from the present node voltages and inductor currents.
@@ -188,6 +201,7 @@ private:
     std::string error_;
     EngineStats stats_;
     Sink sink_;
+    std::vector<int> sink_unknowns_;
 
     std::vector<double> inputs_;
     std::vector<double> params_;
@@ -219,6 +233,7 @@ private:
     std::vector<Sine> sines_;
     double next_break_ = 0.0;
     double next_sample_ = 0.0;
+    double next_settle_ = std::numeric_limits<double>::infinity(); // the settle sample (settle_samples)
     long long sample_index_ = 0;
     std::vector<GuardState> watch_guards_; // the enabled watches, for the loaded topology
     std::vector<Watch> watches_;
@@ -235,6 +250,8 @@ private:
     Eigen::VectorXd sviol_; // load() scratch
     Eigen::VectorXd sy_, y1_, xout_;
     Eigen::VectorXcd qtmp_;
+    Eigen::VectorXcd qahead_;   // emit_ahead
+    Eigen::VectorXd eta_ahead_; // emit_ahead (expm)
     std::vector<int> next_;
     std::vector<char> flipped_;
     struct Seen {
@@ -259,10 +276,26 @@ private:
     int jumped_watch(const std::vector<double>& before) const;
     Stop fire_watch(int watch);
     std::vector<double> watch_before_;
-    mutable Eigen::VectorXd xw_;
+    // The topology the watch guards were built for (held, so its address is
+    // not reused).
+    std::shared_ptr<const Topology> watch_topo_;
     mutable std::vector<double> bound_w_; // find_root scratch
     bool settle();
     void update_pieces(bool initial);
+    // Sampled sources (E-14 phase 3): their pieces from the state now (value
+    // and slope), then the forcing reloaded and the modes made consistent.
+    void refresh_held();
+    bool resample_held();
+    // The settle sample after an event or an input change (settle_samples).
+    void arm_settle();
+    // A sample tau ahead on the present flow (nothing fires before it),
+    // without moving there.
+    void emit_ahead(double tau);
+    void held_state();        // hx_, hd_ at what the sources read
+    double x_at(int j) const; // x_now(x)(j) alone
+    std::vector<int> held_unknowns_; // the unknowns they read
+    Eigen::VectorXd hx_, hd_, hxt_;
+    Eigen::VectorXcd ha1_; // the modes' derivatives
     void emit(bool event);
 
     // Flow evaluation.

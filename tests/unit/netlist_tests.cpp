@@ -298,6 +298,31 @@ TEST_CASE("an RC circuit gives the expected netlist")
     CHECK(deck.back() == ".end");
 }
 
+TEST_CASE("a motor names the sources the event engine samples in a comment line (E-14 phase 3)")
+{
+    const auto lib = load();
+    test::CircuitBuilder b(lib);
+    b.add("vdc", {{"+", "A"}, {"-", "0"}}, {{"V", "6"}});
+    b.add("dcmotor", {{"+", "A"}, {"-", "0"}});
+    const auto n = netlist::generate_netlist(b.schematic, lib);
+    if (!n.ok()) {
+        dump(n);
+    }
+    CHECK(n.ok());
+    const auto line = std::find(n.lines.begin(), n.lines.end(), "* sampled B_M1_load");
+    CHECK(line != n.lines.end());
+    // After the part's own lines, which name the source.
+    const auto source = std::find_if(n.lines.begin(), n.lines.end(),
+        [](const std::string& l) { return l.rfind("B_M1_load ", 0) == 0; });
+    CHECK(source < line);
+    // A part without sampled sources adds no such line.
+    test::CircuitBuilder plain(lib);
+    plain.add("vdc", {{"+", "A"}, {"-", "0"}});
+    plain.add("resistor", {{"1", "A"}, {"2", "0"}});
+    const auto p = netlist::generate_netlist(plain.schematic, lib);
+    CHECK(std::none_of(p.lines.begin(), p.lines.end(), [](const std::string& l) { return l.rfind("* sampled", 0) == 0; }));
+}
+
 TEST_CASE("interactive parts get external control sources")
 {
     const auto lib = load();

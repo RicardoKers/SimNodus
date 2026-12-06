@@ -443,8 +443,164 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
     c.param_of_node_.assign(static_cast<std::size_t>(c.node_count), -1);
     auto fixed = [&](int node) { return node < 0 || c.param_of_node_[static_cast<std::size_t>(node)] >= 0; };
     auto base_of = [&](int node) { return node < 0 ? -1 : c.param_of_node_[static_cast<std::size_t>(node)]; };
+
+    // Nodes the parameters alone may decide (E-14 phase 3): every element
+    // whose current enters the node is a resistor, a DC current source or a
+    // behavioral current source; anything else (a capacitor, a source with a
+    // branch, a switch, a junction, a transistor) leaves it to the solution.
+    std::vector<std::vector<int>> touching(static_cast<std::size_t>(c.node_count));
+    std::vector<char> solvable(static_cast<std::size_t>(c.node_count), 1);
+    auto block = [&](int node) {
+        if (node >= 0) {
+            solvable[static_cast<std::size_t>(node)] = 0;
+        }
+    };
+    for (std::size_t i = 0; i < els.size(); ++i) {
+        const auto& e = els[i];
+        const auto& it = c.items_[i];
+        switch (e.type) {
+        case 'R':
+        case 'I':
+        case 'B':
+            if (e.type == 'B' && e.voltage) {
+                block(it.a);
+                block(it.b);
+            } else if (it.a != it.b) {
+                for (const int node : {it.a, it.b}) {
+                    if (node >= 0) {
+                        touching[static_cast<std::size_t>(node)].push_back(static_cast<int>(i));
+                    }
+                }
+            }
+            break;
+        case 'Q':
+        case 'M':
+            for (const auto& name : e.nodes) {
+                const auto found = c.node_map_.find(name);
+                if (found != c.node_map_.end()) {
+                    block(found->second);
+                }
+            }
+            for (const int node : it.term) {
+                block(node);
+            }
+            for (const int node : it.ctl) {
+                block(node);
+            }
+            break;
+        default: // E, G, S: the control nodes carry no current
+            block(it.a);
+            block(it.b);
+            break;
+        }
+    }
+    for (const auto& r : c.resistors_) {
+        block(r.a);
+        block(r.b);
+    }
+    for (const auto& k : c.capacitors_) {
+        block(k.a);
+        block(k.b);
+    }
+    for (const auto& j : c.junctions_) {
+        block(j.a);
+        block(j.b);
+    }
+    // The node's current balance as terms of its voltage and parameters, or
+    // false when an element reads anything else.
+    auto make_solve = [&](int node, Solve& s) {
+        s.node = node;
+        double conductance = 0.0;
+        for (const int i : touching[static_cast<std::size_t>(node)]) {
+            const auto& e = els[static_cast<std::size_t>(i)];
+            const auto& it = c.items_[static_cast<std::size_t>(i)];
+            const int other = it.a == node ? it.b : it.a;
+            const double into = it.b == node ? 1.0 : -1.0; // the source's current enters its second node
+            SolveTerm term;
+            if (e.type == 'R') {
+                if (e.value == 0.0 || !fixed(other)) {
+                    return false;
+                }
+                term.kind = SolveTerm::Kind::conductance;
+                term.value = 1.0 / e.value;
+                term.other = base_of(other);
+                conductance += std::fabs(term.value);
+                if (term.other >= 0) {
+                    s.depends.push_back(term.other);
+                }
+            } else if (e.type == 'I') {
+                if (e.external || e.wave.kind != Waveform::Kind::dc) {
+                    return false;
+                }
+                term.kind = SolveTerm::Kind::current;
+                term.value = into * (e.wave.p.empty() ? 0.0 : e.wave.p[0]);
+            } else {
+                Expression x = c.exprs_[static_cast<std::size_t>(it.expr)];
+                if (!evaluable(x) || reads_time(x)) {
+                    return false;
+                }
+                std::string missing;
+                bind(x, &missing);
+                if (!missing.empty()) {
+                    return false;
+                }
+                for (std::size_t k = 0; k < x.nodes.size(); ++k) {
+                    const auto op = x.nodes[k].op;
+                    if (op == ExprNode::Op::current) {
+                        return false;
+                    }
+                    if (op != ExprNode::Op::voltage) {
+                        continue;
+                    }
+                    for (const Ref& r : {x.ref_a[k], x.ref_b[k]}) {
+                        if (r.kind == Ref::Kind::unknown && r.index != node) {
+                            return false;
+                        }
+                        if (r.kind == Ref::Kind::parameter) {
+                            s.depends.push_back(r.index);
+                        }
+                    }
+                }
+                auto program = compile_program(x);
+                if (!program.ok) {
+                    return false;
+                }
+                term.kind = SolveTerm::Kind::expression;
+                term.sign = into;
+                term.expr = static_cast<int>(c.solve_programs_.size());
+                c.solve_programs_.push_back(std::move(program));
+            }
+            s.terms.push_back(term);
+        }
+        std::sort(s.depends.begin(), s.depends.end());
+        s.depends.erase(std::unique(s.depends.begin(), s.depends.end()), s.depends.end());
+        return conductance > 0.0;
+    };
     for (bool changed = true; changed;) {
         changed = false;
+        // A node that only the parameters decide becomes one, once nothing
+        // else does (its B voltage sources may then become parameters too).
+        for (int node = 0; node < c.node_count; ++node) {
+            if (fixed(node) || !solvable[static_cast<std::size_t>(node)]
+                || touching[static_cast<std::size_t>(node)].empty()) {
+                continue;
+            }
+            Solve s;
+            const std::size_t programs = c.solve_programs_.size();
+            if (!make_solve(node, s)) {
+                c.solve_programs_.resize(programs);
+                continue;
+            }
+            Param p;
+            p.node = node;
+            p.element = touching[static_cast<std::size_t>(node)].front();
+            p.from = Param::From::solved;
+            p.solve = static_cast<int>(c.solves_.size());
+            c.solves_.push_back(std::move(s));
+            c.param_of_node_[static_cast<std::size_t>(node)] = static_cast<int>(c.params_.size());
+            c.params_.push_back(p);
+            changed = true;
+        }
         for (std::size_t i = 0; i < els.size(); ++i) {
             const auto& e = els[i];
             const auto& it = c.items_[i];
@@ -496,6 +652,20 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
     }
 
     // Behavioral sources: bind and classify with the final parameters.
+    std::vector<char> sampled(els.size(), 0);
+    for (const auto& name : c.deck_.sampled) {
+        bool found = false;
+        for (std::size_t i = 0; i < els.size(); ++i) {
+            if (els[i].type == 'B' && lower(els[i].name) == name) {
+                sampled[i] = 1;
+                found = true;
+            }
+        }
+        if (!found) {
+            c.errors.push_back("sampled source " + name + " is not a behavioral source of the deck");
+        }
+    }
+    std::vector<std::string> held_names;
     for (std::size_t i = 0; i < els.size(); ++i) {
         auto& it = c.items_[i];
         if (it.type != 'B') {
@@ -509,6 +679,46 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
             continue;
         }
         classify(x, {options.tanh_ramp});
+        const auto kind = x.kind[static_cast<std::size_t>(x.root)];
+        const bool exact = kind == Expression::Kind::constant
+                        || (kind == Expression::Kind::affine && x.slots == 0);
+        if (sampled[i] && !exact) {
+            // A sampled source (E-14 phase 3): a time source whose pieces
+            // the engine computes from the state, outside the matrix.
+            if (!evaluable(x)) {
+                c.unsupported.push_back({els[i].name, "sampled source with a function the engine does not know"});
+                continue;
+            }
+            if (reads_time(x)) {
+                c.unsupported.push_back({els[i].name, "sampled source that reads the time"});
+                continue;
+            }
+            HeldSource h;
+            h.program = compile_program(x);
+            if (!h.program.ok) {
+                c.unsupported.push_back({els[i].name, "sampled source with a function the engine does not know"});
+                continue;
+            }
+            h.element = static_cast<int>(i);
+            h.voltage = els[i].voltage;
+            h.a = it.a;
+            h.b = it.b;
+            h.steps = discontinuous(x);
+            for (std::size_t k = 0; k < x.nodes.size(); ++k) {
+                for (const Ref& r : {x.ref_a[k], x.ref_b[k]}) {
+                    if (r.kind == Ref::Kind::unknown) {
+                        h.unknowns.push_back(r.index);
+                    }
+                }
+            }
+            std::sort(h.unknowns.begin(), h.unknowns.end());
+            h.unknowns.erase(std::unique(h.unknowns.begin(), h.unknowns.end()), h.unknowns.end());
+            x.slots = 0;
+            it.held = static_cast<int>(c.held.size());
+            c.held.push_back(std::move(h));
+            held_names.push_back(els[i].name);
+            continue;
+        }
         if (x.kind[static_cast<std::size_t>(x.root)] == Expression::Kind::unsupported) {
             for (const auto& why : x.problems) {
                 c.unsupported.push_back({els[i].name, why});
@@ -522,6 +732,63 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
         for (int s = 0; s < x.slots; ++s) {
             c.slots.push_back({static_cast<int>(i), 2, s});
         }
+    }
+    // Sampled sources in an order in which a voltage source comes before the
+    // sources that read its nodes (a cycle keeps the deck's order).
+    if (!c.held.empty()) {
+        const std::size_t count = c.held.size();
+        auto reads = [&](const HeldSource& reader, const HeldSource& source) {
+            if (!source.voltage || &reader == &source) {
+                return false;
+            }
+            return std::any_of(reader.unknowns.begin(), reader.unknowns.end(),
+                               [&](int u) { return u >= 0 && (u == source.a || u == source.b); });
+        };
+        std::vector<char> placed(count, 0);
+        std::vector<HeldSource> order;
+        order.reserve(count);
+        while (order.size() < count) {
+            bool progress = false;
+            for (std::size_t k = 0; k < count; ++k) {
+                if (placed[k]) {
+                    continue;
+                }
+                bool ready = true;
+                for (std::size_t j = 0; j < count && ready; ++j) {
+                    ready = placed[j] || j == k || !reads(c.held[k], c.held[j]);
+                }
+                if (ready) {
+                    placed[k] = 1;
+                    order.push_back(c.held[k]);
+                    progress = true;
+                }
+            }
+            if (!progress) {
+                for (std::size_t k = 0; k < count; ++k) {
+                    if (!placed[k]) {
+                        placed[k] = 1;
+                        order.push_back(c.held[k]);
+                        break;
+                    }
+                }
+            }
+        }
+        c.held = std::move(order);
+        for (std::size_t k = 0; k < count; ++k) {
+            c.items_[static_cast<std::size_t>(c.held[k].element)].held = static_cast<int>(k);
+        }
+        std::string note;
+        const std::size_t shown = std::min<std::size_t>(held_names.size(), 4);
+        for (std::size_t k = 0; k < shown; ++k) {
+            note += (k ? ", " : "") + held_names[k];
+        }
+        if (held_names.size() > shown) {
+            note += " and " + std::to_string(held_names.size() - shown) + " more";
+        }
+        char step[64];
+        std::snprintf(step, sizeof step, "%g", options.hold_step * 1e6);
+        c.approximations.push_back(note + ": sampled at every event and at least every " + step
+                                   + " \xC2\xB5s, a straight line (value and slope) in between");
     }
 
     // Other elements.
@@ -631,6 +898,27 @@ Circuit Circuit::compile(const Deck& deck, const CircuitOptions& options)
         default:
             break;
         }
+    }
+
+    // The sampled sources' columns in b.
+    for (std::size_t k = 0; k < c.held.size(); ++k) {
+        auto& h = c.held[k];
+        const auto& it = c.items_[static_cast<std::size_t>(h.element)];
+        TimeSource ts;
+        ts.element = h.element;
+        ts.held = static_cast<int>(k);
+        if (h.voltage) {
+            ts.column = {{it.branch, 1.0}};
+        } else {
+            if (it.a >= 0) {
+                ts.column.emplace_back(it.a, -1.0);
+            }
+            if (it.b >= 0) {
+                ts.column.emplace_back(it.b, 1.0);
+            }
+        }
+        h.source = static_cast<int>(c.time_sources.size());
+        c.time_sources.push_back(std::move(ts));
     }
 
     // Static matrices.
@@ -809,10 +1097,114 @@ void Circuit::evaluate_parameters(const std::vector<double>& input_values, std::
             v = l.c;
             break;
         }
+        case Param::From::solved:
+            v = solve_node(p.solve, out);
+            break;
         }
         const double base = p.base < 0 ? 0.0 : out[static_cast<std::size_t>(p.base)];
         out[k] = base + p.sign * v;
     }
+}
+
+double Circuit::solve_node(int k, const std::vector<double>& params) const
+{
+    const auto& s = solves_[static_cast<std::size_t>(k)];
+    if (solve_seen_.size() != solves_.size()) {
+        solve_seen_.assign(solves_.size(), {});
+        solve_root_.assign(solves_.size(), std::numeric_limits<double>::quiet_NaN());
+        solve_x_ = Eigen::VectorXd::Zero(std::max(node_count, 1));
+        solve_dx_ = Eigen::VectorXd::Zero(std::max(node_count, 1));
+    }
+    // The parameters it reads as before: the same root.
+    auto& seen = solve_seen_[static_cast<std::size_t>(k)];
+    bool same = seen.size() == s.depends.size();
+    for (std::size_t j = 0; j < s.depends.size() && same; ++j) {
+        same = seen[j] == params[static_cast<std::size_t>(s.depends[j])];
+    }
+    double& root = solve_root_[static_cast<std::size_t>(k)];
+    if (same && !std::isnan(root)) {
+        return root;
+    }
+    seen.resize(s.depends.size());
+    for (std::size_t j = 0; j < s.depends.size(); ++j) {
+        seen[j] = params[static_cast<std::size_t>(s.depends[j])];
+    }
+    // The current into the node at the voltage v.
+    double conductance = 0.0;
+    double driven = 0.0; // the resistors' and DC sources' current at v = 0
+    for (const auto& t : s.terms) {
+        if (t.kind == SolveTerm::Kind::conductance) {
+            conductance += t.value;
+            driven += t.value * (t.other < 0 ? 0.0 : params[static_cast<std::size_t>(t.other)]);
+        } else if (t.kind == SolveTerm::Kind::current) {
+            driven += t.value;
+        }
+    }
+    // The current into the node at v and its derivative.
+    auto f = [&](double v, double& slope) {
+        double sum = driven - conductance * v;
+        slope = -conductance;
+        solve_x_(s.node) = v;
+        solve_dx_(s.node) = 1.0;
+        for (const auto& t : s.terms) {
+            if (t.kind == SolveTerm::Kind::expression) {
+                double d = 0.0;
+                sum += t.sign * run_program(solve_programs_[static_cast<std::size_t>(t.expr)], params, solve_x_.data(),
+                                            solve_dx_.data(), &d);
+                slope += t.sign * d;
+            }
+        }
+        return sum;
+    };
+    // Newton, kept inside the bracket once there is one (bisection when a
+    // step leaves it). Every element is passive in the usual case (the
+    // current falls as v rises), but nothing here needs it.
+    double v = std::isfinite(root) ? root : 0.0;
+    double slope = 0.0;
+    double fv = f(v, slope);
+    double pos = std::numeric_limits<double>::quiet_NaN(); // a voltage with f > 0
+    double neg = std::numeric_limits<double>::quiet_NaN(); // one with f < 0
+    for (int iteration = 0; iteration < 100 && fv != 0.0 && std::isfinite(fv); ++iteration) {
+        (fv > 0.0 ? pos : neg) = v;
+        double next = slope != 0.0 && std::isfinite(slope) ? v - fv / slope : v + fv / conductance;
+        const bool bracket = std::isfinite(pos) && std::isfinite(neg);
+        if (bracket) {
+            const double lo = std::min(pos, neg);
+            const double hi = std::max(pos, neg);
+            if (!(next > lo && next < hi)) {
+                next = 0.5 * (lo + hi);
+            }
+            if (hi - lo <= 4e-16 * (1.0 + std::fabs(v))) {
+                break;
+            }
+        }
+        const double step = next - v;
+        v = next;
+        fv = f(v, slope);
+        if (std::fabs(step) <= 1e-15 * (1.0 + std::fabs(v))) {
+            break;
+        }
+    }
+    root = std::isfinite(v) ? v : 0.0;
+    return root;
+}
+
+double Circuit::held_value(int k, const std::vector<double>& params, Eigen::VectorXd& x, Eigen::VectorXd& dx,
+                           double& slope) const
+{
+    const auto& h = held[static_cast<std::size_t>(k)];
+    const double v = run_program(h.program, params, x.data(), dx.data(), &slope);
+    if (h.voltage) {
+        // The source's own node at its exact value, for the sources after it.
+        if (h.a >= 0) {
+            x(h.a) = (h.b >= 0 ? x(h.b) : 0.0) + v;
+            dx(h.a) = (h.b >= 0 ? dx(h.b) : 0.0) + slope;
+        } else if (h.b >= 0) {
+            x(h.b) = -v;
+            dx(h.b) = -slope;
+        }
+    }
+    return v;
 }
 
 std::vector<int> Circuit::initial_modes() const
@@ -865,6 +1257,9 @@ bool Circuit::linearize(const std::vector<int>& modes, const std::vector<double>
     for (std::size_t i = 0; i < items_.size(); ++i) {
         const auto& it = items_[i];
         if (it.type == 'B' && it.expr >= 0) {
+            if (it.held >= 0) {
+                continue; // a time source of the engine
+            }
             const auto& x = exprs_[static_cast<std::size_t>(it.expr)];
             if (x.kind.empty() || x.kind[static_cast<std::size_t>(x.root)] == Expression::Kind::unsupported) {
                 continue;
@@ -956,7 +1351,7 @@ Eigen::MatrixXd Circuit::matrix(const std::vector<int>& modes, const Linear& lin
                 add(A, n, it.ctl[3], -p[1]);
             }
             continue;
-        } else if (it.type == 'B' && it.expr >= 0) {
+        } else if (it.type == 'B' && it.expr >= 0 && it.held < 0) {
             for (const auto& [j, a] : lin.b_lin[i].terms) {
                 if (it.branch >= 0) {
                     add(A, it.branch, j, -a);
@@ -1015,6 +1410,9 @@ void Circuit::rhs_static(const std::vector<int>& modes, const Linear& lin, const
             }
             break;
         case 'B':
+            if (it.held >= 0) {
+                break;
+            }
             if (it.branch >= 0) {
                 add(b, it.branch, lin.b_lin[i].c);
             } else {
@@ -1034,6 +1432,64 @@ void Circuit::rhs_static(const std::vector<int>& modes, const Linear& lin, const
     for (std::size_t k = 0; k < inputs.size(); ++k) {
         add(b, inputs[k].branch, input_values[k]);
     }
+}
+
+std::vector<int> Circuit::b_support() const
+{
+    // Every row rhs_static writes, whatever the value, and the time sources'.
+    std::vector<int> rows;
+    for (std::size_t i = 0; i < items_.size(); ++i) {
+        const auto& it = items_[i];
+        const auto& e = deck_.elements[i];
+        switch (it.type) {
+        case 'V':
+            if (!e.external && e.wave.kind == Waveform::Kind::dc) {
+                rows.push_back(it.branch);
+            }
+            break;
+        case 'I':
+            if (e.wave.kind == Waveform::Kind::dc) {
+                rows.insert(rows.end(), {it.a, it.b});
+            }
+            break;
+        case 'Q':
+        case 'M':
+            if (it.mesh >= 0 && it.first_slot >= 0) {
+                const auto& mesh = meshes_[static_cast<std::size_t>(it.mesh)];
+                for (int k = 0; k < mesh.currents; ++k) {
+                    rows.push_back(it.term[static_cast<std::size_t>(k)]);
+                }
+            }
+            break;
+        case 'B':
+            if (it.held >= 0) {
+                break;
+            }
+            if (it.branch >= 0) {
+                rows.push_back(it.branch);
+            } else {
+                rows.insert(rows.end(), {it.a, it.b});
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    for (const auto& j : junctions_) {
+        rows.insert(rows.end(), {j.a, j.b});
+    }
+    for (const auto& input : inputs) {
+        rows.push_back(input.branch);
+    }
+    for (const auto& source : time_sources) {
+        for (const auto& [row, weight] : source.column) {
+            rows.push_back(row);
+        }
+    }
+    std::erase_if(rows, [](int row) { return row < 0; });
+    std::sort(rows.begin(), rows.end());
+    rows.erase(std::unique(rows.begin(), rows.end()), rows.end());
+    return rows;
 }
 
 SourcePiece Circuit::piece(const TimeSource& source, double t) const

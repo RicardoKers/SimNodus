@@ -449,8 +449,9 @@ runs and projects until it is turned off, and it changes only while no
 simulation runs.
 
 - It solves circuits of resistors, capacitors, inductors, sources,
-  switches, diodes, LEDs, bipolar transistors and MOSFETs, and subcircuits
-  made of these (a vendor's Darlington array), with or without a
+  switches, diodes, LEDs, bipolar transistors and MOSFETs, subcircuits
+  made of these (a vendor's Darlington array), and the motors (DC,
+  steppers, BLDC and PMSM) with their drivers, with or without a
   microcontroller board, in both modes. A circuit with parts it cannot solve
   yet (most integrated circuits, the sensors) runs on ngspice as before.
 - In interactive runs, the logic parts run on it as digital elements: the
@@ -469,8 +470,10 @@ simulation runs.
   ngspice* with the parts the event engine cannot run. While it runs, the
   status bar shows *Interactive, event engine, experimental*.
 - The circuit is one continuous solution, without segments, with points on
-  the maximum time step and on both sides of every input change (a firmware
-  edge, a switch, a button). Microcontroller edges are always exact, so
+  the maximum time step, on both sides of every input change (a firmware
+  edge, a switch, a button) and of every switching instant (a diode that
+  starts to conduct), and where a fast step has settled, so that a step
+  is drawn as a step. Microcontroller edges are always exact, so
   *Exact microcontroller edges* shows on and locked in the settings while
   the option is on; the project keeps its own setting for ngspice.
 - Diodes and LEDs are straight segments, an approximation listed in
@@ -480,6 +483,15 @@ simulation runs.
   zero-bias values and its transit times are left out. In an amplifier this
   is a teaching approximation: the gain agrees within about 1 %, the
   distortion only in its order of magnitude.
+- A motor's back-EMF, torque, load and Hall sensors depend on its speed
+  and angle, which change slowly against its currents: they are computed
+  exactly at every switching instant and at least every 20 µs, and follow a
+  straight line in between. Messages lists them: *B_M1_eu, ...: sampled at
+  every event and at least every 20 µs, a straight line (value and slope)
+  in between*. On the motor examples the speed and the phase currents agree
+  with ngspice within about 0.6 %; over seconds the rotor's angle drifts a
+  little from ngspice's, as ngspice's own runs do at two time-step
+  settings.
 - It is experimental: it was measured against ngspice on a set of test
   circuits (experiment E-13), not on every circuit. Where a result matters,
   turn the option off and compare with ngspice.

@@ -40,6 +40,10 @@ namespace simnodus::analog {
 struct CircuitOptions {
     bool tanh_ramp = false;      // the optional saturated ramp for tanh of an unknown
     double default_rise = -1.0;  // PULSE rise/fall when 0: ngspice uses the .tran step; < 0 takes the deck's
+    // Sampled sources (E-14 phase 3): evaluated at every event and input
+    // change and at least every `hold_step` (s); one that steps, also where
+    // its straight lines predict the step.
+    double hold_step = 20e-6;
 };
 
 // A piecewise-linear diode characteristic i(v) of the terminal voltage
@@ -88,11 +92,29 @@ struct Guard {
     int next = 0;  // its state on crossing
 };
 
-// One independent source with a time function (PULSE, SIN, PWL).
+// One independent source with a time function (PULSE, SIN, PWL), or a sampled
+// behavioral source (held >= 0), whose pieces the engine computes.
 struct TimeSource {
     int element = 0;
     std::vector<std::pair<int, double>> column; // where its value enters b
     Waveform wave;
+    int held = -1; // index into Circuit::held
+};
+
+// A sampled behavioral source (E-14 phase 3, way 1, "slow states as
+// inputs"): a source of a part's mechanics that the deck names in a
+// "* sampled" line. The engine evaluates its exact expression at fixed
+// instants and holds it as a straight line between them (its value and its
+// slope there), so within an interval it is a known source and the circuit
+// stays linear. Error of the order of the square of the interval.
+struct HeldSource {
+    int element = 0;
+    int source = 0;            // its TimeSource
+    bool voltage = false;      // V= (a branch) or I=
+    int a = -1, b = -1;        // its nodes
+    bool steps = false;        // discontinuous (floor, comparisons): held flat, no slope
+    std::vector<int> unknowns; // the unknowns its expression reads
+    Program program;           // its expression, compiled
 };
 
 // The part of a time function between two breakpoints, relative to t0:
@@ -162,9 +184,22 @@ public:
     // b without the time sources (DC, inputs, diode offsets, B constants).
     void rhs_static(const std::vector<int>& modes, const Linear& lin, const std::vector<double>& input_values,
                     Eigen::VectorXd& b) const;
+    // The rows of b that rhs_static or a time source can make nonzero, for
+    // any modes and inputs (sorted): the only columns of b a topology needs.
+    std::vector<int> b_support() const;
 
     std::vector<TimeSource> time_sources;
     SourcePiece piece(const TimeSource& source, double t) const;
+
+    // Sampled sources, in an order in which a voltage source comes before the
+    // sources that read its node. held_value() evaluates one at the state x
+    // (node voltages and branch currents) with its derivative along dx (the
+    // state's), the sampled voltage sources before it in this order taken at
+    // their exact value and slope instead of their node's: x and dx are
+    // updated in place for the source's own node.
+    std::vector<HeldSource> held;
+    double held_value(int k, const std::vector<double>& params, Eigen::VectorXd& x, Eigen::VectorXd& dx,
+                      double& slope) const;
 
     // Initial charges and fluxes E x0: capacitor voltages and inductor
     // currents from IC=, node voltages from .ic, everything else zero (UIC).
@@ -177,6 +212,7 @@ public:
     std::vector<std::pair<int, int>> capacitor_edges() const;
 
     const Deck& deck() const { return deck_; }
+    const CircuitOptions& options() const { return options_; }
     const std::vector<DiodeFit>& diode_fits() const { return fits_; }
     const std::vector<Mesh>& meshes() const { return meshes_; }
     int fit_of(int element) const; // index in diode_fits(), -1 if not a diode
@@ -201,6 +237,7 @@ public:
         int mesh = -1;
         std::array<int, 4> ctl{-1, -1, -1, -1};
         std::array<int, 3> term{-1, -1, -1};
+        int held = -1; // B: index into `held` when sampled
     };
     const std::vector<Item>& items() const { return items_; }
 
@@ -236,12 +273,37 @@ private:
         int base = -1;          // parameter it is relative to (-1: ground)
         int element = 0;        // the source fixing it
         double sign = 1.0;
-        enum class From { dc, input, expression } from = From::dc;
+        enum class From { dc, input, expression, solved } from = From::dc;
         double dc = 0.0;
         int input = -1;
         int expr = -1;
+        int solve = -1;         // solved: index into solves_
     };
     std::vector<Param> params_;
+    // A node whose every current path leads to ground or to parameter nodes
+    // through resistors, DC current sources and behavioral current sources of
+    // its own voltage and parameters (a board pin's driver and the loads of
+    // the inputs it drives): the parameters alone decide its voltage, the root
+    // of its current balance (E-14 phase 3).
+    struct SolveTerm {
+        enum class Kind { conductance, current, expression } kind = Kind::conductance;
+        double value = 0.0; // conductance, or DC current into the node
+        int other = -1;     // conductance: the parameter at its other end (-1: ground)
+        int expr = -1;      // expression: a current into the node times `sign`
+        double sign = 1.0;
+    };
+    struct Solve {
+        int node = 0;
+        std::vector<SolveTerm> terms;
+        std::vector<int> depends; // parameters it reads
+    };
+    std::vector<Solve> solves_;
+    std::vector<Program> solve_programs_; // bound with the solved node as an unknown
+    // The last solution of each solve with the parameters it was found for.
+    mutable std::vector<std::vector<double>> solve_seen_;
+    mutable std::vector<double> solve_root_;
+    mutable Eigen::VectorXd solve_x_, solve_dx_;
+    double solve_node(int k, const std::vector<double>& params) const;
     std::vector<int> param_of_node_; // node -> parameter or -1
     std::map<std::string, int, std::less<>> unknown_index_;
     std::map<std::string, int, std::less<>> node_map_;

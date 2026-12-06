@@ -135,12 +135,26 @@ EventEngine::EventEngine(Circuit circuit, const EngineOptions& options) : c_(std
         }
     }
     st_ = make_structure(c_.E(), c_.node_count, caps, inductors);
+    st_.b_columns = c_.b_support();
     if (!st_.error.empty()) {
         error_ = st_.error;
     }
     for (const auto& in : c_.inputs) {
         inputs_.push_back(in.initial);
     }
+    for (const auto& h : c_.held) {
+        held_unknowns_.insert(held_unknowns_.end(), h.unknowns.begin(), h.unknowns.end());
+        // A sampled voltage source sets its own node from its other one.
+        if (h.voltage) {
+            for (const int node : {h.a, h.b}) {
+                if (node >= 0) {
+                    held_unknowns_.push_back(node);
+                }
+            }
+        }
+    }
+    std::sort(held_unknowns_.begin(), held_unknowns_.end());
+    held_unknowns_.erase(std::unique(held_unknowns_.begin(), held_unknowns_.end()), held_unknowns_.end());
 }
 
 const std::vector<int>& EventEngine::modes() const
@@ -459,6 +473,7 @@ void EventEngine::make_guard(GuardState& g, const Topology& T) const
 void EventEngine::refresh_watches()
 {
     clear_until_ = -1.0;
+    watch_topo_ = topo_;
     std::size_t count = 0;
     for (const auto& w : watches_) {
         count += w.enabled ? 1 : 0;
@@ -483,14 +498,10 @@ void EventEngine::refresh_watches()
 void EventEngine::watch_values(std::vector<double>& out) const
 {
     out.clear();
-    if (watch_guards_.empty()) {
-        return;
-    }
-    x_now(xw_);
     for (const auto& g : watch_guards_) {
         double v = g.c;
         for (const auto& [j, a] : g.terms) {
-            v += a * xw_(j);
+            v += a * x_at(j);
         }
         out.push_back(v);
     }
@@ -503,12 +514,11 @@ int EventEngine::jumped_watch(const std::vector<double>& before) const
     if (before.empty() || watch_guards_.size() != before.size()) {
         return -1;
     }
-    x_now(xw_);
     for (std::size_t k = 0; k < watch_guards_.size(); ++k) {
         const auto& g = watch_guards_[k];
         double v = g.c;
         for (const auto& [j, a] : g.terms) {
-            v += a * xw_(j);
+            v += a * x_at(j);
         }
         const double a = before[k];
         const bool crossed = g.direction > 0 ? (a <= 0.0 && v > 0.0)
@@ -568,7 +578,9 @@ void EventEngine::load(TrialPtr trial, const Eigen::VectorXd& y1)
         q_.resize(0);
         eta_.resize(0);
     }
-    refresh_watches();
+    if (topo_ != watch_topo_) {
+        refresh_watches(); // their guards depend only on the topology
+    }
 }
 
 void EventEngine::update_pieces(bool initial)
@@ -577,15 +589,26 @@ void EventEngine::update_pieces(bool initial)
     if (initial) {
         pieces_.clear();
         for (const auto& src : c_.time_sources) {
-            pieces_.push_back(c_.piece(src, t_));
+            SourcePiece p;
+            p.next = kInf; // a sampled source: set once the state is known
+            pieces_.push_back(src.held >= 0 ? p : c_.piece(src, t_));
         }
     } else {
         const double eps = 1e-15 + 1e-13 * std::fabs(t_);
+        bool hold = false;
         for (std::size_t k = 0; k < pieces_.size(); ++k) {
             if (pieces_[k].next <= t_ + eps) {
+                if (c_.time_sources[k].held >= 0) {
+                    hold = true;
+                    continue;
+                }
                 pieces_[k] = c_.piece(c_.time_sources[k], t_);
                 changed = true;
             }
+        }
+        if (hold && topo_) {
+            refresh_held();
+            changed = true;
         }
     }
     next_break_ = kInf;
@@ -604,9 +627,103 @@ void EventEngine::update_pieces(bool initial)
         return;
     }
     // The sources changed at a breakpoint: reload the forcing (a step jumps b).
-    current_y1(y1_);
-    load(cur_, y1_);
+    if (topo_->k == 0) {
+        // No constraint to project the state onto: only the forcing changes
+        // (as for an input on the same topology).
+        load_b();
+        refresh_forcing();
+        refresh_fast();
+    } else {
+        current_y1(y1_);
+        load(cur_, y1_);
+    }
     settle();
+}
+
+void EventEngine::refresh_held()
+{
+    if (c_.held.empty() || !topo_) {
+        return;
+    }
+    // The state and the slopes of what the sources read; each source's value
+    // and its derivative along the trajectory, the sampled voltage sources
+    // before it taken at their exact value and slope.
+    held_state();
+    const auto& held = c_.held;
+    const double step = std::max(c_.options().hold_step, 1e-12);
+    for (std::size_t k = 0; k < held.size(); ++k) {
+        double d = 0.0;
+        const double v = c_.held_value(static_cast<int>(k), params_, hx_, hd_, d);
+        auto& p = pieces_[static_cast<std::size_t>(held[k].source)];
+        p = SourcePiece{};
+        p.p0 = v;
+        p.p1 = held[k].steps ? 0.0 : d;
+        if (!std::isfinite(p.p0)) {
+            const auto& name = c_.deck().elements[static_cast<std::size_t>(held[k].element)].name;
+            char when[64];
+            std::snprintf(when, sizeof when, "%.12g", t_);
+            error_ = name + ": the sampled source's value is not finite at t = " + when + " s";
+            p.p0 = 0.0;
+        }
+        if (!std::isfinite(p.p1)) {
+            p.p1 = 0.0;
+        }
+    }
+    // A source that steps (a comparison, floor) changes where what it reads,
+    // following the same straight lines, crosses its threshold: the next
+    // sampling is there instead of up to a step late.
+    double next = step;
+    for (std::size_t k = 0; k < held.size(); ++k) {
+        const auto& h = held[k];
+        if (!h.steps) {
+            continue;
+        }
+        const double v0 = pieces_[static_cast<std::size_t>(h.source)].p0;
+        auto at = [&](double tau) {
+            for (const int j : h.unknowns) {
+                hxt_(j) = hx_(j) + tau * hd_(j);
+            }
+            return run_program(h.program, params_, hxt_.data(), nullptr, nullptr);
+        };
+        double hi = next;
+        if (at(hi) == v0) {
+            continue;
+        }
+        double lo = 0.0;
+        while (hi - lo > 1e-6 * step) {
+            const double mid = 0.5 * (lo + hi);
+            (at(mid) == v0 ? lo : hi) = mid;
+        }
+        next = std::max(hi, 1e-4 * step);
+    }
+    for (const auto& h : held) {
+        pieces_[static_cast<std::size_t>(h.source)].next = t_ + next;
+    }
+    next_break_ = kInf;
+    for (const auto& p : pieces_) {
+        next_break_ = std::min(next_break_, p.next);
+    }
+}
+
+bool EventEngine::resample_held()
+{
+    if (c_.held.empty()) {
+        return true;
+    }
+    refresh_held();
+    if (!ok()) {
+        return false;
+    }
+    if (topo_->k == 0) {
+        // Only the forcing changes (as for an input on the same topology).
+        load_b();
+        refresh_forcing();
+        refresh_fast();
+    } else {
+        current_y1(y1_);
+        load(cur_, y1_);
+    }
+    return settle();
 }
 
 bool EventEngine::start(const std::vector<double>* node_voltages)
@@ -626,7 +743,7 @@ bool EventEngine::start(const std::vector<double>* node_voltages)
         return false;
     }
     load(std::move(t), y1_);
-    if (!settle()) {
+    if (!settle() || !resample_held()) {
         return false;
     }
     sample_index_ = 0;
@@ -791,7 +908,62 @@ bool EventEngine::set_inputs(std::span<const std::pair<int, double>> changes)
     } else {
         load(std::move(t), y1_);
     }
-    return settle();
+    if (!settle() || !resample_held()) {
+        return false;
+    }
+    arm_settle();
+    return true;
+}
+
+void EventEngine::arm_settle()
+{
+    next_settle_ = o_.event_samples && o_.settle_samples && sink_ && topo_->settle > 0.0 ? t_ + topo_->settle : kInf;
+}
+
+void EventEngine::emit_ahead(double tau)
+{
+    const auto& T = *topo_;
+    if (xout_.size() != T.n) {
+        xout_.setZero(T.n);
+    }
+    if (T.m > 0) {
+        if (T.modal) {
+            modal_at(tau, qahead_);
+        } else {
+            fallback_at(tau, eta_ahead_, nullptr, nullptr);
+        }
+    }
+    auto value = [&](int j) {
+        double x = xb0_(j) + (slopes_ ? xb1_(j) * tau : 0.0);
+        if (T.m > 0) {
+            if (T.modal) {
+                double s = 0.0;
+                for (int i = 0; i < T.m; ++i) {
+                    const int w = T.weight[static_cast<std::size_t>(i)];
+                    if (w != 0) {
+                        s += w * (T.Wx(j, i) * qahead_(i)).real();
+                    }
+                }
+                x += s;
+            } else {
+                x += T.Px.row(j).dot(eta_ahead_);
+            }
+        }
+        for (const auto& sn : sines_) {
+            x += ((sn.ps(j) + sn.s * sn.pds(j)) * (sn.a * std::exp(sn.s * tau))).imag();
+        }
+        return x;
+    };
+    if (sink_unknowns_.empty()) {
+        for (int j = 0; j < T.n; ++j) {
+            xout_(j) = value(j);
+        }
+    } else {
+        for (const int j : sink_unknowns_) {
+            xout_(j) = value(j);
+        }
+    }
+    sink_(t_ + tau, xout_, false);
 }
 
 int EventEngine::add_watch(std::vector<std::pair<int, double>> terms, double c, int direction)
@@ -1366,6 +1538,76 @@ void EventEngine::move_origin(double tau)
     ++stats_.steps;
 }
 
+void EventEngine::held_state()
+{
+    // Only the entries the sources read (the rest is not used).
+    const int n = topo_->n;
+    if (hx_.size() != n) {
+        hx_.setZero(n);
+        hd_.setZero(n);
+        hxt_.setZero(n);
+    }
+    const auto& T = *topo_;
+    if (T.m == 0 || !T.modal) {
+        for (const int j : held_unknowns_) {
+            hx_(j) = x_at(j);
+            hd_(j) = slope(j);
+        }
+        return;
+    }
+    // slope(j) for each, with the modes' derivatives computed once.
+    ha1_.resize(T.m);
+    for (int i = 0; i < T.m; ++i) {
+        cd a2;
+        ha1_(i) = 0.0;
+        if (T.weight[static_cast<std::size_t>(i)] != 0) {
+            mode_value(i, 0.0, &ha1_(i), &a2);
+        }
+    }
+    for (const int j : held_unknowns_) {
+        hx_(j) = x_at(j);
+        double d1 = 0.0;
+        for (int i = 0; i < T.m; ++i) {
+            const double f = T.weight[static_cast<std::size_t>(i)];
+            const cd w = T.Wx(j, i);
+            if (f == 0.0 || w == 0.0) {
+                continue;
+            }
+            d1 += f * (w * ha1_(i)).real();
+        }
+        double a = 0.0;
+        double a1 = 0.0;
+        double a2 = 0.0;
+        xb_at(j, 0.0, a, a1, a2);
+        hd_(j) = d1 + a1;
+    }
+}
+
+double EventEngine::x_at(int j) const
+{
+    // One entry of x_now, with the same arithmetic (the same value).
+    const auto& T = *topo_;
+    double x = xb0_(j);
+    if (T.m > 0) {
+        if (T.modal) {
+            double s = 0.0;
+            for (int i = 0; i < T.m; ++i) {
+                const int w = T.weight[static_cast<std::size_t>(i)];
+                if (w != 0) {
+                    s += w * (T.Wx(j, i) * q_(i)).real();
+                }
+            }
+            x += s;
+        } else {
+            x += T.Px.row(j).dot(eta_);
+        }
+    }
+    for (const auto& sn : sines_) {
+        x += ((sn.ps(j) + sn.s * sn.pds(j)) * sn.a).imag();
+    }
+    return x;
+}
+
 void EventEngine::x_now(Eigen::VectorXd& x) const
 {
     const auto& T = *topo_;
@@ -1398,44 +1640,51 @@ void EventEngine::state(Eigen::VectorXd& x) const
     x_now(x);
 }
 
+void EventEngine::state(Eigen::VectorXd& x, std::span<const int> unknowns) const
+{
+    if (x.size() != topo_->n) {
+        x.setZero(topo_->n);
+    }
+    for (const int j : unknowns) {
+        x(j) = x_at(j);
+    }
+}
+
 double EventEngine::value(int j) const
 {
-    const auto& T = *topo_;
-    double v = xb0_(j);
-    if (T.m > 0) {
-        if (T.modal) {
-            for (int i = 0; i < T.m; ++i) {
-                const int w = T.weight[static_cast<std::size_t>(i)];
-                if (w != 0) {
-                    v += w * (T.Wx(j, i) * q_(i)).real();
-                }
-            }
-        } else {
-            v += T.Px.row(j).dot(eta_);
-        }
-    }
-    for (const auto& sn : sines_) {
-        v += ((sn.ps(j) + sn.s * sn.pds(j)) * sn.a).imag();
-    }
-    return v;
+    return x_at(j);
 }
 
 double EventEngine::slope(int j) const
 {
-    GuardState g;
-    g.terms = {{j, 1.0}};
+    // guard_at's first derivative for the guard x(j), without building one.
     const auto& T = *topo_;
+    double d1 = 0.0;
     if (T.m > 0) {
         if (T.modal) {
-            g.gamma = T.Wx.row(j).transpose();
+            for (int i = 0; i < T.m; ++i) {
+                const double f = T.weight[static_cast<std::size_t>(i)];
+                const cd w = T.Wx(j, i);
+                if (f == 0.0 || w == 0.0) {
+                    continue;
+                }
+                cd a1;
+                cd a2;
+                mode_value(i, 0.0, &a1, &a2);
+                d1 += f * (w * a1).real();
+            }
         } else {
-            g.gamma_real = T.Px.row(j).transpose();
+            Eigen::VectorXd e;
+            Eigen::VectorXd e1;
+            fallback_at(0.0, e, &e1, nullptr);
+            d1 += T.Px.row(j).dot(e1);
         }
     }
-    double v = 0.0;
-    double v1 = 0.0;
-    guard_at(g, 0.0, v, &v1, nullptr);
-    return v1;
+    double a = 0.0;
+    double a1 = 0.0;
+    double a2 = 0.0;
+    xb_at(j, 0.0, a, a1, a2);
+    return d1 + a1;
 }
 
 void EventEngine::emit(bool event)
@@ -1443,7 +1692,11 @@ void EventEngine::emit(bool event)
     if (!sink_) {
         return;
     }
-    x_now(xout_);
+    if (sink_unknowns_.empty()) {
+        x_now(xout_);
+    } else {
+        state(xout_, sink_unknowns_);
+    }
     sink_(t_, xout_, event);
 }
 
@@ -1510,6 +1763,12 @@ EventEngine::Stop EventEngine::advance(double t_end)
                 best = H;
             }
         }
+        if (next_settle_ - t_ <= (hit ? best : H)) {
+            // The fast modes have settled within this interval: a sample
+            // there, on the same flow (the interval is not cut).
+            emit_ahead(std::max(0.0, next_settle_ - t_));
+            next_settle_ = kInf;
+        }
         if (!hit) {
             move_origin(H);
             t_ = std::max(t_, target);
@@ -1558,10 +1817,11 @@ EventEngine::Stop EventEngine::advance(double t_end)
                 return stop;
             }
             load(std::move(t), y1_);
-            if (!settle()) {
+            if (!settle() || !resample_held()) {
                 stop.kind = Stop::Kind::error;
                 return stop;
             }
+            arm_settle();
             ++stats_.events;
             if (o_.event_samples) {
                 emit(true);
@@ -1626,6 +1886,7 @@ bool EventEngine::replace_circuit(Circuit circuit)
         return false;
     }
     fresh.sink_ = sink_;
+    fresh.sink_unknowns_ = sink_unknowns_;
     for (std::size_t k = 0; k < fresh.c_.inputs.size(); ++k) {
         auto it = inputs.find(fresh.c_.inputs[k].name);
         if (it != inputs.end()) {
@@ -1651,7 +1912,7 @@ bool EventEngine::replace_circuit(Circuit circuit)
         return false;
     }
     load(std::move(tr), y1_);
-    if (!settle()) {
+    if (!settle() || !resample_held()) {
         return false;
     }
     sample_index_ = o_.output_step > 0.0 ? static_cast<long long>(std::floor(t / o_.output_step)) + 1 : 0;
