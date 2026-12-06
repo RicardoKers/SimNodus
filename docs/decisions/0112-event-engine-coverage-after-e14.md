@@ -115,7 +115,9 @@ of segments in that voltage, and the Hall and inductive sensors' latch
 change (library key `settled`), which makes their outputs' products a
 parameter times a function of one voltage. Gate G14c: G14c.1 met on 22,
 43 and 63, and on 36 except its LED's cathode at rest, 33 % of full scale
-by the LEDs' fit at nanoamperes, (B)(6); G14c.2 met (3.2 to 13.5 times).
+by the LEDs' fit at nanoamperes, (B)(6), which the owner accepted on
+2026-12-06; G14c.2 met (3.2 to 13.5 times). Merged at the owner's word on
+2026-12-06 (pull request #362).
 See the [results](../experiments/E-14-results.md#sn-326-de14-c1-way-2-in-one-dimension).
 
 Tasks SN-320..SN-324 and SN-326; experiment E-14.

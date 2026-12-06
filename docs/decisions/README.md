@@ -3,7 +3,7 @@
 ## Latest decisions (2026-10-14 rebuild)
 
 - [0112: The event engine after E-14: logic, transistors and motors in the experimental option](0112-event-engine-coverage-after-e14.md):
-  DE14 (E-14), accepted by the owner on 2026-12-06; phases 1-3 kept in the option, the default decided after the first term, way 2 in one dimension before the freeze (SN-326).
+  DE14 (E-14), accepted by the owner on 2026-12-06; phases 1-3 kept in the option, the default decided after the first term, way 2 in one dimension before the freeze (SN-326, merged 2026-12-06: 79 of the 81 examples on the engine).
 - [0111: SimNodus's own event-driven analog engine, as an experimental option](0111-own-event-driven-analog-engine.md):
   DE13 (E-13), accepted by the owner on 2026-12-03; the event engine behind `SIMNODUS_ANALOG_ENGINE=events`, exact edges by default with it, the GPU line stopped.
 - [0110: The STM32F407 on SimNodus's own emulator](0110-stm32f4-on-the-own-emulator.md):
