@@ -222,6 +222,10 @@ EventEngine::TrialPtr EventEngine::trial_for(const std::vector<int>& modes)
     memo_key_.clear();
     append_bytes(memo_key_, modes.data(), modes.size() * sizeof(int));
     append_bytes(memo_key_, inputs_.data(), inputs_.size() * sizeof(double));
+    // The settled nodes depend on the history too (SN-326).
+    for (const int p : c_.history_parameters()) {
+        append_bytes(memo_key_, &params_[static_cast<std::size_t>(p)], sizeof(double));
+    }
     const auto found = memo_.find(memo_key_);
     if (found != memo_.end()) {
         ++stats_.trial_hits;
@@ -734,6 +738,7 @@ bool EventEngine::start(const std::vector<double>* node_voltages)
     t_ = 0.0;
     events_here_ = 0;
     events_here_t_ = -1.0;
+    c_.reset_solves(node_voltages);
     c_.evaluate_parameters(inputs_, params_);
     update_pieces(true);
     const Eigen::VectorXd charge = c_.initial_charge(node_voltages);
@@ -858,10 +863,15 @@ bool EventEngine::set_inputs(std::span<const std::pair<int, double>> changes)
         inputs_[static_cast<std::size_t>(index)] = value;
     }
     c_.evaluate_parameters(inputs_, params_);
-    // The same change seen before from this trial: its result directly.
+    // The same change seen before from this trial: its result directly (the
+    // inputs and the settled nodes, which depend on the history too).
+    input_key_ = inputs_;
+    for (const int p : c_.history_parameters()) {
+        input_key_.push_back(params_[static_cast<std::size_t>(p)]);
+    }
     TrialPtr t;
     for (const auto& [values, to] : cur_->after_inputs) {
-        if (values == inputs_) {
+        if (values == input_key_) {
             t = to.lock();
             break;
         }
@@ -897,7 +907,7 @@ bool EventEngine::set_inputs(std::span<const std::pair<int, double>> changes)
         if (list.size() >= 8) {
             list.erase(list.begin());
         }
-        list.emplace_back(inputs_, t);
+        list.emplace_back(input_key_, t);
     }
     if (t->topo == topo_ && topo_->k == 0) {
         // Same topology: only the forcing changes.
@@ -1896,6 +1906,17 @@ bool EventEngine::replace_circuit(Circuit circuit)
     *this = std::move(fresh);
     watches_ = std::move(watches);
     t_ = t;
+    {
+        // The settled nodes go on from where they were (SN-326).
+        std::vector<double> nodes(static_cast<std::size_t>(c_.node_count), 0.0);
+        for (int j = 0; j < c_.node_count; ++j) {
+            const auto it = by_name.find(c_.names[static_cast<std::size_t>(j)]);
+            if (it != by_name.end()) {
+                nodes[static_cast<std::size_t>(j)] = it->second;
+            }
+        }
+        c_.reset_solves(&nodes);
+    }
     c_.evaluate_parameters(inputs_, params_);
     update_pieces(true);
     Eigen::VectorXd xn = Eigen::VectorXd::Zero(c_.size());

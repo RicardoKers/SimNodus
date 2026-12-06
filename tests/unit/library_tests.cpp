@@ -117,6 +117,21 @@ TEST_CASE("a part's sampled sources are behavioral sources of its template (E-14
     CHECK((d->sampled == std::vector<std::string>{"B_{ref}_load"}));
 }
 
+TEST_CASE("a part's settled nodes are internal nodes of its template (E-14 SN-326)")
+{
+    const std::string with_st = "\"spice\": [\"R_{ref} {node:1} st_{ref} {R}\", \"C_{ref}_st st_{ref} 0 1n\"]";
+    ComponentLibrary library;
+    // A name the template lacks, a prefix of a node, a pin's node: refused.
+    CHECK(library.add_from_json(with("\"spice\": [\"R_{ref} {node:1} {node:2} {R}\"]", with_st + ", \"settled\": [\"q_{ref}\"]")).has_value());
+    CHECK(library.add_from_json(with("\"spice\": [\"R_{ref} {node:1} {node:2} {R}\"]", with_st + ", \"settled\": [\"st_\"]")).has_value());
+    CHECK(library.add_from_json(with("\"spice\": [\"R_{ref} {node:1} {node:2} {R}\"]", with_st + ", \"settled\": [\"{node:1}\"]")).has_value());
+    CHECK(library.empty());
+    CHECK(!library.add_from_json(with("\"spice\": [\"R_{ref} {node:1} {node:2} {R}\"]", with_st + ", \"settled\": [\"st_{ref}\"]")));
+    const auto* d = library.find("t");
+    REQUIRE(d != nullptr);
+    CHECK((d->settled == std::vector<std::string>{"st_{ref}"}));
+}
+
 TEST_CASE("a missing library folder is reported")
 {
     ComponentLibrary library;

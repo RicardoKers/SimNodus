@@ -1,0 +1,2558 @@
+{
+ "note": "SN-326, gate G14c.1: each configuration against ngspice at a 1 us maximum step, per window between the scripted inputs (tools/compare_engines.json), 10000 points, in percent of the reference's full scale: mean_pct is the difference of the window's means, p95_pct and max_pct of the points' differences",
+ "examples": {
+  "22": {
+   "reference": "ngspice:ms=1e-6",
+   "windows": [
+    [
+     0.05,
+     0.3
+    ],
+    [
+     0.3,
+     0.6
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "signals": {
+    "V(N001)": {
+     "full_scale": 9.255516966618773,
+     "unit": "V",
+     "configs": {
+      "events": [
+       {
+        "window": [
+         0.05,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.6
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice": [
+       {
+        "window": [
+         0.05,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.6
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice:ms=2e-6": [
+       {
+        "window": [
+         0.05,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.6
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ]
+     }
+    },
+    "V(N002)": {
+     "full_scale": 13.551796508218027,
+     "unit": "V",
+     "configs": {
+      "events": [
+       {
+        "window": [
+         0.05,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.6
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice": [
+       {
+        "window": [
+         0.05,
+         0.3
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.6
+        ],
+        "mean_pct": 0.0091,
+        "p95_pct": 0.0,
+        "max_pct": 23.2806
+       },
+       {
+        "window": [
+         0.6,
+         1.0
+        ],
+        "mean_pct": -0.0101,
+        "p95_pct": 0.0,
+        "max_pct": 40.4815
+       }
+      ],
+      "ngspice:ms=2e-6": [
+       {
+        "window": [
+         0.05,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.6
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         1.0
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ]
+     }
+    },
+    "V(N004)": {
+     "full_scale": 2.5082785471430453,
+     "unit": "V",
+     "configs": {
+      "events": [
+       {
+        "window": [
+         0.05,
+         0.3
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.6
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         1.0
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice": [
+       {
+        "window": [
+         0.05,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.6
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice:ms=2e-6": [
+       {
+        "window": [
+         0.05,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.6
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ]
+     }
+    }
+   },
+   "wall": {
+    "events": 0.13,
+    "ngspice": 0.37,
+    "ngspice:ms=2e-6": 7.4,
+    "ngspice:ms=1e-6": 23.93
+   },
+   "messages": [
+    "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+   ]
+  },
+  "36": {
+   "reference": "ngspice:ms=1e-6",
+   "windows": [
+    [
+     0.05,
+     0.1
+    ],
+    [
+     0.1,
+     0.25
+    ],
+    [
+     0.25,
+     0.4
+    ],
+    [
+     0.4,
+     0.55
+    ],
+    [
+     0.55,
+     0.7
+    ],
+    [
+     0.7,
+     0.75
+    ],
+    [
+     0.75,
+     0.8
+    ],
+    [
+     0.8,
+     1.0
+    ]
+   ],
+   "signals": {
+    "V(U1.VOUT)": {
+     "full_scale": 0.6000495004415576,
+     "unit": "V",
+     "configs": {
+      "events": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.25
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.25,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.55
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.55,
+         0.7
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.7,
+         0.75
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.75,
+         0.8
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.8,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.25
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.25,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.55
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.55,
+         0.7
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.7,
+         0.75
+        ],
+        "mean_pct": -0.1017,
+        "p95_pct": 0.0,
+        "max_pct": 50.8571
+       },
+       {
+        "window": [
+         0.75,
+         0.8
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.8,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice:ms=2e-6": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.25
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.25,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.55
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.55,
+         0.7
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.7,
+         0.75
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.75,
+         0.8
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.8,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ]
+     }
+    },
+    "V(R1.2)": {
+     "full_scale": 2.4999751714816867,
+     "unit": "V",
+     "configs": {
+      "events": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.25
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.25,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.55
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.55,
+         0.7
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.7,
+         0.75
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.75,
+         0.8
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.8,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.25
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.25,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.55
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.55,
+         0.7
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.7,
+         0.75
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.75,
+         0.8
+        ],
+        "mean_pct": 0.0989,
+        "p95_pct": 0.0,
+        "max_pct": 49.4429
+       },
+       {
+        "window": [
+         0.8,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice:ms=2e-6": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.25
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.25,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.55
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.55,
+         0.7
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.7,
+         0.75
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.75,
+         0.8
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.8,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ]
+     }
+    },
+    "V(R2.2)": {
+     "full_scale": 4.8092310538591585,
+     "unit": "V",
+     "configs": {
+      "events": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.25
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.25,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.55
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.55,
+         0.7
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.7,
+         0.75
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.75,
+         0.8
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.8,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.25
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.25,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.55
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.55,
+         0.7
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.7,
+         0.75
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.75,
+         0.8
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.8,
+         1.0
+        ],
+        "mean_pct": -0.0051,
+        "p95_pct": 0.0,
+        "max_pct": 10.2633
+       }
+      ],
+      "ngspice:ms=2e-6": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.25
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.25,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.55
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.55,
+         0.7
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.7,
+         0.75
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.75,
+         0.8
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.8,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ]
+     }
+    },
+    "V(LED1.K)": {
+     "full_scale": 3.7522608671340683,
+     "unit": "V",
+     "configs": {
+      "events": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 33.1098,
+        "p95_pct": 33.1098,
+        "max_pct": 33.1098
+       },
+       {
+        "window": [
+         0.1,
+         0.25
+        ],
+        "mean_pct": 0.0118,
+        "p95_pct": 0.0118,
+        "max_pct": 0.012
+       },
+       {
+        "window": [
+         0.25,
+         0.4
+        ],
+        "mean_pct": 0.0118,
+        "p95_pct": 0.0118,
+        "max_pct": 0.0118
+       },
+       {
+        "window": [
+         0.4,
+         0.55
+        ],
+        "mean_pct": 33.1098,
+        "p95_pct": 33.1098,
+        "max_pct": 33.1098
+       },
+       {
+        "window": [
+         0.55,
+         0.7
+        ],
+        "mean_pct": 33.1968,
+        "p95_pct": 33.1968,
+        "max_pct": 33.1968
+       },
+       {
+        "window": [
+         0.7,
+         0.75
+        ],
+        "mean_pct": 33.1968,
+        "p95_pct": 33.1968,
+        "max_pct": 33.1968
+       },
+       {
+        "window": [
+         0.75,
+         0.8
+        ],
+        "mean_pct": 33.1968,
+        "p95_pct": 33.1968,
+        "max_pct": 33.1968
+       },
+       {
+        "window": [
+         0.8,
+         1.0
+        ],
+        "mean_pct": 33.1968,
+        "p95_pct": 33.1968,
+        "max_pct": 33.1968
+       }
+      ],
+      "ngspice": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.25
+        ],
+        "mean_pct": 0.0662,
+        "p95_pct": 0.0,
+        "max_pct": 99.268
+       },
+       {
+        "window": [
+         0.25,
+         0.4
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.55
+        ],
+        "mean_pct": -0.0309,
+        "p95_pct": 0.0,
+        "max_pct": 46.3689
+       },
+       {
+        "window": [
+         0.55,
+         0.7
+        ],
+        "mean_pct": 0.0001,
+        "p95_pct": 0.0,
+        "max_pct": 0.0985
+       },
+       {
+        "window": [
+         0.7,
+         0.75
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.75,
+         0.8
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.8,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice:ms=2e-6": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.25
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0025
+       },
+       {
+        "window": [
+         0.25,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.55
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.55,
+         0.7
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.7,
+         0.75
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.75,
+         0.8
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.8,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ]
+     }
+    },
+    "I(LED1.A)": {
+     "full_scale": 0.003123282908513811,
+     "unit": "A",
+     "configs": {
+      "events": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0004,
+        "p95_pct": 0.0004,
+        "max_pct": 0.0004
+       },
+       {
+        "window": [
+         0.1,
+         0.25
+        ],
+        "mean_pct": 0.955,
+        "p95_pct": 0.955,
+        "max_pct": 0.955
+       },
+       {
+        "window": [
+         0.25,
+         0.4
+        ],
+        "mean_pct": 0.955,
+        "p95_pct": 0.955,
+        "max_pct": 0.955
+       },
+       {
+        "window": [
+         0.4,
+         0.55
+        ],
+        "mean_pct": 0.0004,
+        "p95_pct": 0.0004,
+        "max_pct": 0.0004
+       },
+       {
+        "window": [
+         0.55,
+         0.7
+        ],
+        "mean_pct": 0.0004,
+        "p95_pct": 0.0004,
+        "max_pct": 0.0004
+       },
+       {
+        "window": [
+         0.7,
+         0.75
+        ],
+        "mean_pct": 0.0004,
+        "p95_pct": 0.0004,
+        "max_pct": 0.0004
+       },
+       {
+        "window": [
+         0.75,
+         0.8
+        ],
+        "mean_pct": 0.0004,
+        "p95_pct": 0.0004,
+        "max_pct": 0.0004
+       },
+       {
+        "window": [
+         0.8,
+         1.0
+        ],
+        "mean_pct": 0.0004,
+        "p95_pct": 0.0004,
+        "max_pct": 0.0004
+       }
+      ],
+      "ngspice": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.25
+        ],
+        "mean_pct": -0.0667,
+        "p95_pct": 0.0,
+        "max_pct": 99.9934
+       },
+       {
+        "window": [
+         0.25,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.55
+        ],
+        "mean_pct": 0.0257,
+        "p95_pct": 0.0,
+        "max_pct": 38.6056
+       },
+       {
+        "window": [
+         0.55,
+         0.7
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0001
+       },
+       {
+        "window": [
+         0.7,
+         0.75
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.75,
+         0.8
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.8,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice:ms=2e-6": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.25
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.003
+       },
+       {
+        "window": [
+         0.25,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.55
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.55,
+         0.7
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.7,
+         0.75
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.75,
+         0.8
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.8,
+         1.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ]
+     }
+    }
+   },
+   "wall": {
+    "events": 0.18,
+    "ngspice": 0.44,
+    "ngspice:ms=2e-6": 8.53,
+    "ngspice:ms=1e-6": 16.21
+   },
+   "messages": [
+    "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+   ]
+  },
+  "43": {
+   "reference": "ngspice:ms=1e-6",
+   "windows": [
+    [
+     0.05,
+     0.1
+    ],
+    [
+     0.1,
+     0.2
+    ],
+    [
+     0.2,
+     0.3
+    ],
+    [
+     0.3,
+     0.4
+    ],
+    [
+     0.4,
+     0.5
+    ],
+    [
+     0.5,
+     0.6
+    ],
+    [
+     0.6,
+     0.9
+    ],
+    [
+     0.9,
+     1.5
+    ]
+   ],
+   "signals": {
+    "V(B1.BK)": {
+     "full_scale": 22.962952868393526,
+     "unit": "V",
+     "configs": {
+      "events": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.2
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.2,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.5,
+         0.6
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         0.9
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.9,
+         1.5
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.2
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.2,
+         0.3
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.5,
+         0.6
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         0.9
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.9,
+         1.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice:ms=2e-6": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.2
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.2,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.5,
+         0.6
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         0.9
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.9,
+         1.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ]
+     }
+    },
+    "V(B2.BK)": {
+     "full_scale": 25.080852306798448,
+     "unit": "V",
+     "configs": {
+      "events": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.2
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.2,
+         0.3
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.4
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0025
+       },
+       {
+        "window": [
+         0.4,
+         0.5
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.5,
+         0.6
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         0.9
+        ],
+        "mean_pct": -0.0005,
+        "p95_pct": 0.0,
+        "max_pct": 0.3586
+       },
+       {
+        "window": [
+         0.9,
+         1.5
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.2
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.2,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.4
+        ],
+        "mean_pct": 0.129,
+        "p95_pct": 0.0,
+        "max_pct": 86.1002
+       },
+       {
+        "window": [
+         0.4,
+         0.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.5,
+         0.6
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         0.9
+        ],
+        "mean_pct": -0.0472,
+        "p95_pct": 0.0,
+        "max_pct": 95.0174
+       },
+       {
+        "window": [
+         0.9,
+         1.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice:ms=2e-6": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.2
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.2,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.4
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0014
+       },
+       {
+        "window": [
+         0.4,
+         0.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.5,
+         0.6
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         0.9
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0068
+       },
+       {
+        "window": [
+         0.9,
+         1.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ]
+     }
+    },
+    "V(TT1.-)": {
+     "full_scale": 4.200493937528076,
+     "unit": "V",
+     "configs": {
+      "events": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.2
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.2,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.5,
+         0.6
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         0.9
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.9,
+         1.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.2
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.2,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.5
+        ],
+        "mean_pct": -0.0186,
+        "p95_pct": 0.0,
+        "max_pct": 12.3879
+       },
+       {
+        "window": [
+         0.5,
+         0.6
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         0.9
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.9,
+         1.5
+        ],
+        "mean_pct": 0.0027,
+        "p95_pct": 0.0,
+        "max_pct": 10.6419
+       }
+      ],
+      "ngspice:ms=2e-6": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.2
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.2,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.5,
+         0.6
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         0.9
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.9,
+         1.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ]
+     }
+    },
+    "V(U1.OUT)": {
+     "full_scale": 3.3000000527208915,
+     "unit": "V",
+     "configs": {
+      "events": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.2
+        ],
+        "mean_pct": 0.0011,
+        "p95_pct": 0.0311,
+        "max_pct": 0.1037
+       },
+       {
+        "window": [
+         0.2,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.5,
+         0.6
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         0.9
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.9,
+         1.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.2
+        ],
+        "mean_pct": -0.0678,
+        "p95_pct": 0.0829,
+        "max_pct": 3.4777
+       },
+       {
+        "window": [
+         0.2,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.5,
+         0.6
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         0.9
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.9,
+         1.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice:ms=2e-6": [
+       {
+        "window": [
+         0.05,
+         0.1
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.1,
+         0.2
+        ],
+        "mean_pct": -0.001,
+        "p95_pct": 0.0013,
+        "max_pct": 0.0521
+       },
+       {
+        "window": [
+         0.2,
+         0.3
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.3,
+         0.4
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.4,
+         0.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.5,
+         0.6
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.6,
+         0.9
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       },
+       {
+        "window": [
+         0.9,
+         1.5
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ]
+     }
+    }
+   },
+   "wall": {
+    "events": 0.22,
+    "ngspice": 0.51,
+    "ngspice:ms=2e-6": 11.51,
+    "ngspice:ms=1e-6": 23.36
+   },
+   "messages": [
+    "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+   ]
+  },
+  "63": {
+   "reference": "ngspice:ms=1e-6",
+   "windows": [
+    [
+     0.05,
+     2.0
+    ]
+   ],
+   "signals": {
+    "V(U1.OUT)": {
+     "full_scale": 5.30760903486434,
+     "unit": "V",
+     "configs": {
+      "events": [
+       {
+        "window": [
+         0.05,
+         2.0
+        ],
+        "mean_pct": -0.0271,
+        "p95_pct": 0.0292,
+        "max_pct": 0.0293
+       }
+      ],
+      "ngspice": [
+       {
+        "window": [
+         0.05,
+         2.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice:ms=2e-6": [
+       {
+        "window": [
+         0.05,
+         2.0
+        ],
+        "mean_pct": 0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ]
+     }
+    },
+    "I(BT1.+)": {
+     "full_scale": 1.2325551915003565,
+     "unit": "A",
+     "configs": {
+      "events": [
+       {
+        "window": [
+         0.05,
+         2.0
+        ],
+        "mean_pct": -0.0764,
+        "p95_pct": 0.0861,
+        "max_pct": 0.0864
+       }
+      ],
+      "ngspice": [
+       {
+        "window": [
+         0.05,
+         2.0
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ],
+      "ngspice:ms=2e-6": [
+       {
+        "window": [
+         0.05,
+         2.0
+        ],
+        "mean_pct": -0.0,
+        "p95_pct": 0.0,
+        "max_pct": 0.0
+       }
+      ]
+     }
+    }
+   },
+   "wall": {
+    "events": 0.2,
+    "ngspice": 0.42,
+    "ngspice:ms=2e-6": 8.34,
+    "ngspice:ms=1e-6": 17.05
+   },
+   "messages": [
+    "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+   ]
+  }
+ }
+}

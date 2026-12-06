@@ -1,6 +1,6 @@
 # Current state
 
-Updated: 2026-12-06 (E-14 phase 4: the report, speed and agreement on all examples, DE14 decided by the owner with ADR 0112; phase 3 merged: the motors on the event engine as sampled sources, 75 of the 81 examples); 2026-12-03 (E-14 phase 2 built: transistors as PWL tables, flattened subcircuits and W switches, examples 80-81; phase 1 merged: logic parts as events, examples 76-79; freeze moved to 2027-01-29 and experiment E-14 approved by the owner; SN-319: Simulate > Event-Driven Analog Engine; SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
+Updated: 2026-12-06 (SN-326 built: `tanh` and `pwl` of an unknown as segments, tables of one voltage and settled latch nodes, 79 of the 81 examples on the event engine, G14c measured, waiting for the owner's reading of 36's LED and word to merge; E-14 phase 4 merged: the report, speed and agreement on all examples, DE14 decided by the owner with ADR 0112; phase 3 merged: the motors on the event engine as sampled sources, 75 of the 81 examples); 2026-12-03 (E-14 phase 2 built: transistors as PWL tables, flattened subcircuits and W switches, examples 80-81; phase 1 merged: logic parts as events, examples 76-79; freeze moved to 2027-01-29 and experiment E-14 approved by the owner; SN-319: Simulate > Event-Driven Analog Engine; SN-318: a 1-Wire decoder; SN-317: the analyzer's plot keeps an envelope of older samples; experiment E-13 merged, DE13 decided by the owner); 2026-11-24 (release 0.20.0; the owner's requests SN-305 to SN-310: examples in category folders, a smaller digital input and a digital output, the 4N25 and PC817 optocouplers, a teaching RAM 16x4, net highlighting, diagram export to SVG and PNG); 2026-11-18 (SN-304, SN-303: the digital LED matrix); 2026-11-16 (release 0.19.0; E-12 closed, DE12: the STM32F407 is no longer experimental; DE9 waits for the owner). Keep this file short: present state, last results, next
 steps. Replace it, do not append. History of the first development line
 (2026-08-31 → 2026-10-06) is in
 [archive/2026-10-legacy/CURRENT.md](../archive/2026-10-legacy/CURRENT.md);
@@ -65,7 +65,7 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
     topology build's speed (example 28 now faster than ngspice without
     splitting). Way 2 (PWL of the functions) not built: 22, 36, 42, 43, 62
     and 63 stay on ngspice.
-  - Phase 4 (SN-324), branch `experiment/e14-phase4`: the
+  - Phase 4 (SN-324), pull request #361, in `main` since 2026-12-06: the
     [conclusions](../experiments/E-14-results.md#phase-4-sn-324-conclusions)
     measured on `main`: 75 of 81 examples on the engine, 57 of the 74
     compared within 1 % at every point and the rest by named cause; speed a
@@ -77,6 +77,19 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
     first term on six recorded points; (C1) way 2 in one dimension (`tanh`
     and `pwl` of an unknown: 22, 36, 63) before the freeze as SN-326;
     (C2) products, `exp` and `ddt` after 1.0.
+  - SN-326 (DE14 (C1)), branch `experiment/e14-sn326`, built and measured,
+    not merged: `tanh` of an unknown as 40 segments within 0.001, `pwl` of
+    an unknown exactly, a part of an expression that reads one voltage as a
+    table of segments (the TL431), and *settled* nodes (library key
+    `settled`): the Hall and inductive sensors' latch solved from the
+    inputs at each input change, keeping its hysteresis. The owner added 43
+    on 2026-12-06. 22, 36, 43 and 63 run on the engine: 79 of 81 (42's
+    `ddt` and 62's `exp` stay on ngspice) ([results](../experiments/E-14-results.md#sn-326-de14-c1-way-2-in-one-dimension)).
+    G14c.1 against ngspice converged: 22, 43 and 63 within 0.09 %; 36 the
+    same except its LED's cathode with the Hall sensor off, 4.99 V against
+    3.75 V (33 % of full scale), set by the LED's segments at nanoamperes
+    (E-13's fit, DE14 (B)(6)); the LED is dark on both. G14c.2 met: 3.2 to
+    13.5 times the faster ngspice configuration. No other example changed.
 - **SN-319 (owner's request of 2026-12-03)**: Simulate > Event-Driven
   Analog Engine (Experimental) turns the E-13 engine on and off without the
   environment variable: an application setting, never the project's; the
@@ -365,11 +378,11 @@ details of each change are in the [CHANGELOG](../../CHANGELOG.md) and the ADRs.
 
 ## Next steps
 
-**First: SN-326** (DE14 (C1),
-[ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md)): `tanh`
-and `pwl` of an unknown as segments for 22, 36 and 63 under G14c,
-checkpoint 2027-01-15, end 01-22, merged at the owner's word. SN-325 (the ngspice segment restart) is
-in the backlog.
+**First: the owner's reading of SN-326** (DE14 (C1),
+[ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md)): whether
+36's LED at rest, off by the LEDs' fit, holds G14c.1 back, and the word
+to merge (checkpoint 2027-01-15, end 01-22). SN-325 (the ngspice segment
+restart) is in the backlog.
 
 0. **AVR track** (experiment E-10, [plan](../experiments/E-10-plan.md),
    [results](../experiments/E-10-results.md); tasks SN-255..SN-263 in the

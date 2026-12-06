@@ -39,6 +39,11 @@ namespace simnodus::analog {
 
 struct CircuitOptions {
     bool tanh_ramp = false;      // the optional saturated ramp for tanh of an unknown
+    // E-14 SN-326: tanh of an unknown as linear segments within this error,
+    // and a part of a behavioral source that reads one unknown and no
+    // parameter as a table within this fraction of its value (0: refused).
+    double tanh_error = 1e-3;
+    double table_error = 1e-3;
     double default_rise = -1.0;  // PULSE rise/fall when 0: ngspice uses the .tran step; < 0 takes the deck's
     // Sampled sources (E-14 phase 3): evaluated at every event and input
     // change and at least every `hold_step` (s); one that steps, also where
@@ -159,6 +164,15 @@ public:
     // in which each depends only on earlier ones.
     int parameter_count() const { return static_cast<int>(params_.size()); }
     void evaluate_parameters(const std::vector<double>& input_values, std::vector<double>& out) const;
+    // Settled nodes (E-14 SN-326): a part's internal state behind a small
+    // capacitor ("* settled" in the deck), solved at each input change as the
+    // state its own dynamics reach from where it was, so that a latch keeps
+    // its hysteresis; the settling itself is left out. Their parameters
+    // depend on the history as well as on the inputs (by index).
+    const std::vector<int>& history_parameters() const { return history_params_; }
+    // Forgets the solved roots and starts the settled nodes from these node
+    // voltages (by node unknown; null: the deck's initial conditions).
+    void reset_solves(const std::vector<double>* node_voltages) const;
 
     // Mode slots and their number of states.
     struct Slot {
@@ -177,6 +191,7 @@ public:
         std::vector<Lin> b_lin;      // one per behavioral source (empty Lin for others)
         std::vector<Guard> guards;   // mode guards
         std::vector<double> key;     // modes + every coefficient that enters A
+        std::vector<double> settled; // the settled nodes' values (their rows of b)
         std::string error;
     };
     bool linearize(const std::vector<int>& modes, const std::vector<double>& params, Linear& out) const;
@@ -296,6 +311,10 @@ private:
         int node = 0;
         std::vector<SolveTerm> terms;
         std::vector<int> depends; // parameters it reads
+        // A settled node (SN-326): the root its dynamics reach from the
+        // previous one (or from `start`), not Newton's.
+        bool settled = false;
+        double start = 0.0;
     };
     std::vector<Solve> solves_;
     std::vector<Program> solve_programs_; // bound with the solved node as an unknown
@@ -304,6 +323,9 @@ private:
     mutable std::vector<double> solve_root_;
     mutable Eigen::VectorXd solve_x_, solve_dx_;
     double solve_node(int k, const std::vector<double>& params) const;
+    std::vector<std::pair<int, int>> settled_; // (node, parameter) of each settled node
+    std::vector<int> history_params_;
+    bool settled_node(int node) const;
     std::vector<int> param_of_node_; // node -> parameter or -1
     std::map<std::string, int, std::less<>> unknown_index_;
     std::map<std::string, int, std::less<>> node_map_;

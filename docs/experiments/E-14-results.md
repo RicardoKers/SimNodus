@@ -5,8 +5,8 @@ work; a gate is marked met only with its numbers here.
 
 ## Status
 
-Updated 2026-12-06. Branch `experiment/e14-phase4` (phases 0 to 3 are in
-`main`: pull requests #356 to #360).
+Updated 2026-12-06. Branch `experiment/e14-sn326` (phases 0 to 4 are in
+`main`: pull requests #356 to #361).
 
 - Done: phase 0 (SN-320): `tools/compare_engines.py` and its reports on the
   75 examples; `sim.run` and `sim.start` take `"engine"` and report
@@ -47,7 +47,16 @@ Updated 2026-12-06. Branch `experiment/e14-phase4` (phases 0 to 3 are in
   with [ADR 0112](../decisions/0112-event-engine-coverage-after-e14.md).
 - **DE14 decided** by the owner on 2026-12-06: (A), (B) and (C) as
   proposed, with (C1); ADR 0112 accepted. SN-326 (way 2 in one dimension
-  for 22, 36 and 63) is next, under G14c, checkpoint 2027-01-15.
+  for 22, 36 and 63, and 43 at the owner's word) under G14c, checkpoint
+  2027-01-15.
+- Built: [SN-326](#sn-326-de14-c1-way-2-in-one-dimension), `tanh` of an
+  unknown as 40 segments within 0.001, `pwl` of an unknown exactly, tables
+  of one voltage (the TL431) and settled latch nodes (the Hall and
+  inductive sensors); 79 of the 81 examples on the event engine. Gate
+  G14c: G14c.1 met on 22, 43 and 63 (within 0.09 % of ngspice converged)
+  and on 36 except its LED's cathode at rest (33 %, the LEDs' fit at
+  nanoamperes, DE14 (B)(6)), for the owner's reading; G14c.2 met, 3.2 to
+  13.5 times the faster ngspice configuration.
 - Findings for the owner: ngspice draws and measures a fast exact edge as a
   ramp up to its next time point (example 68, a 20 kHz PWM: 59.6 % against
   the firmware's 68.8 %; examples 38 and 40, a 30 µs ramp on a 1-Wire
@@ -60,7 +69,7 @@ Updated 2026-12-06. Branch `experiment/e14-phase4` (phases 0 to 3 are in
   hold phase 3 back. G14c.1 is read on the quantities it names, not on
   the points of a motor's waveforms, which drift apart on both engines
   after a load step.
-- Next: SN-326, `tanh` and `pwl` of an unknown as segments (DE14 (C1)).
+- Next: the owner's reading of 36's LED and the merge of SN-326.
 
 ## Environment
 
@@ -924,7 +933,8 @@ staged by `python tools/fetch_backends.py` and a Release build in
   their own step settings, with exact edges, and the unit tests with ngspice's reference
   settings; phase 3 with ngspice converged (1 µs; 0.5 µs on 65).
 - **Not built:** way 2 (PWL of the functions) and way 3 (a local implicit
-  step) of phase 3; `pwl` and `ddt` of an unknown; splitting a circuit at
+  step) of phase 3 (way 2 in one dimension came after, in SN-326); `pwl`
+  and `ddt` of an unknown (`pwl` came in SN-326); splitting a circuit at
   its fixed nodes (no longer needed by example 28). SN-325, the ngspice
   segment restart that adds a clock edge to example 37 on ngspice, is in
   the backlog.
@@ -982,3 +992,164 @@ the decision.
     would make the engine a stepping solver for those elements.
   - The alternative to (C1) is to stop here: the six stay on ngspice, as
     they run today, until after 1.0.
+
+## SN-326 (DE14 (C1)): way 2 in one dimension
+
+Built after DE14 on branch `experiment/e14-sn326`. On 2026-12-06 the owner
+added 43 to the examples of (C1) and kept 36 in it, once building it showed
+that both needed more than `tanh` and `pwl` (below).
+
+### What runs as events
+
+- **`tanh` of an unknown** is straight segments between knots in its
+  argument, one mode slot with a state per segment, and a crossing of a
+  knot is a switching instant, as a diode's segment is. The knots are
+  chosen from the middle outwards so that each chord is within 0.001 of
+  `tanh` (the largest gap at which the chord's slope equals `tanh`'s), odd,
+  and exact at the knots; the last knot on each side is at
+  ±atanh(1 − 0.001) = ±3.80 with the value ±1 exactly, flat beyond, so a
+  gated output at rest is 0 and not 0.001 of its swing. 40 states. A run's
+  note says *B_U2_a: tanh of an unknown as 40 linear pieces (within
+  0.1 %)*. `CircuitOptions::tanh_error` sets the error (0 refuses `tanh`
+  of an unknown, as before).
+- **`pwl` of an unknown** whose points are numbers is exact: a state per
+  segment and the two flat ends (63's cell: 13 points, 14 states). Points
+  that depend on an unknown are refused.
+- **A table of one voltage.** A part of an expression that has an obstacle
+  of its own (a product, quotient, power or function of unknowns) and
+  reads one unknown and no parameter becomes segments in that unknown: the
+  TL431's `max(10*(V(REF,A)-Vref),0)*tanh(max(V(K,A),0)/0.5)` with its
+  reference and cathode joined (22's shunt reference). The kinks of `max`,
+  `min`, `abs`, `uramp`, `limit` and `pwl` inside it are found first (a
+  logarithmic grid and bisection), then each segment is halved until 16
+  samples on it are within 0.1 % of its largest value; ±1 kV, with the end
+  segments' lines beyond. 22's table has 5 pieces: *B_U3_c: a product of
+  V(n004) as 5 linear pieces (within 0.1 %)*. The classification runs
+  again with the table, up to 8 rounds, so that a larger such part replaces
+  a smaller one.
+- **Settled nodes** (library key `settled`, documented in
+  [COMPONENT_LIBRARY.md](../architecture/COMPONENT_LIBRARY.md)). The Hall
+  sensor's and the inductive sensors' switching state `st` is a node with
+  1 nF to ground driven by a 1 mA source with hysteresis: it settles in
+  about 1 µs. The netlist names it in a `* settled st_U1` comment line,
+  which ngspice ignores, so ngspice integrates it as before. On the event
+  engine, when everything it reads is an input, it is a parameter solved at
+  each input change: from the value it had, it follows the sign of its
+  current (its capacitor left out) in steps of 10⁻³·max(1, |v|) to the
+  first change of sign, then bisects, so the latch stays in the state it
+  was in until a field or a target crosses the other threshold. Its row of
+  the system says V = that value and its capacitor drops out; the caches
+  that remember a solution for a set of inputs key on the settled values
+  too, since the same inputs give both states. The note says *st_u2: a
+  part's fast internal state, solved at each input change from where it
+  was (its settling left out)*. A settled node that reads a voltage of the
+  circuit stays an unknown.
+
+**Why 36, 43 and 22 needed more than `tanh`.** Phase 4's inventory listed
+the first obstacle of each expression, and an obstacle inside another
+hides the outer one: the Hall sensor's output is `V(st)` times a `tanh` of
+its supply times a `tanh` of its own output voltage, a product of two
+unknowns while `st` is one (and `st` would be a stiff 1 µs node); the
+inductive sensors' outputs are the same; the TL431's product of two
+functions of its cathode voltage was behind its `tanh`. With `st` settled,
+the products are of a parameter and a function of one voltage, and the
+TL431 is a table. DE14's "whose only refusals they are" held for 63 only.
+
+### Gate G14c
+
+`tools/compare_engines.json` scripts the four examples: 22 turns the
+LM317's adjustment from 50 % to 20 % (0.3 s) and to 80 % (0.6 s); 36 sets
+the Hall sensor's field to 25 mT (on), 18 mT (stays on), 10 mT (off) and
+18 mT (stays off), then the LM35 and the NTC to 60 °C and the LDR to
+1000 lx; 43 triggers the PIR sensor for 0.4 s, brings the PNP and NPN
+sensors' targets to 2 mm and back to 10 mm and sets the transmitter to
+80 % and 20 %; 63 charges the cell at constant current for 2 s. The
+reference is ngspice converged, at a 1 µs maximum step; at 2 µs it agrees
+within 0.001 % everywhere. Per window between the inputs, the differences
+are in percent of the reference's full scale: the difference of the
+window's means and the 95th percentile of the differences of 10000 points
+([evidence](evidence/E-14-sn326-g14c.json)).
+
+| ID | Measured | Met |
+|---|---|---|
+| G14c.1 | **22** (0.05-0.3, 0.3-0.6, 0.6-1.0 s): the 7805's, the LM317's and the TL431's outputs 0.000 % in the mean and at the 95th percentile in every window. **36** (eight windows): the LM35's output and the NTC's and LDR's dividers 0.000 %; the Hall sensor switches on, stays on, switches off and stays off in the same windows as on ngspice; the LED's current 0.955 % while on (the LED's fit at 3 mA, E-13) and 0.000 % while off; the LED's cathode 0.012 % while on and **33.2 %** while off (below). **43** (eight windows): the inductive sensors' outputs and the transmitter's loop within 0.001 %, the PIR sensor's output within 0.031 % at the 95th percentile (its rise). **63**: the LM317's output −0.027 % in the mean (0.029 % at the 95th percentile), the cell's current −0.076 % (0.086 %) | 22, 43 and 63 yes; 36 on every quantity but its LED's cathode at rest, by the LEDs' fit (the owner's reading) |
+| G14c.2 | Speed 0, the scripted run, median of 3 per round, three rounds alternated with ngspice's, the event engine's slower configuration against ngspice's faster one: 22 at 11.4 to 12.1 times, 36 at 11.7 to 13.5, 43 at 4.5 to 5.4, 63 at 3.2 to 3.3 | yes |
+
+For comparison, ngspice at its default step against the same references
+is within 0.13 % in the windows' means and 0.083 % at the 95th percentile
+(43's PIR output at its rise). The event engine is closer than that on 22,
+43 and 36's sensors, and further on 63 (0.08 % against 0.000 %) and on
+36's LED.
+
+**36's LED at rest.** With the Hall sensor off, its output is its 100 MΩ
+leakage, which draws about 40 nA through the LED and its 1 kΩ resistor. At
+that current ngspice's exponential LED drops 1.25 V, so the cathode rests
+at 3.75 V; the LED's straight segments (E-13's fit, 8 segments) drop 8 mV
+there, so it rests at 4.99 V. The LED is dark on both (37 nA and 50 nA),
+and the switching instants and the levels while on agree. The difference
+is DE14 (B)(6)'s, the LEDs' fit, not this task's: a fit with a segment at
+nanoamperes would remove it.
+
+### Speed (G14c.2)
+
+`tests/experiments/analog-engine/baseline.py --build-dir build/release
+--examples 22,36,43,63 --configs averaged,exact --script`, a Release
+build, speed 0, median of 3, real-time ratio, three rounds of each engine
+alternated ([ngspice](evidence/E-14-speed-sn326-ngspice.json),
+[events](evidence/E-14-speed-sn326-events.json)). None of the four has a
+microcontroller, so the averaged and exact configurations run the same
+circuit.
+
+| Example | ngspice, faster configuration | Event engine, slower configuration | Factor per round |
+|---|---|---|---|
+| 22 (1 s) | 3.60x, 3.58x, 3.58x | 43.1x, 40.8x, 43.2x | 11.98, 11.41, 12.07 |
+| 36 (1 s) | 3.23x, 3.23x, 3.22x | 43.7x, 41.7x, 37.7x | 13.53, 12.89, 11.71 |
+| 43 (1.5 s) | 4.09x, 4.07x, 4.04x | 22.1x, 21.5x, 18.2x | 5.40, 5.28, 4.50 |
+| 63 (2 s) | 6.27x, 6.24x, 6.32x | 20.4x, 20.6x, 20.5x | 3.26, 3.30, 3.24 |
+
+### Coverage of the 81 examples
+
+`tools/compare_engines.py` on all 81 examples with their scripts
+([evidence](evidence/E-14-compare-sn326.json),
+[table](evidence/E-14-compare-sn326.md)) and `tools/examples_pass.py` on
+each engine ([events](evidence/E-14-examples-pass-sn326-events.json),
+[ngspice](evidence/E-14-examples-pass-sn326-ngspice.json)):
+
+- **79 of the 81 run on the event engine** (75 before SN-326): 22, 36, 43
+  and 63 now. 42 (the passive buzzer's `ddt`) and 62 (the solar panel's
+  `exp`, products of two unknowns and a division by one) fall back to
+  ngspice with their notes.
+- **Agreement** on the 78 compared (44 is skipped there, its serial port):
+  60 within 1 % of full scale at the 95th percentile and in the mean (57
+  before; 22, 43 and 63 now). 36 is at 12.2 % at the 95th percentile, its
+  LED's cathode at rest (above; there the reference is ngspice at the
+  project's settings, whose run starts with the cathode at 10.2 V, so the
+  full scale is larger than G14c's). No other example moved by more than
+  0.05 points.
+- **The examples pass:** no new failure and no new message on either
+  engine against phase 4's runs; on the event engine the four examples
+  carry the engine's note with their approximations.
+
+### Found and fixed on the way
+
+- **`tanh`'s flat ends.** With the ends at 1 − 0.001, the PIR sensor's
+  output at rest was 0.5 · 0.001 · 3.3 V = 1.65 mV instead of 0 (165 % of
+  the 1 mV floor of a signal at rest); the ends are now ±1 exactly, and
+  every segment stays within 0.001.
+- **43's script.** A PIR press of 0.1 s did not trigger the sensor (its
+  input's time constant is 0.1 s); the script holds it for 0.4 s.
+- **The tests that expected a refusal.** Three unit tests asserted that
+  `tanh` of an unknown falls back (`analog_tests`, `held_events_tests`,
+  `session_events_tests`): two now use `ddt` and `exp`, the third expects
+  the segments. New tests cover the segments, the tables, the settled
+  latch and example 22 on the engine (`segments_tests.cpp`,
+  `session_events_tests.cpp`).
+
+### Approximations and what SN-326 leaves
+
+- `tanh` within 0.001 of its ±1 everywhere, `pwl` exact, a table within
+  0.1 % of its largest value on each segment (lines beyond ±1 kV).
+- A settled node's settling (about 1 µs on the sensors) is left out, and
+  it changes only at an input change.
+- Not built: products of two unknowns, `exp` and `ddt` (42's passive
+  buzzer, 62's solar panel), after 1.0 as DE14 (C2) says.

@@ -73,6 +73,75 @@
         }
       ]
     },
+    "22": {
+      "seconds": 1.0,
+      "from": 0.05,
+      "points": 10000,
+      "events": [
+        {
+          "at": "0.3",
+          "component": "RV1",
+          "value": "0.2"
+        },
+        {
+          "at": "0.6",
+          "component": "RV1",
+          "value": "0.8"
+        }
+      ],
+      "why": "the LM317's adjustment from 50 % to 20 % and to 80 % (E-14 SN-326, G14c): the 7805's, the LM317's and the TL431's outputs, with tanh of an unknown as segments and the TL431's product as a table"
+    },
+    "36": {
+      "seconds": 1.0,
+      "from": 0.05,
+      "points": 10000,
+      "switching": true,
+      "events": [
+        {
+          "at": "0.1",
+          "component": "U2",
+          "value": "0.625"
+        },
+        {
+          "at": "0.25",
+          "component": "U2",
+          "value": "0.59"
+        },
+        {
+          "at": "0.4",
+          "component": "U2",
+          "value": "0.55"
+        },
+        {
+          "at": "0.55",
+          "component": "U2",
+          "value": "0.59"
+        },
+        {
+          "at": "0.7",
+          "component": "U1",
+          "value": "0.561"
+        },
+        {
+          "at": "0.75",
+          "component": "RT1",
+          "value": "0.606"
+        },
+        {
+          "at": "0.8",
+          "component": "R2",
+          "value": "0.667"
+        }
+      ],
+      "why": "the Hall sensor's field to 25 mT (on), 18 mT (stays on), 10 mT (off) and 18 mT (stays off), then the LM35 and the NTC to 60 °C and the LDR to 1000 lx (E-14 SN-326, G14c): the latch's hysteresis, settled from the inputs on the event engine; the LED's current with the output, whose level at rest the LED's nanoamperes set (E-13's fit)",
+      "signals": [
+        "V(U1.VOUT)",
+        "V(R1.2)",
+        "V(R2.2)",
+        "V(LED1.K)",
+        "I(LED1.A)"
+      ]
+    },
     "37": {
       "seconds": 3.0,
       "from": 0.1,
@@ -112,8 +181,63 @@
       ],
       "why": "the encoder to detent 15 (the DC motor forward at 50 %, the stepper towards 1025 half steps, the servo to 135 degrees), then the DC motor's load at 50 % and 100 % (E-14 phase 3, G14c); the encoder is not turned back, because the firmware polls it every millisecond and the knob's contacts close up to one output step apart on the two engines, which can shift the stepper by two half steps"
     },
+    "43": {
+      "seconds": 1.5,
+      "from": 0.05,
+      "points": 10000,
+      "switching": true,
+      "events": [
+        {
+          "at": "0.1",
+          "component": "U1",
+          "value": "1"
+        },
+        {
+          "at": "0.2",
+          "component": "B1",
+          "value": "0.04"
+        },
+        {
+          "at": "0.3",
+          "component": "B2",
+          "value": "0.04"
+        },
+        {
+          "at": "0.4",
+          "component": "TT1",
+          "value": "0.8"
+        },
+        {
+          "at": "0.5",
+          "component": "U1",
+          "value": "0"
+        },
+        {
+          "at": "0.5",
+          "component": "B1",
+          "value": "0.2"
+        },
+        {
+          "at": "0.6",
+          "component": "B2",
+          "value": "0.2"
+        },
+        {
+          "at": "0.9",
+          "component": "TT1",
+          "value": "0.2"
+        }
+      ],
+      "why": "the PIR sensor triggered for 0.4 s, the PNP and NPN sensors' targets to 2 mm and back to 10 mm, the transmitter to 80 % and 20 % (E-14 SN-326, G14c): the sensors' outputs, the relay's lamp and the 4-20 mA loop"
+    },
     "44": {
       "skip": "depends on the computer's serial port, not only on the engine"
+    },
+    "63": {
+      "seconds": 2.0,
+      "from": 0.05,
+      "points": 10000,
+      "why": "the charge in constant current (E-14 SN-326, G14c): the LM317 with its ADJ current as tanh segments, the cell's voltage as its own pwl"
     },
     "64": {
       "seconds": 2.0,

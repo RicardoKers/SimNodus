@@ -288,6 +288,10 @@ Deck read_deck(const std::vector<std::string>& input)
                 for (std::size_t k = 1; k < words.size(); ++k) {
                     deck.sampled.push_back(lower(words[k]));
                 }
+            } else if (!words.empty() && lower(words[0]) == "settled") {
+                for (std::size_t k = 1; k < words.size(); ++k) {
+                    deck.settled.push_back(lower(words[k]));
+                }
             }
             continue;
         }

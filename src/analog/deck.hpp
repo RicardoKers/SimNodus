@@ -72,6 +72,11 @@ struct Deck {
     // phase 3, "slow states as inputs"): named by comment lines
     // "* sampled B_M1_eu B_M1_t ...", which ngspice ignores. Lowercase.
     std::vector<std::string> sampled;
+    // Internal nodes of a part whose fast settling the event engine leaves
+    // out (E-14 SN-326): a latch's state behind a small capacitor, solved
+    // from the inputs at each change. Named by "* settled st_U2 ...".
+    // Lowercase.
+    std::vector<std::string> settled;
     std::vector<std::string> errors;         // "line N: ..." for lines that could not be read
 
     const DeckElement* find(std::string_view name) const;

@@ -151,10 +151,15 @@ TEST_CASE("analog: a node only the parameters decide is solved exactly (E-14 pha
     CHECK(near(e->value(p), 0.0, 1e-12));
     REQUIRE(e->set_input(e->circuit().find_input("vi"), 0.066));
     CHECK(near(e->value(p), root(0.02, 0.066), 1e-12));
-    // With a capacitor the node is a state, and tanh of it is not supported.
+    // With a capacitor the node is a state, not a parameter: tanh of it
+    // becomes linear segments (SN-326).
     auto with_c = lines;
     with_c.push_back("C1 p 0 1n");
-    CHECK(!Circuit::compile(deck_of(with_c)).supported());
+    const auto state = Circuit::compile(deck_of(with_c));
+    CHECK(state.supported());
+    CHECK(state.parameter_count() == 2);
+    CHECK(std::any_of(state.approximations.begin(), state.approximations.end(),
+                      [](const std::string& a) { return a.find("B2: tanh of an unknown as") != std::string::npos; }));
 }
 
 TEST_CASE("analog: the deck names its sampled sources in a comment line (E-14 phase 3)")

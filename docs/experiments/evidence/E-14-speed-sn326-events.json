@@ -1,0 +1,1013 @@
+{
+ "engine": "events",
+ "seconds": 2.0,
+ "script": "tools/compare_engines.json",
+ "note": "SN-326: three rounds on examples 22, 36, 43 and 63, alternated with the other engine's",
+ "rounds": [
+  {
+   "engine": "events",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "22_Regulators_and_reference",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.02394450013525784,
+       "ratio": 41.76324393289456,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.023184499936178327,
+       "ratio": 43.132265209634596,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.021919199964031577,
+       "ratio": 45.62210307132355,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 43.132265209634596,
+     "spread": 3.85885913842899
+    },
+    {
+     "example": "22_Regulators_and_reference",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.023568599950522184,
+       "ratio": 42.4293340333881,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.021991999819874763,
+       "ratio": 45.47108076530053,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.021987600019201636,
+       "ratio": 45.480179697952764,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 45.47108076530053,
+     "spread": 3.0508456645646618
+    },
+    {
+     "example": "36_Sensors_LM35_NTC_LDR_Hall",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.022779099876061082,
+       "ratio": 43.89989092812732,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.023218800080940127,
+       "ratio": 43.06854775070315,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.02287409990094602,
+       "ratio": 43.71756721927416,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 43.71756721927416,
+     "spread": 0.8313431774241735
+    },
+    {
+     "example": "36_Sensors_LM35_NTC_LDR_Hall",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.022201900137588382,
+       "ratio": 45.04118988928225,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.02269669994711876,
+       "ratio": 44.05926863067798,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.024754400132223964,
+       "ratio": 40.39685852448725,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 44.05926863067798,
+     "spread": 4.644331364795001
+    },
+    {
+     "example": "43_Automation_inductive_4_20mA_PIR",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.06849549990147352,
+       "ratio": 21.899248887264942,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.06772980000823736,
+       "ratio": 22.146824585597013,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.06783650000579655,
+       "ratio": 22.111989856077873,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 22.111989856077873,
+     "spread": 0.24757569833207071
+    },
+    {
+     "example": "43_Automation_inductive_4_20mA_PIR",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.06708469986915588,
+       "ratio": 22.359792962115762,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.06731040007434785,
+       "ratio": 22.284817774714927,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.06872160010971129,
+       "ratio": 21.827198400580166,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 22.284817774714927,
+     "spread": 0.5325945615355963
+    },
+    {
+     "example": "63_Li-ion_CC_CV_charger_LM317",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.0979695999994874,
+       "ratio": 20.414495925373426,
+       "reported": 14.783615625993725,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09528240002691746,
+       "ratio": 20.990235336588878,
+       "reported": 15.28951073565646,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09592250012792647,
+       "ratio": 20.850165470381942,
+       "reported": 14.935910384537694,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 20.850165470381942,
+     "spread": 0.5757394112154515
+    },
+    {
+     "example": "63_Li-ion_CC_CV_charger_LM317",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09856730001047254,
+       "ratio": 20.29070492736947,
+       "reported": 13.929582112536625,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.0969038000330329,
+       "ratio": 20.639025500736125,
+       "reported": 14.899851001489987,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09800719982013106,
+       "ratio": 20.406664037647488,
+       "reported": 14.567621241847712,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 20.406664037647488,
+     "spread": 0.348320573366653
+    }
+   ]
+  },
+  {
+   "engine": "events",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "22_Regulators_and_reference",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.023479399969801307,
+       "ratio": 42.59052621813923,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.024506400106474757,
+       "ratio": 40.80566691375422,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.024545300053432584,
+       "ratio": 40.74099716944194,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 40.80566691375422,
+     "spread": 1.849529048697292
+    },
+    {
+     "example": "22_Regulators_and_reference",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.02267770003527403,
+       "ratio": 44.096182524883474,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.02392060006968677,
+       "ratio": 41.80497132541603,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.02159950020723045,
+       "ratio": 46.297367550442175,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 44.096182524883474,
+     "spread": 4.492396225026148
+    },
+    {
+     "example": "36_Sensors_LM35_NTC_LDR_Hall",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.02400800003670156,
+       "ratio": 41.652782342189184,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.0243174999486655,
+       "ratio": 41.122648385360776,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.022650999948382378,
+       "ratio": 44.14816132969066,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 41.652782342189184,
+     "spread": 3.0255129443298827
+    },
+    {
+     "example": "36_Sensors_LM35_NTC_LDR_Hall",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.022416099905967712,
+       "ratio": 44.61079332242696,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.022916899994015694,
+       "ratio": 43.63591935476136,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.022258900105953217,
+       "ratio": 44.92584967091643,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 44.61079332242696,
+     "spread": 1.2899303161550648
+    },
+    {
+     "example": "43_Automation_inductive_4_20mA_PIR",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.06819000001996756,
+       "ratio": 21.99736031032067,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.06969600007869303,
+       "ratio": 21.522038543192803,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.06805219990201294,
+       "ratio": 22.041903159042928,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 21.99736031032067,
+     "spread": 0.5198646158501248
+    },
+    {
+     "example": "43_Automation_inductive_4_20mA_PIR",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.06979990005493164,
+       "ratio": 21.490002117761186,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.07375360000878572,
+       "ratio": 20.337990278729663,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.068203300004825,
+       "ratio": 21.993070714963697,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 21.490002117761186,
+     "spread": 1.6550804362340337
+    },
+    {
+     "example": "63_Li-ion_CC_CV_charger_LM317",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09820830007083714,
+       "ratio": 20.364877495663915,
+       "reported": 14.565970868058265,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09556599985808134,
+       "ratio": 20.927945116150784,
+       "reported": 14.635648744430135,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09715170017443597,
+       "ratio": 20.586361292792592,
+       "reported": 14.631444005127806,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 20.586361292792592,
+     "spread": 0.5630676204868692
+    },
+    {
+     "example": "63_Li-ion_CC_CV_charger_LM317",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09608689998276532,
+       "ratio": 20.814491885561207,
+       "reported": 15.163909016545903,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09666389995254576,
+       "ratio": 20.6902473517191,
+       "reported": 14.143519120349909,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09746890002861619,
+       "ratio": 20.51936565830551,
+       "reported": 14.701441345228885,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 20.6902473517191,
+     "spread": 0.2951262272556967
+    }
+   ]
+  },
+  {
+   "engine": "events",
+   "seconds": 2.0,
+   "script": "tools/compare_engines.json",
+   "results": [
+    {
+     "example": "22_Regulators_and_reference",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.023254600120708346,
+       "ratio": 43.0022444939612,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.02261339989490807,
+       "ratio": 44.22156794853184,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.02267180010676384,
+       "ratio": 44.107657763869526,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 44.107657763869526,
+     "spread": 1.2193234545706417
+    },
+    {
+     "example": "22_Regulators_and_reference",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.022767100017517805,
+       "ratio": 43.9230292496877,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.023544600000604987,
+       "ratio": 42.472583945970825,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.023161099990829825,
+       "ratio": 43.175842269837354,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U2_a: tanh of an unknown as 40 linear pieces (within 0.1 %); B_U3_c: a product of V(n004) as 5 linear pieces (within 0.1 %)."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 43.175842269837354,
+     "spread": 1.4504453037168759
+    },
+    {
+     "example": "36_Sensors_LM35_NTC_LDR_Hall",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.02159900008700788,
+       "ratio": 46.29843955607532,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.024152100086212158,
+       "ratio": 41.404266975975126,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.022681500064209104,
+       "ratio": 44.08879470798219,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 44.08879470798219,
+     "spread": 4.8941725801001965
+    },
+    {
+     "example": "36_Sensors_LM35_NTC_LDR_Hall",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.026531900046393275,
+       "ratio": 37.69047818857358,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.023244600044563413,
+       "ratio": 43.02074452057032,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.0,
+       "wall": 0.029029599856585264,
+       "ratio": 34.44759848362683,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_u2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %); D_LED1: diode model led_red as 8 linear segments."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 37.69047818857358,
+     "spread": 8.573146036943491
+    },
+    {
+     "example": "43_Automation_inductive_4_20mA_PIR",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.07053439994342625,
+       "ratio": 21.266219053442146,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.07041559997014701,
+       "ratio": 21.30209783962547,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.0896271001547575,
+       "ratio": 16.736009503933264,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 21.266219053442146,
+     "spread": 4.566088335692207
+    },
+    {
+     "example": "43_Automation_inductive_4_20mA_PIR",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.09793899999931455,
+       "ratio": 15.315655663326133,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.08247570018284023,
+       "ratio": 18.187175091265097,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 1.5,
+       "wall": 0.06896189996041358,
+       "ratio": 21.75114085982332,
+       "reported": 0.0,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: st_b1, st_b2: a part's fast internal state, solved at each input change from where it was (its settling left out); B_TT1_c, B_U1_o, B_BZ1_f: tanh of an unknown as 40 linear pieces (within 0.1 %); D_D1: diode model bm_d_generic as 8 linear segments (CJO and TT left out); D_Q1_body: diode model irlz44n_body as 6 linear segments (CJO and TT left out); M_Q1: MOSFET model irlz44n_pwr as a piecewise-linear table (7772 triangles, exact at the grid points), bulk junctions as piecewise-linear fits."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 18.187175091265097,
+     "spread": 6.435485196497186
+    },
+    {
+     "example": "63_Li-ion_CC_CV_charger_LM317",
+     "config": "averaged",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09513760008849204,
+       "ratio": 21.02218258753326,
+       "reported": 15.243207353217635,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09470569994300604,
+       "ratio": 21.1180530971589,
+       "reported": 14.965790478933295,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09946950012817979,
+       "ratio": 20.106665836489896,
+       "reported": 14.533854661453384,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 21.02218258753326,
+     "spread": 1.0113872606690038
+    },
+    {
+     "example": "63_Li-ion_CC_CV_charger_LM317",
+     "config": "exact",
+     "runs": [
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09669269993901253,
+       "ratio": 20.6840847474677,
+       "reported": 14.947790730929768,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09779509995132685,
+       "ratio": 20.45092239790553,
+       "reported": 14.271800194797274,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      },
+      {
+       "mode": "interactive",
+       "sim_time": 2.0,
+       "wall": 0.09813500009477139,
+       "ratio": 20.380088633704087,
+       "reported": 13.91130443477826,
+       "messages": [
+        "Analog engine: SimNodus events (experimental). Approximate: B_U1_a: tanh of an unknown as 40 linear pieces (within 0.1 %); D_BT1_c: diode model d_lip as 6 linear segments; D_BT1_d: diode model d_lip as 6 linear segments; Q_Q1: bipolar model bm_npn_generic as a piecewise-linear table (2160 triangles, exact at the grid points), capacitances at zero bias, at the terminals, left out: TF TR."
+       ],
+       "stderr": []
+      }
+     ],
+     "median": 20.45092239790553,
+     "spread": 0.30399611376361335
+    }
+   ]
+  }
+ ]
+}

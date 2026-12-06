@@ -1006,6 +1006,25 @@ ComponentDefinition parse_definition(const json& j)
             invalid("sampled names \"" + name + "\", which is not a behavioral source (B) of the spice template");
         }
     }
+    d.settled = strings(j, "settled");
+    for (const auto& name : d.settled) {
+        // A node of the template: a word after a line's element name.
+        const bool found = !name.empty() && name.find("{node:") == std::string::npos
+            && std::any_of(d.spice.begin(), d.spice.end(), [&](const std::string& line) {
+                   std::size_t at = line.find(' ');
+                   while (at != std::string::npos) {
+                       const std::size_t start = at + 1;
+                       at = line.find(' ', start);
+                       if (line.compare(start, at == std::string::npos ? std::string::npos : at - start, name) == 0) {
+                           return true;
+                       }
+                   }
+                   return false;
+               });
+        if (!found) {
+            invalid("settled names \"" + name + "\", which is not an internal node of the spice template");
+        }
+    }
     if (j.contains("events") && !j["events"].is_null()) {
         d.events = parse_event_model(j["events"], d);
     }

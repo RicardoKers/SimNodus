@@ -450,10 +450,14 @@ simulation runs.
 
 - It solves circuits of resistors, capacitors, inductors, sources,
   switches, diodes, LEDs, bipolar transistors and MOSFETs, subcircuits
-  made of these (a vendor's Darlington array), and the motors (DC,
-  steppers, BLDC and PMSM) with their drivers, with or without a
-  microcontroller board, in both modes. A circuit with parts it cannot solve
-  yet (most integrated circuits, the sensors) runs on ngspice as before.
+  made of these (a vendor's Darlington array), the motors (DC, steppers,
+  BLDC and PMSM) with their drivers, and parts whose models are smooth
+  functions of one voltage each, such as the examples' voltage regulators
+  and reference, sensors (temperature, light, Hall, inductive, PIR, the
+  4-20 mA transmitter) and Li-ion cell, with or without a microcontroller
+  board, in both modes. A circuit with a part it cannot solve yet (among
+  the examples, the solar panel and the passive buzzer) runs on ngspice as
+  before.
 - In interactive runs, the logic parts run on it as digital elements: the
   gates, the logic chips, the flip-flops, latches, counters and shift
   register, the 7-segment decoders, the 555, the A/D and D/A converters and
@@ -492,8 +496,26 @@ simulation runs.
   with ngspice within about 0.6 %; over seconds the rotor's angle drifts a
   little from ngspice's, as ngspice's own runs do at two time-step
   settings.
+- A smooth function of a voltage inside a part (a regulator's or a
+  sensor's `tanh`, a cell's voltage curve given as points, the TL431's
+  product of two functions of its cathode voltage) is straight segments
+  with a switching instant at each joint, as a diode is: `tanh` within
+  0.001 of its ±1, a curve given as points exactly, a product within
+  0.1 % of its largest value on each segment. Messages lists them:
+  *B_U2_out: tanh of an unknown as 40 linear pieces (within 0.1 %)*. A
+  sensor's switching state (the Hall and inductive sensors, with their
+  hysteresis) is solved again at each input change, starting from the
+  state it was in, so it keeps its hysteresis; the microsecond it takes to
+  settle on ngspice is left out: *st_u2: a part's fast internal state,
+  solved at each input change from where it was (its settling left out)*.
+  On the examples with these parts the outputs agree with ngspice within
+  0.1 % of full scale. One difference remains on the sensors example: with
+  the Hall sensor off, its LED's cathode rests near 5 V instead of
+  ngspice's 3.75 V, because the LED's straight segments are not fitted at
+  the nanoamperes that then flow; the LED is off on both.
 - It is experimental: it was measured against ngspice on a set of test
-  circuits (experiment E-13), not on every circuit. Where a result matters,
+  circuits and on the examples (experiments E-13 and E-14), not on every
+  circuit. Where a result matters,
   turn the option off and compare with ngspice.
 
 ## Chart recorder

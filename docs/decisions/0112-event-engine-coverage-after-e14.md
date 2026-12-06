@@ -103,4 +103,19 @@ The owner accepted all three on 2026-12-06, with (C1).
 - (C2) After 1.0, or earlier if students' circuits often need products of
   unknowns (the fallback notes name them).
 
+## Update (SN-326, 2026-12-06)
+
+(C1) was built on 22, 36 and 63, and on 43 at the owner's word of
+2026-12-06; coverage is 79 of the 81 examples, not 78. It needed more than
+`tanh` and `pwl` as segments: an obstacle inside another had hidden the
+outer one in phase 4's list, so the proposal's "whose only refusals they
+are" held for 63 only. The TL431's product of two functions of one voltage (22) is a table
+of segments in that voltage, and the Hall and inductive sensors' latch
+(36, 43), a 1 µs internal node, is solved from the inputs at each input
+change (library key `settled`), which makes their outputs' products a
+parameter times a function of one voltage. Gate G14c: G14c.1 met on 22,
+43 and 63, and on 36 except its LED's cathode at rest, 33 % of full scale
+by the LEDs' fit at nanoamperes, (B)(6); G14c.2 met (3.2 to 13.5 times).
+See the [results](../experiments/E-14-results.md#sn-326-de14-c1-way-2-in-one-dimension).
+
 Tasks SN-320..SN-324 and SN-326; experiment E-14.
