@@ -49,14 +49,15 @@ Updated 2026-12-06. Branch `experiment/e14-sn326` (phases 0 to 4 are in
   proposed, with (C1); ADR 0112 accepted. SN-326 (way 2 in one dimension
   for 22, 36 and 63, and 43 at the owner's word) under G14c, checkpoint
   2027-01-15.
-- Built: [SN-326](#sn-326-de14-c1-way-2-in-one-dimension), `tanh` of an
+- Done: [SN-326](#sn-326-de14-c1-way-2-in-one-dimension), `tanh` of an
   unknown as 40 segments within 0.001, `pwl` of an unknown exactly, tables
   of one voltage (the TL431) and settled latch nodes (the Hall and
   inductive sensors); 79 of the 81 examples on the event engine. Gate
   G14c: G14c.1 met on 22, 43 and 63 (within 0.09 % of ngspice converged)
   and on 36 except its LED's cathode at rest (33 %, the LEDs' fit at
-  nanoamperes, DE14 (B)(6)), for the owner's reading; G14c.2 met, 3.2 to
-  13.5 times the faster ngspice configuration.
+  nanoamperes, DE14 (B)(6)), which the owner accepted on 2026-12-06;
+  G14c.2 met, 3.2 to 13.5 times the faster ngspice configuration. In
+  `main` since 2026-12-06 (pull request #362). E-14 is complete.
 - Findings for the owner: ngspice draws and measures a fast exact edge as a
   ramp up to its next time point (example 68, a 20 kHz PWM: 59.6 % against
   the firmware's 68.8 %; examples 38 and 40, a 30 µs ramp on a 1-Wire
@@ -69,7 +70,8 @@ Updated 2026-12-06. Branch `experiment/e14-sn326` (phases 0 to 4 are in
   hold phase 3 back. G14c.1 is read on the quantities it names, not on
   the points of a motor's waveforms, which drift apart on both engines
   after a load step.
-- Next: the owner's reading of 36's LED and the merge of SN-326.
+- The owner's reading of 2026-12-06: 36's LED at rest, off by the LEDs'
+  fit, does not hold SN-326 back; the fit is DE14 (B)(6)'s question.
 
 ## Environment
 
@@ -995,7 +997,8 @@ the decision.
 
 ## SN-326 (DE14 (C1)): way 2 in one dimension
 
-Built after DE14 on branch `experiment/e14-sn326`. On 2026-12-06 the owner
+Built after DE14 on branch `experiment/e14-sn326` and merged at the
+owner's word on 2026-12-06 (pull request #362). On 2026-12-06 the owner
 added 43 to the examples of (C1) and kept 36 in it, once building it showed
 that both needed more than `tanh` and `pwl` (below).
 
@@ -1072,7 +1075,7 @@ window's means and the 95th percentile of the differences of 10000 points
 
 | ID | Measured | Met |
 |---|---|---|
-| G14c.1 | **22** (0.05-0.3, 0.3-0.6, 0.6-1.0 s): the 7805's, the LM317's and the TL431's outputs 0.000 % in the mean and at the 95th percentile in every window. **36** (eight windows): the LM35's output and the NTC's and LDR's dividers 0.000 %; the Hall sensor switches on, stays on, switches off and stays off in the same windows as on ngspice; the LED's current 0.955 % while on (the LED's fit at 3 mA, E-13) and 0.000 % while off; the LED's cathode 0.012 % while on and **33.2 %** while off (below). **43** (eight windows): the inductive sensors' outputs and the transmitter's loop within 0.001 %, the PIR sensor's output within 0.031 % at the 95th percentile (its rise). **63**: the LM317's output −0.027 % in the mean (0.029 % at the 95th percentile), the cell's current −0.076 % (0.086 %) | 22, 43 and 63 yes; 36 on every quantity but its LED's cathode at rest, by the LEDs' fit (the owner's reading) |
+| G14c.1 | **22** (0.05-0.3, 0.3-0.6, 0.6-1.0 s): the 7805's, the LM317's and the TL431's outputs 0.000 % in the mean and at the 95th percentile in every window. **36** (eight windows): the LM35's output and the NTC's and LDR's dividers 0.000 %; the Hall sensor switches on, stays on, switches off and stays off in the same windows as on ngspice; the LED's current 0.955 % while on (the LED's fit at 3 mA, E-13) and 0.000 % while off; the LED's cathode 0.012 % while on and **33.2 %** while off (below). **43** (eight windows): the inductive sensors' outputs and the transmitter's loop within 0.001 %, the PIR sensor's output within 0.031 % at the 95th percentile (its rise). **63**: the LM317's output −0.027 % in the mean (0.029 % at the 95th percentile), the cell's current −0.076 % (0.086 %) | 22, 43 and 63 yes; 36 on every quantity but its LED's cathode at rest, by the LEDs' fit, accepted by the owner on 2026-12-06 |
 | G14c.2 | Speed 0, the scripted run, median of 3 per round, three rounds alternated with ngspice's, the event engine's slower configuration against ngspice's faster one: 22 at 11.4 to 12.1 times, 36 at 11.7 to 13.5, 43 at 4.5 to 5.4, 63 at 3.2 to 3.3 | yes |
 
 For comparison, ngspice at its default step against the same references
